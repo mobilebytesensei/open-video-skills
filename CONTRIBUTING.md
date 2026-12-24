@@ -18,7 +18,7 @@ If none fits, suggest a new type in an issue first.
 
 - You made the skill, or its owner lets you publish it under an open licence.
 - Do not include other people's videos, frames, music, voices, fonts or scripts unless their licence allows it. Name the source and licence of anything you include.
-- To bring in someone else's openly licensed skill, keep its licence file in the skill's folder. Set `author`, and add `source` and `source-commit` under `metadata`. Say what you changed in the README credits.
+- To bring in someone else's openly licensed skill, see [Skills that come from another project](#skills-that-come-from-another-project).
 - Do not add skills that copy a known character or a real person's likeness or voice without permission.
 - If a good skill cannot be copied here, it can be a companion instead. Add its name, type of work and actions to `plugins/video/skills/video-studio/companions.json`. The menu then shows it to people who already have it, and none of its files are copied.
 
@@ -37,6 +37,23 @@ If none fits, suggest a new type in an issue first.
 
 6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`. Say "show me the video menu" and pick your skill.
 7. Open a pull request to `dev`.
+
+## Skills that come from another project
+
+`upstreams.json` lists where these skills come from, so that they do not fall behind. A weekly check reads it.
+
+**Copied skills** stay the same as their source. This also works if you keep your skill in your own repo and want it included here.
+
+1. Add an entry under `copied`: the skill name, its `repo`, `branch` and `path`, the licence file and licence, the author, one English sentence, and the full id of the commit to start from.
+2. Create `plugins/video/skills/<name>/menu.json`.
+3. Run `python3 scripts/sync_upstreams.py --apply --force`, then `python3 scripts/validate.py --fix`.
+4. Add the author to the README credits.
+
+Do not edit a copied skill here, apart from its `menu.json`. The next update would undo the edit, so the check refuses it. Send the improvement to its source instead.
+
+**Watched skills** are written here about a tool that changes, such as WanGP. Add an entry under `watched` with the files to watch. When they change, an issue opens. Update the skill, then run `python3 scripts/sync_upstreams.py --reviewed <name>`.
+
+To see what has changed at any time, run `python3 scripts/sync_upstreams.py`.
 
 ## Rules for skill files
 

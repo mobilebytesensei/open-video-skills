@@ -2,7 +2,7 @@
 
 Write stories and make videos with Claude, by picking from a menu. Everything comes in one plugin that works in both Claude and Claude Code, and you can add skills of your own.
 
-[How it works](#how-it-works) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Contribute](#contribute)
+[How it works](#how-it-works) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
 
 This is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
@@ -155,9 +155,23 @@ These belong to other creators, so their files are not in this repo. If you alre
 
 Own one of these and want it included? Open a pull request with the skill and an open licence.
 
+## How skills stay up to date
+
+Every Monday, an automatic check compares this repo with the projects it builds on. Nothing changes until a maintainer has read it and merged it.
+
+| Skill | Source | When the source changes |
+| --- | --- | --- |
+| Khazix Writer, Deep Research | [khazix-skills](https://github.com/KKKKhazix/khazix-skills) | The new version is copied into a pull request |
+| WanGP | [WanGP](https://github.com/deepbeepmeep/WanGP) and its guides | An issue lists what changed, so our skill can be updated to match |
+| All others | Made for this collection | Updated here through pull requests |
+
+The check stops and asks a person if a source changes its licence. The exact version in use is recorded in [upstreams.json](upstreams.json).
+
+**To get updates yourself,** follow the update step for [Claude](#use-it-in-claude) or [Claude Code](#use-it-in-claude-code) above. Updating this plugin does not update tools on your computer, such as WanGP, so update those separately.
+
 ## Credits
 
-- **Khazix Writer** (`khazix-writer`) and **Deep Research** (`hv-analysis`) are by 数字生命卡兹克 (Khazix), from [khazix-skills](https://github.com/KKKKhazix/khazix-skills), under the MIT licence. Their instructions are in Chinese. Here they have a short English description, source details and a menu entry added; the rest is unchanged. The original repo has more skills and the latest versions.
+- **Khazix Writer** (`khazix-writer`) and **Deep Research** (`hv-analysis`) are by 数字生命卡兹克 (Khazix), from [khazix-skills](https://github.com/KKKKhazix/khazix-skills), under the MIT licence. Their instructions are in Chinese. Here they have a short English description, source details and a menu entry added; the rest is unchanged. The original repo has more skills.
 - **GrowKaz Cutout Tales** is by Grow With Kaz, under the MIT licence.
 - **Story Reel Writer** adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula.
 
@@ -201,7 +215,10 @@ open-video-skills/
 │           ├── references/         optional extra guides
 │           └── scripts/            optional code
 ├── template/my-video-skill/    copy this to start a new skill
-├── scripts/validate.py         checks everything and builds the menu
+├── scripts/
+│   ├── validate.py             checks everything and builds the menu
+│   └── sync_upstreams.py       pulls new versions from other projects
+├── upstreams.json              where copied and watched skills come from
 ├── CONTRIBUTING.md
 └── CLAUDE.md                   rules Claude Code follows in this repo
 ```

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from sync_upstreams import digest
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "video"
 SKILLS = PLUGIN / "skills"
@@ -164,8 +166,21 @@ def check_files():
         check(not text.startswith("version https://git-lfs"), where, "is a Git LFS pointer")
 
 
+def check_upstreams():
+    config = load_json(ROOT / "upstreams.json")
+    for item in config.get("copied", []) + config.get("watched", []):
+        skill = str(item.get("skill"))
+        check((SKILLS / skill).is_dir(), "upstreams.json", f"{skill} is not in the plugin")
+        check(re.fullmatch(r"[0-9a-f]{40}", str(item.get("commit"))), "upstreams.json", f"{skill} needs a full commit id")
+    for item in config.get("copied", []):
+        if (SKILLS / item["skill"]).is_dir():
+            same = digest(SKILLS / item["skill"]) == item.get("digest")
+            check(same, item["skill"], "is a copy, so the next update would undo edits made here; change only its menu.json, or send the edit to its source")
+
+
 def main():
     check_manifests()
+    check_upstreams()
     folders = sorted(p for p in SKILLS.iterdir() if p.is_dir())
     categories = load_json(STUDIO / "categories.json")
     ids = [c["id"] for c in categories]
