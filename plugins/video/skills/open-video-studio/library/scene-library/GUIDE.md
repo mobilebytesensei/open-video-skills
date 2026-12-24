@@ -1,6 +1,6 @@
 ---
 name: scene-library
-description: Turns a prompt or a template into a short animated film, using a big library of ready templates, characters, places, props, effects, talking voices, music, fonts, closed captions and hooks. Use for talking characters, a talking host, an explainer or a narrator, for quick animated greetings, explainers, adverts, kids stories, motivation and spooky shorts, for a video made on a template, and for a website that makes videos through the Claude API.
+description: Turns a prompt or a template into a short animated film, using a big library of ready templates, characters, places, props, effects, voices that act feelings, music, fonts, closed captions, story shapes and three-second hooks. Use for a storyteller, talking characters, a talking host, a host with an explainer or with characters, or a narrator, for quick animated greetings, explainers, adverts, kids stories, motivation and spooky shorts, for a video made on a template, and for a website that makes videos through the Claude API.
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -41,11 +41,14 @@ Rendering needs Node, ffmpeg and Playwright (`npm install playwright && npx play
 
 ## Choose how it is told
 
-Set `style`. Talking characters is the best choice for most ideas, because people stay for a conversation.
+Set `style`. Use `storyteller` for a story, `hostexplainer` for how or why something works, and `characters` for most other ideas.
 
 | `style` | What happens | Where the words go |
 | --- | --- | --- |
-| `characters` | Characters talk to each other, with real answers, jokes and looks | `talk` in each shot: `{ "by": 1, "say": "One percent! Again!", "face": "angry" }`. `by` is the place in `cast` |
+| `characters` | Characters talk to each other, with real answers, jokes and looks | `talk` in each shot: `{ "by": 1, "say": "One percent! Again!", "feel": "angry", "power": 90 }`. `by` is the place in `cast` |
+| `storyteller` | One character tells the story with feeling, below the picture, while the story plays above | `caption`, with the teller in `host`. Put the teller in `cast` for the first shot, the turn and the end, and leave it out of the others. People in the story use `talk` |
+| `hostexplainer` | A host talks to the viewer, then stays in a corner while things are shown | `caption`, with the host in `host`, and out of `cast` when things are shown |
+| `hostcast` | A host presents, and characters answer and argue | `caption` for the host, `talk` for the others |
 | `host` | One character looks at the viewer and presents | `caption`. Name the character in `host` |
 | `explainer` | A guide explains, on and off the screen | `caption`, with the guide in `host` |
 | `story` | A narrator tells it, and characters join in | `caption`, and `talk` or `say` |
@@ -53,22 +56,46 @@ Set `style`. Talking characters is the best choice for most ideas, because peopl
 
 Use camera `speaker` for talking shots. It goes close and follows the voice. A shot waits until its last line is over.
 
-## Hook people in the first second
+## Hook people in the first three seconds
 
-Every film needs a hook. `engine/hooks.js` has 24 kinds with examples, and `hookCheck(createFilm(recipe))` checks ten things that keep people watching, and says how to fix each one.
+The test for a hook: would a stranger think "I have to know what happens next"? An ordinary event fails it. "You are five minutes late" happens to everyone. "Tomorrow's newspaper says I vanish at 9:14. It is 9:09" does not.
 
-1. Write three first lines, each with a different kind of hook, at most 9 words. Show them, best first, and save the others in `openings`.
-2. Start in the middle of something. No greeting, no introduction. `"hook": "punch"` adds a fast zoom and a hit, and is on unless the music is calm.
-3. Run the check. Fix what fails, unless the film has a good reason, such as a quiet greeting.
+1. Write six first lines, each a different kind from `HOOKS` in `engine/hooks.js`. Start from the strangest true thing in the story, not from its beginning.
+2. Drop every line that could happen to anyone on an ordinary day. Keep the one with the most of these: something impossible or forbidden, something to lose, one exact detail, a question with no answer yet.
+3. Build the first shot from three things at once, in `open`:
+   - `event`: what happens on the screen before a word is understood. There are 14, such as `peek` (the worst moment first, then a rewind), `eyes`, `freeze`, `giant` and `crack`. For `peek`, `shot` is the number of the shot to show.
+   - the spoken line, said with a strong feeling
+   - `words`: two to five big words that work without sound and do not repeat the line
+4. Save three other ways to open it in `openings`, each `{ "say", "words", "event" }`.
+5. Run `hookCheck(createFilm(recipe))`, which gives a score out of 100 and says how to fix each weak point. Then judge the line yourself, because a score cannot hear whether a line is good.
+6. Keep the promise. The end must answer the first line, with something better than the viewer's guess.
+
+For a whole script or a flop, use the skills made for it: `virality` (what happens on the screen), `viral-hooks` (100 formulas), `storytelling` and `retention-story-scripting`.
 
 Say honestly what this does: it gives a film a better chance. Nobody can promise that a video goes viral. After posting, look at how many people stayed past the first seconds, and change the hook before anything else.
+
+## Shape the story
+
+Choose one of the ten in `STORIES`, in `engine/hooks.js`. Each beat has its feeling, camera and light, so the story and the direction are one plan. Join beats with "but" and "therefore", never "and then". Write the last line before the first. Ask a new question before you answer the old one.
+
+## Act the feelings
+
+Every spoken line has a feeling. It changes the voice, the face, the hands, how the listener looks, and how close the camera comes.
+
+- **By itself:** with nothing set, the feeling is read from the words, the marks, the scene and the lines before, in English and Hindi, and more simply in Spanish, French, Italian and Portuguese. The page shows each choice, and the user can change it. The language comes from the words too, and stays as chosen if the user picks one.
+- **When you write the recipe,** set `feel` and `power` (0 to 100) for each line in `talk`, and on the shot for its caption. There are 22, such as `secret` (a real whisper), `crying`, `menace`, `sly` and `suspense`. Let them change, and climb to one peak near three quarters. The feeling may go against the words.
+- **Marks in a line:** `*stars*` stress a word, `…` makes a pause that hurts, and `[laughs]`, `[gasps]`, `[sighs]`, `[sobs]` or `[hmm]` at the start or end makes that sound. Marks are never shown.
+
+How it works: the free voice model, Kokoro, has no setting for feelings. `openvoice.mjs` opens its pitch, loudness, length and breath, sound by sound, and `engine/feelings.js` plays them like an actor. It also gives the time of every sound, so lips and captions follow the real words.
+
+Limits: it is clear acting, not a film star. Sadness, joy, fear and whispers come through best; anger is weaker. Languages with a `basic` voice only change pitch, speed and tone. For the strongest acting, make the lines with ElevenLabs or `voice-studio` and use `--speech`. Always listen before you deliver.
 
 ## Music, sounds, fonts and captions
 
 Names are in `registry.json` under `parts`, and `index.html` lets the user hear and see all of them.
 
 - **Music:** 29 pieces in `music`. **Sounds:** 32 effects, up to 4 in a shot's `sounds`. All are made in code and free to use, also in videos that earn money.
-- **Closed captions:** 13 styles in `closed`. They show the spoken words in time with the voice, and replace bubbles. An `.srt` file is saved beside the video. Word times are worked out from the length of each word, so they are close, not exact.
+- **Closed captions:** 13 styles in `closed`. They show the spoken words in time with the voice, and replace bubbles. An `.srt` file is saved beside the video. Natural voices give the time of each word. For other voices and recordings, times are worked out from the length of the words, so they are close, not exact.
 - **Fonts:** 56 in `font`. A script that the font does not have, such as Tamil, gets a matching one by itself.
 - **The user's own audio:** on the page, they drop files under Add your own sound. A file becomes music, an effect or a spoken line with lip movement, or helps to find a library voice of the same height. They can also mix two voices into a new one. Files stay in their browser. In code: `createFilm(recipe, { sounds: { music, hits } })` with `openSound(file)`, and `speak(film, { own: { 0: file } })` for a recorded line.
 - A real copy of someone's voice needs `voice-studio` and that person's permission. Use music only if the user may publish it.
@@ -136,14 +163,14 @@ Before the site is public: keep the key in an environment variable on the server
 
 ## Recipe
 
-`title`, `format` (vertical, wide, square), `captions`, `transition`, `accent`, `music`, `style`, `host`, `closed`, `font`, `hook`, `openings`, `language`, `narrator`, and `shots`. Each shot has `seconds`, `world`, `light`, `effect`, `camera`, `caption`, `cast`, `talk`, `sounds` and `props`. `schema.json` lists every allowed name. In a template, `{{name}}` is a field, and each one has an entry in `inputs`.
+`title`, `format` (vertical, wide, square), `captions`, `transition`, `accent`, `music`, `style`, `host`, `closed`, `font`, `hook`, `open` (`event`, `words`, `shot`), `openings`, `language`, `narrator`, and `shots`. Each shot has `seconds`, `world`, `light`, `effect`, `camera`, `caption`, `feel`, `power`, `cast`, `talk`, `sounds` and `props`. `schema.json` lists every allowed name. In a template, `{{name}}` is a field, and each one has an entry in `inputs`.
 
 ## Add to the library
 
 For the shared collection, follow `CONTRIBUTING.md` in the repo. Never edit these files inside an installed plugin.
 
 - **Template:** add it to `templates.json`. It needs its own idea and shape, not only new words. Keep it short, honest and useful with other subjects.
-- **Hook, font, caption style, music or sound:** add it to `engine/hooks.js`, `fonts.js`, `captions.js` or `sound.js`. Fonts must be on Google Fonts and Fontsource with an open licence.
+- **Hook, story shape, opening event, feeling, font, caption style, music or sound:** add it to `engine/hooks.js`, `openers.js`, `feelings.js`, `fonts.js`, `captions.js` or `sound.js`. Fonts must be on Google Fonts and Fontsource with an open licence.
 - **Character, place, prop or effect:** add it to `engine/cast.js` or `engine/world.js` beside the others, with the same outline and light. It must be your own design, never a known character, logo or real person. Every colour passes through `k`, so that it changes with the light.
 - Then run `node build.mjs --previews`, look at the new previews, and run `python3 scripts/validate.py --fix`.
 - `engine/stage.js` is the same file as in `animation-studio/kit/`. Change both together.

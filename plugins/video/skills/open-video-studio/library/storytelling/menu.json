@@ -1,0 +1,20 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "Story That Holds",
+  "summary": "Turns events into a story with tension, a strong angle and a last line people share",
+  "best_for": "Talking to the camera, founder stories, opinions and narrated stories",
+  "limits": "For the part after the hook. Needs real events from the person whose story it is",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Write my story",
+      "do": "Ask for the real events, then follow Writing mode"
+    },
+    {
+      "label": "Check my draft",
+      "do": "Ask for the draft, then follow Audit mode"
+    }
+  ]
+}

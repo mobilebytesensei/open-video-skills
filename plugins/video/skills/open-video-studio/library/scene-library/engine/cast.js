@@ -12,7 +12,7 @@ const stroke = (c, k, colour, width, path) => { c.save(); c.strokeStyle = k(colo
 
 // ---- Acting: every action is a function of time ----
 const wobble = (t, speed, size) => Math.sin(t * speed * TAU) * size;
-const REST = { y: 0, squash: 1, lean: 0, turn: 0, left: [-0.62, 0.3], right: [0.62, 0.3], look: [0, 0], lid: 0, smile: 0.6, open: 0, brow: 0, step: 0, glad: 0, wide: 1, tears: 0 };
+const REST = { y: 0, squash: 1, lean: 0, turn: 0, left: [-0.62, 0.3], right: [0.62, 0.3], look: [0, 0], lid: 0, smile: 0.6, open: 0, brow: 0, step: 0, glad: 0, wide: 1, tears: 0, round: 0 };
 const beat = (t, length) => (t % length) / length;
 export const ACTIONS = {
   idle: () => ({}),
@@ -37,8 +37,19 @@ export const ACTIONS = {
   spin: (t) => ({ flat: Math.cos(t * 5), y: -Math.abs(wobble(t, 0.8, 14)), left: [-0.8, -0.1], right: [0.8, -0.1], glad: 0.5 }),
   nod: (t) => ({ turn: Math.max(0, wobble(t, 1.2, 0.09)), look: [0, 0.2], smile: 0.8 }),
   push: (t) => ({ lean: 0.22, left: [0.35, 0], right: [0.95, -0.02], step: t * 1.1, brow: -0.6, smile: 0, look: [0.9, 0] }),
+  tell: (t) => ({ open: 0.12 + 0.5 * Math.abs(Math.sin(t * 9) * Math.sin(t * 3.7 + 1)), left: [-0.72 + wobble(t, 0.37, 0.14), -0.12 + wobble(t, 0.55, 0.34)], right: [0.74 + wobble(t + 0.4, 0.43, 0.14), -0.16 - wobble(t + 0.2, 0.5, 0.36)], lean: wobble(t, 0.32, 0.06), look: [wobble(t, 0.21, 0.5), wobble(t, 0.33, 0.2)] }),
+  whisper: (t) => ({ open: 0.2, lean: 0.13 + wobble(t, 0.3, 0.015), right: [0.3, -0.3], left: [-0.4, 0.3], look: [Math.sin(t * 1.1) > 0.4 ? -0.8 : 0.5, 0], squash: 0.95 }),
+  shrug: (t) => { const k = Math.max(0, Math.sin(clamp(beat(t, 2.1) / 0.6) * PI)); return { open: 0.2, left: [-0.72 - 0.14 * k, 0.2 - 0.32 * k], right: [0.72 + 0.14 * k, 0.2 - 0.32 * k], squash: 1 - 0.05 * k, turn: 0.07, look: [0.6, -0.5 * k] }; },
+  plead: (t) => ({ open: 0.3, left: [-0.13, 0.02 + wobble(t, 1.6, 0.05)], right: [0.13, 0.02 + wobble(t, 1.6, 0.05)], lean: 0.1 + wobble(t, 0.8, 0.02), squash: 0.94, look: [0.3, -0.5] }),
+  stomp: (t) => { const k = beat(t, 0.62), hit = Math.exp(-k * 7); return { open: 0.4, right: [0.95, -0.05 + 0.16 * hit], left: [-0.45, 0.24], lean: 0.09 + 0.05 * hit, y: -14 * Math.sin(Math.min(1, k * 1.6) * PI) * 0.6, squash: 1 - 0.07 * hit + wobble(t, 7, 0.006), look: [0.7, 0] }; },
+  cry: (t) => ({ open: 0.25, left: [-0.27, -0.3], right: [0.27, -0.3], lean: 0.05 + wobble(t, 3.4, 0.014), squash: 0.93 + Math.abs(wobble(t, 1.7, 0.03)), look: [0, 0.7], tears: 1 }),
+  proud: (t) => ({ open: 0.2, left: [-0.42, 0.16], right: [0.42, 0.16], lean: -0.07, squash: 1.05 + wobble(t, 0.35, 0.012), turn: -0.05, look: [0.2, -0.4] }),
+  lean: (t) => ({ open: 0.2, lean: 0.12 + wobble(t, 0.18, 0.03), left: [-0.42, 0.16 + wobble(t, 0.3, 0.05)], right: [0.5 + wobble(t, 0.24, 0.05), 0.02 + wobble(t, 0.27, 0.07)], look: [wobble(t, 0.16, 0.7), 0.1] }),
   read: (t) => ({ left: [-0.26, 0.2], right: [0.26, 0.2], look: [Math.sin(t * 1.3) * 0.5, 0.75], smile: 0.4, holds: "book" }),
 };
+
+/** Faces. Each one is a set of numbers for the eyes, brows and mouth. */
+export const EXPRESSIONS = { happy: { smile: 0.85, brow: 0.15 }, excited: { smile: 1, brow: 0.35, wide: 1.16 }, sad: { smile: -0.7, brow: 0.85, lid: 0.22 }, crying: { smile: -0.85, brow: 1.05, lid: 0.34, tears: 1 }, worried: { smile: -0.35, brow: 0.7 }, scared: { smile: -0.55, brow: 1.05, wide: 1.27 }, surprised: { smile: 0.05, brow: 0.6, wide: 1.32 }, angry: { smile: -0.55, brow: -1.05, lid: 0.08 }, tender: { smile: 0.55, brow: 0.35, lid: 0.28, glad: 0.25 }, sly: { smile: 0.5, brow: -0.45, lid: 0.4 }, proud: { smile: 0.75, brow: -0.15, lid: 0.18 }, sleepy: { lid: 0.52, smile: -0.05 } };
 
 // ---- Bodies ----
 const face = (c, k, p, { y, size = 25, gap = 38, x = 0, skin, iris = "#5a3420", lash = false, cheeks = "#ff8f9a", mouthY = 38, mouthW = 34, brows = true, browColour = INK, teeth = true }) => {
@@ -51,7 +62,7 @@ const face = (c, k, p, { y, size = 25, gap = 38, x = 0, skin, iris = "#5a3420", 
     if (cheeks) { c.save(); c.globalAlpha *= 0.45; dot(c, k, x + s * (gap + size * 0.75), y + size * 1.15, size * 0.42, cheeks, size * 0.26); c.restore(); }
     if (p.tears) { const q = (p.time * 0.6 + (s > 0 ? 0.5 : 0)) % 1; c.save(); c.globalAlpha *= Math.sin(q * PI); dot(c, k, ex, ey + size + q * 46, 6, "#8fd8ff", 9); c.restore(); }
   }
-  mouth(c, x + lx * 6, y + mouthY, mouthW, { open: p.open, smile: p.smile, line, teeth });
+  mouth(c, x + lx * 6, y + mouthY, mouthW, { open: p.open, smile: p.smile, round: p.round, line, teeth });
 };
 const legs = (c, k, p, { hip = 62, gap = 24, colour, shoe = "#c8413b", width = 18 }) => { for (const s of [-1, 1]) { const a = p.step ? Math.sin(p.step * TAU + (s > 0 ? PI : 0)) : 0, lift = p.step ? Math.max(0, Math.cos(p.step * TAU + (s > 0 ? PI : 0))) * 20 : 0, fx = s * gap + a * 26, fy = -8 - lift; limb(c, [s * gap * 0.85, -hip], [fx, fy], { upper: hip * 0.5, lower: hip * 0.54, bend: -1, width, fill: k(colour), line: k(INK), outline: 4 }); solid(c, k, () => { c.beginPath(); c.ellipse(fx + 6, fy + 1, 22, 11, a * 0.12, 0, TAU); }, shoe, { width: 4, size: 24 }); } };
 const arms = (c, k, p, { y, x, colour, hand = "#fff6e6", reach = 118, width = 17, only }) => { for (const s of [-1, 1]) { if (only && only !== s) continue; const g = s < 0 ? p.left : p.right, from = [s * x, y], to = [g[0] * reach + s * (x - 40), y + 20 + g[1] * reach], r = limb(c, from, to, { upper: reach * 0.42, lower: reach * 0.46, bend: -s, width, fill: k(colour), line: k(INK), outline: 4 }); solid(c, k, () => oval(c, r.end[0], r.end[1], 13), hand, { width: 4, size: 20 }); if (s > 0) p.grip = r.end; } };
@@ -224,12 +235,14 @@ export const CAST = {
 };
 CAST.toddler.tags.push("family");
 
-export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood, flip = 1, scale = 1, x = 0, y = 0, moving = false, alpha = 1, voice, look }) => {
+const mix2 = (a, b, k) => a + (b - a) * k;
+export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood, flip = 1, scale = 1, x = 0, y = 0, moving = false, alpha = 1, voice, look, round = 0, change = 1, from, beat: hit = 0 }) => {
   const def = CAST[who]; if (!def) return;
   const a = (ACTIONS[action] || ACTIONS.idle)(t + seed * 0.37, seed), p = { ...REST, ...a, time: t + seed * 1.7, seed, level };
-  if (mood === "happy") { p.smile = Math.max(p.smile, 0.8); } if (mood === "sad") Object.assign(p, { smile: -0.7, brow: 0.8 }); if (mood === "worried") Object.assign(p, { smile: -0.35, brow: 0.7 }); if (mood === "angry") Object.assign(p, { smile: -0.5, brow: -0.9 }); if (mood === "sleepy") p.lid = Math.max(p.lid, 0.5);
+  const wear = (id, k) => { const v = EXPRESSIONS[id]; if (v) for (const [part, n] of Object.entries(v)) p[part] = mix2(p[part], id === "happy" && part === "smile" ? Math.max(p.smile, n) : n, k); }; if (change < 1) wear(from, 1 - change); wear(mood, change); // one face melts into the next
   if (look) p.look = look;
-  if (voice !== undefined && (voice > 0 || action === "talk")) { p.open = voice * 0.72; if (voice > 0) p.lean += Math.sin(p.time * 5) * 0.012; } // the mouth follows the real voice
+  if (voice > 0 || (voice === 0 && !["laugh", "cheer", "scared", "surprised"].includes(action))) { p.open = voice * 0.78; p.round = round; if (voice > 0) p.lean += Math.sin(p.time * 5) * 0.012; } // the mouth follows the real voice
+  if (hit) { p.y -= hit * 13; p.squash *= 1 + hit * 0.05; p.brow += hit * 0.25 * (p.brow < 0 ? -1 : 1); p.right = [p.right[0] + hit * 0.06, p.right[1] - hit * 0.16]; } // the body lands on the strong words
   const breathe = 1 + Math.sin(p.time * 2.4) * 0.012, sq = p.squash * breathe, lift = def.floats && !["fly", "float"].includes(action) ? -70 + Math.sin(p.time * 1.6) * 14 : 0;
   c.save(); c.globalAlpha *= alpha;
   shadow(c, x, y + 4, 92 * scale * (1 + (p.y + lift) / 700), 18 * scale, 0.36 * (1 + (p.y + lift) / 420));

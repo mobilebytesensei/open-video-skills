@@ -33,6 +33,20 @@ Open: `library/khazix-writer/GUIDE.md`. Long Chinese articles for WeChat in a wa
 | Check my topic idea | Ask for the idea, then do step 1 only and suggest stronger angles |
 | Improve my draft | Ask for the draft, then apply references/quality-check.md and keep the user's facts |
 
+### Keep Them Watching
+
+Open: `library/retention-story-scripting/GUIDE.md`. Beat sheets, open loops, rehooks, twists and endings that loop, second by second.
+
+- **Best for:** Scripts of 15 to 90 seconds that lose people in the middle.
+- **Limits:** Platform facts in it can change, so check them. It cannot promise views.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Write a script that holds | Ask for the idea and length, then follow Workflow |
+| Find where people leave | Ask for the script, then check it against references/rehooks.md and references/structures.md |
+| Make the ending loop | Follow references/loop-endings.md |
+
 ### Story Reel Writer
 
 Open: `library/story-reel-writer/GUIDE.md`. Fast story hooks and scripts for Reels, Shorts and TikTok.
@@ -61,6 +75,46 @@ Open: `library/storycraft/GUIDE.md`. Full story design for fiction and true stor
 | Give me story ideas | Use Spark mode and give five options |
 | Fix my story | Ask for the story, then use Doctor mode and Revise mode |
 | Write a documentary script | Use Documentary mode |
+
+### Story That Holds
+
+Open: `library/storytelling/GUIDE.md`. Turns events into a story with tension, a strong angle and a last line people share.
+
+- **Best for:** Talking to the camera, founder stories, opinions and narrated stories.
+- **Limits:** For the part after the hook. Needs real events from the person whose story it is.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Write my story | Ask for the real events, then follow Writing mode |
+| Check my draft | Ask for the draft, then follow Audit mode |
+
+### 100 Hook Formulas
+
+Open: `library/viral-hooks/GUIDE.md`. One hundred opening lines in ten groups, from curiosity to confession.
+
+- **Best for:** Many different first lines for one idea, fast.
+- **Limits:** Formulas need a true and exact detail, or they sound the same as everyone.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Give me three hooks | Ask for the topic and platform, then follow the guide and use hooks-database.md |
+| Fix my first line | Ask for the line, name what is weak, and offer three from different groups |
+
+### First 3 Seconds
+
+Open: `library/virality/GUIDE.md`. Plans what happens on the screen in the first three seconds, half second by half second.
+
+- **Best for:** Reels and Shorts that people swipe past, and finding out why one flopped.
+- **Limits:** Based on one account about AI tools, so test it for other topics. It cannot promise views.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Plan my first three seconds | Ask what the video is about and who it is for, then follow How to use this skill, steps 1 to 3 |
+| Write a full reel plan | Follow How to use this skill and give the Output format. Comment keywords are optional |
+| Why did my video flop? | Ask for the video or its first frames, then follow the steps for a flop |
 
 ## 2. Voice and sound
 
@@ -383,16 +437,17 @@ Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woo
 
 Open: `library/scene-library/GUIDE.md`. Ready templates, characters and places that turn a prompt into an animated film in minutes.
 
-- **Best for:** Quick animated videos: talking characters, hosts, explainers, adverts, greetings, kids stories.
+- **Best for:** Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories.
 - **Limits:** One cartoon look. Voices are natural in 6 languages and accented or robotic in others.
 - **Needs:** Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices. **Cost:** Free; a website pays for its own Claude API use.
 
 | Action | What to do |
 | --- | --- |
 | Show me templates for my idea | Follow Choose a template |
+| Tell a story with feeling | Follow Shape the story and Act the feelings, with the style storyteller, then Make a film |
 | Make characters talk to each other | Follow Choose how it is told, with the style characters, then Make a film |
 | Make a film from a prompt or template | Follow Make a film |
-| Give a film better hooks | Follow Hook people in the first second |
+| Give a film better hooks | Follow Hook people in the first three seconds |
 | Choose voices, music, captions or fonts | Follow Give it voices and Music, sounds, fonts and captions. Ask for the language and accent only if the words do not show them |
 | Put the library on my website | Follow Use it on a website |
 | Add a template, character or place | Follow Add to the library |
