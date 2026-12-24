@@ -1,0 +1,24 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "Keep Them Watching",
+  "summary": "Beat sheets, open loops, rehooks, twists and endings that loop, second by second",
+  "best_for": "Scripts of 15 to 90 seconds that lose people in the middle",
+  "limits": "Platform facts in it can change, so check them. It cannot promise views",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Write a script that holds",
+      "do": "Ask for the idea and length, then follow Workflow"
+    },
+    {
+      "label": "Find where people leave",
+      "do": "Ask for the script, then check it against references/rehooks.md and references/structures.md"
+    },
+    {
+      "label": "Make the ending loop",
+      "do": "Follow references/loop-endings.md"
+    }
+  ]
+}

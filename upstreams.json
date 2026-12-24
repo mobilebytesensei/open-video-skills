@@ -286,6 +286,59 @@
       "author": "iart.ai",
       "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
       "digest": "3a7703ac1ac5d03609329406e83a341db30ff1ccbf0deeb113e6bac14082ac42"
+    },
+    {
+      "skill": "virality",
+      "repo": "Ootto-AI/claude-virality-skill",
+      "branch": "main",
+      "path": "virality",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "Ootto",
+      "commit": "542ed54b2c3684597157d8d91b79d3ae7ec2e137",
+      "digest": "c7959150da305fbb5c049b294ddd2d581f715aa7ca352bc3f944ade7b93b0011"
+    },
+    {
+      "skill": "viral-hooks",
+      "repo": "rediumvex/viral-hooks-skill",
+      "branch": "main",
+      "path": ".",
+      "include": [
+        "SKILL.md",
+        "hooks-database.md"
+      ],
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "Roman Knox",
+      "commit": "e26b339ccf452abf43bb97df54603e4781ae0a8e",
+      "digest": "02f720fca0832c5762966e9ef4b6807a3e522065e9f50c1120aac9f0547ea966"
+    },
+    {
+      "skill": "storytelling",
+      "repo": "artemnovitckii/content-skills",
+      "branch": "master",
+      "path": "storytelling",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "Artem Novitckii",
+      "commit": "1c6e909c975b15d80f6ffcb0e2b60904b7da6656",
+      "digest": "76524e87405f55c5a00516dc1473e17cfbd5717f1ddde56589f5ae5c1d747941"
+    },
+    {
+      "skill": "retention-story-scripting",
+      "repo": "SaifMHAlrefay/retention-story-scripting",
+      "branch": "main",
+      "path": ".",
+      "include": [
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "Saif Alrefay",
+      "commit": "ef46dac84be44a2d399c4827caf8e2d52b3e4832",
+      "digest": "fca1f3c6efca39ee480d087d082a5e317c89d8f847b8d514da90dc412fe7b7e3"
     }
   ],
   "watched": [

@@ -370,17 +370,34 @@
    ]
   },
   {
+   "name": "retention-story-scripting",
+   "category": "story",
+   "label": "Keep Them Watching",
+   "summary": "Beat sheets, open loops, rehooks, twists and endings that loop, second by second",
+   "best_for": "Scripts of 15 to 90 seconds that lose people in the middle",
+   "limits": "Platform facts in it can change, so check them. It cannot promise views",
+   "needs": "Nothing",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Write a script that holds",
+    "Find where people leave",
+    "Make the ending loop"
+   ]
+  },
+  {
    "name": "scene-library",
    "category": "animate",
    "label": "Scene Library",
    "summary": "Ready templates, characters and places that turn a prompt into an animated film in minutes",
-   "best_for": "Quick animated videos: talking characters, hosts, explainers, adverts, greetings, kids stories",
+   "best_for": "Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories",
    "limits": "One cartoon look. Voices are natural in 6 languages and accented or robotic in others",
    "needs": "Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices",
    "cost": "Free; a website pays for its own Claude API use",
    "website": "film",
    "actions": [
     "Show me templates for my idea",
+    "Tell a story with feeling",
     "Make characters talk to each other",
     "Make a film from a prompt or template",
     "Give a film better hooks",
@@ -482,6 +499,21 @@
    ]
   },
   {
+   "name": "storytelling",
+   "category": "story",
+   "label": "Story That Holds",
+   "summary": "Turns events into a story with tension, a strong angle and a last line people share",
+   "best_for": "Talking to the camera, founder stories, opinions and narrated stories",
+   "limits": "For the part after the hook. Needs real events from the person whose story it is",
+   "needs": "Nothing",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Write my story",
+    "Check my draft"
+   ]
+  },
+  {
    "name": "tech-horror-reels",
    "category": "style",
    "label": "Tech Horror Reels",
@@ -527,6 +559,37 @@
    "actions": [
     "Check my clips",
     "Check my plan before I pay"
+   ]
+  },
+  {
+   "name": "viral-hooks",
+   "category": "story",
+   "label": "100 Hook Formulas",
+   "summary": "One hundred opening lines in ten groups, from curiosity to confession",
+   "best_for": "Many different first lines for one idea, fast",
+   "limits": "Formulas need a true and exact detail, or they sound the same as everyone",
+   "needs": "Nothing",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Give me three hooks",
+    "Fix my first line"
+   ]
+  },
+  {
+   "name": "virality",
+   "category": "story",
+   "label": "First 3 Seconds",
+   "summary": "Plans what happens on the screen in the first three seconds, half second by half second",
+   "best_for": "Reels and Shorts that people swipe past, and finding out why one flopped",
+   "limits": "Based on one account about AI tools, so test it for other topics. It cannot promise views",
+   "needs": "Nothing",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Plan my first three seconds",
+    "Write a full reel plan",
+    "Why did my video flop?"
    ]
   },
   {

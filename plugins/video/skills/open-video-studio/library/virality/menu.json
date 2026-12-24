@@ -1,0 +1,24 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "First 3 Seconds",
+  "summary": "Plans what happens on the screen in the first three seconds, half second by half second",
+  "best_for": "Reels and Shorts that people swipe past, and finding out why one flopped",
+  "limits": "Based on one account about AI tools, so test it for other topics. It cannot promise views",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Plan my first three seconds",
+      "do": "Ask what the video is about and who it is for, then follow How to use this skill, steps 1 to 3"
+    },
+    {
+      "label": "Write a full reel plan",
+      "do": "Follow How to use this skill and give the Output format. Comment keywords are optional"
+    },
+    {
+      "label": "Why did my video flop?",
+      "do": "Ask for the video or its first frames, then follow the steps for a flop"
+    }
+  ]
+}

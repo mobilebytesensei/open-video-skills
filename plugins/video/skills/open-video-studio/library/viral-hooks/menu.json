@@ -1,0 +1,20 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "100 Hook Formulas",
+  "summary": "One hundred opening lines in ten groups, from curiosity to confession",
+  "best_for": "Many different first lines for one idea, fast",
+  "limits": "Formulas need a true and exact detail, or they sound the same as everyone",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Give me three hooks",
+      "do": "Ask for the topic and platform, then follow the guide and use hooks-database.md"
+    },
+    {
+      "label": "Fix my first line",
+      "do": "Ask for the line, name what is weak, and offer three from different groups"
+    }
+  ]
+}

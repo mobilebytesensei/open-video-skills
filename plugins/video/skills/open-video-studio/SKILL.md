@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 32 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
+description: One studio for videos and stories, with 36 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:

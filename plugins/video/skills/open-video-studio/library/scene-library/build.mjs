@@ -7,7 +7,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
 import { createFilm, fill, normalise, parts } from "./engine/index.js"; import { schema } from "./director.js";
 const root = dirname(fileURLToPath(import.meta.url)), flags = process.argv.slice(2), check = flags.includes("--check"), problems = [], at = (f) => join(root, f);
-const CATEGORIES = { talk: "Talking characters", host: "Hosts and explainers", story: "Stories", learn: "Learn and explain", business: "Business and products", money: "Money and career", social: "Social and motivation", greeting: "Festivals and greetings", planet: "Planet and health", spooky: "Spooky and suspense" };
+const CATEGORIES = { teller: "Storytellers", talk: "Talking characters", host: "Hosts and explainers", story: "Stories", learn: "Learn and explain", business: "Business and products", money: "Money and career", social: "Social and motivation", greeting: "Festivals and greetings", planet: "Planet and health", spooky: "Spooky and suspense" };
 const templates = JSON.parse(readFileSync(at("templates.json"), "utf8")), seen = new Set();
 const rows = templates.map((t) => {
   const bad = (m) => problems.push(`${t.id}: ${m}`); if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id) || seen.has(t.id)) bad("needs its own id in lowercase words and hyphens"); seen.add(t.id);

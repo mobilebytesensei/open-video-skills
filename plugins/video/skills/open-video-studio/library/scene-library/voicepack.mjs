@@ -4,8 +4,8 @@
 // On a website, put the folder beside index.html and call it "voice".
 // Speech model and voices: Kokoro-82M (Apache-2.0). Runs with ONNX Runtime Web (MIT). Pronunciation: eSpeak NG (GPL-3.0), used as a separate program.
 import { createHash } from "node:crypto"; import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs"; import { homedir } from "node:os"; import { join, resolve } from "node:path"; import { pathToFileURL } from "node:url"; import { gunzipSync, inflateRawSync } from "node:zlib";
-import { VOICES } from "./engine/voices.js";
-export const HOME = process.env.OPEN_VIDEO_VOICES || join(homedir(), ".cache", "open-video-voices"), PACK = 1, PART = 31e6;
+import { VOICES } from "./engine/voices.js"; import { openUp } from "./openvoice.mjs";
+export const HOME = process.env.OPEN_VIDEO_VOICES || join(homedir(), ".cache", "open-video-voices"), PACK = 2, PART = 31e6;
 const KOKORO = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/", NPM = "https://registry.npmjs.org/";
 const SOURCES = {
   model: [`${KOKORO}kokoro-v1.0.int8.onnx`, "sha256", "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb", "hex"],
@@ -21,12 +21,12 @@ const half = (v) => { const f = new Float32Array([v]), u = new Uint32Array(f.buf
 export const install = async (folder = HOME) => {
   const done = join(folder, "pack.json"); if (existsSync(done) && JSON.parse(readFileSync(done, "utf8")).pack === PACK) return folder; mkdirSync(folder, { recursive: true });
   const files = {}, put = (name, data) => { const path = join(folder, name); writeFileSync(`${path}.part`, data); renameSync(`${path}.part`, path); files[name] = data.length; };
-  const model = await get("model"); for (let i = 0; i * PART < model.length; i++) put(`model-${i}.bin`, model.subarray(i * PART, (i + 1) * PART));
+  const model = openUp(await get("model")); for (let i = 0; i * PART < model.length; i++) put(`model-${i}.bin`, model.subarray(i * PART, (i + 1) * PART));
   const voices = unzip(await get("voices")); // one file for each language, in 16-bit numbers
   for (const group of new Set(VOICES.map((v) => v.from))) { const list = VOICES.filter((v) => v.from === group), out = new Uint16Array(list.length * 510 * 256); list.forEach((v, i) => { const npy = voices[`${v.id}.npy`], start = npy.length - 510 * 256 * 4; for (let n = 0; n < 510 * 256; n++) out[i * 510 * 256 + n] = half(npy.readFloatLE(start + n * 4)); }); put(`voices-${group}.bin`, Buffer.from(out.buffer)); }
   const o = "package/dist/", runtime = untar(await get("runtime"), [`${o}ort.wasm.bundle.min.mjs`, `${o}ort-wasm-simd-threaded.wasm`]); put("ort.js", runtime[`${o}ort.wasm.bundle.min.mjs`]); put("ort.wasm", runtime[`${o}ort-wasm-simd-threaded.wasm`]);
   const speech = untar(await get("speech"), [`${o}espeak-ng.js`, `${o}espeak-ng.wasm`, "package/LICENSE"]); put("espeak-ng.js", speech[`${o}espeak-ng.js`]); put("espeak-ng.wasm", speech[`${o}espeak-ng.wasm`]); put("espeak-ng-LICENSE.txt", speech["package/LICENSE"]);
-  put("NOTICE.txt", `Free voices for films, collected by voicepack.mjs.\n\nmodel-*.bin, voices-*.bin: Kokoro-82M by hexgrad, Apache-2.0. https://huggingface.co/hexgrad/Kokoro-82M\n  Files from https://github.com/thewh1teagle/kokoro-onnx\nort.js, ort.wasm: ONNX Runtime Web 1.31.1 by Microsoft, MIT. https://github.com/microsoft/onnxruntime\nespeak-ng.js, espeak-ng.wasm: eSpeak NG, GPL-3.0-or-later; licence in espeak-ng-LICENSE.txt.\n  Source: https://github.com/espeak-ng/espeak-ng and https://github.com/ianmarmour/espeak-ng.js\n`);
+  put("NOTICE.txt", `Free voices for films, collected by voicepack.mjs.\n\nmodel-*.bin, voices-*.bin: Kokoro-82M by hexgrad, Apache-2.0. https://huggingface.co/hexgrad/Kokoro-82M\n  Files from https://github.com/thewh1teagle/kokoro-onnx\n  Changed: openvoice.mjs adds inputs for pitch, loudness, timing and breath, and an output for the length of each sound.\nort.js, ort.wasm: ONNX Runtime Web 1.31.1 by Microsoft, MIT. https://github.com/microsoft/onnxruntime\nespeak-ng.js, espeak-ng.wasm: eSpeak NG, GPL-3.0-or-later; licence in espeak-ng-LICENSE.txt.\n  Source: https://github.com/espeak-ng/espeak-ng and https://github.com/ianmarmour/espeak-ng.js\n`);
   writeFileSync(done, `${JSON.stringify({ pack: PACK, files }, null, 1)}\n`); return folder;
 };
 /** Download the fonts of a film from Fontsource, once. A font that cannot be found is left out, and the film uses the next one. */

@@ -3,20 +3,23 @@ import { ACTIONS, CAST } from "./cast.js";
 import { CAMERAS, ENTERS, FACES, FORMATS, PLACES, SIZES, STYLES, TRANSITIONS, createFilm, normalise } from "./film.js";
 import { CLOSED } from "./captions.js";
 import { FONTS, fontsFor, loadFonts } from "./fonts.js";
-import { HOOKS } from "./hooks.js";
+import { FEELINGS } from "./feelings.js";
+import { HOOKS, STORIES } from "./hooks.js";
+import { OPENERS } from "./openers.js";
 import { LANGUAGES, TELLING, VOICES } from "./voices.js";
 import { EFFECTS, MOODS, PROPS, WORLDS } from "./world.js";
 import { SONGS, SOUNDS, soundtrack } from "./sound.js";
 export { captionFile } from "./captions.js";
 export { fontsFor, loadFonts } from "./fonts.js";
-export { hookCheck } from "./hooks.js";
+export { hookCheck, scoreLine } from "./hooks.js";
+export { plain } from "./feelings.js";
 export { openSound, pitchOf, soundtrack } from "./sound.js";
 export { addVoice, castVoices, dropVoice, languageInfo, ownVoices } from "./voices.js";
 export { recorded, sayLine, speak, useVoices } from "./speak.js";
 export { createFilm, normalise };
 
 /** Every name that a recipe can use. */
-export const parts = () => ({ worlds: Object.entries(WORLDS).map(([id, w]) => ({ id, label: w.label, tags: w.tags })), lights: Object.keys(MOODS), characters: Object.entries(CAST).map(([id, a]) => ({ id, tags: a.tags || [], floats: !!a.floats })), actions: Object.keys(ACTIONS), faces: FACES, props: PROPS, effects: ["none", ...Object.keys(EFFECTS)], cameras: CAMERAS, enters: ENTERS, sizes: SIZES, places: PLACES, transitions: TRANSITIONS, captions: STYLES, formats: Object.keys(FORMATS), voices: VOICES.map(({ id, name, sex, sound, accent, from, hz }) => ({ id, name, hz, sex: sex === "f" ? "woman" : "man", sound, accent, language: from })), languages: LANGUAGES.map(({ code, label, quality }) => ({ id: code, label, quality })), music: ["none", ...Object.keys(SONGS)], songs: Object.entries(SONGS).map(([id, s]) => ({ id, about: s.about })), sounds: Object.entries(SOUNDS).map(([id, about]) => ({ id, about })), closed: Object.entries(CLOSED).map(([id, s]) => ({ id, label: s.label, about: s.about })), fonts: FONTS, hooks: HOOKS, styles: Object.entries(TELLING).map(([id, s]) => ({ id, label: s.label, about: s.about })) });
+export const parts = () => ({ worlds: Object.entries(WORLDS).map(([id, w]) => ({ id, label: w.label, tags: w.tags })), lights: Object.keys(MOODS), characters: Object.entries(CAST).map(([id, a]) => ({ id, tags: a.tags || [], floats: !!a.floats })), actions: Object.keys(ACTIONS), faces: FACES, props: PROPS, effects: ["none", ...Object.keys(EFFECTS)], cameras: CAMERAS, enters: ENTERS, sizes: SIZES, places: PLACES, transitions: TRANSITIONS, captions: STYLES, formats: Object.keys(FORMATS), voices: VOICES.map(({ id, name, sex, sound, accent, from, hz }) => ({ id, name, hz, sex: sex === "f" ? "woman" : "man", sound, accent, language: from })), languages: LANGUAGES.map(({ code, label, quality }) => ({ id: code, label, quality })), music: ["none", ...Object.keys(SONGS)], songs: Object.entries(SONGS).map(([id, s]) => ({ id, about: s.about })), sounds: Object.entries(SOUNDS).map(([id, about]) => ({ id, about })), closed: Object.entries(CLOSED).map(([id, s]) => ({ id, label: s.label, about: s.about })), fonts: FONTS, hooks: HOOKS, stories: STORIES, feelings: Object.entries(FEELINGS).map(([id, f]) => ({ id, label: f.label, about: f.about })), openers: Object.entries(OPENERS).map(([id, o]) => ({ id, label: o.label, about: o.about, seconds: o.seconds })), styles: Object.entries(TELLING).map(([id, s]) => ({ id, label: s.label, about: s.about })) });
 
 /** Put the user's words into a template: every {{name}} is replaced. */
 export const fill = (template, values = {}) => { const all = Object.fromEntries((template.inputs || []).map((i) => [i.key, String(values[i.key] ?? "").trim() || i.value])); const walk = (v) => (typeof v === "string" ? v.replace(/\{\{(\w+)\}\}/g, (_, k) => all[k] ?? "") : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, walk(q)])) : v); return walk(template.film); };

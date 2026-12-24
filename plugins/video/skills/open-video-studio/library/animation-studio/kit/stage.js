@@ -130,8 +130,8 @@ export const eye = (c, x, y, r, { look = [0, 0], lid = 0, wide = 1, smile = 0, i
   if (lid > 0.9) { c.beginPath(); c.arc(0, -r * 0.35, r * 0.78, 0.18 * Math.PI, 0.82 * Math.PI); c.strokeStyle = line; c.lineWidth = r * 0.17; c.lineCap = "round"; c.stroke(); }
 });
 /** A mouth: `open` 0 to 1, `smile` -1 to 1, `width` in pixels. */
-export const mouth = (c, x, y, width, { open = 0, smile = 0.5, line = "#2a1410", teeth = true }) => at(c, x, y, 0, 1, 1, () => {
-  const w = width / 2, bend = smile * w * 0.55, drop = open * w * 1.5; c.lineCap = c.lineJoin = "round"; c.strokeStyle = line; c.lineWidth = Math.max(3, width * 0.075);
+export const mouth = (c, x, y, width, { open = 0, smile = 0.5, round = 0, line = "#2a1410", teeth = true }) => at(c, x, y, 0, 1, 1, () => { // round: -1 as in "oo", 1 as in "ee"
+  const w = (width / 2) * (1 + round * (round < 0 ? 0.46 : 0.18)), bend = smile * w * 0.55, drop = open * w * 1.5; c.lineCap = c.lineJoin = "round"; c.strokeStyle = line; c.lineWidth = Math.max(3, width * 0.075);
   c.beginPath(); c.moveTo(-w, -bend * 0.5); c.quadraticCurveTo(0, bend, w, -bend * 0.5);
   if (open > 0.03) {
     c.bezierCurveTo(w * 0.9, bend + drop, -w * 0.9, bend + drop, -w, -bend * 0.5); c.closePath(); c.fillStyle = "#4a1220"; c.fill(); c.save(); c.clip();

@@ -75,16 +75,18 @@ The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library
 
 ![Twelve of the templates: stories, lessons, adverts, festival greetings and spooky shorts, all drawn in one cartoon style](media/templates.jpg)
 
-| 66 templates | Talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
+| 78 templates | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | --- | --- |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
 | **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
-| **5 ways to tell it** | Talking characters, talking host, explainer, story with a narrator, narrator only |
+| **8 ways to tell it** | Storyteller, talking characters, talking host, host with an explainer, host with characters, explainer, story with a narrator, narrator only |
 | **Sound** | 29 music tracks and 32 effects, free to use, and room for your own files |
 | **Words** | 13 closed caption styles, 56 fonts, and an `.srt` file |
-| **24 hooks** | Ways to open a film, and a check of the first seconds. It improves your chances, but nobody can promise a viral video |
-| **And** | 51 props, 23 actions, 14 effects, 8 kinds of light, 9 camera moves |
+| **24 hooks, 14 openings** | The first three seconds: something happens on the screen, a line you cannot leave, and big words that work without sound. It improves your chances, but nobody can promise a viral video |
+| **22 feelings** | Chosen from the script. The voice, face, hands, listener and camera all act them, down to a real whisper |
+| **10 story shapes** | Each beat has its feeling, camera and light |
+| **And** | 51 props, 31 actions, 14 effects, 8 kinds of light, 9 camera moves |
 
 ```
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi
@@ -211,8 +213,12 @@ Find the idea, research it, and write the story or script.
 | --- | --- | --- | --- |
 | [Deep Research (HV Analysis)](plugins/video/skills/open-video-studio/library/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
 | [Khazix Writer (Chinese)](plugins/video/skills/open-video-studio/library/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
+| [Keep Them Watching](plugins/video/skills/open-video-studio/library/retention-story-scripting) | Beat sheets, open loops, rehooks, twists and endings that loop, second by second | Scripts of 15 to 90 seconds that lose people in the middle | Nothing |
 | [Story Reel Writer](plugins/video/skills/open-video-studio/library/story-reel-writer) | Fast story hooks and scripts for Reels, Shorts and TikTok | Personal stories, business stories and quick social videos of 15 to 90 seconds | Nothing |
 | [Storycraft](plugins/video/skills/open-video-studio/library/storycraft) | Full story design for fiction and true stories, in any language and length | Emotional stories, mystery, horror, twists, short films, documentaries and series | Nothing |
+| [Story That Holds](plugins/video/skills/open-video-studio/library/storytelling) | Turns events into a story with tension, a strong angle and a last line people share | Talking to the camera, founder stories, opinions and narrated stories | Nothing |
+| [100 Hook Formulas](plugins/video/skills/open-video-studio/library/viral-hooks) | One hundred opening lines in ten groups, from curiosity to confession | Many different first lines for one idea, fast | Nothing |
+| [First 3 Seconds](plugins/video/skills/open-video-studio/library/virality) | Plans what happens on the screen in the first three seconds, half second by half second | Reels and Shorts that people swipe past, and finding out why one flopped | Nothing |
 
 ### 2. Voice and sound
 
@@ -270,7 +276,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 | [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
 | [CharAI People](plugins/video/skills/open-video-studio/library/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
 | [Ten Looks in Code](plugins/video/skills/open-video-studio/library/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
-| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos: talking characters, hosts, explainers, adverts, greetings, kids stories | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
+| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
 | [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
 ### 7. Whole video in a ready style
@@ -341,10 +347,16 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 | Animated Documentary | generalizingai | [claude-animated-documentary-skill](https://github.com/generalizingai/claude-animated-documentary-skill) |
 | Story Animator | Deenu Khan | [story-animator](https://github.com/deenukhan/story-animator) |
 | Character Rig Guide | calesthio | [generative-media-skills](https://github.com/calesthio/generative-media-skills) |
+| First 3 Seconds | Ootto | [claude-virality-skill](https://github.com/Ootto-AI/claude-virality-skill) |
+| 100 Hook Formulas | Roman Knox | [viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) |
+| Story That Holds | Artem Novitckii | [content-skills](https://github.com/artemnovitckii/content-skills) |
+| Keep Them Watching | Saif Alrefay | [retention-story-scripting](https://github.com/SaifMHAlrefay/retention-story-scripting) |
 | Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
 | GrowKaz Cutout Tales | Grow With Kaz | This repo |
 
 WanGP and Explainer Studio are our own guides to other projects: [WanGP](https://github.com/deepbeepmeep/WanGP) by deepbeepmeep, and [Explainer Video](https://github.com/doorlessai/explainer-video) by Crazy Mei (MIT). Their code is not in this repo. Claude downloads it from the project when you agree.
+
+The hook and story method in the Scene Library was also shaped by reading [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) and [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) by Jakeschincariol, and [storytelling-skills](https://github.com/yaxeen/storytelling-skills) by yaxeen (all MIT). Its words and code are our own.
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
 
