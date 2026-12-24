@@ -384,14 +384,15 @@ Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woo
 Open: `library/scene-library/GUIDE.md`. Ready templates, characters and places that turn a prompt into an animated film in minutes.
 
 - **Best for:** Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites.
-- **Limits:** One cartoon look, with captions and no spoken voice. Other looks need another animation skill.
-- **Needs:** Nothing to preview; Node, Playwright and ffmpeg for a video file. **Cost:** Free; a website pays for its own Claude API use.
+- **Limits:** One cartoon look. Voices are natural in 6 languages and accented or robotic in others.
+- **Needs:** Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices. **Cost:** Free; a website pays for its own Claude API use.
 
 | Action | What to do |
 | --- | --- |
 | Show me templates for my idea | Follow Choose a template |
 | Make a film from a template | Follow Make a film |
 | Make a film from only a prompt | Follow Make a film, without a template |
+| Make the characters talk | Follow Give it voices. Ask for the language and accent only if the words do not show them |
 | Put the library on my website | Follow Use it on a website |
 | Add a template, character or place | Follow Add to the library |
 

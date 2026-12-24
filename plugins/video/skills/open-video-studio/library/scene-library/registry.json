@@ -7,7 +7,9 @@
   "characters": 70,
   "worlds": 23,
   "props": 51,
-  "actions": 23
+  "actions": 23,
+  "voices": 41,
+  "languages": 119
  },
  "categories": [
   {
@@ -2313,6 +2315,933 @@
    "vertical",
    "wide",
    "square"
+  ],
+  "voices": [
+   {
+    "id": "af_heart",
+    "name": "Heart",
+    "sex": "woman",
+    "sound": "warm and close",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_bella",
+    "name": "Bella",
+    "sex": "woman",
+    "sound": "bright and lively",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_nicole",
+    "name": "Nicole",
+    "sex": "woman",
+    "sound": "soft whisper",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_aoede",
+    "name": "Aoede",
+    "sex": "woman",
+    "sound": "calm and clear",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_kore",
+    "name": "Kore",
+    "sex": "woman",
+    "sound": "firm and neat",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_sarah",
+    "name": "Sarah",
+    "sex": "woman",
+    "sound": "friendly and even",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_nova",
+    "name": "Nova",
+    "sex": "woman",
+    "sound": "confident",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_sky",
+    "name": "Sky",
+    "sex": "woman",
+    "sound": "light and young",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_alloy",
+    "name": "Alloy",
+    "sex": "woman",
+    "sound": "plain and steady",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_jessica",
+    "name": "Jessica",
+    "sex": "woman",
+    "sound": "cheerful",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "af_river",
+    "name": "River",
+    "sex": "woman",
+    "sound": "relaxed",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_michael",
+    "name": "Michael",
+    "sex": "man",
+    "sound": "warm storyteller",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_fenrir",
+    "name": "Fenrir",
+    "sex": "man",
+    "sound": "deep and strong",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_puck",
+    "name": "Puck",
+    "sex": "man",
+    "sound": "playful",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_echo",
+    "name": "Echo",
+    "sex": "man",
+    "sound": "calm",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_eric",
+    "name": "Eric",
+    "sex": "man",
+    "sound": "clear and direct",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_liam",
+    "name": "Liam",
+    "sex": "man",
+    "sound": "young",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_onyx",
+    "name": "Onyx",
+    "sex": "man",
+    "sound": "low and serious",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_adam",
+    "name": "Adam",
+    "sex": "man",
+    "sound": "plain",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "am_santa",
+    "name": "Santa",
+    "sex": "man",
+    "sound": "old and jolly",
+    "accent": "American",
+    "language": "en-us"
+   },
+   {
+    "id": "bf_emma",
+    "name": "Emma",
+    "sex": "woman",
+    "sound": "gentle storyteller",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bf_isabella",
+    "name": "Isabella",
+    "sex": "woman",
+    "sound": "polished",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bf_alice",
+    "name": "Alice",
+    "sex": "woman",
+    "sound": "crisp",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bf_lily",
+    "name": "Lily",
+    "sex": "woman",
+    "sound": "soft and young",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bm_george",
+    "name": "George",
+    "sex": "man",
+    "sound": "classic narrator",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bm_fable",
+    "name": "Fable",
+    "sex": "man",
+    "sound": "fairy-tale teller",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bm_lewis",
+    "name": "Lewis",
+    "sex": "man",
+    "sound": "deep",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "bm_daniel",
+    "name": "Daniel",
+    "sex": "man",
+    "sound": "newsreader",
+    "accent": "British",
+    "language": "en-gb"
+   },
+   {
+    "id": "hf_alpha",
+    "name": "Asha",
+    "sex": "woman",
+    "sound": "clear and warm",
+    "accent": "Indian",
+    "language": "hi"
+   },
+   {
+    "id": "hf_beta",
+    "name": "Bela",
+    "sex": "woman",
+    "sound": "soft",
+    "accent": "Indian",
+    "language": "hi"
+   },
+   {
+    "id": "hm_omega",
+    "name": "Om",
+    "sex": "man",
+    "sound": "steady",
+    "accent": "Indian",
+    "language": "hi"
+   },
+   {
+    "id": "hm_psi",
+    "name": "Pratap",
+    "sex": "man",
+    "sound": "deeper",
+    "accent": "Indian",
+    "language": "hi"
+   },
+   {
+    "id": "ef_dora",
+    "name": "Dora",
+    "sex": "woman",
+    "sound": "bright",
+    "accent": "Spanish",
+    "language": "es"
+   },
+   {
+    "id": "em_alex",
+    "name": "Alex",
+    "sex": "man",
+    "sound": "clear",
+    "accent": "Spanish",
+    "language": "es"
+   },
+   {
+    "id": "em_santa",
+    "name": "Santo",
+    "sex": "man",
+    "sound": "old and warm",
+    "accent": "Spanish",
+    "language": "es"
+   },
+   {
+    "id": "ff_siwis",
+    "name": "Siwis",
+    "sex": "woman",
+    "sound": "clear and gentle",
+    "accent": "French",
+    "language": "fr"
+   },
+   {
+    "id": "if_sara",
+    "name": "Sara",
+    "sex": "woman",
+    "sound": "lively",
+    "accent": "Italian",
+    "language": "it"
+   },
+   {
+    "id": "im_nicola",
+    "name": "Nicola",
+    "sex": "man",
+    "sound": "warm",
+    "accent": "Italian",
+    "language": "it"
+   },
+   {
+    "id": "pf_dora",
+    "name": "Dorinha",
+    "sex": "woman",
+    "sound": "bright",
+    "accent": "Brazilian",
+    "language": "pt-br"
+   },
+   {
+    "id": "pm_alex",
+    "name": "Alexandre",
+    "sex": "man",
+    "sound": "clear",
+    "accent": "Brazilian",
+    "language": "pt-br"
+   },
+   {
+    "id": "pm_santa",
+    "name": "Bento",
+    "sex": "man",
+    "sound": "old and warm",
+    "accent": "Brazilian",
+    "language": "pt-br"
+   }
+  ],
+  "languages": [
+   {
+    "id": "en-us",
+    "label": "English, American",
+    "quality": "natural"
+   },
+   {
+    "id": "en-gb",
+    "label": "English, British",
+    "quality": "natural"
+   },
+   {
+    "id": "en-in",
+    "label": "English, Indian",
+    "quality": "natural"
+   },
+   {
+    "id": "hi",
+    "label": "Hindi",
+    "quality": "natural"
+   },
+   {
+    "id": "es",
+    "label": "Spanish, Spain",
+    "quality": "natural"
+   },
+   {
+    "id": "es-419",
+    "label": "Spanish, Latin America",
+    "quality": "natural"
+   },
+   {
+    "id": "fr",
+    "label": "French",
+    "quality": "natural"
+   },
+   {
+    "id": "fr-ch",
+    "label": "French, Swiss",
+    "quality": "natural"
+   },
+   {
+    "id": "fr-be",
+    "label": "French, Belgian",
+    "quality": "natural"
+   },
+   {
+    "id": "it",
+    "label": "Italian",
+    "quality": "natural"
+   },
+   {
+    "id": "pt-br",
+    "label": "Portuguese, Brazil",
+    "quality": "natural"
+   },
+   {
+    "id": "pt",
+    "label": "Portuguese, Portugal",
+    "quality": "close"
+   },
+   {
+    "id": "en-gb-scotland",
+    "label": "English, Scottish",
+    "quality": "close"
+   },
+   {
+    "id": "en-gb-x-rp",
+    "label": "English, formal British",
+    "quality": "close"
+   },
+   {
+    "id": "en-gb-x-gbclan",
+    "label": "English, Lancashire",
+    "quality": "close"
+   },
+   {
+    "id": "en-gb-x-gbcwmd",
+    "label": "English, West Midlands",
+    "quality": "close"
+   },
+   {
+    "id": "en-us-nyc",
+    "label": "English, New York",
+    "quality": "close"
+   },
+   {
+    "id": "en-029",
+    "label": "English, Caribbean",
+    "quality": "close"
+   },
+   {
+    "id": "en-es",
+    "label": "English, Spanish accent",
+    "quality": "close"
+   },
+   {
+    "id": "en-fr",
+    "label": "English, French accent",
+    "quality": "close"
+   },
+   {
+    "id": "en-it",
+    "label": "English, Italian accent",
+    "quality": "close"
+   },
+   {
+    "id": "mr",
+    "label": "Marathi",
+    "quality": "close"
+   },
+   {
+    "id": "bn",
+    "label": "Bengali",
+    "quality": "close"
+   },
+   {
+    "id": "ta",
+    "label": "Tamil",
+    "quality": "close"
+   },
+   {
+    "id": "te",
+    "label": "Telugu",
+    "quality": "close"
+   },
+   {
+    "id": "kn",
+    "label": "Kannada",
+    "quality": "close"
+   },
+   {
+    "id": "ml",
+    "label": "Malayalam",
+    "quality": "close"
+   },
+   {
+    "id": "gu",
+    "label": "Gujarati",
+    "quality": "close"
+   },
+   {
+    "id": "pa",
+    "label": "Punjabi",
+    "quality": "close"
+   },
+   {
+    "id": "ur",
+    "label": "Urdu",
+    "quality": "close"
+   },
+   {
+    "id": "ne",
+    "label": "Nepali",
+    "quality": "close"
+   },
+   {
+    "id": "or",
+    "label": "Odia",
+    "quality": "close"
+   },
+   {
+    "id": "as",
+    "label": "Assamese",
+    "quality": "close"
+   },
+   {
+    "id": "kok",
+    "label": "Konkani",
+    "quality": "close"
+   },
+   {
+    "id": "sd",
+    "label": "Sindhi",
+    "quality": "close"
+   },
+   {
+    "id": "si",
+    "label": "Sinhala",
+    "quality": "close"
+   },
+   {
+    "id": "ca",
+    "label": "Catalan",
+    "quality": "close"
+   },
+   {
+    "id": "an",
+    "label": "Aragonese",
+    "quality": "close"
+   },
+   {
+    "id": "la",
+    "label": "Latin",
+    "quality": "close"
+   },
+   {
+    "id": "eo",
+    "label": "Esperanto",
+    "quality": "close"
+   },
+   {
+    "id": "ro",
+    "label": "Romanian",
+    "quality": "close"
+   },
+   {
+    "id": "id",
+    "label": "Indonesian",
+    "quality": "close"
+   },
+   {
+    "id": "ms",
+    "label": "Malay",
+    "quality": "close"
+   },
+   {
+    "id": "sw",
+    "label": "Swahili",
+    "quality": "close"
+   },
+   {
+    "id": "ru",
+    "label": "Russian",
+    "quality": "close"
+   },
+   {
+    "id": "uk",
+    "label": "Ukrainian",
+    "quality": "close"
+   },
+   {
+    "id": "be",
+    "label": "Belarusian",
+    "quality": "close"
+   },
+   {
+    "id": "bg",
+    "label": "Bulgarian",
+    "quality": "close"
+   },
+   {
+    "id": "sr",
+    "label": "Serbian",
+    "quality": "close"
+   },
+   {
+    "id": "hr",
+    "label": "Croatian",
+    "quality": "close"
+   },
+   {
+    "id": "bs",
+    "label": "Bosnian",
+    "quality": "close"
+   },
+   {
+    "id": "mk",
+    "label": "Macedonian",
+    "quality": "close"
+   },
+   {
+    "id": "sl",
+    "label": "Slovenian",
+    "quality": "close"
+   },
+   {
+    "id": "sk",
+    "label": "Slovak",
+    "quality": "close"
+   },
+   {
+    "id": "cs",
+    "label": "Czech",
+    "quality": "close"
+   },
+   {
+    "id": "hu",
+    "label": "Hungarian",
+    "quality": "close"
+   },
+   {
+    "id": "fi",
+    "label": "Finnish",
+    "quality": "close"
+   },
+   {
+    "id": "et",
+    "label": "Estonian",
+    "quality": "close"
+   },
+   {
+    "id": "el",
+    "label": "Greek",
+    "quality": "close"
+   },
+   {
+    "id": "sv",
+    "label": "Swedish",
+    "quality": "close"
+   },
+   {
+    "id": "nb",
+    "label": "Norwegian",
+    "quality": "close"
+   },
+   {
+    "id": "fa",
+    "label": "Persian",
+    "quality": "close"
+   },
+   {
+    "id": "ar",
+    "label": "Arabic",
+    "quality": "close"
+   },
+   {
+    "id": "de",
+    "label": "German",
+    "quality": "basic"
+   },
+   {
+    "id": "nl",
+    "label": "Dutch",
+    "quality": "basic"
+   },
+   {
+    "id": "pl",
+    "label": "Polish",
+    "quality": "basic"
+   },
+   {
+    "id": "tr",
+    "label": "Turkish",
+    "quality": "basic"
+   },
+   {
+    "id": "da",
+    "label": "Danish",
+    "quality": "basic"
+   },
+   {
+    "id": "vi",
+    "label": "Vietnamese, Northern",
+    "quality": "basic"
+   },
+   {
+    "id": "vi-vn-x-central",
+    "label": "Vietnamese, Central",
+    "quality": "basic"
+   },
+   {
+    "id": "vi-vn-x-south",
+    "label": "Vietnamese, Southern",
+    "quality": "basic"
+   },
+   {
+    "id": "ko",
+    "label": "Korean",
+    "quality": "basic"
+   },
+   {
+    "id": "th",
+    "label": "Thai",
+    "quality": "basic"
+   },
+   {
+    "id": "he",
+    "label": "Hebrew",
+    "quality": "basic"
+   },
+   {
+    "id": "cmn",
+    "label": "Chinese, Mandarin",
+    "quality": "basic"
+   },
+   {
+    "id": "yue",
+    "label": "Chinese, Cantonese",
+    "quality": "basic"
+   },
+   {
+    "id": "hak",
+    "label": "Chinese, Hakka",
+    "quality": "basic"
+   },
+   {
+    "id": "ja",
+    "label": "Japanese, kana only",
+    "quality": "basic"
+   },
+   {
+    "id": "af",
+    "label": "Afrikaans",
+    "quality": "basic"
+   },
+   {
+    "id": "am",
+    "label": "Amharic",
+    "quality": "basic"
+   },
+   {
+    "id": "az",
+    "label": "Azerbaijani",
+    "quality": "basic"
+   },
+   {
+    "id": "ba",
+    "label": "Bashkir",
+    "quality": "basic"
+   },
+   {
+    "id": "bpy",
+    "label": "Bishnupriya Manipuri",
+    "quality": "basic"
+   },
+   {
+    "id": "cv",
+    "label": "Chuvash",
+    "quality": "basic"
+   },
+   {
+    "id": "cy",
+    "label": "Welsh",
+    "quality": "basic"
+   },
+   {
+    "id": "eu",
+    "label": "Basque",
+    "quality": "basic"
+   },
+   {
+    "id": "ga",
+    "label": "Irish",
+    "quality": "basic"
+   },
+   {
+    "id": "gd",
+    "label": "Scottish Gaelic",
+    "quality": "basic"
+   },
+   {
+    "id": "gn",
+    "label": "Guarani",
+    "quality": "basic"
+   },
+   {
+    "id": "haw",
+    "label": "Hawaiian",
+    "quality": "basic"
+   },
+   {
+    "id": "ht",
+    "label": "Haitian Creole",
+    "quality": "basic"
+   },
+   {
+    "id": "hy",
+    "label": "Armenian, Eastern",
+    "quality": "basic"
+   },
+   {
+    "id": "hyw",
+    "label": "Armenian, Western",
+    "quality": "basic"
+   },
+   {
+    "id": "is",
+    "label": "Icelandic",
+    "quality": "basic"
+   },
+   {
+    "id": "ka",
+    "label": "Georgian",
+    "quality": "basic"
+   },
+   {
+    "id": "kk",
+    "label": "Kazakh",
+    "quality": "basic"
+   },
+   {
+    "id": "kl",
+    "label": "Greenlandic",
+    "quality": "basic"
+   },
+   {
+    "id": "ku",
+    "label": "Kurdish",
+    "quality": "basic"
+   },
+   {
+    "id": "ky",
+    "label": "Kyrgyz",
+    "quality": "basic"
+   },
+   {
+    "id": "lb",
+    "label": "Luxembourgish",
+    "quality": "basic"
+   },
+   {
+    "id": "lt",
+    "label": "Lithuanian",
+    "quality": "basic"
+   },
+   {
+    "id": "ltg",
+    "label": "Latgalian",
+    "quality": "basic"
+   },
+   {
+    "id": "lv",
+    "label": "Latvian",
+    "quality": "basic"
+   },
+   {
+    "id": "mi",
+    "label": "Maori",
+    "quality": "basic"
+   },
+   {
+    "id": "mt",
+    "label": "Maltese",
+    "quality": "basic"
+   },
+   {
+    "id": "my",
+    "label": "Burmese",
+    "quality": "basic"
+   },
+   {
+    "id": "nog",
+    "label": "Nogai",
+    "quality": "basic"
+   },
+   {
+    "id": "om",
+    "label": "Oromo",
+    "quality": "basic"
+   },
+   {
+    "id": "pap",
+    "label": "Papiamento",
+    "quality": "basic"
+   },
+   {
+    "id": "qu",
+    "label": "Quechua",
+    "quality": "basic"
+   },
+   {
+    "id": "quc",
+    "label": "K'iche'",
+    "quality": "basic"
+   },
+   {
+    "id": "shn",
+    "label": "Shan",
+    "quality": "basic"
+   },
+   {
+    "id": "smj",
+    "label": "Lule Sami",
+    "quality": "basic"
+   },
+   {
+    "id": "sq",
+    "label": "Albanian",
+    "quality": "basic"
+   },
+   {
+    "id": "tk",
+    "label": "Turkmen",
+    "quality": "basic"
+   },
+   {
+    "id": "tn",
+    "label": "Setswana",
+    "quality": "basic"
+   },
+   {
+    "id": "tt",
+    "label": "Tatar",
+    "quality": "basic"
+   },
+   {
+    "id": "ug",
+    "label": "Uyghur",
+    "quality": "basic"
+   },
+   {
+    "id": "uz",
+    "label": "Uzbek",
+    "quality": "basic"
+   }
   ],
   "music": [
    "calm",

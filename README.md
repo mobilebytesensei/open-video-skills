@@ -79,13 +79,16 @@ The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library
 | --- | --- |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
+| **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
 | **And** | 51 props, 23 actions, 14 effects, 8 kinds of light, 9 camera moves |
 
 ```
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi
 ```
 
-**[Browse and play every template](https://mobilebytesensei.github.io/open-video-skills/)** in your browser. You can change the words and save the video there. Typed prompts need Claude, or [your own server](#for-your-website).
+**Characters can talk.** The narrator reads the captions and each character has its own voice, for free, on your own device. Voices are natural in English (American, British, Indian), Hindi, Spanish, French, Italian and Brazilian Portuguese. Tamil, Telugu, Marathi, Bengali, Urdu and about 45 others use real voices with an accent, and the rest use a basic robot voice. You can also use your own recordings or ElevenLabs.
+
+**[Browse and play every template](https://mobilebytesensei.github.io/open-video-skills/)** in your browser. You can change the words, give it voices and save the video there. Typed prompts need Claude, or [your own server](#for-your-website).
 
 ## For your website
 
@@ -107,6 +110,8 @@ That starts a working example with a gallery and one entry point:
 - **[The guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md#use-it-on-a-website)** shows how to add it to your own site, save videos, and stay safe. Keep your API key on the server, and add sign-in and spending limits before you go public.
 
 ## Languages and voices
+
+This is for full videos made with the studio. The Scene Library has [its own voices](#templates-and-samples).
 
 Write your idea, story and captions in any language. The studio suggests languages for your audience, shows the full list, or lets you type any language or mix, such as "Bhojpuri" or "Hinglish".
 
@@ -261,7 +266,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 | [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
 | [CharAI People](plugins/video/skills/open-video-studio/library/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
 | [Ten Looks in Code](plugins/video/skills/open-video-studio/library/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
-| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites | Nothing to preview; Node, Playwright and ffmpeg for a video file |
+| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
 | [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
 ### 7. Whole video in a ready style

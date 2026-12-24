@@ -6,7 +6,7 @@ const object = (properties) => ({ type: "object", properties, required: Object.k
 const list = (items) => ({ type: "array", items });
 
 /** The JSON schema of a recipe, made for structured outputs: every field is required and every name is in the library. */
-export const schema = () => { const p = parts(), ids = (v) => v.map((q) => q.id); return object({ title: text, format: one(p.formats), captions: one(p.captions), transition: one(p.transitions), accent: text, music: one(p.music), shots: list(object({ seconds: number, world: one(ids(p.worlds)), light: one(p.lights), effect: one(p.effects), camera: one(p.cameras), caption: text, cast: list(object({ who: one(ids(p.characters)), x: number, to: number, action: one(p.actions), then: one(["", ...p.actions]), face: one(p.faces), size: one(p.sizes), enter: one(p.enters), level: number, say: text })), props: list(object({ what: one(p.props), x: number, place: one(p.places), size: one(p.sizes), level: number })) })) }); };
+export const schema = () => { const p = parts(), ids = (v) => v.map((q) => q.id); return object({ title: text, format: one(p.formats), captions: one(p.captions), transition: one(p.transitions), accent: text, music: one(p.music), language: one(["auto", ...ids(p.languages)]), narrator: one(["auto", "none", ...ids(p.voices)]), shots: list(object({ seconds: number, world: one(ids(p.worlds)), light: one(p.lights), effect: one(p.effects), camera: one(p.cameras), caption: text, cast: list(object({ who: one(ids(p.characters)), x: number, to: number, action: one(p.actions), then: one(["", ...p.actions]), face: one(p.faces), size: one(p.sizes), enter: one(p.enters), level: number, say: text, voice: one(["auto", ...ids(p.voices)]) })), props: list(object({ what: one(p.props), x: number, place: one(p.places), size: one(p.sizes), level: number })) })) }); };
 
 /** The instructions for Claude. They never change between requests. */
 export const system = () => { const p = parts(); return `You are the director of short animated films. You turn a request into one film recipe in JSON. A drawing engine plays the recipe exactly, using only the parts below.
@@ -18,15 +18,18 @@ ACTIONS: ${p.actions.join(", ")}
 PROPS: ${p.props.join(", ")}
 EFFECTS: ${p.effects.join(", ")}
 CAMERAS: ${p.cameras.join(", ")}
+VOICES: ${p.voices.map((v) => `${v.id} (${v.name}, ${v.accent} ${v.sex}, ${v.sound})`).join("; ")}
+LANGUAGES: ${p.languages.map((l) => `${l.id} ${l.label}`).join(", ")}
 
 HOW A RECIPE WORKS
 - shots play in order. Use 3 to 6 shots of 3 to 6 seconds, unless the request gives a length. The whole film stays under 60 seconds.
-- caption is the story, one short line for each shot: at most 12 words. say is a speech bubble: at most 6 words, or "" for none. Use at most one bubble in most shots.
+- caption is the story, one short line for each shot: at most 12 words, easy to say aloud. say is a speech bubble: at most 6 words, or "" for none. Use at most one bubble in most shots.
 - x is where someone stands, from 0 (left edge) to 100 (right edge). Keep people between 18 and 82 and at least 30 apart. One to three characters in a shot is best.
 - to is where they walk to. Give it the same value as x when they stay. "run" and "walk" need a different to.
 - then is an action they change to halfway, or "". enter is how they arrive, or "none".
 - level is 0 to 100: the charge of a battery, how bright a bulb is, how open a lock, door or chest is. Otherwise 80.
 - place for props: ground, front (near the viewer), back, or air (hanging or floating).
+- The film can be spoken. The narrator says each caption, and characters say their bubbles. language is the code of the language the words are in, with the accent the request asks for, such as en-in for Indian English. narrator and voice stay "auto" unless the request asks for a kind of voice or accent. A voice keeps its own accent in every language. Use the same voice for a character in every shot.
 - accent is a #rrggbb colour that suits the mood.
 
 HOW TO MAKE IT GOOD
