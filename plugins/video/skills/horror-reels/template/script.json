@@ -1,0 +1,92 @@
+{
+ "title": "Doosri Awaaz",
+ "part": 1,
+ "parts": 3,
+ "lead": 0.3,
+ "outro": 3.7,
+ "endDelay": 0.75,
+ "music": "dread",
+ "endCard": "*PART *2\nkal raat",
+ "colors": {
+  "narrator": "#ffffff",
+  "dada": "#f3dfa8",
+  "ghost": "#a9d8e8"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "text": "कल रात... कुएँ ने मुझे जवाब दिया।",
+   "cap": "Kal raat... | kuen ne mujhe / *jawab diya."
+  },
+  {
+   "who": "narrator",
+   "text": "हमारे गाँव का कुआँ... आवाज़ एक बार लौटाता है।",
+   "cap": "Hamare gaon ka *kuan... | awaaz *ek *baar / lautata hai."
+  },
+  {
+   "who": "narrator",
+   "text": "दादा कहते थे... दो बार लौटे, तो पलटना मत।",
+   "cap": "Dada kehte the... | *do baar laute, / toh *palatna *mat."
+  },
+  {
+   "who": "narrator",
+   "text": "उस रात... भैया घर नहीं आए।",
+   "cap": "Us raat... | bhaiya ghar / *nahi aaye."
+  },
+  {
+   "who": "narrator",
+   "text": "मैं लालटेन लेकर... कुएँ तक गई।",
+   "cap": "Main lalten lekar... | *kuen tak gayi."
+  },
+  {
+   "who": "narrator",
+   "text": "मैंने पुकारा... भैया!",
+   "cap": "Maine pukara... | *bhaiya!"
+  },
+  {
+   "who": "narrator",
+   "text": "एक बार लौटी... भैया।",
+   "cap": "*Ek baar lauti... | bhaiya."
+  },
+  {
+   "who": "narrator",
+   "text": "फिर... दूसरी बार।",
+   "cap": "Phir... | *doosri baar."
+  },
+  {
+   "who": "narrator",
+   "text": "पर इस बार... आवाज़ मेरे पीछे से आई।",
+   "cap": "Par is baar... | awaaz mere / *peeche se aayi."
+  },
+  {
+   "who": "narrator",
+   "text": "तभी किसी ने मेरा हाथ पकड़ा। दादा!",
+   "cap": "Tabhi kisi ne / mera *haath pakda. | *Dada!"
+  },
+  {
+   "who": "dada",
+   "text": "चल बेटी... घर चल। पीछे मत देखना।",
+   "cap": "Chal beti... | ghar chal. | Peeche *mat dekhna."
+  },
+  {
+   "who": "narrator",
+   "text": "मुझे राहत मिली। फिर... मैंने ज़मीन देखी।",
+   "cap": "Mujhe raahat mili. | Phir... | maine *zameen dekhi."
+  },
+  {
+   "who": "narrator",
+   "text": "हम दो थे। पर परछाईं... एक थी।",
+   "cap": "Hum *do the. | Par parchhai... | *ek thi."
+  },
+  {
+   "who": "narrator",
+   "text": "तब याद आया... दादा तो पिछले साल मर चुके थे।",
+   "cap": "Tab yaad aaya... | Dada toh *pichhle *saal / mar chuke the."
+  },
+  {
+   "who": "narrator",
+   "text": "इसी कुएँ में।",
+   "cap": "*Isi *kuen mein."
+  }
+ ]
+}

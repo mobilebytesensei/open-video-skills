@@ -38,29 +38,5 @@
     "limits": "Needs a video tool for its 8-second clips, and adds the Warden AI credit to every video",
     "needs": "A video tool; ffmpeg",
     "cost": "Free"
-  },
-  {
-    "name": "sachin-tech-horror-reels",
-    "category": "style",
-    "label": "Sachin Tech Horror Reels",
-    "summary": "Hindi and Hinglish horror series in a dark stitched-cloth 3D style",
-    "actions": [
-      {
-        "label": "Start a new horror series",
-        "do": "Start at the skill's stories step"
-      },
-      {
-        "label": "Make a reel from my voice",
-        "do": "Ask for the script and the voice recording, then start at the skill's voice step"
-      },
-      {
-        "label": "Make the next part",
-        "do": "Follow the skill's next part step"
-      }
-    ],
-    "best_for": "Ghost stories told in parts, with talking faces, captions and horror sound",
-    "limits": "Vertical only. You make the voice yourself, in ElevenLabs",
-    "needs": "Node 22, Chrome, ffmpeg, Python; ElevenLabs for the voice",
-    "cost": "Free; your ElevenLabs plan for the voice"
   }
 ]
