@@ -8,7 +8,7 @@ Every skill belongs to one type of work in the menu:
 
 | `category` | Type of work | Examples |
 | --- | --- | --- |
-| `write` | Write a story or script | Hooks, scripts, story structure, script reviews |
+| `write` | Write a story or script | Research, hooks, scripts, articles, script reviews |
 | `style` | Make a video in a ready style | A finished look with its own method, from idea to video |
 | `generate` | Generate or edit footage with AI | Video, image, speech or music models, editing, captions |
 
@@ -18,6 +18,7 @@ If none fits, suggest a new type in an issue first.
 
 - You made the skill, or its owner lets you publish it under an open licence.
 - Do not include other people's videos, frames, music, voices, fonts or scripts unless their licence allows it. Name the source and licence of anything you include.
+- To bring in someone else's openly licensed skill, keep its licence file in the skill's folder. Set `author`, and add `source` and `source-commit` under `metadata`. Say what you changed in the README credits.
 - Do not add skills that copy a known character or a real person's likeness or voice without permission.
 - If a good skill cannot be copied here, it can be a companion instead. Add its name, type of work and actions to `plugins/video/skills/video-studio/companions.json`. The menu then shows it to people who already have it, and none of its files are copied.
 
