@@ -395,6 +395,21 @@ Skill: `story-animator`. Narrated 2D stories for children, fables and festivals,
 
 One skill that makes the complete video in its own look
 
+### Explainer Studio
+
+Skill: `explainer-studio`. 3D and motion-graphics explainers from 132 templates, with Explainer Video.
+
+- **Best for:** How things work, maps, charts, science, business, and product or app launches.
+- **Limits:** Not for acting characters. Templates need changing so they do not look like known channels.
+- **Needs:** Node, Chrome, ffmpeg, Python; a 20 MB download from the project. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make an explainer | Follow every step |
+| Help me choose a look | Do steps 1 to 3, and offer three looks for the idea |
+| Make an animated map or chart | Follow every step with a map or data template, and confirm the source of every number and border |
+| Make an app or product launch film | Follow every step with a product template, using the user's own screens and real claims only |
+
 ### GrowKaz Cutout Tales
 
 Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code and rendered to MP4.
