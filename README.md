@@ -85,7 +85,7 @@ The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi
 ```
 
-To browse everything moving, download this repo and run `node server.mjs` in the Scene Library folder. Then open `http://localhost:8787`.
+**[Browse and play every template](https://mobilebytesensei.github.io/open-video-skills/)** in your browser. You can change the words and save the video there. Typed prompts need Claude, or [your own server](#for-your-website).
 
 ## For your website
 

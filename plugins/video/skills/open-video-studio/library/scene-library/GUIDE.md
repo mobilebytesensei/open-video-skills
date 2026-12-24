@@ -71,6 +71,8 @@ const { blob, extension } = await record(film);                            // pl
 
 `create` can run films, and the text skills marked `"website": "text"` in `skills.json`. The other skills need a computer, voices or video tools, so show them as "open in the studio" and do not promise them on the website.
 
+**Without a server,** such as on GitHub Pages, everything works except prompts: the gallery, the words in a template, sound and saving a video. An idea then finds the nearest templates. To add prompts, run `server.mjs` on a host for Node with `HOST=0.0.0.0` and `ALLOW_ORIGIN` set to the page's address, and put the server's address in the page's `scene-api` tag. Never put an API key in the page.
+
 Before the site is public: keep the key in an environment variable on the server, add sign-in or limits for each visitor and a monthly spending limit, and set `ANTHROPIC_MODEL` to the model you want. `PER_MINUTE` in `server.mjs` is only a basic limit for one server.
 
 ## Recipe
