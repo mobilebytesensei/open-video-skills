@@ -21,3 +21,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python scripts/validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node plugins/video/skills/open-video-studio/library/scene-library/build.mjs --check

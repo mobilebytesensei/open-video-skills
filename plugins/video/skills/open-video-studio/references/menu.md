@@ -379,6 +379,22 @@ Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woo
 | Show me the looks | List the named looks with one line on what each suits, then recommend one for the idea |
 | Make a film in one look | Copy the kit into the project, work there, and follow the skill |
 
+### Scene Library
+
+Open: `library/scene-library/GUIDE.md`. Ready templates, characters and places that turn a prompt into an animated film in minutes.
+
+- **Best for:** Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites.
+- **Limits:** One cartoon look, with captions and no spoken voice. Other looks need another animation skill.
+- **Needs:** Nothing to preview; Node, Playwright and ffmpeg for a video file. **Cost:** Free; a website pays for its own Claude API use.
+
+| Action | What to do |
+| --- | --- |
+| Show me templates for my idea | Follow Choose a template |
+| Make a film from a template | Follow Make a film |
+| Make a film from only a prompt | Follow Make a film, without a template |
+| Put the library on my website | Follow Use it on a website |
+| Add a template, character or place | Follow Add to the library |
+
 ### Story Animator
 
 Open: `library/story-animator/GUIDE.md`. Narrated 2D stories for children, fables and festivals, by Deenu Khan.

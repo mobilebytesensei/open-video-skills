@@ -31,7 +31,7 @@ If none fits, suggest a new type in an issue first.
 1. Fork the repo and create a branch from `dev`.
 2. Copy `template/my-video-skill` to `plugins/video/skills/open-video-studio/library/your-skill-name`.
 3. Write `GUIDE.md`. It works like a `SKILL.md`, but has another name so that people see one studio in their list and not every skill. The folder name and the `name` field must match. Set `license` and `author`.
-4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it is `best_for`, its `limits`, what it `needs`, its `cost`, and the `actions` a user can pick. The studio recommends skills from this, so be honest about the limits. For each action, `do` tells Claude what to ask for and which part of `GUIDE.md` to follow.
+4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it is `best_for`, its `limits`, what it `needs`, its `cost`, and the `actions` a user can pick. If a website can run the skill with only the Claude API because it needs no files or tools, add `"website": "text"`. The studio recommends skills from this, so be honest about the limits. For each action, `do` tells Claude what to ask for and which part of `GUIDE.md` to follow.
 5. Add it to the menu and README, and check everything:
 
    ```bash
@@ -41,6 +41,17 @@ If none fits, suggest a new type in an issue first.
 
 6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`. Give the studio an idea that suits your skill, and check that it is recommended for the right reason.
 7. Open a pull request to `dev`.
+
+## Add a template, character or place
+
+The Scene Library is the quickest way to help. Follow "Add to the library" in [its guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md), then run:
+
+```bash
+cd plugins/video/skills/open-video-studio/library/scene-library
+node build.mjs --previews
+```
+
+This checks every name, updates `registry.json` and `schema.json`, and draws the missing previews. It needs Node and Playwright. Look at each new preview before you open a pull request.
 
 ## Skills that come from another project
 

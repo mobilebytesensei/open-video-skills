@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 31 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
+description: One studio for videos and stories, with 32 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -21,6 +21,8 @@ Talk to the user in their language. Keep every message short and use plain words
 - **One job only,** such as "write me a script" or "make a voiceover": go straight to that stage or skill.
 - **"Menu", or "what can I do here":** show the types of work from `references/menu.md`, then the skills, then the actions, one level at a time. Accept "back" and "menu" at any time.
 - **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
+- **"Just make it", a template, or a quick visual:** open `scene-library` in `library/`. It turns a prompt into an animated film on a ready template, with no questions if the user wants none.
+- **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
 
