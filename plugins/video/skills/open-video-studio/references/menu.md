@@ -8,7 +8,7 @@ Find the idea, research it, and write the story or script
 
 ### Deep Research (HV Analysis)
 
-Skill: `hv-analysis`. Sourced report on a product, company, idea or person, by Khazix.
+Open: `library/hv-analysis/GUIDE.md`. Sourced report on a product, company, idea or person, by Khazix.
 
 - **Best for:** Explainers, documentaries and true stories that need solid facts first.
 - **Limits:** Researches but does not write the video script. Its PDF layout is Chinese.
@@ -21,7 +21,7 @@ Skill: `hv-analysis`. Sourced report on a product, company, idea or person, by K
 
 ### Khazix Writer (Chinese)
 
-Skill: `khazix-writer`. Long Chinese articles for WeChat in a warm, conversational style, by Khazix.
+Open: `library/khazix-writer/GUIDE.md`. Long Chinese articles for WeChat in a warm, conversational style, by Khazix.
 
 - **Best for:** Chinese long-form articles, and Chinese narration based on them.
 - **Limits:** Chinese only, and written for articles rather than video.
@@ -35,7 +35,7 @@ Skill: `khazix-writer`. Long Chinese articles for WeChat in a warm, conversation
 
 ### Story Reel Writer
 
-Skill: `story-reel-writer`. Fast story hooks and scripts for Reels, Shorts and TikTok.
+Open: `library/story-reel-writer/GUIDE.md`. Fast story hooks and scripts for Reels, Shorts and TikTok.
 
 - **Best for:** Personal stories, business stories and quick social videos of 15 to 90 seconds.
 - **Limits:** Not made for long films or complex plots.
@@ -49,7 +49,7 @@ Skill: `story-reel-writer`. Fast story hooks and scripts for Reels, Shorts and T
 
 ### Storycraft
 
-Skill: `storycraft`. Full story design for fiction and true stories, in any language and length.
+Open: `library/storycraft/GUIDE.md`. Full story design for fiction and true stories, in any language and length.
 
 - **Best for:** Emotional stories, mystery, horror, twists, short films, documentaries and series.
 - **Limits:** A lot of depth for a simple 15-second video.
@@ -68,7 +68,7 @@ Narration and dialogue in any language, sound effects and music
 
 ### Dialogue and Mix
 
-Skill: `dialogue-and-audio`. Line timing, subtitles, lip sync, dubbing and loudness for AI video.
+Open: `library/dialogue-and-audio/GUIDE.md`. Line timing, subtitles, lip sync, dubbing and loudness for AI video.
 
 - **Best for:** Fitting speech to shots, subtitles, and putting a video into another language.
 - **Limits:** Plans and mixes sound. It does not generate voices by itself.
@@ -82,7 +82,7 @@ Skill: `dialogue-and-audio`. Line timing, subtitles, lip sync, dubbing and loudn
 
 ### Mirli Sound Effects
 
-Skill: `soundbox-sfx`. Sound effects and ambience made on your computer with the free Mirli app.
+Open: `library/soundbox-sfx/GUIDE.md`. Sound effects and ambience made on your computer with the free Mirli app.
 
 - **Best for:** Footsteps, doors, weather, crowds and background sound without credits.
 - **Limits:** Needs the Mirli app running. It does not make speech.
@@ -95,7 +95,7 @@ Skill: `soundbox-sfx`. Sound effects and ambience made on your computer with the
 
 ### Mirli Voice Story
 
-Skill: `soundbox-voice-story`. Many voices on a timeline, made on your computer with the free Mirli app.
+Open: `library/soundbox-voice-story/GUIDE.md`. Many voices on a timeline, made on your computer with the free Mirli app.
 
 - **Best for:** Audio drama and dialogue with several characters.
 - **Limits:** Needs the Mirli app running, and each voice model has its own licence.
@@ -108,7 +108,7 @@ Skill: `soundbox-voice-story`. Many voices on a timeline, made on your computer 
 
 ### Voice Studio
 
-Skill: `voice-studio`. Pick the language, voice and emotion, then make the voiceover and captions.
+Open: `library/voice-studio/GUIDE.md`. Pick the language, voice and emotion, then make the voiceover and captions.
 
 - **Best for:** Narration and characters in any language, free voices, your own voice or a sample.
 - **Limits:** Free voices vary by language. Some are not allowed in videos that earn money.
@@ -127,7 +127,7 @@ Shots, camera moves, light, acting and a consistent cast
 
 ### Same Character Every Shot
 
-Skill: `character-consistency`. Keeps faces, clothes and objects the same in every shot.
+Open: `library/character-consistency/GUIDE.md`. Keeps faces, clothes and objects the same in every shot.
 
 - **Best for:** Any video where a person or product appears more than once.
 - **Limits:** Reduces changes between shots but cannot remove them all.
@@ -140,7 +140,7 @@ Skill: `character-consistency`. Keeps faces, clothes and objects the same in eve
 
 ### Camera and Look
 
-Skill: `cinematic-direction`. Camera moves, light, colour and lens choices for one shot or a whole video.
+Open: `library/cinematic-direction/GUIDE.md`. Camera moves, light, colour and lens choices for one shot or a whole video.
 
 - **Best for:** Making plain shots feel cinematic, and choosing one look.
 - **Limits:** Works on shots you already have. It does not plan the story.
@@ -153,7 +153,7 @@ Skill: `cinematic-direction`. Camera moves, light, colour and lens choices for o
 
 ### Cinematic Director
 
-Skill: `cinematic-director`. A full director: beats, blocking, shot list, camera, light, sound and edit plan.
+Open: `library/cinematic-director/GUIDE.md`. A full director: beats, blocking, shot list, camera, light, sound and edit plan.
 
 - **Best for:** Short films, drama, horror, action and trailers that must feel like cinema.
 - **Limits:** More detail than a simple talking or explainer video needs.
@@ -168,7 +168,7 @@ Skill: `cinematic-director`. A full director: beats, blocking, shot list, camera
 
 ### Story and Shots
 
-Skill: `story-and-shots`. Quick beats, shot list and storyboard with review points.
+Open: `library/story-and-shots/GUIDE.md`. Quick beats, shot list and storyboard with review points.
 
 - **Best for:** Simple videos of up to about ten shots, ads and social clips.
 - **Limits:** Lighter on acting, blocking and style than Cinematic Director.
@@ -185,7 +185,7 @@ Write the prompts and make the images and video
 
 ### Tool Chooser
 
-Skill: `model-adapters`. Picks a video tool and fits your prompts to it.
+Open: `library/model-adapters/GUIDE.md`. Picks a video tool and fits your prompts to it.
 
 - **Best for:** Choosing between Veo, Kling, Runway, Sora, Luma, Pika, Hailuo and Muse.
 - **Limits:** Tool limits and prices change often, so check them before paying.
@@ -198,7 +198,7 @@ Skill: `model-adapters`. Picks a video tool and fits your prompts to it.
 
 ### Muse Video 2 Guide
 
-Skill: `muse-video-2`. Multi-shot clips, extensions and edits with Meta Muse Video 2.
+Open: `library/muse-video-2/GUIDE.md`. Multi-shot clips, extensions and edits with Meta Muse Video 2.
 
 - **Best for:** People who have access to Muse Video 2.
 - **Limits:** Only for this one tool.
@@ -211,7 +211,7 @@ Skill: `muse-video-2`. Multi-shot clips, extensions and edits with Meta Muse Vid
 
 ### Video Prompt Writer
 
-Skill: `video-prompt-craft`. Turns each shot into a clear prompt for any video or image tool.
+Open: `library/video-prompt-craft/GUIDE.md`. Turns each shot into a clear prompt for any video or image tool.
 
 - **Best for:** Every AI video, whichever tool you use.
 - **Limits:** Writes prompts. You still need a tool to make the clips.
@@ -225,7 +225,7 @@ Skill: `video-prompt-craft`. Turns each shot into a clear prompt for any video o
 
 ### WanGP
 
-Skill: `wangp`. Video, images, speech and music with open models on your own GPU.
+Open: `library/wangp/GUIDE.md`. Video, images, speech and music with open models on your own GPU.
 
 - **Best for:** Unlimited clips without paying for each one, and private work.
 - **Limits:** Needs a good graphics card and some setup. Slower than online tools.
@@ -245,7 +245,7 @@ Join everything, add captions, mix the sound and check it
 
 ### Join and Export
 
-Skill: `assembly-and-delivery`. Joins finished clips without quality loss and exports for each platform.
+Open: `library/assembly-and-delivery/GUIDE.md`. Joins finished clips without quality loss and exports for each platform.
 
 - **Best for:** Clips that are already final, and wide, tall and square versions.
 - **Limits:** Clips must match in size, speed and format before joining.
@@ -258,7 +258,7 @@ Skill: `assembly-and-delivery`. Joins finished clips without quality loss and ex
 
 ### Edit Real Footage
 
-Skill: `editing-existing-footage`. Cuts talking videos from the transcript and makes short clips.
+Open: `library/editing-existing-footage/GUIDE.md`. Cuts talking videos from the transcript and makes short clips.
 
 - **Best for:** Interviews, vlogs, podcasts and other videos you filmed.
 - **Limits:** Not for making new footage.
@@ -271,7 +271,7 @@ Skill: `editing-existing-footage`. Cuts talking videos from the transcript and m
 
 ### Final Cut
 
-Skill: `final-cut`. Joins pictures, clips, voice, music, sounds and captions into one video.
+Open: `library/final-cut/GUIDE.md`. Joins pictures, clips, voice, music, sounds and captions into one video.
 
 - **Best for:** Finishing any video made in this studio, vertical or wide.
 - **Limits:** Simple cuts and camera moves. For complex effects, use a video editor.
@@ -284,7 +284,7 @@ Skill: `final-cut`. Joins pictures, clips, voice, music, sounds and captions int
 
 ### Quality Check
 
-Skill: `video-qa`. Checks every clip and cut before you publish.
+Open: `library/video-qa/GUIDE.md`. Checks every clip and cut before you publish.
 
 - **Best for:** Finding changed faces, jumps, bad hands and weak clips.
 - **Limits:** Finds problems. Fixing them means making the clip again.
@@ -301,7 +301,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 
 ### Character Rig Guide
 
-Skill: `2d-character-rig-animation`. How to build a layered 2D puppet with poses, faces and joints, by calesthio.
+Open: `library/2d-character-rig-animation/GUIDE.md`. How to build a layered 2D puppet with poses, faces and joints, by calesthio.
 
 - **Best for:** A character who appears in many shots or episodes.
 - **Limits:** A guide, not a drawing tool. Use it with Animation Studio.
@@ -314,7 +314,7 @@ Skill: `2d-character-rig-animation`. How to build a layered 2D puppet with poses
 
 ### Animated Documentary
 
-Skill: `animated-documentary`. Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai.
+Open: `library/animated-documentary/GUIDE.md`. Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai.
 
 - **Best for:** Longer true stories and history with a narrator, in wide format.
 - **Limits:** Long to make. Its steps expect an ElevenLabs voice.
@@ -327,7 +327,7 @@ Skill: `animated-documentary`. Cartoon true stories of 3 to 12 minutes with laye
 
 ### Motion Feel
 
-Skill: `animation-principles`. Timing, easing and the twelve principles for any tool, by iart.ai.
+Open: `library/animation-principles/GUIDE.md`. Timing, easing and the twelve principles for any tool, by iart.ai.
 
 - **Best for:** Fixing motion that looks stiff, floaty or cheap.
 - **Limits:** A guide. It does not draw anything.
@@ -340,7 +340,7 @@ Skill: `animation-principles`. Timing, easing and the twelve principles for any 
 
 ### Animation Studio
 
-Skill: `animation-studio`. Designs and draws rich 2D films in code: characters, living worlds, light, sound.
+Open: `library/animation-studio/GUIDE.md`. Designs and draws rich 2D films in code: characters, living worlds, light, sound.
 
 - **Best for:** Turning any subject, even a plain object, into a small animated film with a full world.
 - **Limits:** Takes several review rounds. Best for films under a minute, or one scene at a time.
@@ -355,7 +355,7 @@ Skill: `animation-studio`. Designs and draws rich 2D films in code: characters, 
 
 ### CharAI People
 
-Skill: `charai`. Side-view people and animals who walk, talk, hug and lip sync, by riponcm.
+Open: `library/charai/GUIDE.md`. Side-view people and animals who walk, talk, hug and lip sync, by riponcm.
 
 - **Best for:** Scenes with people talking, walking or touching, with bodies that move correctly.
 - **Limits:** Draws characters only, from the side. Scenery must come from another skill.
@@ -368,7 +368,7 @@ Skill: `charai`. Side-view people and animals who walk, talk, hug and lip sync, 
 
 ### Ten Looks in Code
 
-Skill: `code-animation`. Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2.
+Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2.
 
 - **Best for:** Short films and loops with a strong handmade look.
 - **Limits:** Some looks are heavy to render, and a few need Blender.
@@ -381,7 +381,7 @@ Skill: `code-animation`. Ten rich looks such as clay, paper, woodblock and oil p
 
 ### Story Animator
 
-Skill: `story-animator`. Narrated 2D stories for children, fables and festivals, by Deenu Khan.
+Open: `library/story-animator/GUIDE.md`. Narrated 2D stories for children, fables and festivals, by Deenu Khan.
 
 - **Best for:** Gentle stories for children with a narrator, about a minute long.
 - **Limits:** One storybook look. Its steps expect an ElevenLabs voice.
@@ -397,7 +397,7 @@ One skill that makes the complete video in its own look
 
 ### Explainer Studio
 
-Skill: `explainer-studio`. 3D and motion-graphics explainers from 132 templates, with Explainer Video.
+Open: `library/explainer-studio/GUIDE.md`. 3D and motion-graphics explainers from 132 templates, with Explainer Video.
 
 - **Best for:** How things work, maps, charts, science, business, and product or app launches.
 - **Limits:** Not for acting characters. Templates need changing so they do not look like known channels.
@@ -412,7 +412,7 @@ Skill: `explainer-studio`. 3D and motion-graphics explainers from 132 templates,
 
 ### GrowKaz Cutout Tales
 
-Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code and rendered to MP4.
+Open: `library/growkaz-cutout-tales/GUIDE.md`. Narrated 2D cutout story scenes, drawn in code and rendered to MP4.
 
 - **Best for:** Narrated explainers and life stories with no image or video AI.
 - **Limits:** One cartoon look. New sets and characters take extra code.
@@ -424,9 +424,23 @@ Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code an
 | Turn my voiceover into a video | Ask for the voiceover file and its script, then follow the pipeline for a narrated video |
 | Show me a preview first | Ask for the idea, then plan the shots and stop after the QC contact sheet |
 
-### Horror Reels
+### Red Thread True Stories
 
-Skill: `horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code.
+Open: `library/red-thread-stories/GUIDE.md`. Checked true stories in a black block-print look, led by one red object.
+
+- **Best for:** True and historical stories with one strong object, in vertical format.
+- **Limits:** One fixed look. Not for fiction or live action.
+- **Needs:** Python, Pillow, numpy, ffmpeg; pictures or clips from any tool. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Start a new story | Start at step 1 and go through every step |
+| Use my story idea | Ask for the idea, then start at step 2 |
+| Build the video from my pictures | Ask for the pictures or clips, voiceover and script, then start at step 6 |
+
+### Tech Horror Reels
+
+Open: `library/tech-horror-reels/GUIDE.md`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code.
 
 - **Best for:** Ghost stories told in parts, with talking faces, lip sync, captions and horror sound.
 - **Limits:** Vertical only, one look. Lip sync and captions are made for Hindi and Hinglish.
@@ -438,20 +452,6 @@ Skill: `horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth
 | Turn my story into a reel | Start at step 2 with the user's story or script |
 | Make a reel from my voice | Ask for the script and the recording, then start at step 3 |
 | Make the next part | Follow step 5 |
-
-### Red Thread True Stories
-
-Skill: `red-thread-stories`. Checked true stories in a black block-print look, led by one red object.
-
-- **Best for:** True and historical stories with one strong object, in vertical format.
-- **Limits:** One fixed look. Not for fiction or live action.
-- **Needs:** Python, Pillow, numpy, ffmpeg; pictures or clips from any tool. **Cost:** Free.
-
-| Action | What to do |
-| --- | --- |
-| Start a new story | Start at step 1 and go through every step |
-| Use my story idea | Ask for the idea, then start at step 2 |
-| Build the video from my pictures | Ask for the pictures or clips, voiceover and script, then start at step 6 |
 
 ### KazChart (companion, show only if installed)
 
@@ -485,7 +485,7 @@ Save your own style or method, for yourself or to share
 
 ### Build a skill
 
-Skill: `open-video-studio`. Guides you through making, improving or sharing a video or writing skill.
+Open: `references/create-your-own.md`. Guides you through making, improving or sharing a video or writing skill.
 
 - **Best for:** Keeping your own style, format or method for next time.
 - **Limits:** Needs one real example to get right.

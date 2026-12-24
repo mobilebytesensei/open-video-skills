@@ -10,7 +10,7 @@
       "author": "数字生命卡兹克 (Khazix)",
       "english": "Long-form Chinese WeChat articles in the style of Khazix.",
       "commit": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
-      "digest": "9c749e91ce7229d67e92b673d1f990a49bfe088139bb707aac37009c627a84a2"
+      "digest": "5a0f84499501d8e212f7080c8d1138f05e068a34d3e1df966ef5fcd9fdd4e2cc"
     },
     {
       "skill": "hv-analysis",
@@ -22,7 +22,7 @@
       "author": "数字生命卡兹克 (Khazix)",
       "english": "Deep research on a product, company, idea or person, across its history and its rivals.",
       "commit": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
-      "digest": "18c8ba30f09ac92c5429e64937df4b88ab87d876ecfad2960b21fe16bd47679f"
+      "digest": "3c65f679e5319e138ca2fe7b1971513fddb7cb57b67504edba898788d693d35c"
     },
     {
       "skill": "storycraft",
@@ -36,7 +36,7 @@
       "license": "MIT",
       "author": "Murisixz",
       "commit": "dee8c8f757fada400ae218fae6f09b0b86adef6c",
-      "digest": "4c0c8da53c8df770656f0d1c94fb7eb159df5087511996378df0c1e1e6ccf893"
+      "digest": "b80553d11fc518d92efeb43ade585c7e6a57bdcf4680974bb30e607f5a430651"
     },
     {
       "skill": "cinematic-director",
@@ -52,7 +52,7 @@
       "license": "MIT",
       "author": "wangzhang-wu",
       "commit": "c65ae0d14457053efb1e354c7e7f7e120d97fad1",
-      "digest": "e10226b3b488895d4e9838639bec67b0a3379879e5633f524c086731a1fc5e7c"
+      "digest": "354c4019aad1100def499f2ed493801c46db0e96779660ab5cb692113ce0aa4d"
     },
     {
       "skill": "story-and-shots",
@@ -63,7 +63,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "aabe88f9d32bad3925d1595c7a5345ad0f95551fcf82bf092cb81b65c1d5de72"
+      "digest": "ea3f921933a9034d648988bf5bdba90c16ab5e6fe00d833d0e99999c2030d5fe"
     },
     {
       "skill": "cinematic-direction",
@@ -74,7 +74,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "2a13471fc0700778706acb31bb65c52db0d3e85a05bbadb944638dd4c1eaf32e"
+      "digest": "6b16f91c7c258e1ca857dee6799248e1a15b65eb19570814144b8d0e5e254e43"
     },
     {
       "skill": "character-consistency",
@@ -85,7 +85,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "594b09b5dda88281158b57fcf988a658c29f0791e111836d860e9bfd94037e4a"
+      "digest": "1dfaffb79afb1172b205a6aa8bce34baabbf2280e167119cb2c1b78356edf32e"
     },
     {
       "skill": "video-prompt-craft",
@@ -96,7 +96,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "52632cc4306cda755c98c1cf37da8796e49c48222626786791f5d6f6e3ff794c"
+      "digest": "5b6fc448d26744360165467d3df12c24f7f9b7b8600f6414ba5a7c8888d3b377"
     },
     {
       "skill": "model-adapters",
@@ -107,7 +107,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "aa41ffa53689114a5aa9b8bb5a12e9955694bface32aaec281d02ad78e5e231c"
+      "digest": "3cbb6cf8186283d36c4e95a8cff852f3a473e5d43080a0987932518702986519"
     },
     {
       "skill": "muse-video-2",
@@ -118,7 +118,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "85c60473765f99002096a5e0bb19248a9362f3dd47d0596f30c7b67c46084dc4"
+      "digest": "b4296769a8b4e2cc526e01402acb158133bc3f03131211bbc461b64dc64215f6"
     },
     {
       "skill": "dialogue-and-audio",
@@ -129,7 +129,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "12f086b746edca0b4f373690b005fd9b9ef49eef882a76f0a24992e628e1cb09"
+      "digest": "6ef9c93d1cf023c7ee04bcc59b762d1915532861bdca2c7418bd97e24080c268"
     },
     {
       "skill": "assembly-and-delivery",
@@ -140,7 +140,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "71ccd72f32964ac68006b3d226642bbaf0ecdcd6a0b23f07f5f7691b23e623dc"
+      "digest": "6f61dac554bfb3ccd860f1f61693b08e8e25b26ad5214a64e23954d0762160c0"
     },
     {
       "skill": "video-qa",
@@ -151,7 +151,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "c3b9ceae5faa1827b76a29f99eb6dad313372d7cafbd1d9fa0c777b6dd0b79fc"
+      "digest": "0b47260f366fb45a634bca86e07b6e475d34cfbb8a9557ad88a9857cc80c0a3a"
     },
     {
       "skill": "editing-existing-footage",
@@ -162,7 +162,7 @@
       "license": "MIT",
       "author": "Smarty (svenkatreddy)",
       "commit": "025c55689ef880acca7a3a9fbd4e8bfe83c265d2",
-      "digest": "ede58301b68ffe1577ccb92ddde9735a9a598c87af8d8689af6229fe854f456d"
+      "digest": "15696afe7d1993239cf805ebe0850fb5cd837fa03ea892026b83eb56c74de6b1"
     },
     {
       "skill": "soundbox-voice-story",
@@ -173,7 +173,7 @@
       "license": "MIT",
       "author": "Mirli contributors",
       "commit": "ceb42c86a0c28ada383521d36cec2177bbff1c5a",
-      "digest": "a05943ea3911faa0dbbedb6489b0cb37116c2b29e6c51de2b6553f2019699505"
+      "digest": "d9fa411ee0f072deedd7df196c1757ec927702a8a344e8de2d49bdf31df598bb"
     },
     {
       "skill": "soundbox-sfx",
@@ -184,7 +184,7 @@
       "license": "MIT",
       "author": "Mirli contributors",
       "commit": "ceb42c86a0c28ada383521d36cec2177bbff1c5a",
-      "digest": "ab87bbaaf0b87f56407cf7b9cb7e0835ca097ea4973455664fd140b37b51cc66"
+      "digest": "3326caee7ddf532d73d4f592a8b5edcaa0256f17a81db5f4d9b2a5007562cccf"
     },
     {
       "skill": "charai",
@@ -225,7 +225,7 @@
       "license": "Apache-2.0",
       "author": "riponcm",
       "commit": "a3749aeebc61a78ad84cbde23e1bc037d3916130",
-      "digest": "aa6aa8e8b72e026adfaa3255f6c296b10d1712a48a498730ddf14eaac7daab85"
+      "digest": "b621d76a90f1fb547256ecbd1c5d1fa1d6ee58eac31a1650bc38ea4e1040246d"
     },
     {
       "skill": "code-animation",
@@ -241,7 +241,7 @@
       "license": "MIT",
       "author": "krisuuu2",
       "commit": "d597c25f92335f6279645ee58562a5cc60dd5c97",
-      "digest": "4272341f2b9082a5b4ed4c251506a759e4fca3d3b97e1dbd759f67186f9460c5"
+      "digest": "7f78bc9b987b0ab9b17c15b77d48c73e639f2dfeaad36c95e55b7de3b46fe9e4"
     },
     {
       "skill": "animated-documentary",
@@ -252,7 +252,7 @@
       "license": "MIT",
       "author": "generalizingai",
       "commit": "70419b110a39fd0c646acfebf75363672c508bce",
-      "digest": "63ae052f9babb76e06a50bf3e5a8f9829c715bc2649901cfea942585563323dd"
+      "digest": "dbdde51a337e7a7cf5196e574b6927acd39846199757e0e233f06061f2abd44e"
     },
     {
       "skill": "story-animator",
@@ -263,7 +263,7 @@
       "license": "MIT",
       "author": "Deenu Khan",
       "commit": "6bff528fded9753c30c56a90ac71926e5baf559f",
-      "digest": "cae5d5d177a40c0af72a35522c1772a14cc0d15641546bfac9674ee283782a46"
+      "digest": "d6a105f305d33b592d9c0484e864357e649398bafab283947c2877756d1144c3"
     },
     {
       "skill": "2d-character-rig-animation",
@@ -274,7 +274,7 @@
       "license": "MIT",
       "author": "calesthio",
       "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
-      "digest": "448296d79b1e6d4f3d60fbd82c91b4e3b4543f12e9c0cdb1ee17668879df6d20"
+      "digest": "6390df6d935922647e60718b807acd9815196878f134c08ed8edbaa0a7532b82"
     },
     {
       "skill": "animation-principles",
@@ -285,7 +285,7 @@
       "license": "MIT",
       "author": "iart.ai",
       "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
-      "digest": "feefa9dfdef71cb2d2b2965450c86d9c4355a34592ae418a7c867a77fce04151"
+      "digest": "3a7703ac1ac5d03609329406e83a341db30ff1ccbf0deeb113e6bac14082ac42"
     }
   ],
   "watched": [

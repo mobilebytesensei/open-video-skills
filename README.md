@@ -59,10 +59,10 @@ Ask for a video about a key and a lock, and you should not get just a key and a 
 
 ![Four moments from a film: a sleepy padlock on a garden door at night, a small key waving at it, the key turning in the lock, and the door opening to a golden garden](media/key-and-lock.jpg)
 
-These are frames from [the example film](plugins/video/skills/animation-studio/kit/films/key-and-lock/film.js), made with this skill. To make your own:
+These are frames from [the example film](plugins/video/skills/open-video-studio/library/animation-studio/kit/films/key-and-lock/film.js), made with this skill. To make your own:
 
 ```
-/video:animation-studio A video about a battery that is almost empty
+/video:open-video-studio Animate a battery that is almost empty
 ```
 
 It offers different worlds for your idea, plans the shots, then draws, reviews and fixes its own frames before the final video. Six more animation skills cover talking people, clay and paper looks, children's stories and long documentaries. See [the list](#skills).
@@ -148,7 +148,13 @@ You need Python and ffmpeg to make voices and videos, and Node for 2D animation.
 
 ## Skills
 
-Every skill also works by itself, such as `/video:voice-studio`.
+You see one skill in Claude, `open-video-studio`. Everything below is built into it. The studio picks what your idea needs, or you can ask for one by name:
+
+```
+/video:open-video-studio voice studio
+/video:open-video-studio tech horror reels
+/video:open-video-studio menu
+```
 
 <!-- skills:start -->
 ### 1. Story and script
@@ -157,10 +163,10 @@ Find the idea, research it, and write the story or script.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Deep Research (HV Analysis)](plugins/video/skills/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
-| [Khazix Writer (Chinese)](plugins/video/skills/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
-| [Story Reel Writer](plugins/video/skills/story-reel-writer) | Fast story hooks and scripts for Reels, Shorts and TikTok | Personal stories, business stories and quick social videos of 15 to 90 seconds | Nothing |
-| [Storycraft](plugins/video/skills/storycraft) | Full story design for fiction and true stories, in any language and length | Emotional stories, mystery, horror, twists, short films, documentaries and series | Nothing |
+| [Deep Research (HV Analysis)](plugins/video/skills/open-video-studio/library/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
+| [Khazix Writer (Chinese)](plugins/video/skills/open-video-studio/library/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
+| [Story Reel Writer](plugins/video/skills/open-video-studio/library/story-reel-writer) | Fast story hooks and scripts for Reels, Shorts and TikTok | Personal stories, business stories and quick social videos of 15 to 90 seconds | Nothing |
+| [Storycraft](plugins/video/skills/open-video-studio/library/storycraft) | Full story design for fiction and true stories, in any language and length | Emotional stories, mystery, horror, twists, short films, documentaries and series | Nothing |
 
 ### 2. Voice and sound
 
@@ -168,10 +174,10 @@ Narration and dialogue in any language, sound effects and music.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Dialogue and Mix](plugins/video/skills/dialogue-and-audio) | Line timing, subtitles, lip sync, dubbing and loudness for AI video | Fitting speech to shots, subtitles, and putting a video into another language | ffmpeg for mixing |
-| [Mirli Sound Effects](plugins/video/skills/soundbox-sfx) | Sound effects and ambience made on your computer with the free Mirli app | Footsteps, doors, weather, crowds and background sound without credits | Claude Code; the Mirli app connected |
-| [Mirli Voice Story](plugins/video/skills/soundbox-voice-story) | Many voices on a timeline, made on your computer with the free Mirli app | Audio drama and dialogue with several characters | Claude Code; the Mirli app connected |
-| [Voice Studio](plugins/video/skills/voice-studio) | Pick the language, voice and emotion, then make the voiceover and captions | Narration and characters in any language, free voices, your own voice or a sample | Python and ffmpeg for free voices; a GPU for voice samples |
+| [Dialogue and Mix](plugins/video/skills/open-video-studio/library/dialogue-and-audio) | Line timing, subtitles, lip sync, dubbing and loudness for AI video | Fitting speech to shots, subtitles, and putting a video into another language | ffmpeg for mixing |
+| [Mirli Sound Effects](plugins/video/skills/open-video-studio/library/soundbox-sfx) | Sound effects and ambience made on your computer with the free Mirli app | Footsteps, doors, weather, crowds and background sound without credits | Claude Code; the Mirli app connected |
+| [Mirli Voice Story](plugins/video/skills/open-video-studio/library/soundbox-voice-story) | Many voices on a timeline, made on your computer with the free Mirli app | Audio drama and dialogue with several characters | Claude Code; the Mirli app connected |
+| [Voice Studio](plugins/video/skills/open-video-studio/library/voice-studio) | Pick the language, voice and emotion, then make the voiceover and captions | Narration and characters in any language, free voices, your own voice or a sample | Python and ffmpeg for free voices; a GPU for voice samples |
 
 ### 3. Direction and camera
 
@@ -179,10 +185,10 @@ Shots, camera moves, light, acting and a consistent cast.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Same Character Every Shot](plugins/video/skills/character-consistency) | Keeps faces, clothes and objects the same in every shot | Any video where a person or product appears more than once | Nothing |
-| [Camera and Look](plugins/video/skills/cinematic-direction) | Camera moves, light, colour and lens choices for one shot or a whole video | Making plain shots feel cinematic, and choosing one look | Nothing |
-| [Cinematic Director](plugins/video/skills/cinematic-director) | A full director: beats, blocking, shot list, camera, light, sound and edit plan | Short films, drama, horror, action and trailers that must feel like cinema | Nothing |
-| [Story and Shots](plugins/video/skills/story-and-shots) | Quick beats, shot list and storyboard with review points | Simple videos of up to about ten shots, ads and social clips | Nothing |
+| [Same Character Every Shot](plugins/video/skills/open-video-studio/library/character-consistency) | Keeps faces, clothes and objects the same in every shot | Any video where a person or product appears more than once | Nothing |
+| [Camera and Look](plugins/video/skills/open-video-studio/library/cinematic-direction) | Camera moves, light, colour and lens choices for one shot or a whole video | Making plain shots feel cinematic, and choosing one look | Nothing |
+| [Cinematic Director](plugins/video/skills/open-video-studio/library/cinematic-director) | A full director: beats, blocking, shot list, camera, light, sound and edit plan | Short films, drama, horror, action and trailers that must feel like cinema | Nothing |
+| [Story and Shots](plugins/video/skills/open-video-studio/library/story-and-shots) | Quick beats, shot list and storyboard with review points | Simple videos of up to about ten shots, ads and social clips | Nothing |
 
 ### 4. Pictures and clips
 
@@ -190,10 +196,10 @@ Write the prompts and make the images and video.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Tool Chooser](plugins/video/skills/model-adapters) | Picks a video tool and fits your prompts to it | Choosing between Veo, Kling, Runway, Sora, Luma, Pika, Hailuo and Muse | Nothing |
-| [Muse Video 2 Guide](plugins/video/skills/muse-video-2) | Multi-shot clips, extensions and edits with Meta Muse Video 2 | People who have access to Muse Video 2 | Muse Video 2 access |
-| [Video Prompt Writer](plugins/video/skills/video-prompt-craft) | Turns each shot into a clear prompt for any video or image tool | Every AI video, whichever tool you use | Nothing |
-| [WanGP](plugins/video/skills/wangp) | Video, images, speech and music with open models on your own GPU | Unlimited clips without paying for each one, and private work | WanGP, a supported GPU |
+| [Tool Chooser](plugins/video/skills/open-video-studio/library/model-adapters) | Picks a video tool and fits your prompts to it | Choosing between Veo, Kling, Runway, Sora, Luma, Pika, Hailuo and Muse | Nothing |
+| [Muse Video 2 Guide](plugins/video/skills/open-video-studio/library/muse-video-2) | Multi-shot clips, extensions and edits with Meta Muse Video 2 | People who have access to Muse Video 2 | Muse Video 2 access |
+| [Video Prompt Writer](plugins/video/skills/open-video-studio/library/video-prompt-craft) | Turns each shot into a clear prompt for any video or image tool | Every AI video, whichever tool you use | Nothing |
+| [WanGP](plugins/video/skills/open-video-studio/library/wangp) | Video, images, speech and music with open models on your own GPU | Unlimited clips without paying for each one, and private work | WanGP, a supported GPU |
 
 ### 5. Final cut and checks
 
@@ -201,10 +207,10 @@ Join everything, add captions, mix the sound and check it.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Join and Export](plugins/video/skills/assembly-and-delivery) | Joins finished clips without quality loss and exports for each platform | Clips that are already final, and wide, tall and square versions | ffmpeg |
-| [Edit Real Footage](plugins/video/skills/editing-existing-footage) | Cuts talking videos from the transcript and makes short clips | Interviews, vlogs, podcasts and other videos you filmed | ffmpeg; a transcript tool |
-| [Final Cut](plugins/video/skills/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
-| [Quality Check](plugins/video/skills/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
+| [Join and Export](plugins/video/skills/open-video-studio/library/assembly-and-delivery) | Joins finished clips without quality loss and exports for each platform | Clips that are already final, and wide, tall and square versions | ffmpeg |
+| [Edit Real Footage](plugins/video/skills/open-video-studio/library/editing-existing-footage) | Cuts talking videos from the transcript and makes short clips | Interviews, vlogs, podcasts and other videos you filmed | ffmpeg; a transcript tool |
+| [Final Cut](plugins/video/skills/open-video-studio/library/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
+| [Quality Check](plugins/video/skills/open-video-studio/library/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
 
 ### 6. 2D animation and characters
 
@@ -212,13 +218,13 @@ Characters, living worlds and animated films, drawn in code without image or vid
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Character Rig Guide](plugins/video/skills/2d-character-rig-animation) | How to build a layered 2D puppet with poses, faces and joints, by calesthio | A character who appears in many shots or episodes | Nothing |
-| [Animated Documentary](plugins/video/skills/animated-documentary) | Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai | Longer true stories and history with a narrator, in wide format | Node, Remotion, ffmpeg; ElevenLabs |
-| [Motion Feel](plugins/video/skills/animation-principles) | Timing, easing and the twelve principles for any tool, by iart.ai | Fixing motion that looks stiff, floaty or cheap | Nothing |
-| [Animation Studio](plugins/video/skills/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
-| [CharAI People](plugins/video/skills/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
-| [Ten Looks in Code](plugins/video/skills/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
-| [Story Animator](plugins/video/skills/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
+| [Character Rig Guide](plugins/video/skills/open-video-studio/library/2d-character-rig-animation) | How to build a layered 2D puppet with poses, faces and joints, by calesthio | A character who appears in many shots or episodes | Nothing |
+| [Animated Documentary](plugins/video/skills/open-video-studio/library/animated-documentary) | Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai | Longer true stories and history with a narrator, in wide format | Node, Remotion, ffmpeg; ElevenLabs |
+| [Motion Feel](plugins/video/skills/open-video-studio/library/animation-principles) | Timing, easing and the twelve principles for any tool, by iart.ai | Fixing motion that looks stiff, floaty or cheap | Nothing |
+| [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
+| [CharAI People](plugins/video/skills/open-video-studio/library/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
+| [Ten Looks in Code](plugins/video/skills/open-video-studio/library/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
+| [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
 ### 7. Whole video in a ready style
 
@@ -226,10 +232,10 @@ One skill that makes the complete video in its own look.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
-| [Explainer Studio](plugins/video/skills/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
-| [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
-| [Horror Reels](plugins/video/skills/horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
-| [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
+| [Explainer Studio](plugins/video/skills/open-video-studio/library/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
+| [GrowKaz Cutout Tales](plugins/video/skills/open-video-studio/library/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
+| [Red Thread True Stories](plugins/video/skills/open-video-studio/library/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
+| [Tech Horror Reels](plugins/video/skills/open-video-studio/library/tech-horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 
 ### 8. Create your own skill
 
@@ -303,21 +309,22 @@ New skills and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), start
 open-video-skills/
 ├── .claude-plugin/marketplace.json     tells Claude which plugin is here
 ├── plugins/video/                      the plugin you install
-│   └── skills/
-│       ├── open-video-studio/          the studio
-│       │   ├── categories.json         types of work
-│       │   ├── catalog.json            good skills that are not included
-│       │   ├── companions.json         skills shown only to people who have them
-│       │   └── references/
-│       │       ├── stages.md           what each stage takes, makes and checks
-│       │       ├── menu.md             built automatically
-│       │       └── catalog.md          built automatically
-│       ├── voice-studio/               languages, voices and captions
-│       ├── animation-studio/           2D films drawn in code
-│       ├── final-cut/                  builds the finished video
-│       └── your-skill/
-│           ├── SKILL.md                how the skill works
-│           └── menu.json               what it is best for, its limits and its actions
+│   └── skills/open-video-studio/       the one skill people see
+│       ├── SKILL.md                    how the studio works
+│       ├── categories.json             types of work
+│       ├── catalog.json                good skills that are not included
+│       ├── companions.json             skills shown only to people who have them
+│       ├── references/
+│       │   ├── stages.md               what each stage takes, makes and checks
+│       │   ├── menu.md                 built automatically
+│       │   └── catalog.md              built automatically
+│       └── library/                    the skills inside the studio
+│           ├── voice-studio/           languages, voices and captions
+│           ├── animation-studio/       2D films drawn in code
+│           ├── final-cut/              builds the finished video
+│           └── your-skill/
+│               ├── GUIDE.md            how the skill works
+│               └── menu.json           what it is best for, its limits and its actions
 ├── media/                              pictures for this page
 ├── template/my-video-skill/            copy this to start a new skill
 ├── scripts/validate.py                 checks everything and builds the lists
