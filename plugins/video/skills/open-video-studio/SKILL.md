@@ -1,7 +1,7 @@
 ---
 name: open-video-studio
-description: Makes a complete video from one idea, step by step, or opens a menu of video and story skills. Use when the user runs open-video-studio, wants to make a video without naming a skill, wants a video made end to end, asks which video, story, voice or camera skills there are, or wants to create, improve or share their own skill.
-argument-hint: your video idea, in any language
+description: One studio for videos and stories, with 31 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
+argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -20,7 +20,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **An idea, or "make a video":** run the full studio below.
 - **One job only,** such as "write me a script" or "make a voiceover": go straight to that stage or skill.
 - **"Menu", or "what can I do here":** show the types of work from `references/menu.md`, then the skills, then the actions, one level at a time. Accept "back" and "menu" at any time.
-- **A named skill:** load it directly.
+- **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
 
@@ -63,19 +63,29 @@ Show up to three options, best first:
 - Leave out a skill that cannot run here, or say what it needs first.
 - If the user asks for more, show the rest, then `references/catalog.md`. Those are not included. Give the link and its limits, and let the user install them. Do not install anything without their yes.
 
-Include every matching skill the session has:
+Include every matching skill:
 
-- **Included skills** come with this plugin. Match names after the colon, such as `video:storycraft`, and load the name exactly as listed. Leave out any that are turned off.
+- **Built-in skills** are in `library/`. See Open a built-in skill below.
 - **Companion skills** belong to other creators. Show one only if the session has it. Do not guess its instructions or recreate it.
 - **The user's own skills** that write, voice, direct, make or edit video. Mark them "yours", and recommend one first when it fits best.
 - **Connected tools** that make images, video, speech or music. Name them as options, with their cost.
+
+## Open a built-in skill
+
+Each built-in skill is a folder in `library/`, beside this file, with its instructions in `GUIDE.md`. To use one, read its `GUIDE.md` completely and follow it. Do not work from its menu entry or from memory.
+
+- They do not appear in the list of skills and cannot be loaded by name, so open the file. Speak of them to the user by their menu label.
+- Paths in a guide, such as `scripts/` and `references/`, start from that skill's own folder. "This skill's folder" means that folder too. Use full paths when you run a script.
+- When a guide points to a `SKILL.md`, open the `GUIDE.md` in that folder. When it names another skill, such as `voice-studio` or `final-cut`, open that one in `library/`.
+- Read only the skills this job needs. Leave the rest closed.
+- Never write inside `library/`. Copy a kit or template into the user's project first.
 
 ## Run each stage
 
 For stages 1 to 5:
 
 1. Recommend, and let the user choose. Skip this if they chose to use all recommendations.
-2. Load the chosen skill and give it everything already decided, so that it does not ask again.
+2. Open the chosen skill and give it everything already decided, so that it does not ask again.
 3. Do only this stage. If the skill covers more, stop where the stage ends.
 4. Show the result in a form that is easy to judge: the script as text, the voice as a sound file, the shots as a short table, the clips as a contact sheet.
 5. Ask: **approve, change something, or try another skill?** Save the approved result, then go on.

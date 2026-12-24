@@ -10,12 +10,13 @@ from pathlib import Path
 
 import yaml
 
-from sync_upstreams import digest
+from sync_upstreams import GUIDE, digest
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "video"
 SKILLS = PLUGIN / "skills"
 STUDIO = SKILLS / "open-video-studio"
+LIBRARY = STUDIO / "library"
 MENU = STUDIO / "references" / "menu.md"
 CATALOG = STUDIO / "references" / "catalog.md"
 README = ROOT / "README.md"
@@ -92,7 +93,8 @@ def build_menu(categories, skills, companions):
         lines += [f"## {number}. {category['label']}", "", category["summary"], ""]
         for items, note in ((skills, ""), (companions, " (companion, show only if installed)")):
             for item in (i for i in items if i["category"] == category["id"]):
-                lines += [f"### {item['label']}{note}", "", f"Skill: `{item['name']}`. {item['summary']}.", ""]
+                source = f"Skill: `{item['name']}`" if note else f"Open: `library/{item['name']}/{GUIDE}`" if item["name"] != STUDIO.name else "Open: `references/create-your-own.md`"
+                lines += [f"### {item['label']}{note}", "", f"{source}. {item['summary']}.", ""]
                 lines += [f"- **Best for:** {item['best_for']}.", f"- **Limits:** {item['limits']}."]
                 lines += [f"- **Needs:** {item['needs']}. **Cost:** {item['cost']}.", ""]
                 lines += ["| Action | What to do |", "| --- | --- |"]
@@ -120,7 +122,8 @@ def build_readme_list(categories, skills):
         rows = [i for i in skills if i["category"] == category["id"]]
         lines += ["| Skill | What it does | Best for | Needs |", "| --- | --- | --- | --- |"]
         for item in rows:
-            link = f"[{item['label']}](plugins/video/skills/{item['name']})"
+            folder = STUDIO if item["name"] == STUDIO.name else LIBRARY / item["name"]
+            link = f"[{item['label']}]({folder.relative_to(ROOT).as_posix()})"
             lines.append(f"| {link} | {item['summary']} | {item['best_for']} | {item['needs']} |")
         lines.append("")
     return "\n".join(lines).rstrip()
@@ -139,13 +142,14 @@ def sync(path, content, fix):
 
 def check_skill(folder, categories):
     name = folder.name
-    path = folder / "SKILL.md"
+    file = "SKILL.md" if folder == STUDIO else GUIDE
+    path = folder / file
     if not path.is_file():
-        errors.append(f"{name}: SKILL.md is missing")
+        errors.append(f"{name}: {file} is missing")
         return None
     meta = frontmatter(path)
     if meta is None:
-        errors.append(f"{name}: SKILL.md needs valid YAML frontmatter")
+        errors.append(f"{name}: {file} needs valid YAML frontmatter")
         return None
     description = str(meta.get("description") or "")
     author = (meta.get("metadata") or {}).get("author") if isinstance(meta.get("metadata"), dict) else None
@@ -183,18 +187,21 @@ def check_upstreams():
     config = load_json(ROOT / "upstreams.json")
     for item in config.get("copied", []) + config.get("watched", []):
         skill = str(item.get("skill"))
-        check((SKILLS / skill).is_dir(), "upstreams.json", f"{skill} is not in the plugin")
+        check((LIBRARY / skill).is_dir(), "upstreams.json", f"{skill} is not in the plugin")
         check(re.fullmatch(r"[0-9a-f]{40}", str(item.get("commit"))), "upstreams.json", f"{skill} needs a full commit id")
     for item in config.get("copied", []):
-        if (SKILLS / item["skill"]).is_dir():
-            same = digest(SKILLS / item["skill"]) == item.get("digest")
+        if (LIBRARY / item["skill"]).is_dir():
+            same = digest(LIBRARY / item["skill"]) == item.get("digest")
             check(same, item["skill"], "is a copy, so the next update would undo edits made here; change only its menu.json, or send the edit to its source")
 
 
 def main():
     check_manifests()
     check_upstreams()
-    folders = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+    check([p.name for p in SKILLS.iterdir() if p.is_dir()] == [STUDIO.name], "plugins/video/skills", "only the studio belongs here; put other skills in its library/")
+    extra = [p for p in PLUGIN.rglob("SKILL.md") if p.parent != STUDIO]
+    check(not extra, "library", f"rename SKILL.md to {GUIDE}, so that Claude lists only the studio")
+    folders = [STUDIO, *sorted(p for p in LIBRARY.iterdir() if p.is_dir())]
     categories = load_json(STUDIO / "categories.json")
     ids = [c["id"] for c in categories]
     skills = [item for folder in folders if (item := check_skill(folder, ids))]
@@ -202,7 +209,7 @@ def main():
     for item in companions:
         where = f"companions.json: {item.get('name')}"
         check_menu(where, item, ids)
-        check(not (SKILLS / str(item.get("name"))).exists(), where, "is already included; remove it from companions")
+        check(not (LIBRARY / str(item.get("name"))).exists(), where, "is already included; remove it from companions")
     catalog = load_json(STUDIO / "catalog.json")
     for item in catalog:
         where = f"catalog.json: {item.get('name')}"

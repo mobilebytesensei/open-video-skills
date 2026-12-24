@@ -19,7 +19,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ROOT / "plugins" / "video" / "skills"
+SKILLS = ROOT / "plugins" / "video" / "skills" / "open-video-studio" / "library"
+GUIDE = "GUIDE.md"  # our name for a skill's SKILL.md, so that Claude lists only the studio
 CONFIG = ROOT / "upstreams.json"
 OURS = {"menu.json"}  # files in a copied skill that belong to this repo
 CODE = {".py", ".sh", ".js", ".mjs", ".ts", ".ps1", ".bat", ".cmd", ".rb", ".pl"}
@@ -96,7 +97,7 @@ def pull(folder, item, commit):
     files = read_tree(folder, commit, item)
     if "SKILL.md" not in files:
         raise ValueError("SKILL.md was removed or moved")
-    files["SKILL.md"] = add_credit(files["SKILL.md"].decode("utf-8"), item, commit).encode("utf-8")
+    files[GUIDE] = add_credit(files.pop("SKILL.md").decode("utf-8"), item, commit).encode("utf-8")
     files.setdefault("LICENSE", git(folder, "show", f"{commit}:{item['license_file']}", text=False))
     target = SKILLS / item["skill"]
     for path in [p for p in target.rglob("*") if p.is_file()]:
@@ -168,11 +169,11 @@ def mark_reviewed(config, skill):
     old = item["commit"]
     with tempfile.TemporaryDirectory() as folder:
         item["commit"] = fetch(item["repo"], item["branch"], old, folder)
-    path = SKILLS / skill / "SKILL.md"
+    path = SKILLS / skill / GUIDE
     text = path.read_text(encoding="utf-8")
     path.write_text(text.replace(old[:7], item["commit"][:7]), encoding="utf-8")
     save(config)
-    print(f"{skill}: reviewed up to {item['commit'][:12]}. Check that the date and version in SKILL.md are right too.")
+    print(f"{skill}: reviewed up to {item['commit'][:12]}. Check that the date and version in {GUIDE} are right too.")
 
 
 def main():

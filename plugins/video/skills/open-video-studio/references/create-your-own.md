@@ -23,6 +23,6 @@ The studio recommends a private skill, marked "yours", when it is turned on and 
 ## Share it
 
 1. Ask who made it and everything in it. Share only what the user made or has permission to publish under an open licence. This includes videos, frames, music, voices and fonts. If any part is not cleared, leave it out or keep the skill private.
-2. Follow `CONTRIBUTING.md` in `https://github.com/mobilebytesensei/open-video-skills`. Copy `template/my-video-skill`, then fill in `SKILL.md` and `menu.json`.
+2. Follow `CONTRIBUTING.md` in `https://github.com/mobilebytesensei/open-video-skills`. Copy `template/my-video-skill`, to `plugins/video/skills/open-video-studio/library/<name>`. Put the skill's `SKILL.md` there as `GUIDE.md`, and fill in `menu.json`.
 3. Run `python3 scripts/validate.py --fix` to add the skill to the menu and the README.
 4. Show the user the files. Once they agree, push a new branch and open a pull request to `dev`.

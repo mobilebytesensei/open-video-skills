@@ -29,9 +29,9 @@ If none fits, suggest a new type in an issue first.
 ## Add a skill
 
 1. Fork the repo and create a branch from `dev`.
-2. Copy `template/my-video-skill` to `plugins/video/skills/your-skill-name`.
-3. Write `SKILL.md`. The folder name and the `name` field must match. Set `license` and `author`.
-4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it is `best_for`, its `limits`, what it `needs`, its `cost`, and the `actions` a user can pick. The studio recommends skills from this, so be honest about the limits. For each action, `do` tells Claude what to ask for and which part of `SKILL.md` to follow.
+2. Copy `template/my-video-skill` to `plugins/video/skills/open-video-studio/library/your-skill-name`.
+3. Write `GUIDE.md`. It works like a `SKILL.md`, but has another name so that people see one studio in their list and not every skill. The folder name and the `name` field must match. Set `license` and `author`.
+4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it is `best_for`, its `limits`, what it `needs`, its `cost`, and the `actions` a user can pick. The studio recommends skills from this, so be honest about the limits. For each action, `do` tells Claude what to ask for and which part of `GUIDE.md` to follow.
 5. Add it to the menu and README, and check everything:
 
    ```bash
@@ -49,7 +49,7 @@ If none fits, suggest a new type in an issue first.
 **Copied skills** stay the same as their source. This also works if you keep your skill in your own repo and want it included here.
 
 1. Add an entry under `copied`: the skill name, its `repo`, `branch` and `path`, the licence file and licence, the author, and the full id of the commit to start from. Optional: one sentence in `english` if the skill is in another language, and `include` or `exclude` lists of files and folders.
-2. Create `plugins/video/skills/<name>/menu.json`.
+2. Create `plugins/video/skills/open-video-studio/library/<name>/menu.json`. The update script saves the source's `SKILL.md` as `GUIDE.md`.
 3. Run `python3 scripts/sync_upstreams.py --apply --force`, then `python3 scripts/validate.py --fix`.
 4. Add the author to the README credits.
 
@@ -62,7 +62,7 @@ To see what has changed at any time, run `python3 scripts/sync_upstreams.py`.
 ## Rules for skill files
 
 - Lowercase names with hyphens, at most 64 characters, without the words `claude` or `anthropic`.
-- Keep `SKILL.md` short. Put long material in `references/` and code in `scripts/`.
+- Keep `GUIDE.md` short. Put long material in `references/` and code in `scripts/`.
 - No file over 5 MB, and no Git LFS.
 - No API keys, passwords, email addresses or paths from your own computer.
 - Scripts must be readable source. They must not download and run hidden code, send data anywhere without saying so, or change files outside the user's project.
