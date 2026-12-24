@@ -1,0 +1,49 @@
+name: Publish the gallery
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "plugins/video/skills/open-video-studio/library/scene-library/**"
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect the page
+        env:
+          SCENE_API: ${{ vars.SCENE_API }} # optional: the address of your server.mjs, for prompts
+        run: |
+          mkdir site
+          cd plugins/video/skills/open-video-studio/library/scene-library
+          cp -r index.html director.js registry.json schema.json templates.json skills.json engine previews "$GITHUB_WORKSPACE/site/"
+          python3 - "$GITHUB_WORKSPACE/site/index.html" <<'EOF'
+          import html, os, sys
+          path, api = sys.argv[1], os.environ["SCENE_API"].strip()
+          page = open(path, encoding="utf-8").read()
+          tag = 'name="scene-api" content="'
+          assert tag + '"' in page
+          open(path, "w", encoding="utf-8").write(page.replace(tag + '"', tag + html.escape(api) + '"'))
+          EOF
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

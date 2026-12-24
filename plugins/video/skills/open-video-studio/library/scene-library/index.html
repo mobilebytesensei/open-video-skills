@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Scene library</title>
 <meta name="claude:search" content="A library of animated film templates, characters, places, props and effects. Pick a template, change the words or type a prompt, watch the cartoon film play, and save it as a video. A gallery and film maker with a bright, hand-drawn cartoon look.">
+<meta name="scene-api" content=""><!-- the address of server.mjs, or empty on a site without a server -->
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
@@ -89,15 +90,18 @@ $("copy").onclick = () => copy($("copy"), JSON.stringify(normalise(recipe).film,
 $("save").onclick = async () => { const button = $("save"); button.disabled = true; playing(false); try { const { blob, extension } = await record(recipe, { onProgress: (p) => (button.textContent = `Recording ${Math.round(p * 100)}%`) }), filename = `${(chosen?.id || "my-film")}.${extension}`; const downloads = await window.claude?.use?.("downloads"); if (downloads) await downloads.save({ filename, data: blob }); else { const link = make("a", { href: URL.createObjectURL(blob), download: filename }); link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 30000); } say("Saved. Keep this page open and in front while it records, for the smoothest video."); } catch (e) { say(e?.code === "declined" ? "The video was not saved." : "This browser could not save the video. Try Chrome, or render.mjs."); } button.textContent = "Save video"; button.disabled = false; };
 
 // ---- Ask Claude: inside Claude directly, on a website through server.mjs ----
-let sample = null; const inClaude = !!window.claude?.use, ready = inClaude ? window.claude.use("sample").then((v) => (sample = v)).catch(() => null) : null;
+let sample = null; const api = document.querySelector("meta[name=scene-api]").content.trim().replace(/\/$/, ""), inClaude = !!window.claude?.use, ready = inClaude ? window.claude.use("sample").then((v) => (sample = v)).catch(() => null) : null;
+// Without Claude or a server, an idea finds the nearest templates, and they still play, change and save.
+const alone = !inClaude && !api; if (alone) { $("make").textContent = "Find templates for my idea"; $("language").parentElement.hidden = true; $("free").hidden = true; }
 $("form").onsubmit = async (event) => {
   event.preventDefault(); if (busy) return; const prompt = $("prompt").value.trim(); if (!prompt) { say("Write your idea first."); return $("prompt").focus(); }
+  if (alone) { const near = suggest(templates, prompt, 8); if (!near.length) return say("No template matches those words. Try others, such as birthday, money or cat."); choose(near[0]); say(`Closest: ${near.map((t) => t.title).join(", ")}. Change the words above to make it yours.`); return; }
   busy = true; $("make").disabled = true; say("Claude is planning your film. This takes up to a minute."); const input = { prompt, format: $("format").value, language: $("language").value.trim() || undefined };
   // Only words that were changed must stay as they are; the rest of the template follows the idea.
   const changed = Object.fromEntries((chosen?.inputs || []).map((i) => [i.label, $(`w-${i.key}`).value.trim(), i.value]).filter(([, v, old]) => v && v !== old).map(([k, v]) => [k, v]));
   try {
     let answer; if (inClaude) { await ready; if (!sample) throw new Error("Claude is not available in this view. Open the page in Claude and sign in."); answer = await direct({ ...input, words: changed, template: chosen || suggest(templates, prompt, 1)[0] }, async ({ system, prompt: p, schema }) => (await sample(`${system}\n\n${p}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}`, { modelTier: "default", onText: ({ text }) => { const n = (text.match(/"seconds"/g) || []).length; if (n) say(`Claude is planning shot ${n}.`); } })).text); }
-    else { const r = await fetch("./api/film", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...input, words: changed, template: chosen?.id }) }); answer = await r.json().catch(() => ({})); if (!r.ok) throw new Error(answer.error || "Prompts need server.mjs with an API key. Templates work without it."); }
+    else { const r = await fetch(`${api}/api/film`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...input, words: changed, template: chosen?.id }) }); answer = await r.json().catch(() => ({})); if (!r.ok) throw new Error(answer.error || "The server did not answer. Templates still work."); }
     show(answer.film); say(`Ready: ${answer.film.title}`);
   } catch (e) { say(e instanceof SyntaxError ? "Claude's answer was cut short. Try again." : e.code === "rate_limited" ? "You have reached a limit. Try again later." : e.message || "That did not work. Try again."); }
   busy = false; $("make").disabled = false;

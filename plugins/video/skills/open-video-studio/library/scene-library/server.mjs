@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // A small website server: the gallery, and one address that turns a request into a film or a text. No packages to install.
 //   ANTHROPIC_API_KEY=... node server.mjs          then open http://localhost:8787
+// For a page on another address, such as GitHub Pages, set ALLOW_ORIGIN=https://name.github.io
 // Copy it into your project and change it. Before you make it public, add your own sign-in and spending limits.
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -9,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { direct, read, suggest } from "./director.js";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
-const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6 } = process.env;
+const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, ALLOW_ORIGIN: origin = "" } = process.env;
 const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills;
 const problem = (status, message) => Object.assign(new Error(message), { status });
 
@@ -55,10 +56,12 @@ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 
 createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
+  if (origin) { response.setHeader("access-control-allow-origin", origin); response.setHeader("vary", "Origin"); if (request.method === "OPTIONS") return response.writeHead(204, { "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" }).end(); }
   try {
     const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm }[path];
     if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request))); }
     const file = resolve(root, `.${path}`); if (!open.test(path) || !file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
-    response.writeHead(200, { "content-type": types[extname(file)] }).end(readFileSync(file));
+    const page = path === "/index.html" && readFileSync(file, "utf8").replace('name="scene-api" content=""', 'name="scene-api" content="."'); // tell the page that prompts work here
+    response.writeHead(200, { "content-type": types[extname(file)] }).end(page || readFileSync(file));
   } catch (error) { if (!error.status) console.error(error); if (!response.headersSent) send(error.status || 500, { error: error.status ? error.message : "Something went wrong. Try again." }); }
 }).listen(Number(port), host, () => console.log(`Open http://localhost:${port}${key ? "" : "   (no ANTHROPIC_API_KEY, so prompts are off and templates still play)"}`));
