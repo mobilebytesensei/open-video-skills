@@ -75,18 +75,22 @@ The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library
 
 ![Twelve of the templates: stories, lessons, adverts, festival greetings and spooky shorts, all drawn in one cartoon style](media/templates.jpg)
 
-| 50 templates | Stories, lessons, business, money, social, festivals, planet and health, spooky |
+| 66 templates | Talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | --- | --- |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
 | **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
+| **5 ways to tell it** | Talking characters, talking host, explainer, story with a narrator, narrator only |
+| **Sound** | 29 music tracks and 32 effects, free to use, and room for your own files |
+| **Words** | 13 closed caption styles, 56 fonts, and an `.srt` file |
+| **24 hooks** | Ways to open a film, and a check of the first seconds. It improves your chances, but nobody can promise a viral video |
 | **And** | 51 props, 23 actions, 14 effects, 8 kinds of light, 9 camera moves |
 
 ```
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi
 ```
 
-**Characters can talk.** The narrator reads the captions and each character has its own voice, for free, on your own device. Voices are natural in English (American, British, Indian), Hindi, Spanish, French, Italian and Brazilian Portuguese. Tamil, Telugu, Marathi, Bengali, Urdu and about 45 others use real voices with an accent, and the rest use a basic robot voice. You can also use your own recordings or ElevenLabs.
+**Characters really talk.** They argue, joke and answer each other. The camera follows the speaker, mouths move with the sound, and each one has its own voice, for free, on your own device. Voices are natural in English (American, British, Indian), Hindi, Spanish, French, Italian and Brazilian Portuguese. Tamil, Telugu, Marathi, Bengali, Urdu and about 45 others use real voices with an accent, and the rest use a basic robot voice. You can also use your own recordings or ElevenLabs.
 
 **[Browse and play every template](https://mobilebytesensei.github.io/open-video-skills/)** in your browser. You can change the words, give it voices and save the video there. Typed prompts need Claude, or [your own server](#for-your-website).
 
@@ -266,7 +270,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 | [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
 | [CharAI People](plugins/video/skills/open-video-studio/library/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
 | [Ten Looks in Code](plugins/video/skills/open-video-studio/library/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
-| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
+| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos: talking characters, hosts, explainers, adverts, greetings, kids stories | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
 | [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
 ### 7. Whole video in a ready style

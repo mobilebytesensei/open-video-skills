@@ -28,10 +28,10 @@ const claude = async ({ system, prompt, schema }) => {
 };
 
 /** A film from a request, on top of a template if one is given. */
-const makeFilm = async ({ prompt, template: id, format, language, words }) => {
+const makeFilm = async ({ prompt, template: id, format, language, words, style }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
-  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words }, claude);
+  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: ["characters", "host", "explainer", "story", "narrator"].includes(style) ? style : undefined }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };
 

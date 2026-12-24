@@ -8,6 +8,7 @@ Generated from `catalog.json`. These are not included. The user can install them
 - **Screenwriting Skills** ([jtydhr88/screenwriting-skills](https://github.com/jtydhr88/screenwriting-skills), MIT): 27 skills for film, television and stage writing. Best for: Feature scripts, television series and Chinese drama. Limits: Quotes published scripts that its licence does not cover, so keep it for private study.
 - **Drama Skills** ([zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills), MIT): Complete Chinese short-drama production, from novel to final cut. Best for: Chinese vertical dramas with many episodes. Limits: Instructions are in Chinese.
 - **Shuohao Skills** ([eternityspring/shuohao-skills](https://github.com/eternityspring/shuohao-skills), Apache-2.0): Turns novels into characters, scripts, staging and storyboards. Best for: Adapting a novel into a Chinese short drama. Limits: Instructions are in Chinese.
+- **Vyral Content Skills** ([vyralcontent/content-skills](https://github.com/vyralcontent/content-skills), MIT): Hooks, scripts, captions and platform advice for Shorts, Reels and TikTok. Best for: Many hook ideas and advice for one platform. Limits: May mention its sponsor, Vyral. It cannot promise views.
 
 ## Voice and sound
 

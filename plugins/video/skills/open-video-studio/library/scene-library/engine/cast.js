@@ -224,10 +224,11 @@ export const CAST = {
 };
 CAST.toddler.tags.push("family");
 
-export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood, flip = 1, scale = 1, x = 0, y = 0, moving = false, alpha = 1, voice }) => {
+export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood, flip = 1, scale = 1, x = 0, y = 0, moving = false, alpha = 1, voice, look }) => {
   const def = CAST[who]; if (!def) return;
   const a = (ACTIONS[action] || ACTIONS.idle)(t + seed * 0.37, seed), p = { ...REST, ...a, time: t + seed * 1.7, seed, level };
   if (mood === "happy") { p.smile = Math.max(p.smile, 0.8); } if (mood === "sad") Object.assign(p, { smile: -0.7, brow: 0.8 }); if (mood === "worried") Object.assign(p, { smile: -0.35, brow: 0.7 }); if (mood === "angry") Object.assign(p, { smile: -0.5, brow: -0.9 }); if (mood === "sleepy") p.lid = Math.max(p.lid, 0.5);
+  if (look) p.look = look;
   if (voice !== undefined && (voice > 0 || action === "talk")) { p.open = voice * 0.72; if (voice > 0) p.lean += Math.sin(p.time * 5) * 0.012; } // the mouth follows the real voice
   const breathe = 1 + Math.sin(p.time * 2.4) * 0.012, sq = p.squash * breathe, lift = def.floats && !["fly", "float"].includes(action) ? -70 + Math.sin(p.time * 1.6) * 14 : 0;
   c.save(); c.globalAlpha *= alpha;

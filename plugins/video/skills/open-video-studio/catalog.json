@@ -187,5 +187,14 @@
     "summary": "The twelve principles for apps and websites",
     "best_for": "Buttons, menus and app motion",
     "limits": "Focused on interfaces, not films"
+  },
+  {
+    "name": "Vyral Content Skills",
+    "repo": "vyralcontent/content-skills",
+    "category": "story",
+    "license": "MIT",
+    "summary": "Hooks, scripts, captions and platform advice for Shorts, Reels and TikTok",
+    "best_for": "Many hook ideas and advice for one platform",
+    "limits": "May mention its sponsor, Vyral. It cannot promise views"
   }
 ]

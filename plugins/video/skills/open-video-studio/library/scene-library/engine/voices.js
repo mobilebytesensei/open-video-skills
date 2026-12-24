@@ -1,49 +1,49 @@
 // The voice library: who can speak, in which languages and accents, and which voice suits each character. Only data and choices; speak.js makes the sound.
 
-// id, name, woman or man, how it sounds. `from` is the language the voice learned, and so the accent it keeps in other languages.
-const group = (from, accent, list) => list.trim().split(/\n/).map((line) => { const [id, name, sex, sound] = line.trim().split("|"); return { id, name, sex, sound, from, accent }; });
+// id, name, woman or man, how it sounds, and how high it is in hertz. `from` is the language the voice learned, and so the accent it keeps in other languages.
+const group = (from, accent, list) => list.trim().split(/\n/).map((line) => { const [id, name, sex, sound, hz] = line.trim().split("|"); return { id, name, sex, sound, from, accent, hz: +hz }; });
 export const VOICES = [
-  ...group("en-us", "American", `af_heart|Heart|f|warm and close
-    af_bella|Bella|f|bright and lively
-    af_nicole|Nicole|f|soft whisper
-    af_aoede|Aoede|f|calm and clear
-    af_kore|Kore|f|firm and neat
-    af_sarah|Sarah|f|friendly and even
-    af_nova|Nova|f|confident
-    af_sky|Sky|f|light and young
-    af_alloy|Alloy|f|plain and steady
-    af_jessica|Jessica|f|cheerful
-    af_river|River|f|relaxed
-    am_michael|Michael|m|warm storyteller
-    am_fenrir|Fenrir|m|deep and strong
-    am_puck|Puck|m|playful
-    am_echo|Echo|m|calm
-    am_eric|Eric|m|clear and direct
-    am_liam|Liam|m|young
-    am_onyx|Onyx|m|low and serious
-    am_adam|Adam|m|plain
-    am_santa|Santa|m|old and jolly`),
-  ...group("en-gb", "British", `bf_emma|Emma|f|gentle storyteller
-    bf_isabella|Isabella|f|polished
-    bf_alice|Alice|f|crisp
-    bf_lily|Lily|f|soft and young
-    bm_george|George|m|classic narrator
-    bm_fable|Fable|m|fairy-tale teller
-    bm_lewis|Lewis|m|deep
-    bm_daniel|Daniel|m|newsreader`),
-  ...group("hi", "Indian", `hf_alpha|Asha|f|clear and warm
-    hf_beta|Bela|f|soft
-    hm_omega|Om|m|steady
-    hm_psi|Pratap|m|deeper`),
-  ...group("es", "Spanish", `ef_dora|Dora|f|bright
-    em_alex|Alex|m|clear
-    em_santa|Santo|m|old and warm`),
-  ...group("fr", "French", `ff_siwis|Siwis|f|clear and gentle`),
-  ...group("it", "Italian", `if_sara|Sara|f|lively
-    im_nicola|Nicola|m|warm`),
-  ...group("pt-br", "Brazilian", `pf_dora|Dorinha|f|bright
-    pm_alex|Alexandre|m|clear
-    pm_santa|Bento|m|old and warm`),
+  ...group("en-us", "American", `af_heart|Heart|f|warm and close|203
+    af_bella|Bella|f|bright and lively|207
+    af_nicole|Nicole|f|soft whisper|147
+    af_aoede|Aoede|f|calm and clear|190
+    af_kore|Kore|f|firm and neat|164
+    af_sarah|Sarah|f|friendly and even|203
+    af_nova|Nova|f|confident|164
+    af_sky|Sky|f|light and young|160
+    af_alloy|Alloy|f|plain and steady|154
+    af_jessica|Jessica|f|cheerful|207
+    af_river|River|f|relaxed|179
+    am_michael|Michael|m|warm storyteller|127
+    am_fenrir|Fenrir|m|deep and strong|146
+    am_puck|Puck|m|playful|123
+    am_echo|Echo|m|calm|112
+    am_eric|Eric|m|clear and direct|161
+    am_liam|Liam|m|young|130
+    am_onyx|Onyx|m|low and serious|88
+    am_adam|Adam|m|plain|120
+    am_santa|Santa|m|old and jolly|173`),
+  ...group("en-gb", "British", `bf_emma|Emma|f|gentle storyteller|183
+    bf_isabella|Isabella|f|polished|209
+    bf_alice|Alice|f|crisp|214
+    bf_lily|Lily|f|soft and young|205
+    bm_george|George|m|classic narrator|150
+    bm_fable|Fable|m|fairy-tale teller|136
+    bm_lewis|Lewis|m|deep|104
+    bm_daniel|Daniel|m|newsreader|129`),
+  ...group("hi", "Indian", `hf_alpha|Asha|f|clear and warm|200
+    hf_beta|Bela|f|soft|185
+    hm_omega|Om|m|steady|130
+    hm_psi|Pratap|m|deeper|138`),
+  ...group("es", "Spanish", `ef_dora|Dora|f|bright|205
+    em_alex|Alex|m|clear|140
+    em_santa|Santo|m|old and warm|147`),
+  ...group("fr", "French", `ff_siwis|Siwis|f|clear and gentle|212`),
+  ...group("it", "Italian", `if_sara|Sara|f|lively|220
+    im_nicola|Nicola|m|warm|85`),
+  ...group("pt-br", "Brazilian", `pf_dora|Dorinha|f|bright|198
+    pm_alex|Alexandre|m|clear|140
+    pm_santa|Bento|m|old and warm|144`),
 ];
 
 // code | name | pronunciation | voices that suit it | quality.
@@ -183,6 +183,10 @@ export const languageOf = (text, wanted = "auto") => {
   if (own?.from === "hi") return "en-in"; // English words, or Hindi in English letters, in an Indian film
   const words = text.toLowerCase().match(/[\p{L}]+/gu) || [], score = Object.entries(COMMON).map(([code, list]) => [words.filter((w) => list.split(" ").includes(w)).length, code]).sort((a, b) => b[0] - a[0] || (b[1] === "en") - (a[1] === "en")); return score[0][0] > 0 && score[0][1] !== "en" ? score[0][1] : "en-us";
 };
+// Ways to tell a film. who speaks: the narrator reads captions, characters say their lines, the host says the captions to the viewer.
+export const TELLING = { characters: { label: "Talking characters", about: "Characters talk to each other, and nobody reads the captions", mode: "characters" }, story: { label: "Story with a narrator", about: "A narrator tells it, and characters join in", mode: "all" }, narrator: { label: "Narrator only", about: "One voice tells everything", mode: "narrator" }, explainer: { label: "Explainer", about: "One character explains step by step, on and off the screen", mode: "host" }, host: { label: "Talking host", about: "One character looks at the viewer and presents", mode: "host" } };
+/** Voices made by the user: a mix of two library voices, or the nearest one to a recording. { id: "my-...", name, base, mix?, part?, pitch, pace } */
+const OWN = new Map(); export const addVoice = (v) => { OWN.set(v.id, v); return v; }, dropVoice = (id) => OWN.delete(id), ownVoices = () => [...OWN.values()], voiceInfo = (id) => { const own = OWN.get(id), v = VOICES.find((q) => q.id === (own ? own.base : id)) || VOICES[0]; return { ...v, own }; };
 export const languageInfo = (code) => known.get(code) || known.get("en-us");
 
 // Character: woman, man or either; pitch (1 is the voice's own); pace; effect. Objects and animals sound smaller or bigger than people.
@@ -194,16 +198,17 @@ const FACES = { happy: [1.03, 1.03], sad: [0.96, 0.88], worried: [1.03, 1.04], a
 
 const clean = (text) => text.replace(/\p{Extended_Pictographic}|\ufe0f|[*_#"“”«»<>|]/gu, " ").replace(/\.{3,}/g, "…").replace(/\s+/g, " ").trim();
 
-/** Everything that will be said, in order, with the voice for each line. `mode`: "all" (narrator and characters), "characters" or "off". */
-export const castVoices = (film, mode = "all") => {
-  if (mode === "off") return [];
+/** Everything that will be said, in order, with the voice for each line. `mode`: "auto" (as the film is told), "all" (narrator and characters), "characters", "narrator", "host" or "off". */
+export const castVoices = (film, mode = "auto") => {
+  if (mode === "auto") mode = TELLING[film.style]?.mode || "all"; if (mode === "off") return [];
   const chosen = new Map(), taken = new Set(), fits = (code) => { const l = languageInfo(code), list = VOICES.filter((v) => v.from === (l.from || "en-us")); return list.length ? list : VOICES; };
-  const main = languageOf(film.shots.map((s) => `${s.caption} ${s.cast.map((a) => a.say).join(" ")}`).join(" "), film.language), narrator = mode === "all" && film.narrator !== "none" ? (film.narrator !== "auto" ? film.narrator : NARRATORS[languageInfo(main).from] || "af_heart") : null;
+  const main = languageOf(film.shots.map((s) => `${s.caption} ${s.cast.map((a) => a.say).join(" ")} ${s.talk.map((l) => l.say).join(" ")}`).join(" "), film.language), count = {}, host = mode === "host" ? (film.host !== "auto" ? film.host : (film.shots.forEach((s) => s.cast.forEach((a) => (count[a.who] = (count[a.who] || 0) + 1))), Object.keys(count).sort((a, b) => count[b] - count[a])[0])) : null, narrator = ["all", "narrator"].includes(mode) && film.narrator !== "none" ? (film.narrator !== "auto" ? film.narrator : NARRATORS[languageInfo(main).from] || "af_heart") : null;
   if (narrator) taken.add(narrator);
   const voiceFor = (a) => { if (a.voice && a.voice !== "auto") return a.voice; if (!chosen.has(a.who)) { const list = fits(main), sex = MANNER[a.who]?.sex || "f", pick = list.find((v) => v.sex === sex && !taken.has(v.id)) || list.find((v) => v.sex === sex) || list.find((v) => !taken.has(v.id)) || list[0]; taken.add(pick.id); chosen.set(a.who, pick.id); } return chosen.get(a.who); };
   return film.shots.flatMap((s, shot) => {
-    const lines = []; if (narrator && s.caption) lines.push({ who: -1, text: s.caption, voice: narrator, pitch: 1, pace: 0.96, effect: "" });
-    s.cast.forEach((a, who) => { if (!a.say) return; const m = MANNER[a.who] || { pitch: 1, pace: 1, effect: "" }, voice = voiceFor(a), sex = VOICES.find((v) => v.id === voice)?.sex, [p, r] = FACES[a.face] || ACTS[a.then || a.action] || ACTS[a.action] || [1, 1], swap = a.voice && a.voice !== "auto" ? 1 : sex === m.sex ? 1 : m.sex === "m" ? 0.8 : 1.22; lines.push({ who, text: a.say, voice, pitch: Math.min(1.6, m.pitch * p * swap), pace: m.pace * r, effect: m.effect }); });
+    const lines = [], first = s.cast.find((a) => a.who === host); if (narrator && s.caption) lines.push({ who: -1, name: "Narrator", source: "caption", text: s.caption, voice: narrator, pitch: 1, pace: 0.96, effect: "" });
+    const add = (who, text, face, source, n = 0) => { const a = who < 0 ? { ...(film.shots.flatMap((q) => q.cast).find((q) => q.who === host) || { who: host || "star", action: "idle" }), face: "normal" } : s.cast[who]; if (!a || !text) return; const m = MANNER[a.who] || { pitch: 1, pace: 1, effect: "" }, voice = voiceFor(a), own = voice.startsWith("my-"), sex = voiceInfo(voice).sex, [p, r] = FACES[face !== "normal" && face] || FACES[a.face] || ACTS[a.then || a.action] || ACTS[a.action] || [1, 1], swap = a.voice && a.voice !== "auto" ? 1 : sex === m.sex ? 1 : m.sex === "m" ? 0.8 : 1.22; lines.push({ who, name: a.who[0].toUpperCase() + a.who.slice(1), source, n, face, text, voice, pitch: own ? p : Math.min(1.6, m.pitch * p * swap), pace: own ? r : m.pace * r, effect: own ? "" : m.effect }); };
+    if (host && s.caption) add(first ? s.cast.indexOf(first) : -1, s.caption, "normal", "caption"); if (mode !== "narrator") { if (s.talk.length) s.talk.forEach((l, n) => add(l.by - 1, l.say, l.face, "talk", n)); else s.cast.forEach((a, who) => add(who, a.say, "normal", "say", who)); }
     return lines.map((l) => { const text = clean(l.text), language = languageOf(text, main); return { shot, ...l, text, language }; }).filter((l) => /[\p{L}\p{N}]/u.test(l.text));
   });
 };

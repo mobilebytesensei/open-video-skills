@@ -50,7 +50,7 @@
   "inputs": [{"key":"lesson","label":"Last line","value":"Good things grow slowly."}],
   "film": { "title": "The Seed That Waited", "format": "vertical", "captions": "storybook", "transition": "fade", "accent": "#6fc75a", "music": "calm",
     "shots": [
-      {"seconds":4,"world":"farm","light":"morning","effect":"none","camera":"push-in","caption":"A tiny seed wanted to be a tree today","cast":[{"who":"sprout","x":50,"action":"hop","enter":"pop","say":"I want to be tall NOW!"}],"props":[]},
+      {"seconds":4,"world":"farm","light":"morning","effect":"none","camera":"push-in","caption":"Why was this tiny seed so angry?","cast":[{"who":"sprout","x":50,"action":"hop","enter":"pop","say":"I want to be tall NOW!"}],"props":[]},
       {"seconds":4,"world":"farm","light":"storm","effect":"rain","camera":"hold","caption":"But first came the rain","cast":[{"who":"sprout","x":50,"action":"scared"},{"who":"cloud","x":72,"action":"laugh"}],"props":[]},
       {"seconds":4,"world":"farm","light":"day","effect":"sunrays","camera":"push-in","caption":"Then came the warm sun","cast":[{"who":"sprout","x":44,"action":"float"},{"who":"sun","x":76,"action":"nod","size":"small","say":"Keep going!"}],"props":[]},
       {"seconds":5,"world":"meadow","light":"sunset","effect":"petals","camera":"crane-up","caption":"{{lesson}}","cast":[{"who":"sprout","x":32,"action":"cheer","face":"happy"},{"who":"girl","x":70,"action":"wave"}],"props":[{"what":"tree","x":52,"place":"back","size":"big"}]}
@@ -105,7 +105,7 @@
   "inputs": [{"key":"drop","label":"Drop's name","value":"Droppy"}],
   "film": { "title": "How Rain Works", "format": "vertical", "captions": "bold", "transition": "slide", "accent": "#5cc4f2", "music": "happy",
     "shots": [
-      {"seconds":4,"world":"beach","light":"day","effect":"none","camera":"push-in","caption":"Meet {{drop}}. He lives in the sea.","cast":[{"who":"drop","x":50,"action":"wave","enter":"pop","say":"Hello!"}],"props":[]},
+      {"seconds":4,"world":"beach","light":"day","effect":"none","camera":"push-in","caption":"How does {{drop}} get from the sea to the sky?","cast":[{"who":"drop","x":50,"action":"wave","enter":"pop","say":"Hello!"}],"props":[]},
       {"seconds":4,"world":"beach","light":"day","effect":"sunrays","camera":"crane-up","caption":"The sun warms him, and he floats up","cast":[{"who":"drop","x":42,"action":"float"},{"who":"sun","x":78,"action":"nod","size":"small"}],"props":[]},
       {"seconds":4,"world":"clouds","light":"day","effect":"none","camera":"push-in","caption":"He cools down and joins a cloud","cast":[{"who":"drop","x":34,"action":"cheer","size":"small"},{"who":"cloud","x":62,"action":"laugh","size":"big"}],"props":[]},
       {"seconds":4,"world":"meadow","light":"storm","effect":"rain","camera":"crane-down","caption":"When the cloud is full, it rains!","cast":[{"who":"drop","x":50,"action":"cheer","enter":"drop"},{"who":"sprout","x":80,"action":"dance","size":"small"}],"props":[]},
@@ -134,9 +134,9 @@
   "inputs": [{"key":"guide","label":"Guide's name","value":"Captain Zoya"},{"key":"fact","label":"Fun fact","value":"One day on Venus is longer than one year on Venus."}],
   "film": { "title": "A Quick Tour of Space", "format": "wide", "captions": "neon", "transition": "iris", "accent": "#7ad0ff", "music": "magic",
     "shots": [
-      {"seconds":4,"world":"space","light":"night","effect":"none","camera":"crane-down","caption":"{{guide}} is ready for take-off","cast":[{"who":"astronaut","x":34,"action":"wave"},{"who":"rocket","x":68,"action":"idle"}],"props":[]},
+      {"seconds":4,"world":"space","light":"night","effect":"none","camera":"crane-down","caption":"What is the strangest thing in space?","cast":[{"who":"astronaut","x":34,"action":"wave"},{"who":"rocket","x":68,"action":"idle"}],"props":[]},
       {"seconds":4,"world":"space","light":"night","effect":"speedlines","camera":"follow","caption":"Three, two, one... go!","cast":[{"who":"rocket","x":20,"action":"fly","to":80}],"props":[]},
-      {"seconds":5,"world":"space","light":"night","effect":"none","camera":"push-in","caption":"{{fact}}","cast":[{"who":"astronaut","x":36,"action":"float","say":"Wow!"},{"who":"earth","x":74,"action":"spin"}],"props":[]},
+      {"seconds":5,"world":"space","light":"night","effect":"none","camera":"push-in","caption":"{{guide}} knows: {{fact}}","cast":[{"who":"astronaut","x":36,"action":"float","say":"Wow!"},{"who":"earth","x":74,"action":"spin"}],"props":[]},
       {"seconds":4,"world":"space","light":"night","effect":"sparkles","camera":"pull-back","caption":"Where should we go next?","cast":[{"who":"astronaut","x":30,"action":"think"},{"who":"star","x":56,"action":"hop"},{"who":"moon","x":80,"action":"nod"}],"props":[]}
     ] } },
 { "id": "electricity-path",
@@ -176,7 +176,7 @@
   "inputs": [{"key":"year","label":"When","value":"Long ago"},{"key":"place","label":"Where","value":"in a faraway kingdom"},{"key":"turn","label":"What happened","value":"one clever idea changed everything"}],
   "film": { "title": "One Minute of History", "format": "wide", "captions": "storybook", "transition": "fade", "accent": "#c98a52", "music": "magic",
     "shots": [
-      {"seconds":4,"world":"castle","light":"morning","effect":"none","camera":"crane-down","caption":"{{year}}, {{place}}...","cast":[{"who":"king","x":50,"action":"think"}],"props":[]},
+      {"seconds":4,"world":"castle","light":"morning","effect":"none","camera":"crane-down","caption":"{{year}}, {{place}}, everything went wrong","cast":[{"who":"king","x":50,"action":"think"}],"props":[]},
       {"seconds":4,"world":"castle","light":"storm","effect":"none","camera":"push-in","caption":"There was a big problem","cast":[{"who":"king","x":34,"action":"sad","face":"worried"},{"who":"villager","x":70,"action":"talk","say":"The well is dry!"}],"props":[{"what":"well","x":52,"place":"back"}]},
       {"seconds":5,"world":"castle","light":"day","effect":"none","camera":"push-in","caption":"Then {{turn}}","cast":[{"who":"queen","x":34,"action":"point","say":"What if..."},{"who":"king","x":68,"action":"surprised"}],"props":[{"what":"idea","x":50,"place":"air"}]},
       {"seconds":4,"world":"castle","light":"sunset","effect":"fireworks","camera":"pull-back","caption":"And people still remember it today","cast":[{"who":"king","x":30,"action":"cheer"},{"who":"queen","x":54,"action":"wave"},{"who":"villager","x":78,"action":"dance"}],"props":[]}
@@ -190,7 +190,7 @@
   "inputs": [{"key":"word","label":"Word","value":"Curious"},{"key":"meaning","label":"Meaning","value":"wanting to know more"},{"key":"example","label":"Example","value":"The curious cat opened the box."}],
   "film": { "title": "Word of the Day", "format": "square", "captions": "bold", "transition": "cut", "accent": "#ff8f5c", "music": "happy",
     "shots": [
-      {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"push-in","caption":"{{word}}","cast":[{"who":"parrot","x":50,"action":"talk","enter":"drop","size":"big"}],"props":[]},
+      {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"push-in","caption":"Do you know this word? {{word}}","cast":[{"who":"parrot","x":50,"action":"talk","enter":"drop","size":"big"}],"props":[]},
       {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"hold","caption":"It means: {{meaning}}","cast":[{"who":"parrot","x":30,"action":"point"},{"who":"book","x":70,"action":"read"}],"props":[]},
       {"seconds":4,"world":"bedroom","light":"day","effect":"none","camera":"push-in","caption":"{{example}}","cast":[{"who":"cat","x":38,"action":"think","then":"surprised"}],"props":[{"what":"chest","x":68,"level":90}]},
       {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"pull-back","caption":"Now use it in your own sentence!","cast":[{"who":"parrot","x":36,"action":"cheer"},{"who":"pencil","x":68,"action":"dance"}],"props":[]}
@@ -218,7 +218,7 @@
   "inputs": [{"key":"shop","label":"Shop name","value":"Asha's Corner Store"},{"key":"sells","label":"What you sell","value":"Fresh snacks, spices and smiles"},{"key":"offer","label":"Offer","value":"10% off this Sunday"}],
   "film": { "title": "Now Open", "format": "vertical", "captions": "bold", "transition": "iris", "accent": "#ff7a5c", "music": "happy",
     "shots": [
-      {"seconds":4,"world":"street","light":"morning","effect":"none","camera":"crane-down","caption":"Something new on your street...","cast":[{"who":"woman","x":28,"action":"walk","enter":"walk-left"},{"who":"dog","x":60,"action":"hop"}],"props":[]},
+      {"seconds":4,"world":"street","light":"morning","effect":"none","camera":"crane-down","caption":"Why is everyone running down this street?","cast":[{"who":"woman","x":28,"action":"walk","enter":"walk-left"},{"who":"dog","x":60,"action":"hop"}],"props":[]},
       {"seconds":4,"world":"shop","light":"day","effect":"confetti","camera":"push-in","caption":"{{shop}} is open!","cast":[{"who":"mother","x":50,"action":"wave","enter":"pop","say":"Welcome!"}],"props":[]},
       {"seconds":4,"world":"shop","light":"day","effect":"none","camera":"pan-right","caption":"{{sells}}","cast":[{"who":"mother","x":30,"action":"point"},{"who":"boy","x":70,"action":"cheer"}],"props":[{"what":"fruitbowl","x":52,"place":"front"},{"what":"gift","x":90}]},
       {"seconds":4,"world":"shop","light":"day","effect":"none","camera":"pull-back","caption":"{{offer}}","cast":[{"who":"mother","x":28,"action":"cheer"},{"who":"boy","x":54,"action":"dance"},{"who":"coin","x":80,"action":"hop"}],"props":[]}
@@ -287,7 +287,7 @@
   "inputs": [{"key":"brand","label":"Brand","value":"ZipBox"},{"key":"promise","label":"Promise","value":"Across town in 45 minutes"}],
   "film": { "title": "Fast Delivery", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#ff8c28", "music": "happy",
     "shots": [
-      {"seconds":3,"world":"shop","light":"day","effect":"none","camera":"push-in","caption":"Someone is waiting for a gift","cast":[{"who":"gift","x":50,"action":"hop","enter":"pop","say":"Let's go!"}],"props":[]},
+      {"seconds":3,"world":"shop","light":"day","effect":"none","camera":"push-in","caption":"Can this gift get there before the rain?","cast":[{"who":"gift","x":50,"action":"hop","enter":"pop","say":"Let's go!"}],"props":[]},
       {"seconds":3,"world":"street","light":"day","effect":"speedlines","camera":"follow","caption":"{{promise}}","cast":[{"who":"courier","x":15,"action":"run","to":85}],"props":[{"what":"car","x":88,"place":"back"}]},
       {"seconds":3,"world":"street","light":"storm","effect":"rain","camera":"follow","caption":"Rain? No problem.","cast":[{"who":"courier","x":15,"action":"run","to":85,"face":"happy"}],"props":[{"what":"umbrella","x":60,"place":"back"}]},
       {"seconds":4,"world":"street","light":"sunset","effect":"hearts","camera":"pull-back","caption":"{{brand}}. Delivered with care.","cast":[{"who":"courier","x":28,"action":"wave"},{"who":"gift","x":52,"action":"cheer","size":"small"},{"who":"grandma","x":78,"action":"cheer"}],"props":[]}
@@ -532,7 +532,7 @@
   "inputs": [{"key":"ask","label":"Your ask","value":"Plant one tree this month"}],
   "film": { "title": "Plant One Tree", "format": "vertical", "captions": "bold", "transition": "slide", "accent": "#6fc75a", "music": "happy",
     "shots": [
-      {"seconds":4,"world":"desert","light":"sunset","effect":"none","camera":"push-in","caption":"It is getting hot out here","cast":[{"who":"earth","x":50,"action":"tired","say":"Phew..."}],"props":[]},
+      {"seconds":4,"world":"desert","light":"sunset","effect":"none","camera":"push-in","caption":"Why is it so hot out here?","cast":[{"who":"earth","x":50,"action":"tired","say":"Phew..."}],"props":[]},
       {"seconds":4,"world":"farm","light":"day","effect":"none","camera":"push-in","caption":"{{ask}}","cast":[{"who":"girl","x":30,"action":"wave"},{"who":"sprout","x":66,"action":"hop","enter":"pop"}],"props":[]},
       {"seconds":4,"world":"meadow","light":"day","effect":"none","camera":"hold","caption":"Give it water. Give it time.","cast":[{"who":"drop","x":30,"action":"cheer","size":"small"},{"who":"sprout","x":54,"action":"dance"}],"props":[{"what":"tree","x":78,"place":"back"}]},
       {"seconds":4,"world":"forest","light":"morning","effect":"petals","camera":"pull-back","caption":"The planet says thank you","cast":[{"who":"earth","x":50,"action":"cheer"},{"who":"girl","x":20,"action":"cheer"},{"who":"rabbit","x":82,"action":"hop"}],"props":[]}
@@ -588,8 +588,8 @@
   "inputs": [{"key":"cat","label":"Cat's name","value":"Momo"}],
   "film": { "title": "The Laziest Cat", "format": "wide", "captions": "bubble", "transition": "slide", "accent": "#ff9a5c", "music": "happy",
     "shots": [
-      {"seconds":4,"world":"bedroom","light":"day","effect":"none","camera":"push-in","caption":"{{cat}} had a plan for today","cast":[{"who":"cat","x":50,"action":"sleep"}],"props":[]},
-      {"seconds":4,"world":"kitchen","light":"day","effect":"none","camera":"push-in","caption":"Then he smelled fish","cast":[{"who":"cat","x":30,"action":"surprised"},{"who":"fish","x":72,"action":"scared","size":"small","say":"Oh no."}],"props":[]},
+      {"seconds":4,"world":"bedroom","light":"day","effect":"none","camera":"push-in","caption":"The laziest cat in town had one plan","cast":[{"who":"cat","x":50,"action":"sleep"}],"props":[]},
+      {"seconds":4,"world":"kitchen","light":"day","effect":"none","camera":"push-in","caption":"Then {{cat}} smelled fish. But the fish saw him first.","cast":[{"who":"cat","x":30,"action":"surprised"},{"who":"fish","x":72,"action":"scared","size":"small","say":"Oh no."}],"props":[]},
       {"seconds":4,"world":"street","light":"day","effect":"speedlines","camera":"follow","caption":"The chase was on!","cast":[{"who":"fish","x":40,"action":"fly","to":110,"size":"small"},{"who":"cat","x":5,"action":"run","to":70}],"props":[]},
       {"seconds":4,"world":"bedroom","light":"sunset","effect":"none","camera":"pull-back","caption":"Now they are best friends. He is still lazy.","cast":[{"who":"cat","x":40,"action":"sleep"},{"who":"fish","x":70,"action":"nod","face":"happy","size":"small"}],"props":[]}
     ] } },
@@ -602,7 +602,7 @@
   "inputs": [{"key":"name","label":"Name","value":"Tara"},{"key":"end","label":"Last line","value":"The road was long. Her dream was longer."}],
   "film": { "title": "The Long Walk to School", "format": "vertical", "captions": "storybook", "transition": "fade", "accent": "#ffc06a", "music": "calm",
     "shots": [
-      {"seconds":4,"world":"farm","light":"morning","effect":"none","camera":"crane-down","caption":"Every morning, before the sun was high...","cast":[{"who":"schoolgirl","x":15,"action":"walk","to":60},{"who":"farmer","x":85,"action":"wave","size":"small"}],"props":[]},
+      {"seconds":4,"world":"farm","light":"morning","effect":"none","camera":"crane-down","caption":"How far would you walk for a book?","cast":[{"who":"schoolgirl","x":15,"action":"walk","to":60},{"who":"farmer","x":85,"action":"wave","size":"small"}],"props":[]},
       {"seconds":4,"world":"desert","light":"day","effect":"none","camera":"follow","caption":"{{name}} walked for an hour","cast":[{"who":"schoolgirl","x":15,"action":"walk","to":75}],"props":[]},
       {"seconds":4,"world":"classroom","light":"day","effect":"none","camera":"push-in","caption":"All for this one moment","cast":[{"who":"schoolgirl","x":34,"action":"read","face":"happy"},{"who":"teacher","x":70,"action":"nod","face":"happy"}],"props":[]},
       {"seconds":5,"world":"meadow","light":"sunset","effect":"petals","camera":"pull-back","caption":"{{end}}","cast":[{"who":"schoolgirl","x":40,"action":"cheer"},{"who":"grandma","x":70,"action":"nod","face":"happy"}],"props":[]}
@@ -658,7 +658,7 @@
   "inputs": [{"key":"clue","label":"The clue","value":"The phone had no battery"},{"key":"twist","label":"The twist","value":"The call came from tomorrow"}],
   "film": { "title": "The Last Message", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#7ad0c0", "music": "tense",
     "shots": [
-      {"seconds":4,"world":"beach","light":"night","effect":"none","camera":"crane-down","caption":"A phone washed up on the beach","cast":[{"who":"woman","x":30,"action":"think"},{"who":"phone","x":66,"action":"sleep"}],"props":[]},
+      {"seconds":4,"world":"beach","light":"night","effect":"none","camera":"crane-down","caption":"The sea brought a phone that nobody lost","cast":[{"who":"woman","x":30,"action":"think"},{"who":"phone","x":66,"action":"sleep"}],"props":[]},
       {"seconds":4,"world":"beach","light":"storm","effect":"lightning","camera":"push-in","caption":"Then it rang","cast":[{"who":"woman","x":30,"action":"scared"},{"who":"phone","x":66,"action":"surprised","say":"Ring... ring..."}],"props":[]},
       {"seconds":4,"world":"bedroom","light":"spooky","effect":"none","camera":"push-in","caption":"{{clue}}","cast":[{"who":"woman","x":34,"action":"scared"},{"who":"battery","x":72,"action":"sleep","level":0}],"props":[]},
       {"seconds":5,"world":"city","light":"spooky","effect":"smoke","camera":"pull-back","caption":"{{twist}}","cast":[{"who":"woman","x":50,"action":"surprised"},{"who":"clock","x":80,"action":"spin","size":"small"}],"props":[]}
@@ -690,5 +690,233 @@
       {"seconds":4,"world":"haunted","light":"night","effect":"none","camera":"push-in","caption":"One night, someone said hello","cast":[{"who":"girl","x":30,"action":"wave","enter":"walk-left","say":"Hi!"},{"who":"ghost","x":70,"action":"surprised"}],"props":[]},
       {"seconds":4,"world":"haunted","light":"night","effect":"none","camera":"shake","caption":"Aaaaah!","cast":[{"who":"ghost","x":32,"action":"fly","to":-10,"face":"worried"},{"who":"girl","x":70,"action":"laugh"}],"props":[]},
       {"seconds":4,"world":"festival","light":"night","effect":"confetti","camera":"pull-back","caption":"Now they go to every party together","cast":[{"who":"ghost","x":38,"action":"dance","face":"happy"},{"who":"girl","x":66,"action":"dance"}],"props":[{"what":"balloon","x":14,"place":"air"},{"what":"balloon","x":86,"place":"air"}]}
+    ] } },
+{ "id": "battery-phone-fight",
+  "title": "The Battery and the Phone",
+  "category": "talk",
+  "tags": ["funny","argument","tech"],
+  "idea": "A tired battery finally tells the phone the truth.",
+  "prompt": "Two things that depend on each other have a funny argument, and then make up.",
+  "inputs": [{"key":"app","label":"What wastes the battery","value":"cat videos"},{"key":"end","label":"Last line","value":"Fine. One more video."}],
+  "film": { "title": "The Battery and the Phone", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#5fdc7a", "music": "funny", "style": "characters", "closed": "pop", "font": "luckiest",
+    "shots": [
+      {"seconds":2,"world":"bedroom","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"battery","x":30,"action":"idle","level":4},{"who":"phone","x":72,"action":"idle"}],"talk":[{"by":1,"say":"One percent! Again!","face":"angry"},{"by":2,"say":"Relax. We are fine."}],"sounds":["notify"],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"battery","x":30,"action":"idle","level":3},{"who":"phone","x":72,"action":"idle"}],"talk":[{"by":1,"say":"Do you know what you did today?","face":"sad"},{"by":2,"say":"Um... work?","face":"worried"},{"by":1,"say":"Four hours of {{app}}!","face":"angry"}],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"battery","x":30,"action":"tired","level":1},{"who":"phone","x":72,"action":"scared"}],"talk":[{"by":2,"say":"Wait. Are you... leaving me?","face":"worried"},{"by":1,"say":"Goodbye, old friend.","face":"sleepy"}],"sounds":["heartbeat"],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"morning","effect":"sparkles","camera":"speaker","caption":"","cast":[{"who":"battery","x":34,"action":"cheer","level":100},{"who":"phone","x":72,"action":"laugh"}],"talk":[{"by":2,"say":"I found the charger!","face":"happy"},{"by":1,"say":"{{end}}","face":"happy"}],"sounds":["tada"],"props":[]}
+    ] } },
+{ "id": "moon-sun-swap",
+  "title": "The Sun Wants a Day Off",
+  "category": "talk",
+  "tags": ["funny","space","friends"],
+  "idea": "The sun asks the moon to swap jobs for one day.",
+  "prompt": "Two characters swap jobs for a day and learn to respect each other.",
+  "inputs": [{"key":"reason","label":"Why the sun is tired","value":"Nobody ever looks at me!"},{"key":"lesson","label":"Lesson","value":"Every job looks easy from far away."}],
+  "film": { "title": "The Sun Wants a Day Off", "format": "vertical", "captions": "bubble", "transition": "cut", "accent": "#ffd45a", "music": "playful", "style": "characters", "closed": "names", "font": "fredoka",
+    "shots": [
+      {"seconds":2,"world":"clouds","light":"sunset","effect":"none","camera":"speaker","caption":"","cast":[{"who":"sun","x":30,"action":"tired"},{"who":"moon","x":72,"action":"idle"}],"talk":[{"by":1,"say":"I quit.","face":"angry"},{"by":2,"say":"You are the SUN. You cannot quit!","face":"worried"}],"sounds":["scratch"],"props":[]},
+      {"seconds":2,"world":"clouds","light":"sunset","effect":"none","camera":"speaker","caption":"","cast":[{"who":"sun","x":30,"action":"idle"},{"who":"moon","x":72,"action":"think"}],"talk":[{"by":1,"say":"{{reason}}","face":"sad"},{"by":2,"say":"They look at me all night. It is not fun."},{"by":1,"say":"Then let us swap."}],"props":[]},
+      {"seconds":2,"world":"clouds","light":"night","effect":"sparkles","camera":"speaker","caption":"","cast":[{"who":"sun","x":30,"action":"scared"},{"who":"moon","x":72,"action":"idle"}],"talk":[{"by":1,"say":"It is so dark. What do you DO all night?","face":"worried"},{"by":2,"say":"I listen to people's secrets.","face":"happy"}],"props":[]},
+      {"seconds":2,"world":"clouds","light":"morning","effect":"none","camera":"speaker","caption":"","cast":[{"who":"sun","x":30,"action":"cheer"},{"who":"moon","x":72,"action":"nod"}],"talk":[{"by":1,"say":"I want my job back.","face":"happy"},{"by":2,"say":"{{lesson}}","face":"happy"}],"sounds":["shimmer"],"props":[]}
+    ] } },
+{ "id": "ghost-interview",
+  "title": "Interview With a Ghost",
+  "category": "talk",
+  "tags": ["funny","spooky","office"],
+  "idea": "A ghost applies for a normal job.",
+  "prompt": "Someone very unusual goes to a normal job interview.",
+  "inputs": [{"key":"job","label":"Job","value":"night guard"},{"key":"skill","label":"Best skill","value":"I walk through walls"}],
+  "film": { "title": "Interview With a Ghost", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#c3a5ff", "music": "detective", "style": "characters", "closed": "box", "font": "rowdies",
+    "shots": [
+      {"seconds":2,"world":"office","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"businesswoman","x":28,"action":"idle"},{"who":"ghost","x":72,"action":"float"}],"talk":[{"by":1,"say":"Why do you want to be a {{job}}?"},{"by":2,"say":"I am already here every night.","face":"happy"}],"sounds":["gasp"],"props":[]},
+      {"seconds":2,"world":"office","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"businesswoman","x":28,"action":"think"},{"who":"ghost","x":72,"action":"float"}],"talk":[{"by":1,"say":"Any special skills?"},{"by":2,"say":"{{skill}}.","face":"happy"},{"by":1,"say":"...Right.","face":"worried"}],"sounds":["whoosh"],"props":[]},
+      {"seconds":2,"world":"office","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"businesswoman","x":28,"action":"surprised"},{"who":"ghost","x":72,"action":"float"}],"talk":[{"by":1,"say":"What is your biggest weakness?"},{"by":2,"say":"Honestly? People scream. A lot.","face":"sad"}],"props":[]},
+      {"seconds":2,"world":"office","light":"night","effect":"confetti","camera":"speaker","caption":"","cast":[{"who":"businesswoman","x":28,"action":"laugh"},{"who":"ghost","x":72,"action":"cheer"}],"talk":[{"by":1,"say":"You start on Monday.","face":"happy"},{"by":2,"say":"BOO! ...Sorry. Habit.","face":"happy"}],"sounds":["laugh"],"props":[]}
+    ] } },
+{ "id": "lion-dentist",
+  "title": "The Lion at the Dentist",
+  "category": "talk",
+  "tags": ["kids","animals","health"],
+  "idea": "The king of the jungle is afraid of a tiny mirror.",
+  "prompt": "The bravest character is secretly afraid of something small. A kind helper makes it easy.",
+  "inputs": [{"key":"helper","label":"Helper's trick","value":"Count to three with me"},{"key":"prize","label":"Prize","value":"a golden star"}],
+  "film": { "title": "The Lion at the Dentist", "format": "vertical", "captions": "bubble", "transition": "cut", "accent": "#ff9a5c", "music": "playful", "style": "characters", "closed": "pop", "font": "fredoka",
+    "shots": [
+      {"seconds":2,"world":"lab","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"lion","x":70,"action":"scared"},{"who":"rabbit","x":30,"action":"idle","size":"small"}],"talk":[{"by":1,"say":"I am NOT afraid.","face":"worried"},{"by":2,"say":"Then why are you on the ceiling?"}],"sounds":["boing"],"props":[]},
+      {"seconds":2,"world":"lab","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"lion","x":70,"action":"sad"},{"who":"rabbit","x":30,"action":"nod","size":"small"}],"talk":[{"by":1,"say":"What if it hurts?","face":"sad"},{"by":2,"say":"{{helper}}. One... two...","face":"happy"}],"props":[]},
+      {"seconds":2,"world":"lab","light":"day","effect":"sparkles","camera":"speaker","caption":"","cast":[{"who":"lion","x":70,"action":"surprised"},{"who":"rabbit","x":30,"action":"cheer","size":"small"}],"talk":[{"by":1,"say":"Wait. Is it over?"},{"by":2,"say":"It was over at two!","face":"happy"}],"sounds":["ding"],"props":[]},
+      {"seconds":2,"world":"lab","light":"day","effect":"confetti","camera":"speaker","caption":"","cast":[{"who":"lion","x":66,"action":"cheer"},{"who":"rabbit","x":30,"action":"dance","size":"small"}],"talk":[{"by":2,"say":"You win {{prize}}.","face":"happy"},{"by":1,"say":"Tell nobody I was scared.","face":"happy"}],"props":[]}
+    ] } },
+{ "id": "money-friends",
+  "title": "Coin Meets Piggy Bank",
+  "category": "talk",
+  "tags": ["money","saving","kids"],
+  "idea": "A coin wants to be spent. A piggy bank has another plan.",
+  "prompt": "Two characters argue about spending now or saving for later. General information, not advice.",
+  "inputs": [{"key":"want","label":"Tempting thing","value":"a giant ice cream"},{"key":"goal","label":"Bigger goal","value":"a bicycle"}],
+  "film": { "title": "Coin Meets Piggy Bank", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#ffc540", "music": "business", "style": "characters", "closed": "pop", "font": "montserrat",
+    "shots": [
+      {"seconds":2,"world":"shop","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"coin","x":30,"action":"hop"},{"who":"piggybank","x":72,"action":"idle"}],"talk":[{"by":1,"say":"Spend me! Spend me now!","face":"happy"},{"by":2,"say":"Not so fast, shiny."}],"sounds":["coin"],"props":[]},
+      {"seconds":2,"world":"shop","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"coin","x":30,"action":"idle"},{"who":"piggybank","x":72,"action":"think"}],"talk":[{"by":1,"say":"But look! It is {{want}}!"},{"by":2,"say":"Gone in five minutes. Then what?"}],"props":[]},
+      {"seconds":2,"world":"shop","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"coin","x":30,"action":"think"},{"who":"piggybank","x":72,"action":"point"}],"talk":[{"by":1,"say":"Then... I am gone too?","face":"worried"},{"by":2,"say":"Or wait with me. Bring your friends."}],"props":[]},
+      {"seconds":2,"world":"meadow","light":"sunset","effect":"confetti","camera":"speaker","caption":"","cast":[{"who":"coin","x":30,"action":"cheer"},{"who":"piggybank","x":72,"action":"cheer"}],"talk":[{"by":1,"say":"Is that... {{goal}}?","face":"happy"},{"by":2,"say":"We bought it. Together.","face":"happy"}],"sounds":["tada"],"props":[{"what":"coins","x":52,"size":"small"}]}
+    ] } },
+{ "id": "tea-coffee",
+  "title": "Tea or Coffee?",
+  "category": "talk",
+  "tags": ["funny","food","debate"],
+  "idea": "Two cups fight about who is the king of mornings.",
+  "prompt": "Two rivals that everyone loves have a short, funny debate, and the viewer decides.",
+  "inputs": [{"key":"one","label":"First fighter","value":"Coffee"},{"key":"two","label":"Second fighter","value":"Tea"},{"key":"close","label":"Last line","value":"Comment the winner."}],
+  "film": { "title": "Tea or Coffee?", "format": "square", "captions": "bold", "transition": "cut", "accent": "#e8694a", "music": "funny", "style": "characters", "closed": "box", "font": "poppins",
+    "shots": [
+      {"seconds":2,"world":"kitchen","light":"morning","effect":"none","camera":"speaker","caption":"","cast":[{"who":"cup","x":30,"action":"angry"},{"who":"leafling","x":72,"action":"idle"}],"talk":[{"by":1,"say":"Mornings belong to {{one}}!","face":"angry"},{"by":2,"say":"Said nobody with good taste."}],"sounds":["bell"],"props":[]},
+      {"seconds":2,"world":"kitchen","light":"morning","effect":"none","camera":"speaker","caption":"","cast":[{"who":"cup","x":30,"action":"idle"},{"who":"leafling","x":72,"action":"laugh"}],"talk":[{"by":1,"say":"I wake people up!"},{"by":2,"say":"{{two}} makes them WANT to wake up.","face":"happy"}],"props":[]},
+      {"seconds":2,"world":"kitchen","light":"morning","effect":"none","camera":"speaker","caption":"","cast":[{"who":"cup","x":30,"action":"surprised"},{"who":"leafling","x":72,"action":"cheer"}],"talk":[{"by":1,"say":"That was... good.","face":"worried"},{"by":2,"say":"Thank you. Truce?","face":"happy"}],"props":[]},
+      {"seconds":2,"world":"kitchen","light":"morning","effect":"sparkles","camera":"speaker","caption":"","cast":[{"who":"cup","x":32,"action":"cheer"},{"who":"leafling","x":70,"action":"cheer"}],"talk":[{"by":1,"say":"Never! {{close}}","face":"happy"}],"sounds":["drumroll"],"props":[]}
+    ] } },
+{ "id": "first-day-robot",
+  "title": "Robot's First Day at School",
+  "category": "talk",
+  "tags": ["kids","school","robot"],
+  "idea": "A robot takes every sentence literally.",
+  "prompt": "A newcomer misunderstands everything in a funny way, and a friend helps.",
+  "inputs": [{"key":"name","label":"Robot's name","value":"Beep"},{"key":"phrase","label":"Phrase it misunderstands","value":"Break a leg"}],
+  "film": { "title": "Robot's First Day at School", "format": "vertical", "captions": "bubble", "transition": "cut", "accent": "#5fe0c0", "music": "playful", "style": "characters", "closed": "soft", "font": "nunito",
+    "shots": [
+      {"seconds":2,"world":"classroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"teacher","x":28,"action":"idle"},{"who":"robot","x":72,"action":"idle"}],"talk":[{"by":1,"say":"Welcome, {{name}}. Take a seat!","face":"happy"},{"by":2,"say":"Where should I take it?"}],"sounds":["wrong"],"props":[]},
+      {"seconds":2,"world":"classroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"boy","x":28,"action":"laugh"},{"who":"robot","x":72,"action":"think"}],"talk":[{"by":1,"say":"You are funny! You will do great. {{phrase}}!","face":"happy"},{"by":2,"say":"Whose?","face":"worried"}],"props":[]},
+      {"seconds":2,"world":"classroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"boy","x":28,"action":"idle"},{"who":"robot","x":72,"action":"sad"}],"talk":[{"by":2,"say":"I do not understand people.","face":"sad"},{"by":1,"say":"Me neither. Want to not understand them together?"}],"props":[]},
+      {"seconds":2,"world":"meadow","light":"sunset","effect":"confetti","camera":"speaker","caption":"","cast":[{"who":"boy","x":30,"action":"cheer"},{"who":"robot","x":70,"action":"cheer"}],"talk":[{"by":2,"say":"New word learned: friend.","face":"happy"},{"by":1,"say":"Perfect score!","face":"happy"}],"sounds":["ding"],"props":[]}
+    ] } },
+{ "id": "dadi-phone",
+  "title": "Dadi and the Smartphone",
+  "category": "talk",
+  "tags": ["india","family","funny","hindi"],
+  "idea": "A grandmother is smarter than the phone thinks.",
+  "prompt": "A grandparent and a gadget misunderstand each other, and the grandparent wins.",
+  "inputs": [{"key":"name","label":"What she is called","value":"दादी"},{"key":"end","label":"Last line","value":"बेटा, दिमाग़ चार्ज रखो, फ़ोन नहीं!"}],
+  "film": { "title": "Dadi and the Smartphone", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#ffb23a", "music": "festive", "style": "characters", "closed": "pop", "font": "mukta",
+    "shots": [
+      {"seconds":2,"world":"bedroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"grandma","x":28,"action":"idle"},{"who":"phone","x":72,"action":"idle"}],"talk":[{"by":2,"say":"{{name}}, अपना पासवर्ड बोलिए।"},{"by":1,"say":"चुप! कोई सुन लेगा!","face":"happy"}],"sounds":["notify"],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"grandma","x":28,"action":"think"},{"who":"phone","x":72,"action":"idle"}],"talk":[{"by":2,"say":"क्या आप रोबोट हैं?"},{"by":1,"say":"रोबोट होगा तू! मैंने आठ बच्चे पाले हैं!","face":"angry"}],"sounds":["laugh"],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"grandma","x":28,"action":"idle"},{"who":"phone","x":72,"action":"scared"}],"talk":[{"by":2,"say":"आपको लॉटरी लगी है। ओटीपी भेजिए।","face":"worried"},{"by":1,"say":"पहले तू अपनी माँ का नंबर भेज!"}],"sounds":["gasp"],"props":[]},
+      {"seconds":2,"world":"bedroom","light":"day","effect":"confetti","camera":"speaker","caption":"","cast":[{"who":"grandma","x":30,"action":"cheer"},{"who":"phone","x":72,"action":"surprised"}],"talk":[{"by":2,"say":"आप... बहुत तेज़ हैं।","face":"sad"},{"by":1,"say":"{{end}}","face":"happy"}],"sounds":["tada"],"props":[]}
+    ] } },
+{ "id": "lost-key",
+  "title": "Key Finds Lock",
+  "category": "talk",
+  "tags": ["love","objects","sweet"],
+  "idea": "A key has opened a hundred doors, but never this one.",
+  "prompt": "Two objects made for each other finally meet.",
+  "inputs": [{"key":"line","label":"The big line","value":"I have been to a hundred doors. None of them was home."}],
+  "film": { "title": "Key Finds Lock", "format": "vertical", "captions": "storybook", "transition": "fade", "accent": "#ff9fb4", "music": "romantic", "style": "characters", "closed": "soft", "font": "lora",
+    "shots": [
+      {"seconds":2,"world":"street","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"key","x":28,"action":"walk"},{"who":"lock","x":72,"action":"sleep","level":0}],"talk":[{"by":1,"say":"Not you. Not you. Not you either...","face":"sad"},{"by":2,"say":"Do you mind? I am rusting here.","face":"sleepy"}],"sounds":["creak"],"props":[]},
+      {"seconds":2,"world":"street","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"key","x":28,"action":"surprised"},{"who":"lock","x":72,"action":"idle","level":0}],"talk":[{"by":1,"say":"You are... old."},{"by":2,"say":"I am waiting. It is different.","face":"angry"}],"props":[]},
+      {"seconds":2,"world":"street","light":"night","effect":"none","camera":"speaker","caption":"","cast":[{"who":"key","x":28,"action":"idle"},{"who":"lock","x":72,"action":"idle","level":0}],"talk":[{"by":2,"say":"Waiting for one click. Just one."},{"by":1,"say":"{{line}}"}],"props":[]},
+      {"seconds":2,"world":"street","light":"morning","effect":"petals","camera":"speaker","caption":"","cast":[{"who":"key","x":34,"action":"cheer"},{"who":"lock","x":68,"action":"cheer","level":100}],"talk":[{"by":2,"say":"Click.","face":"happy"},{"by":1,"say":"Hello, home.","face":"happy"}],"sounds":["click","shimmer"],"props":[]}
+    ] } },
+{ "id": "app-talks",
+  "title": "Two Phones Talk About Your App",
+  "category": "talk",
+  "tags": ["business","app","product"],
+  "idea": "One phone is messy. The other has your app.",
+  "prompt": "Sell a product through a funny talk between two characters. Use only true claims.",
+  "inputs": [{"key":"app","label":"App name","value":"TidyList"},{"key":"pain","label":"Problem","value":"I have 47 alarms and no idea why"},{"key":"gain","label":"What it does","value":"puts every plan in one list"}],
+  "film": { "title": "Two Phones Talk About Your App", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#6f8cff", "music": "tech", "style": "characters", "closed": "pop", "font": "montserrat",
+    "shots": [
+      {"seconds":2,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"phone","x":30,"action":"scared"},{"who":"laptop","x":72,"action":"idle"}],"talk":[{"by":1,"say":"{{pain}}!","face":"worried"},{"by":2,"say":"Oh, you poor thing."}],"sounds":["notify"],"props":[]},
+      {"seconds":2,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"phone","x":30,"action":"tired"},{"who":"laptop","x":72,"action":"point"}],"talk":[{"by":1,"say":"How are you so calm?"},{"by":2,"say":"{{app}}. It {{gain}}.","face":"happy"}],"props":[]},
+      {"seconds":2,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"","cast":[{"who":"phone","x":30,"action":"think"},{"who":"laptop","x":72,"action":"idle"}],"talk":[{"by":1,"say":"That is it? No trick?"},{"by":2,"say":"No trick. Just one list."}],"props":[]},
+      {"seconds":2,"world":"office","light":"day","effect":"sparkles","camera":"speaker","caption":"","cast":[{"who":"phone","x":32,"action":"cheer"},{"who":"laptop","x":70,"action":"nod"}],"talk":[{"by":1,"say":"I feel... light!","face":"happy"},{"by":2,"say":"That is your battery. But also {{app}}."}],"sounds":["ding"],"props":[]}
+    ] } },
+{ "id": "host-fact",
+  "title": "One Strange Fact",
+  "category": "host",
+  "tags": ["facts","host","short"],
+  "idea": "A host drops one strange fact and proves it.",
+  "prompt": "A host tells one surprising and true fact, explains it simply, and ends with a twist. Check the fact first.",
+  "inputs": [{"key":"hook","label":"Opening line","value":"Wait. Your bones are stronger than you think."},{"key":"fact","label":"The fact","value":"Bone is living tissue, and it rebuilds itself all your life"},{"key":"twist","label":"Last line","value":"So you are, slowly, a new person."}],
+  "film": { "title": "One Strange Fact", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#7ad0ff", "music": "tech", "style": "host", "closed": "pop", "font": "montserrat",
+    "shots": [
+      {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"speaker","caption":"{{hook}}","cast":[{"who":"coder","x":50,"action":"surprised","enter":"pop"}],"talk":[],"sounds":["riser"],"props":[]},
+      {"seconds":4,"world":"studio","light":"day","effect":"none","camera":"speaker","caption":"{{fact}}.","cast":[{"who":"coder","x":50,"action":"point"}],"talk":[],"props":[]},
+      {"seconds":3,"world":"lab","light":"day","effect":"none","camera":"speaker","caption":"Old bits out. New bits in. Every single day.","cast":[{"who":"coder","x":50,"action":"talk"}],"talk":[],"sounds":["ding"],"props":[]},
+      {"seconds":3,"world":"studio","light":"day","effect":"sparkles","camera":"speaker","caption":"{{twist}}","cast":[{"who":"coder","x":50,"action":"nod","face":"happy"}],"talk":[],"props":[]}
+    ] } },
+{ "id": "host-news",
+  "title": "The Tiny News",
+  "category": "host",
+  "tags": ["news","funny","host"],
+  "idea": "A very serious bird reads very small news.",
+  "prompt": "Report small, everyday or invented funny news in the style of a serious news show. Say clearly that it is made up.",
+  "inputs": [{"key":"headline","label":"Headline","value":"Local cat ignores expensive bed, sleeps in box"},{"key":"quote","label":"Follow-up","value":"The box could not be reached for comment"}],
+  "film": { "title": "The Tiny News", "format": "wide", "captions": "bold", "transition": "cut", "accent": "#ff5a4a", "music": "news", "style": "host", "closed": "news", "font": "oswald",
+    "shots": [
+      {"seconds":3,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"Breaking news. And it is ridiculous.","cast":[{"who":"owl","x":50,"action":"idle"}],"talk":[],"sounds":["siren"],"props":[]},
+      {"seconds":4,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"{{headline}}.","cast":[{"who":"owl","x":50,"action":"talk"}],"talk":[],"props":[]},
+      {"seconds":4,"world":"bedroom","light":"day","effect":"none","camera":"push-in","caption":"We go live to the scene.","cast":[{"who":"cat","x":50,"action":"sleep"}],"talk":[],"props":[{"what":"chest","x":72,"size":"small","level":80}]},
+      {"seconds":4,"world":"office","light":"day","effect":"none","camera":"speaker","caption":"{{quote}}. Good night.","cast":[{"who":"owl","x":50,"action":"nod"}],"talk":[],"sounds":["drop"],"props":[]}
+    ] } },
+{ "id": "host-three-tips",
+  "title": "Three Tips, No Fluff",
+  "category": "host",
+  "tags": ["tips","host","business"],
+  "idea": "A host gives three tips, fast.",
+  "prompt": "A host gives three useful tips on one subject. One short sentence for each.",
+  "inputs": [{"key":"hook","label":"Opening line","value":"Stop! You are packing your bag wrong."},{"key":"one","label":"Tip 1","value":"Roll your clothes. Do not fold them"},{"key":"two","label":"Tip 2","value":"Put heavy things near the wheels"},{"key":"three","label":"Tip 3","value":"Wear your biggest shoes"}],
+  "film": { "title": "Three Tips, No Fluff", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#ffd15c", "music": "upbeat", "style": "host", "closed": "box", "font": "poppins",
+    "shots": [
+      {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"speaker","caption":"{{hook}}","cast":[{"who":"courier","x":50,"action":"angry","enter":"pop"}],"talk":[],"sounds":["scratch"],"props":[]},
+      {"seconds":3,"world":"bedroom","light":"day","effect":"none","camera":"speaker","caption":"One. {{one}}.","cast":[{"who":"courier","x":46,"action":"point"}],"talk":[],"sounds":["pop"],"props":[{"what":"gift","x":84}]},
+      {"seconds":3,"world":"street","light":"day","effect":"none","camera":"speaker","caption":"Two. {{two}}.","cast":[{"who":"courier","x":46,"action":"point"}],"talk":[],"sounds":["pop"],"props":[]},
+      {"seconds":3,"world":"city","light":"day","effect":"none","camera":"speaker","caption":"Three. {{three}}.","cast":[{"who":"courier","x":46,"action":"point"}],"talk":[],"sounds":["pop"],"props":[]},
+      {"seconds":3,"world":"studio","light":"day","effect":"confetti","camera":"speaker","caption":"But which one did you already know?","cast":[{"who":"courier","x":50,"action":"wave","face":"happy"}],"talk":[],"props":[]}
+    ] } },
+{ "id": "explain-black-hole",
+  "title": "What Is a Black Hole?",
+  "category": "host",
+  "tags": ["space","explain","science"],
+  "idea": "An astronaut explains a black hole with a bathtub.",
+  "prompt": "Explain a hard idea with one everyday comparison. Check the facts first.",
+  "inputs": [{"key":"question","label":"Question","value":"What if you fell into a black hole?"},{"key":"picture","label":"Comparison","value":"Think of a bathtub with the plug pulled out"},{"key":"answer","label":"Answer in one line","value":"Past the edge, not even light can swim back"}],
+  "film": { "title": "What Is a Black Hole?", "format": "vertical", "captions": "neon", "transition": "cut", "accent": "#7ad0ff", "music": "magic", "style": "explainer", "closed": "karaoke", "font": "space",
+    "shots": [
+      {"seconds":3,"world":"space","light":"night","effect":"none","camera":"speaker","caption":"{{question}}","cast":[{"who":"astronaut","x":50,"action":"float","enter":"drop"}],"talk":[],"sounds":["boom"],"props":[]},
+      {"seconds":4,"world":"space","light":"night","effect":"none","camera":"speaker","caption":"{{picture}}.","cast":[{"who":"astronaut","x":32,"action":"point"},{"who":"drop","x":72,"action":"spin"}],"talk":[],"sounds":["splash"],"props":[]},
+      {"seconds":4,"world":"space","light":"night","effect":"speedlines","camera":"push-in","caption":"Everything near it slides in. Slowly, then fast.","cast":[{"who":"star","x":20,"action":"fly","to":60,"size":"small"},{"who":"rocket","x":80,"action":"scared","to":60,"size":"small"}],"talk":[],"sounds":["slide"],"props":[]},
+      {"seconds":4,"world":"space","light":"night","effect":"sparkles","camera":"speaker","caption":"{{answer}}.","cast":[{"who":"astronaut","x":50,"action":"float"}],"talk":[],"props":[]},
+      {"seconds":3,"world":"space","light":"night","effect":"none","camera":"speaker","caption":"So... still want to visit?","cast":[{"who":"astronaut","x":50,"action":"laugh","face":"happy"}],"talk":[],"props":[]}
+    ] } },
+{ "id": "explain-steps",
+  "title": "How It Works, in Three Steps",
+  "category": "host",
+  "tags": ["explain","howto","process"],
+  "idea": "A guide walks through any process.",
+  "prompt": "Explain how something works in three clear steps, with a question at the start and the result at the end.",
+  "inputs": [{"key":"topic","label":"Question","value":"How does a parcel find your door?"},{"key":"one","label":"Step 1","value":"A code on the box says where it goes"},{"key":"two","label":"Step 2","value":"Machines read the code and choose a van"},{"key":"three","label":"Step 3","value":"The driver follows the shortest route"}],
+  "film": { "title": "How It Works, in Three Steps", "format": "wide", "captions": "clean", "transition": "cut", "accent": "#5fc6b8", "music": "business", "style": "explainer", "closed": "marker", "font": "dmsans",
+    "shots": [
+      {"seconds":3,"world":"street","light":"day","effect":"none","camera":"speaker","caption":"{{topic}}","cast":[{"who":"courier","x":36,"action":"think"},{"who":"gift","x":68,"action":"hop"}],"talk":[],"sounds":["knock"],"props":[]},
+      {"seconds":4,"world":"lab","light":"day","effect":"none","camera":"push-in","caption":"First. {{one}}.","cast":[{"who":"courier","x":28,"action":"point"},{"who":"gift","x":58,"action":"idle"}],"talk":[],"sounds":["ding"],"props":[]},
+      {"seconds":4,"world":"office","light":"day","effect":"none","camera":"push-in","caption":"Next. {{two}}.","cast":[{"who":"robot","x":66,"action":"talk"},{"who":"courier","x":30,"action":"point"}],"talk":[],"sounds":["typing"],"props":[]},
+      {"seconds":4,"world":"street","light":"day","effect":"speedlines","camera":"follow","caption":"Then {{three}}.","cast":[{"who":"courier","x":15,"action":"run","to":70}],"talk":[],"sounds":["whoosh"],"props":[]},
+      {"seconds":3,"world":"street","light":"sunset","effect":"confetti","camera":"speaker","caption":"And that is why it is already here.","cast":[{"who":"courier","x":34,"action":"wave","face":"happy"},{"who":"grandma","x":68,"action":"cheer"}],"talk":[],"sounds":["bell"],"props":[]}
+    ] } },
+{ "id": "explain-money-inflation",
+  "title": "Why Prices Go Up",
+  "category": "host",
+  "tags": ["money","explain","economy"],
+  "idea": "A coin that buys less every year explains why.",
+  "prompt": "Explain a money idea with one object that changes over time. General information, not advice.",
+  "inputs": [{"key":"item","label":"Everyday thing","value":"samosa"},{"key":"line","label":"Answer in one line","value":"More money is chasing the same number of things"}],
+  "film": { "title": "Why Prices Go Up", "format": "vertical", "captions": "bold", "transition": "cut", "accent": "#ffc540", "music": "lofi", "style": "explainer", "closed": "pop", "font": "poppins",
+    "shots": [
+      {"seconds":3,"world":"shop","light":"day","effect":"none","camera":"speaker","caption":"Why did this {{item}} get so expensive?","cast":[{"who":"coin","x":50,"action":"surprised","enter":"drop"}],"talk":[],"sounds":["coin"],"props":[]},
+      {"seconds":4,"world":"street","light":"day","effect":"none","camera":"speaker","caption":"I did not change. The price did.","cast":[{"who":"coin","x":50,"action":"sad"}],"talk":[],"sounds":["wrong"],"props":[]},
+      {"seconds":4,"world":"shop","light":"day","effect":"none","camera":"push-in","caption":"{{line}}.","cast":[{"who":"coin","x":30,"action":"point"},{"who":"man","x":58,"action":"run"},{"who":"woman","x":82,"action":"run"}],"talk":[],"props":[]},
+      {"seconds":4,"world":"studio","light":"day","effect":"none","camera":"speaker","caption":"It is called inflation. A little is normal. A lot hurts.","cast":[{"who":"coin","x":50,"action":"talk"}],"talk":[],"props":[]},
+      {"seconds":3,"world":"studio","light":"day","effect":"none","camera":"speaker","caption":"So what did it cost when you were small?","cast":[{"who":"coin","x":50,"action":"think"}],"talk":[],"sounds":["pop"],"props":[]}
     ] } }
 ]

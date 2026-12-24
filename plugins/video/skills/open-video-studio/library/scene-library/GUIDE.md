@@ -1,6 +1,6 @@
 ---
 name: scene-library
-description: Turns a prompt or a template into a short animated film, using a big library of ready templates, characters, places, props, effects, actions and talking voices. Use for quick animated greetings, explainers, adverts, kids stories, motivation and spooky shorts, for a video made on a template, and for a website that makes videos through the Claude API.
+description: Turns a prompt or a template into a short animated film, using a big library of ready templates, characters, places, props, effects, talking voices, music, fonts, closed captions and hooks. Use for talking characters, a talking host, an explainer or a narrator, for quick animated greetings, explainers, adverts, kids stories, motivation and spooky shorts, for a video made on a template, and for a website that makes videos through the Claude API.
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -33,20 +33,54 @@ If the user wants a new look, a world that is not here, or very fine acting, use
 
 If the user said "just make it", choose the template and words yourself, check the sheet, and deliver the video without stopping. Say which template you used and what can be changed.
 
-**Other scripts:** captions use the fonts on the computer. If letters in Hindi, Tamil, Arabic or another script look like boxes on the sheet, get an open-licence font that has them, such as one from Noto or Fontsource, and pass it with `--font file.ttf`. On a website, load a web font for the languages you offer.
+**Other scripts:** fonts are downloaded once, from Fontsource. If letters in Chinese, Japanese, Korean or another script look like boxes on the sheet, get an open-licence font that has them, such as one from Noto or Fontsource, and pass it with `--font file.ttf`. On a website, load a web font for the languages you offer.
 
 Rendering needs Node, ffmpeg and Playwright (`npm install playwright && npx playwright install chromium`). Without them, give the recipe and open it in `index.html`.
 
 **Truth:** never put invented reviews, results, prices or facts in a film as if they were real. `customer-story` needs a real customer's own words.
 
+## Choose how it is told
+
+Set `style`. Talking characters is the best choice for most ideas, because people stay for a conversation.
+
+| `style` | What happens | Where the words go |
+| --- | --- | --- |
+| `characters` | Characters talk to each other, with real answers, jokes and looks | `talk` in each shot: `{ "by": 1, "say": "One percent! Again!", "face": "angry" }`. `by` is the place in `cast` |
+| `host` | One character looks at the viewer and presents | `caption`. Name the character in `host` |
+| `explainer` | A guide explains, on and off the screen | `caption`, with the guide in `host` |
+| `story` | A narrator tells it, and characters join in | `caption`, and `talk` or `say` |
+| `narrator` | One voice tells everything | `caption` |
+
+Use camera `speaker` for talking shots. It goes close and follows the voice. A shot waits until its last line is over.
+
+## Hook people in the first second
+
+Every film needs a hook. `engine/hooks.js` has 24 kinds with examples, and `hookCheck(createFilm(recipe))` checks ten things that keep people watching, and says how to fix each one.
+
+1. Write three first lines, each with a different kind of hook, at most 9 words. Show them, best first, and save the others in `openings`.
+2. Start in the middle of something. No greeting, no introduction. `"hook": "punch"` adds a fast zoom and a hit, and is on unless the music is calm.
+3. Run the check. Fix what fails, unless the film has a good reason, such as a quiet greeting.
+
+Say honestly what this does: it gives a film a better chance. Nobody can promise that a video goes viral. After posting, look at how many people stayed past the first seconds, and change the hook before anything else.
+
+## Music, sounds, fonts and captions
+
+Names are in `registry.json` under `parts`, and `index.html` lets the user hear and see all of them.
+
+- **Music:** 29 pieces in `music`. **Sounds:** 32 effects, up to 4 in a shot's `sounds`. All are made in code and free to use, also in videos that earn money.
+- **Closed captions:** 13 styles in `closed`. They show the spoken words in time with the voice, and replace bubbles. An `.srt` file is saved beside the video. Word times are worked out from the length of each word, so they are close, not exact.
+- **Fonts:** 56 in `font`. A script that the font does not have, such as Tamil, gets a matching one by itself.
+- **The user's own audio:** on the page, they drop files under Add your own sound. A file becomes music, an effect or a spoken line with lip movement, or helps to find a library voice of the same height. They can also mix two voices into a new one. Files stay in their browser. In code: `createFilm(recipe, { sounds: { music, hits } })` with `openSound(file)`, and `speak(film, { own: { 0: file } })` for a recorded line.
+- A real copy of someone's voice needs `voice-studio` and that person's permission. Use music only if the user may publish it.
+
 ## Give it voices
 
-The narrator says the captions, characters say their bubbles, mouths follow the sound, and each shot waits for its last line. It is free and runs on the user's computer.
+Characters, a host or a narrator speak, mouths follow the sound, and each shot waits for its last line. It is free and runs on the user's computer.
 
 ```bash
 node voicepack.mjs                              # once: about 130 MB, checked and kept in ~/.cache
 node render.mjs film.json --lines               # who says what, in which voice and language
-node render.mjs film.json --voices              # or --voices characters, for no narrator
+node render.mjs film.json --voices              # everyone who speaks in this style
 ```
 
 - **Chosen for you:** the language comes from the words, and each character gets a voice that suits it: a small bright one for a mouse, a deep one for a lion, an echo for a ghost.
@@ -78,7 +112,7 @@ Visitor picks a template and writes an idea
 
 | Address | Send | Get |
 | --- | --- | --- |
-| `POST /api/create` | `prompt`, and maybe `template`, `format`, `language`, `words` | Chooses the skill itself. `{ kind: "film", film }` or `{ kind: "text", skill, text }` |
+| `POST /api/create` | `prompt`, and maybe `template`, `format`, `style`, `language`, `words` | Chooses the skill itself. `{ kind: "film", film }` or `{ kind: "text", skill, text }` |
 | `POST /api/film` | The same | Always a film |
 
 5. Play it, let the visitor edit words, and save a video with `record()` in the browser or `render.mjs` on a server.
@@ -102,13 +136,14 @@ Before the site is public: keep the key in an environment variable on the server
 
 ## Recipe
 
-`title`, `format` (vertical, wide, square), `captions`, `transition`, `accent`, `music`, `language`, `narrator`, and `shots`. Each shot has `seconds`, `world`, `light`, `effect`, `camera`, `caption`, `cast` and `props`. `schema.json` lists every allowed name. In a template, `{{name}}` is a field, and each one has an entry in `inputs`.
+`title`, `format` (vertical, wide, square), `captions`, `transition`, `accent`, `music`, `style`, `host`, `closed`, `font`, `hook`, `openings`, `language`, `narrator`, and `shots`. Each shot has `seconds`, `world`, `light`, `effect`, `camera`, `caption`, `cast`, `talk`, `sounds` and `props`. `schema.json` lists every allowed name. In a template, `{{name}}` is a field, and each one has an entry in `inputs`.
 
 ## Add to the library
 
 For the shared collection, follow `CONTRIBUTING.md` in the repo. Never edit these files inside an installed plugin.
 
 - **Template:** add it to `templates.json`. It needs its own idea and shape, not only new words. Keep it short, honest and useful with other subjects.
+- **Hook, font, caption style, music or sound:** add it to `engine/hooks.js`, `fonts.js`, `captions.js` or `sound.js`. Fonts must be on Google Fonts and Fontsource with an open licence.
 - **Character, place, prop or effect:** add it to `engine/cast.js` or `engine/world.js` beside the others, with the same outline and light. It must be your own design, never a known character, logo or real person. Every colour passes through `k`, so that it changes with the light.
 - Then run `node build.mjs --previews`, look at the new previews, and run `python3 scripts/validate.py --fix`.
 - `engine/stage.js` is the same file as in `animation-studio/kit/`. Change both together.
