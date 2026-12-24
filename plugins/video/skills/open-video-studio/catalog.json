@@ -90,15 +90,6 @@
     "limits": "Not for stories. Needs Node and Remotion"
   },
   {
-    "name": "Explainer Video",
-    "repo": "doorlessai/explainer-video",
-    "category": "style",
-    "license": "MIT",
-    "summary": "Animated explainers in many channel-inspired templates",
-    "best_for": "Maps, science and business explainers without image AI",
-    "limits": "Some templates copy the look of named channels, so change them before publishing"
-  },
-  {
     "name": "Stickman Video Director",
     "repo": "doorlessai/stickman-video-director",
     "category": "style",

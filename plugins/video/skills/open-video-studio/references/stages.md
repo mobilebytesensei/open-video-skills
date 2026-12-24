@@ -50,6 +50,7 @@ Animation needs no image or video AI, but it needs design. Never settle for the 
 | --- | --- |
 | A designed world with characters or living objects | Animation Studio |
 | People who walk, talk and touch, seen from the side | CharAI People, with the world from Animation Studio |
+| Something explained: how it works, a map, a chart, a product | Explainer Studio |
 | Clay, paper, woodblock, glass or another handmade look | Ten Looks in Code |
 | A true story of 3 to 12 minutes, in wide format | Animated Documentary |
 | A gentle story for children with a narrator | Story Animator |

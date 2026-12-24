@@ -226,7 +226,9 @@ One skill that makes the complete video in its own look.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
+| [Explainer Studio](plugins/video/skills/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
 | [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
+| [Horror Reels](plugins/video/skills/horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 | [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
 
 ### 8. Create your own skill
@@ -265,7 +267,7 @@ Say "help me create my own video skill". Claude asks what it should make, drafts
 Every Monday, an automatic check compares this repo with the projects it builds on. Nothing changes until a maintainer has read it and merged it.
 
 - **Copied skills:** a new version is put into a pull request.
-- **Skills about a tool, such as WanGP:** an issue lists what changed, so our skill can be updated to match.
+- **Skills about a tool, such as WanGP or Explainer Studio:** an issue lists what changed, so our skill can be updated to match.
 - **Skills made here:** updated through pull requests.
 
 The check stops and asks a person if a source changes its licence. The exact versions in use are in [upstreams.json](upstreams.json). Updating this plugin does not update tools on your computer, such as WanGP.
@@ -288,6 +290,8 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 | Character Rig Guide | calesthio | [generative-media-skills](https://github.com/calesthio/generative-media-skills) |
 | Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
 | GrowKaz Cutout Tales | Grow With Kaz | This repo |
+
+WanGP and Explainer Studio are our own guides to other projects: [WanGP](https://github.com/deepbeepmeep/WanGP) by deepbeepmeep, and [Explainer Video](https://github.com/doorlessai/explainer-video) by Crazy Mei (MIT). Their code is not in this repo. Claude downloads it from the project when you agree.
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
 

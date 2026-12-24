@@ -395,6 +395,21 @@ Skill: `story-animator`. Narrated 2D stories for children, fables and festivals,
 
 One skill that makes the complete video in its own look
 
+### Explainer Studio
+
+Skill: `explainer-studio`. 3D and motion-graphics explainers from 132 templates, with Explainer Video.
+
+- **Best for:** How things work, maps, charts, science, business, and product or app launches.
+- **Limits:** Not for acting characters. Templates need changing so they do not look like known channels.
+- **Needs:** Node, Chrome, ffmpeg, Python; a 20 MB download from the project. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make an explainer | Follow every step |
+| Help me choose a look | Do steps 1 to 3, and offer three looks for the idea |
+| Make an animated map or chart | Follow every step with a map or data template, and confirm the source of every number and border |
+| Make an app or product launch film | Follow every step with a product template, using the user's own screens and real claims only |
+
 ### GrowKaz Cutout Tales
 
 Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code and rendered to MP4.
@@ -408,6 +423,21 @@ Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code an
 | Make a short scene | Ask for the character, setting and length (default 20 seconds), then follow the workflow |
 | Turn my voiceover into a video | Ask for the voiceover file and its script, then follow the pipeline for a narrated video |
 | Show me a preview first | Ask for the idea, then plan the shots and stop after the QC contact sheet |
+
+### Horror Reels
+
+Skill: `horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code.
+
+- **Best for:** Ghost stories told in parts, with talking faces, lip sync, captions and horror sound.
+- **Limits:** Vertical only, one look. Lip sync and captions are made for Hindi and Hinglish.
+- **Needs:** Node 22, Chrome, ffmpeg, Python; a recorded or generated voice. **Cost:** Free; a paid voice is optional.
+
+| Action | What to do |
+| --- | --- |
+| Start a new horror series | Start at step 1 with five original stories |
+| Turn my story into a reel | Start at step 2 with the user's story or script |
+| Make a reel from my voice | Ask for the script and the recording, then start at step 3 |
+| Make the next part | Follow step 5 |
 
 ### Red Thread True Stories
 

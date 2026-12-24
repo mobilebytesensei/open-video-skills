@@ -1,0 +1,15 @@
+{
+  "category": "style",
+  "label": "Explainer Studio",
+  "summary": "3D and motion-graphics explainers from 132 templates, with Explainer Video",
+  "best_for": "How things work, maps, charts, science, business, and product or app launches",
+  "limits": "Not for acting characters. Templates need changing so they do not look like known channels",
+  "needs": "Node, Chrome, ffmpeg, Python; a 20 MB download from the project",
+  "cost": "Free",
+  "actions": [
+    { "label": "Make an explainer", "do": "Follow every step" },
+    { "label": "Help me choose a look", "do": "Do steps 1 to 3, and offer three looks for the idea" },
+    { "label": "Make an animated map or chart", "do": "Follow every step with a map or data template, and confirm the source of every number and border" },
+    { "label": "Make an app or product launch film", "do": "Follow every step with a product template, using the user's own screens and real claims only" }
+  ]
+}

@@ -305,6 +305,20 @@
         "wangp-agent/SKILL.md"
       ],
       "commit": "57dacc42903f0e7e7bff46c771edf6f232d5a801"
+    },
+    {
+      "skill": "explainer-studio",
+      "repo": "doorlessai/explainer-video",
+      "branch": "main",
+      "paths": [
+        "LICENSE",
+        "package.json",
+        "package-lock.json",
+        "core",
+        "skills/explainer-video",
+        "styles/INDEX.md"
+      ],
+      "commit": "2bb84a407dbe7786ad60a839d05f4fae7e08519c"
     }
   ]
 }
