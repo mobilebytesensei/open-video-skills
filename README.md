@@ -314,6 +314,7 @@ open-video-skills/
 │       └── your-skill/
 │           ├── SKILL.md                how the skill works
 │           └── menu.json               what it is best for, its limits and its actions
+├── media/                              pictures for this page
 ├── template/my-video-skill/            copy this to start a new skill
 ├── scripts/validate.py                 checks everything and builds the lists
 ├── scripts/sync_upstreams.py           pulls new versions from other projects

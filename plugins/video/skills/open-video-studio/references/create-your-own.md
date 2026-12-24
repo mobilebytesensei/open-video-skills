@@ -5,7 +5,7 @@ Guide the user one step at a time. Ask only what is missing, and offer a default
 ## Make it
 
 1. **Purpose.** Ask what the skill should make, and for one example of a result they like. An example shows the goal. It is not something to copy: do not rebuild another creator's characters, footage, script or branding.
-2. **Type of work.** Show the types from `menu.md` and let the user pick one. Writing methods are `story`, sound is `voice`, shots and camera are `direct`, tools that make images or clips are `footage`, joining and checking are `finish`, and a complete look with its own method is `style`.
+2. **Type of work.** Show the types from `menu.md` and let the user pick one. Writing methods are `story`, sound is `voice`, shots and camera are `direct`, characters and films drawn in code are `animate`, tools that make images or clips are `footage`, joining and checking are `finish`, and a complete look with its own method is `style`.
 3. **Overlap.** Check whether a skill in the menu already does this. If so, offer to improve that one.
 4. **Method.** Agree on what the skill asks the user for, its defaults, its steps in order, how it checks the result, and what it must never do.
 5. **Draft.** Write `SKILL.md` with a short lowercase hyphenated name, and a description that says what it makes and when to use it. Keep it short. Put long material in `references/` and code in `scripts/`.

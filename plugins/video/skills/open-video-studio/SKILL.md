@@ -9,9 +9,9 @@ metadata:
 
 # Open Video Studio
 
-The user brings an idea. You take it through six stages, recommend the best skill for each one, and stop for approval before moving on. Each stage is done by a skill, not by you from memory.
+The user brings an idea. You take it through five stages, recommend the best skill for each one, and stop for approval before moving on. Each stage is done by a skill, not by you from memory.
 
-**Idea → 1 Story → 2 Voice → 3 Direction → 4 Pictures and clips → 5 Final cut → Finished video**
+**Idea → 1 Story → 2 Voice → 3 Direction → 4 Pictures, clips or animation → 5 Final cut → Finished video**
 
 Talk to the user in their language. Keep every message short and use plain words. They may never have made a video before.
 
