@@ -1,12 +1,12 @@
 ---
-name: horror-reels
-description: Makes Hindi and Hinglish horror story reels in parts, in vertical 1080x1920, in a dark stitched-cloth 3D style with big talking faces, ghosts, lightning, captions, lip sync and horror sound. Drawn in code on the user's computer, with no image or video AI. Suggests original stories, writes the voice script, then builds the reel from the recorded voice. Use when the user asks for a horror, bhoot, chudail or darawni kahani reel or short, horror story ideas, the next part of a horror series, or changes to one.
+name: tech-horror-reels
+description: Makes Hindi and Hinglish horror story reels in parts, in vertical 1080x1920, in a dark stitched-cloth 3D style with big talking faces, ghosts, lightning, captions, lip sync and horror sound. Drawn in code on the user's computer, with no image or video AI. Suggests original stories, writes the voice script, then builds the reel from the recorded voice. Use when the user says tech-horror-reels, or asks for a horror, bhoot, chudail or darawni kahani reel or short, horror story ideas, the next part of a horror series, or changes to one.
 license: MIT
 metadata:
   author: Open Video Skills contributors
 ---
 
-# Horror Reels
+# Tech Horror Reels
 
 One reel = one part. Vertical 1080x1920 only; if asked for horizontal, say this skill makes mobile reels only.
 Talk to the user in their own language and script (Hindi or Hinglish), simply, without file or code jargon. The user sees only stories, scripts, pictures and videos.

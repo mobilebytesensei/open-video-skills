@@ -18,7 +18,7 @@ if [ "$1" = "--install" ] && [ ${#MISS[@]} -gt 0 ]; then
   done; check
 fi
 if [ ${#MISS[@]} -gt 0 ]; then echo "MISSING: ${MISS[*]}"; echo "node = Node.js 22+, pylibs = numpy scipy pillow. Run: setup.sh --install"; exit 1; fi
-STAMP="$HOME/.cache/open-video-skills/horror-reels-ready"; VER="$(cat "$SK"/scripts/*.sh "$SK"/template/engine/*.* | cksum)"
+STAMP="$HOME/.cache/open-video-skills/tech-horror-reels-ready"; VER="$(cat "$SK"/scripts/*.sh "$SK"/template/engine/*.* | cksum)"
 if [ "$1" != "--install" ] && [ "$(cat "$STAMP" 2>/dev/null)" = "$VER" ]; then echo READY; exit 0; fi
 echo "testing: drawing one shot with sound..."; D="$(mktemp -d)"; trap 'rm -rf "$D"' EXIT; cp -R "$SK/template/." "$D/"; cd "$D"; mkdir -p data review renders audio
 fail() { echo "SELF-TEST FAILED at: $1"; tail -5 log.txt; exit 1; }

@@ -424,21 +424,6 @@ Skill: `growkaz-cutout-tales`. Narrated 2D cutout story scenes, drawn in code an
 | Turn my voiceover into a video | Ask for the voiceover file and its script, then follow the pipeline for a narrated video |
 | Show me a preview first | Ask for the idea, then plan the shots and stop after the QC contact sheet |
 
-### Horror Reels
-
-Skill: `horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code.
-
-- **Best for:** Ghost stories told in parts, with talking faces, lip sync, captions and horror sound.
-- **Limits:** Vertical only, one look. Lip sync and captions are made for Hindi and Hinglish.
-- **Needs:** Node 22, Chrome, ffmpeg, Python; a recorded or generated voice. **Cost:** Free; a paid voice is optional.
-
-| Action | What to do |
-| --- | --- |
-| Start a new horror series | Start at step 1 with five original stories |
-| Turn my story into a reel | Start at step 2 with the user's story or script |
-| Make a reel from my voice | Ask for the script and the recording, then start at step 3 |
-| Make the next part | Follow step 5 |
-
 ### Red Thread True Stories
 
 Skill: `red-thread-stories`. Checked true stories in a black block-print look, led by one red object.
@@ -452,6 +437,21 @@ Skill: `red-thread-stories`. Checked true stories in a black block-print look, l
 | Start a new story | Start at step 1 and go through every step |
 | Use my story idea | Ask for the idea, then start at step 2 |
 | Build the video from my pictures | Ask for the pictures or clips, voiceover and script, then start at step 6 |
+
+### Tech Horror Reels
+
+Skill: `tech-horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code.
+
+- **Best for:** Ghost stories told in parts, with talking faces, lip sync, captions and horror sound.
+- **Limits:** Vertical only, one look. Lip sync and captions are made for Hindi and Hinglish.
+- **Needs:** Node 22, Chrome, ffmpeg, Python; a recorded or generated voice. **Cost:** Free; a paid voice is optional.
+
+| Action | What to do |
+| --- | --- |
+| Start a new horror series | Start at step 1 with five original stories |
+| Turn my story into a reel | Start at step 2 with the user's story or script |
+| Make a reel from my voice | Ask for the script and the recording, then start at step 3 |
+| Make the next part | Follow step 5 |
 
 ### KazChart (companion, show only if installed)
 

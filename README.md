@@ -228,8 +228,8 @@ One skill that makes the complete video in its own look.
 | --- | --- | --- | --- |
 | [Explainer Studio](plugins/video/skills/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
 | [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
-| [Horror Reels](plugins/video/skills/horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 | [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
+| [Tech Horror Reels](plugins/video/skills/tech-horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 
 ### 8. Create your own skill
 
