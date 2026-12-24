@@ -1,0 +1,81 @@
+name: Check for upstream updates
+
+on:
+  schedule:
+    - cron: "30 3 * * 1" # Mondays, 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-upstreams
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BASE: ${{ github.event.repository.default_branch }}
+      REPORTS: ${{ runner.temp }}/reports
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Compare with the sources
+        run: python scripts/sync_upstreams.py --apply --reports "$REPORTS"
+      - name: Open or update an issue for skills that need a person
+        run: |
+          shopt -s nullglob
+          for file in "$REPORTS"/review-*.md; do
+            skill=$(basename "$file" .md); skill=${skill#review-}
+            title="Update needed: $skill"
+            number=$(gh issue list --state open --limit 200 --json number,title \
+              | jq -r --arg t "$title" 'map(select(.title == $t))[0].number // empty')
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$file"
+            else
+              gh issue create --title "$title" --body-file "$file"
+            fi
+          done
+      - name: Open or update a pull request for new versions
+        run: |
+          [ -f "$REPORTS/pulled.md" ] || { echo "No new versions."; exit 0; }
+          python scripts/validate.py --fix
+          python scripts/validate.py
+          {
+            echo "New versions of skills copied from other projects. The checks passed."
+            echo
+            echo "Read every changed file before merging, especially code. Do not commit to this branch: the next check replaces it."
+            echo
+            cat "$REPORTS/pulled.md"
+          } > "$RUNNER_TEMP/body.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C sync/upstream
+          git add -A
+          git commit -m "Update skills from their sources"
+          git push --force origin sync/upstream
+          title="Update skills from their sources"
+          number=$(gh pr list --state open --head sync/upstream --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+          elif ! gh pr create --base "$BASE" --head sync/upstream --title "$title" --body-file "$RUNNER_TEMP/body.md"; then
+            # This repo may not let Actions open pull requests: leave a link instead.
+            printf '\n[Open the pull request](https://github.com/%s/compare/%s...sync/upstream?expand=1)\n' "$GH_REPO" "$BASE" >> "$RUNNER_TEMP/body.md"
+            number=$(gh issue list --state open --limit 200 --json number,title \
+              | jq -r --arg t "$title" 'map(select(.title == $t))[0].number // empty')
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            fi
+          fi

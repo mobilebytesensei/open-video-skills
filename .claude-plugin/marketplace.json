@@ -1,12 +1,12 @@
 {
   "name": "open-video-skills",
-  "description": "Community skills for making videos with Claude",
+  "description": "Community skills for writing stories and making videos with Claude",
   "owner": { "name": "mobilebytesensei" },
   "plugins": [
     {
       "name": "video",
       "source": "./plugins/video",
-      "description": "Community skills for making videos: scripts, animated styles, and generation on your own GPU"
+      "description": "Pick a type of work and Claude guides you: write stories, make videos in a ready style, generate footage, or create your own skill"
     }
   ]
 }

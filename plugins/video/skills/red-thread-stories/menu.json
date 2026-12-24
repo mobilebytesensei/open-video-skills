@@ -1,0 +1,12 @@
+{
+  "category": "style",
+  "label": "Red Thread True Stories",
+  "summary": "Checked true stories in a black block-print look, led by one red object",
+  "needs": "Python, Pillow, numpy, ffmpeg; pictures or clips from any tool",
+  "actions": [
+    { "label": "Start a new story", "do": "Start at step 1 and go through every step" },
+    { "label": "Use my story idea", "do": "Ask for the idea, then start at step 2" },
+    { "label": "Write the script only", "do": "Do steps 1 to 3, then stop after the script and its sources" },
+    { "label": "Build the video from my pictures", "do": "Ask for the pictures or clips, voiceover and script, then start at step 6" }
+  ]
+}

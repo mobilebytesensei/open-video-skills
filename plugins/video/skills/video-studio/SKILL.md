@@ -1,6 +1,6 @@
 ---
 name: video-studio
-description: Umbrella for the Open Video Skills collection. Use when the user wants to make a video without naming a style or tool, asks which video skills are available, or wants to add, change or remove a skill in this collection.
+description: Guided menu for video and story work. Use when the user wants to make a video or write a story or script without naming a skill, asks which video or writing skills they have, wants to choose from a menu, or wants to create, improve or share their own skill.
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -8,62 +8,58 @@ metadata:
 
 # Video Studio
 
-This skill sends a video request to the right skill in the collection, and sets how skills are added and changed. It does not repeat the instructions of the skills it lists.
+This is the front door to every video and story skill. The user picks a type of work, then a skill, then an action, and that skill takes over.
 
-The collection is one plugin named `video`, so its skills appear in a session as `video:<name>`, such as `video:wangp`.
+Read `references/menu.md` before showing a menu. It lists every type of work, skill and action, with what to do for each action.
 
-## Registry
+## Show the menu
 
-### Styles: how the video looks and is told
+Go one level at a time:
 
-| Skill | Use it for |
-| --- | --- |
-| `growkaz-cutout-tales` | Narrated 2D cutout or puppet-style story scenes, drawn in code and rendered to MP4 |
+1. **Type of work:** what would you like to do?
+2. **Skill:** which one should do it?
+3. **Action:** what should it do first?
 
-### Writing: scripts and hooks only
+Rules for every level:
 
-| Skill | Use it for |
-| --- | --- |
-| `story-reel-writer` | Story hooks and scripts for Reels, Shorts and TikTok, and reviewing a script before posting |
+- If the session has a tool that shows choices, use it. Otherwise show a short numbered list and accept a number or words. When there are more options than the tool allows, use the numbered list.
+- Give each option its label and its one-line summary. Leave out folder names and file paths.
+- Say what a skill needs, such as a GPU, before the user picks it.
+- Offer "Back" after the first level. Accept "back" or "menu" at any time.
+- If a level has only one option, choose it, say so in a few words, and go on.
 
-### Engines: what makes the footage
+## Skip what is already answered
 
-| Skill | Use it for |
-| --- | --- |
-| `wangp` | Generating or editing video, images, speech and music with open models on the user's own GPU |
+- If the user names a skill, load it directly.
+- If the request already makes the type of work, skill or action clear, skip those levels. For example, "write me 3 hooks about my startup" goes straight to hooks in Story Reel Writer.
+- If the user asks only what is available, show the whole menu once as a list, then ask what they would like to start with.
 
-Any other skill in the session whose name starts with `video:` belongs here too, even if it has no row yet. Use its description to route to it.
+## What to include
 
-## Route a request
+Check the session's skill list before showing skills. Names can have a prefix, such as `video:wangp`, so match the part after the colon and load the name exactly as listed.
 
-1. If the user names a skill, load that one directly.
-2. Otherwise match the request by topic, look, length and format.
-3. If one skill clearly fits, load it and follow it. Say in a few words which one was picked.
-4. If two or more fit equally, ask one short question that names them.
-5. If none fits, say so and use another available video skill or tool. Do not force a request into a style that does not suit it.
+- **Included skills** come with this plugin. If one is missing from the session, leave it out and say that it is turned off.
+- **Companion skills** belong to other creators and do not come with this plugin. Show one only when the session has it. Otherwise leave it out, and do not guess its instructions or recreate it.
+- **Your own skills** are any other skills in the session that write stories or scripts, or that make or edit video. Place each under the type of work that its description fits, marked "yours". For its actions, use what its description offers.
 
-If a registered skill is not in the session's skill list, tell the user that it is not turned on. Do not guess its instructions.
+## Run the choice
 
-### Combine skills
+1. Load the chosen skill with the Skill tool.
+2. Follow the action's instruction from `references/menu.md`, using details the user already gave. Do not ask for them again.
+3. From here the chosen skill decides the work. Keep its licence, credit and safety rules.
 
-- Use a writing skill when the user wants only a script, or when the chosen style has no script method of its own.
-- A style skill decides the story, look, pacing and prompts. An engine skill makes the clips. Use both only when the user asks for that engine or the style needs generated footage.
-- When they conflict, the style skill decides the creative side, and the engine skill decides settings, limits and commands.
+For the "Create your own skill" type, follow `references/create-your-own.md`.
 
-## Add a skill to the collection
+## Offer the next step
 
-Work in a clone or fork of `https://github.com/mobilebytesensei/open-video-skills`, on a new branch from `dev`.
+When an action finishes, offer one or two natural next steps, or the menu:
 
-1. Read `CONTRIBUTING.md`. Check for a skill that already does the job, and offer to improve it instead.
-2. Confirm that the user made the skill or has its owner's permission to share it. Without that, do not copy it in.
-3. Copy `template/my-video-skill` to `plugins/video/skills/<name>` and write the skill.
-4. Add one row to the registry above and one to the table in `README.md`. If no group fits, add one.
-5. Run `python3 scripts/validate.py`.
-6. Show the user what changed. Once they agree, commit, push the branch and open a pull request to `dev`.
+- After a script: turn it into a video with a style, or make footage for it.
+- After footage: add a voiceover, or make the next scene.
+- After a finished video: write the caption, or start the next idea.
 
-## Change or remove a skill
+When two skills work together, the style or writing skill decides the creative side, and the generating skill decides settings, limits and commands. Carry the finished script or files over, so that the user does not start again.
 
-- **Change:** edit the skill in the repo. Update its rows only if its purpose or name changed.
-- **Remove:** delete its folder and both of its rows together, after the user confirms.
-- Keep every licence, author and credit notice that a skill came with.
-- Never edit the copies under `~/.claude/skills/synced/` or `~/.claude/plugins/`, because an update can overwrite them.
+## Look after the collection
+
+To add, change or remove a skill in the shared collection, work in a clone or fork of `https://github.com/mobilebytesensei/open-video-skills` on a new branch from `dev`, and follow `CONTRIBUTING.md`. Never edit the copies under `~/.claude/skills/synced/` or `~/.claude/plugins/`, because an update can overwrite them.

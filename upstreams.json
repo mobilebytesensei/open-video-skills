@@ -1,0 +1,47 @@
+{
+  "copied": [
+    {
+      "skill": "khazix-writer",
+      "repo": "KKKKhazix/khazix-skills",
+      "branch": "main",
+      "path": "khazix-writer",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "数字生命卡兹克 (Khazix)",
+      "english": "Long-form Chinese WeChat articles in the style of Khazix.",
+      "commit": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
+      "digest": "9c749e91ce7229d67e92b673d1f990a49bfe088139bb707aac37009c627a84a2"
+    },
+    {
+      "skill": "hv-analysis",
+      "repo": "KKKKhazix/khazix-skills",
+      "branch": "main",
+      "path": "hv-analysis",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "数字生命卡兹克 (Khazix)",
+      "english": "Deep research on a product, company, idea or person, across its history and its rivals.",
+      "commit": "d7d6b2b20e6372e9be012d57897b7113d49b4f96",
+      "digest": "18c8ba30f09ac92c5429e64937df4b88ab87d876ecfad2960b21fe16bd47679f"
+    }
+  ],
+  "watched": [
+    {
+      "skill": "wangp",
+      "repo": "deepbeepmeep/WanGP",
+      "branch": "main",
+      "paths": [
+        "LICENSE.txt",
+        "docs/API.md",
+        "docs/AUTHENTICATION.md",
+        "docs/CLI.md",
+        "docs/GETTING_STARTED.md",
+        "docs/INSTALLATION.md",
+        "docs/MODELS.md",
+        "docs/TROUBLESHOOTING.md",
+        "wangp-agent/SKILL.md"
+      ],
+      "commit": "57dacc42903f0e7e7bff46c771edf6f232d5a801"
+    }
+  ]
+}

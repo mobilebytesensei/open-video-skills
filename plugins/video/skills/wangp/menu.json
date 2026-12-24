@@ -1,0 +1,13 @@
+{
+  "category": "generate",
+  "label": "WanGP",
+  "summary": "Video, images, speech and music with open models on your own GPU",
+  "needs": "WanGP, a supported GPU",
+  "actions": [
+    { "label": "Set it up", "do": "Follow section 2 to install and connect it" },
+    { "label": "Make a video from text or a picture", "do": "Ask for the idea or picture, length and shape, then follow section 4" },
+    { "label": "Edit or extend a video", "do": "Ask for the video and the change, then follow sections 5 and 6" },
+    { "label": "Make an image, speech or music", "do": "Ask which one, then follow section 4 with the matching template" },
+    { "label": "Fix a problem", "do": "Ask for the exact error, then follow section 9" }
+  ]
+}
