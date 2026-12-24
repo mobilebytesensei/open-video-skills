@@ -4,7 +4,7 @@ Give Claude one idea, and make a finished video step by step: story, voice, dire
 
 It works in both Claude and Claude Code, in any language. This is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [2D animation](#2d-animation) · [Languages and voices](#languages-and-voices) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
+[Quick start](#quick-start) · [How it works](#how-it-works) · [2D animation](#2d-animation) · [Templates and samples](#templates-and-samples) · [For your website](#for-your-website) · [Languages and voices](#languages-and-voices) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
 
 ## Quick start
 
@@ -68,6 +68,43 @@ These are frames from [the example film](plugins/video/skills/open-video-studio/
 It offers different worlds for your idea, plans the shots, then draws, reviews and fixes its own frames before the final video. Six more animation skills cover talking people, clay and paper looks, children's stories and long documentaries. See [the list](#skills).
 
 This works best in Claude Code. In Claude, turn on code execution and keep films short.
+
+## Templates and samples
+
+The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) is for when you want a video now. Pick a template, change the words or type a new idea, and get an animated film with captions, music and sound.
+
+![Twelve of the templates: stories, lessons, adverts, festival greetings and spooky shorts, all drawn in one cartoon style](media/templates.jpg)
+
+| 50 templates | Stories, lessons, business, money, social, festivals, planet and health, spooky |
+| --- | --- |
+| **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
+| **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
+| **And** | 51 props, 23 actions, 14 effects, 8 kinds of light, 9 camera moves |
+
+```
+/video:open-video-studio Use the birthday template for my sister Asha, in Hindi
+```
+
+To browse everything moving, download this repo and run `node server.mjs` in the Scene Library folder. Then open `http://localhost:8787`.
+
+## For your website
+
+Your visitors can pick a template, type a prompt, and watch their film. Your server asks Claude for a short recipe, and the page draws it in the visitor's browser. There is no video AI to pay for, only a small Claude API request for each prompt. Changing a template's words needs no request at all.
+
+```bash
+cd plugins/video/skills/open-video-studio/library/scene-library
+ANTHROPIC_API_KEY=your-key node server.mjs
+```
+
+That starts a working example with a gallery and one entry point:
+
+| Your site sends | It gets |
+| --- | --- |
+| `POST /api/create` with a `prompt`, and maybe a `template` | The right skill is chosen for it: a film to play, or a text such as a script or a hook |
+
+- **[registry.json](plugins/video/skills/open-video-studio/library/scene-library/registry.json)** lists every template, with its preview, prompt and fields, and every part.
+- **[skills.json](plugins/video/skills/open-video-studio/library/scene-library/skills.json)** lists every skill, and marks the ones that a website can run. Voices, AI clips and editing need Claude or Claude Code.
+- **[The guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md#use-it-on-a-website)** shows how to add it to your own site, save videos, and stay safe. Keep your API key on the server, and add sign-in and spending limits before you go public.
 
 ## Languages and voices
 
@@ -224,6 +261,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 | [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
 | [CharAI People](plugins/video/skills/open-video-studio/library/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
 | [Ten Looks in Code](plugins/video/skills/open-video-studio/library/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
+| [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos on a template: greetings, explainers, adverts, kids stories, and websites | Nothing to preview; Node, Playwright and ffmpeg for a video file |
 | [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
 ### 7. Whole video in a ready style

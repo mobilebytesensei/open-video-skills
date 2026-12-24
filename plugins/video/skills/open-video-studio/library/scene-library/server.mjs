@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// A small website server: the gallery, and one address that turns a request into a film or a text. No packages to install.
+//   ANTHROPIC_API_KEY=... node server.mjs          then open http://localhost:8787
+// Copy it into your project and change it. Before you make it public, add your own sign-in and spending limits.
+import { createServer } from "node:http";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { dirname, extname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { direct, read, suggest } from "./director.js";
+
+const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
+const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6 } = process.env;
+const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills;
+const problem = (status, message) => Object.assign(new Error(message), { status });
+
+/** One call to the Messages API. With a schema, the answer is JSON that fits it. */
+const claude = async ({ system, prompt, schema }) => {
+  if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first.");
+  const send = (format) => fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(180000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: 16000, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: format ? prompt : `${prompt}${schema ? `\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}` : ""}` }], ...(format && { output_config: { format } }) }) });
+  let response = await send(schema && { type: "json_schema", schema }), body = await response.json().catch(() => ({}));
+  if (response.status === 400 && schema && /schema/i.test(body.error?.message || "")) { response = await send(); body = await response.json().catch(() => ({})); } // the recipe is checked again after this, so plain JSON is safe too
+  if (!response.ok) { console.error("Claude API:", response.status, body.error?.message); throw problem(response.status === 429 || response.status === 529 ? 503 : 502, response.status === 429 || response.status === 529 ? "Claude is busy. Try again in a minute." : "The Claude API did not accept the request. See the server log."); }
+  if (body.stop_reason === "refusal") throw problem(422, "Claude could not make this one. Try a different idea.");
+  if (body.stop_reason === "max_tokens") throw problem(422, "The answer was too long. Ask for a shorter film.");
+  return body.content.filter((part) => part.type === "text").map((part) => part.text).join("");
+};
+
+/** A film from a request, on top of a template if one is given. */
+const makeFilm = async ({ prompt, template: id, format, language, words }) => {
+  const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
+  if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
+  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words }, claude);
+  return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
+};
+
+/** A script, hook, shot list or review, written with one of the text skills. */
+const guide = (name) => { const folder = join(library, name), files = ["GUIDE.md"]; const extra = join(folder, "references"); if (existsSync(extra)) files.push(...readdirSync(extra).filter((f) => f.endsWith(".md")).map((f) => `references/${f}`)); let size = 0; return files.map((f) => [f, readFileSync(join(folder, f), "utf8")]).filter(([, v]) => (size += v.length) < 120000).map(([f, v]) => `<file name="${f}">\n${v}\n</file>`).join("\n"); };
+const makeText = async ({ prompt, language }, name) => {
+  const system = `You do one writing job for a website, by following the skill below. Nobody can answer questions, so make sensible choices, say which in one line, and deliver the finished work. You have no tools and cannot open files, search, or make media: leave those steps out and mark unchecked facts with [CHECK]. Answer in the language of the request.\n\n${guide(name)}`;
+  return { kind: "text", skill: name, text: await claude({ system, prompt: `${language ? `Language: ${String(language).slice(0, 60)}\n` : ""}<request>${prompt.slice(0, 6000)}</request>` }) };
+};
+
+/** The one entry point: it reads the request and chooses the right skill. */
+const create = async (input) => {
+  if (input.template) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
+  const texts = skills.filter((s) => s.website === "text"), names = ["film", ...texts.map((s) => s.name)];
+  const system = `Choose who does a job for a video website. Answer "film" when the user wants something to watch: a video, animation, visual, reel, scene, greeting, explainer or advert, or when they only give an idea. Choose another name only when they clearly ask for words, such as a script, a hook, ideas or a shot list.\n\nfilm: makes an animated film\n${texts.map((s) => `${s.name}: ${s.summary}. Best for: ${s.best_for}`).join("\n")}`;
+  const { job } = read(await claude({ system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
+  return texts.some((s) => s.name === job) ? makeText(input, job) : makeFilm(input);
+};
+
+const seen = new Map(), allowed = (who) => { const now = Date.now(), recent = (seen.get(who) || []).filter((t) => now - t < 60000); if (seen.size > 5000) seen.clear(); seen.set(who, [...recent, now]); return recent.length < Number(perMinute); };
+const body = (request) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > 40000) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg" }, open = /^\/(index\.html|director\.js|(registry|schema|templates|skills)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg)$/;
+
+createServer(async (request, response) => {
+  const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
+  try {
+    const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm }[path];
+    if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request))); }
+    const file = resolve(root, `.${path}`); if (!open.test(path) || !file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
+    response.writeHead(200, { "content-type": types[extname(file)] }).end(readFileSync(file));
+  } catch (error) { if (!error.status) console.error(error); if (!response.headersSent) send(error.status || 500, { error: error.status ? error.message : "Something went wrong. Try again." }); }
+}).listen(Number(port), host, () => console.log(`Open http://localhost:${port}${key ? "" : "   (no ANTHROPIC_API_KEY, so prompts are off and templates still play)"}`));

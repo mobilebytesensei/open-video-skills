@@ -166,7 +166,7 @@ export const burst = (c, t, start, x, y, { count = 14, speed = 260, life = 0.8, 
 let small, grain;
 /** Bloom, colour, vignette and a little film grain. */
 export const finish = (c, W, H, t, { bloom = 0.35, vignette = 0.5, grainAmount = 0.05, tint } = {}) => {
-  small ||= canvas(W / 8, H / 8); const s = small.getContext("2d");
+  if (small?.width !== Math.ceil(W / 8) || small.height !== Math.ceil(H / 8)) small = canvas(W / 8, H / 8); const s = small.getContext("2d");
   s.globalCompositeOperation = "copy"; s.filter = "brightness(0.82) contrast(2.1) blur(5px)"; s.drawImage(c.canvas, 0, 0, W / 8, H / 8); s.filter = "none";
   c.save(); c.globalCompositeOperation = "screen"; c.globalAlpha = bloom; c.drawImage(small, 0, 0, W, H); c.restore();
   if (tint) { c.save(); c.globalCompositeOperation = "soft-light"; c.fillStyle = tint; c.fillRect(0, 0, W, H); c.restore(); }

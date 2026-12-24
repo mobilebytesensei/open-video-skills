@@ -48,6 +48,7 @@ Animation needs no image or video AI, but it needs design. Never settle for the 
 
 | The idea needs | Suggest |
 | --- | --- |
+| A finished film fast, on a ready template: a greeting, advert, lesson or kids story | Scene Library |
 | A designed world with characters or living objects | Animation Studio |
 | People who walk, talk and touch, seen from the side | CharAI People, with the world from Animation Studio |
 | Something explained: how it works, a map, a chart, a product | Explainer Studio |

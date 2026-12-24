@@ -1,5 +1,6 @@
 {
   "category": "direct",
+  "website": "text",
   "label": "Same Character Every Shot",
   "summary": "Keeps faces, clothes and objects the same in every shot",
   "best_for": "Any video where a person or product appears more than once",
