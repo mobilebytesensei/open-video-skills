@@ -27,7 +27,9 @@ Your idea
    ↓
 3  Direction and camera  shots, camera, light, same characters → you approve
    ↓
-4  Pictures and clips    prompts → cost → one or two tests → the rest → checks
+4  Pictures and clips    choose one:
+   ↓                       AI clips      prompts → cost → one or two tests → the rest → checks
+   ↓                       2D animation  choose a world → approve the look → draw → review → fix
    ↓
 5  Final cut             joins it all, with captions, music and sound
    ↓
@@ -45,7 +47,7 @@ A recommendation looks like this:
 > Good to know: less depth for the twist. Free.
 
 - **In a hurry?** Choose "use all recommendations". It still asks before spending money or credits.
-- **Only need one thing?** Ask for it: "write a horror script", "make a Hindi voiceover", "plan my shots".
+- **Only need one thing?** Ask for it: "write a horror script", "make a Hindi voiceover", "plan my shots", "animate a key and a lock".
 - **Prefer to browse?** Say "show me the menu".
 - **Stopped halfway?** In Claude Code, open the same folder and say "continue my video".
 
@@ -90,6 +92,7 @@ Quality differs by language, and the studio shows which ones have strong, good o
 | Best for | Stories, scripts, research, shot lists and prompts | The whole video, from idea to finished file |
 | Free voices | May not work, because their models must be downloaded | Yes |
 | Your graphics card and WanGP | Cannot reach them | Yes, on the same computer |
+| 2D animation | Short films, with code execution turned on. May not work if its browser cannot be downloaded | Yes |
 | Final video | Short videos, with code execution turned on | Any length |
 | Progress | Stays in the chat | Saved in a project folder you can return to |
 
@@ -139,7 +142,7 @@ Use one way, not both, or the skills can load twice.
 2. Run `/video:open-video-studio` followed by your idea.
 3. Everything is saved in that folder: story, voice, shot list, clips and final video.
 
-You need Python and ffmpeg to make voices and videos. Claude helps you install the rest when a step needs it.
+You need Python and ffmpeg to make voices and videos, and Node for 2D animation. Claude helps you install the rest when a step needs it.
 
 **Update:** run `/plugin marketplace update open-video-skills`, then `/reload-plugins`. If the plugin came from your Claude account, update it there instead.
 
