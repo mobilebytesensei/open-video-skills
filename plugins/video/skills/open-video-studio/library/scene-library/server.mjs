@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // A small website server: the gallery, and one address that turns a request into a film or a text. No packages to install.
 //   ANTHROPIC_API_KEY=... node server.mjs          then open http://localhost:8787
+// Voices: run node voicepack.mjs once. The page then finds them.
 // For a page on another address, such as GitHub Pages, set ALLOW_ORIGIN=https://name.github.io
 // Copy it into your project and change it. Before you make it public, add your own sign-in and spending limits.
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { direct, read, suggest } from "./director.js";
+import { direct, read, suggest } from "./director.js"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -27,10 +28,10 @@ const claude = async ({ system, prompt, schema }) => {
 };
 
 /** A film from a request, on top of a template if one is given. */
-const makeFilm = async ({ prompt, template: id, format, language, words }) => {
+const makeFilm = async ({ prompt, template: id, format, language, words, style }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
-  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words }, claude);
+  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: ["characters", "host", "explainer", "story", "narrator"].includes(style) ? style : undefined }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };
 
@@ -52,7 +53,7 @@ const create = async (input) => {
 
 const seen = new Map(), allowed = (who) => { const now = Date.now(), recent = (seen.get(who) || []).filter((t) => now - t < 60000); if (seen.size > 5000) seen.clear(); seen.set(who, [...recent, now]); return recent.length < Number(perMinute); };
 const body = (request) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > 40000) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg" }, open = /^\/(index\.html|director\.js|(registry|schema|templates|skills)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg)$/;
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|(registry|schema|templates|skills)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3)$/;
 
 createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
@@ -60,7 +61,7 @@ createServer(async (request, response) => {
   try {
     const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm }[path];
     if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request))); }
-    const file = resolve(root, `.${path}`); if (!open.test(path) || !file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
+    const voice = /^\/voice\/[\w-]+\.(bin|wasm|js|json|txt)$/.test(path), from = voice ? resolve(HOME) : root, file = resolve(from, `.${voice ? path.slice(6) : path}`); if (!(voice || open.test(path)) || !file.startsWith(from + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
     const page = path === "/index.html" && readFileSync(file, "utf8").replace('name="scene-api" content=""', 'name="scene-api" content="."'); // tell the page that prompts work here
     response.writeHead(200, { "content-type": types[extname(file)] }).end(page || readFileSync(file));
   } catch (error) { if (!error.status) console.error(error); if (!response.headersSent) send(error.status || 500, { error: error.status ? error.message : "Something went wrong. Try again." }); }

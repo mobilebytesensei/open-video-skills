@@ -1,0 +1,25 @@
+// Gives a film its voices. Every voice is made in the browser, for free, and becomes part of the saved video.
+//   const speech = await speak(film.film, { mode: "all", onProgress });     film comes from createFilm(recipe)
+//   createFilm(recipe, { speech }) then waits for each line, and moves the mouths.
+import { castVoices, languageInfo, voiceInfo } from "./voices.js";
+let worker, count = 0, folder = new URL("../voice/", import.meta.url).href; const waiting = new Map(), made = new Map(), ready = {};
+/** Where the files from voicepack.mjs are, if not in "voice" beside the page. */
+export const useVoices = (address) => { folder = new URL(address.endsWith("/") ? address : `${address}/`, document.baseURI).href; };
+const ask = (type, input, onProgress) => new Promise((done, fail) => {
+  if (!worker) { worker = new Worker(new URL("./speak-worker.js", import.meta.url), { type: "module" }); worker.onmessage = ({ data }) => { const w = waiting.get(data.id); if (!w) return; if (data.type === "progress") return w.onProgress?.(data.part); waiting.delete(data.id); data.type === "done" ? w.done(data) : w.fail(new Error(data.message)); }; worker.onerror = () => { waiting.forEach((w) => w.fail(new Error("Voices cannot run in this browser."))); waiting.clear(); worker = null; ready.natural = ready.basic = null; }; }
+  const id = ++count; waiting.set(id, { done, fail, onProgress }); worker.postMessage({ id, type, ...input });
+});
+const load = (natural, onProgress) => { const key = natural ? "natural" : "basic"; return (ready[key] ||= ask("load", { base: folder, natural }, onProgress).catch((e) => { ready[key] = null; throw e; })); };
+const effects = { robot: (pcm, rate) => { for (let i = 0; i < pcm.length; i++) pcm[i] = pcm[i] * 0.45 + pcm[i] * Math.sin((i / rate) * 2 * Math.PI * 62) * 0.75; return pcm; }, ghost: (pcm, rate) => { const out = new Float32Array(pcm.length + Math.round(rate * 0.7)); out.set(pcm); for (const [wait, level] of [[0.13, 0.42], [0.27, 0.28], [0.45, 0.16]]) { const from = Math.round(wait * rate); for (let i = 0; i < pcm.length && i + from < out.length; i++) out[i + from] += pcm[i] * level; } return out; } };
+/** One line of speech: { pcm, rate, seconds, level(t) }. `level` is 0 to 1 and opens the mouth. */
+export const sayLine = async (line, onProgress) => {
+  const language = languageInfo(line.language), natural = language.quality !== "basic", voice = voiceInfo(line.voice), input = { text: line.text, say: language.say, natural, voice: voice.id, mix: voice.own?.mix, part: voice.own?.part, sex: voice.sex, pitch: (line.pitch || 1) * (voice.own?.pitch || 1), pace: (line.pace || 1) * (voice.own?.pace || 1) }, key = JSON.stringify([input, line.effect]);
+  if (!made.has(key)) made.set(key, (async () => { await load(natural, onProgress); let { pcm, rate } = await ask("say", input); if (effects[line.effect]) pcm = effects[line.effect](pcm, rate); const step = rate / 30, loud = []; for (let i = 0; i < pcm.length; i += step) { let n = 0, k = 0; for (let j = Math.floor(i); j < Math.min(pcm.length, i + step); j += 4, k++) n += pcm[j] ** 2; loud.push(Math.sqrt(n / Math.max(1, k))); } const top = Math.max(...loud, 1e-6); return { pcm, rate, seconds: pcm.length / rate, level: (t) => { const i = t * 30, a = loud[Math.floor(i)] || 0, b = loud[Math.floor(i) + 1] || 0; return Math.min(1, ((a + (b - a) * (i % 1)) / top) * 1.35); } }; })().catch((e) => { made.delete(key); throw e; }));
+  return made.get(key);
+};
+/** Voices for a whole film. onProgress({ step: "download" or "speak", part }) goes from 0 to 1. */
+export const speak = async (film, { mode = "auto", own = {}, onProgress } = {}) => { const lines = castVoices(film, mode), out = []; for (const [i, line] of lines.entries()) { onProgress?.({ step: "speak", part: i / lines.length }); out.push({ ...line, ...(own[i] ? await fromSound(own[i]) : await sayLine(line, (part) => onProgress?.({ step: "download", part }))) }); } onProgress?.({ step: "speak", part: 1 }); return out; };
+/** A recording as a line: { pcm, rate, seconds, level }. */
+export const fromSound = async (data) => { const audio = new OfflineAudioContext(1, 1, 48000), b = await audio.decodeAudioData(data instanceof Blob ? await data.arrayBuffer() : data.slice(0)), pcm = b.getChannelData(0).slice(), step = b.sampleRate / 30, loud = []; for (let n = 0; n < pcm.length; n += step) { let q = 0; for (let j = Math.floor(n); j < Math.min(pcm.length, n + step); j++) q = Math.max(q, Math.abs(pcm[j])); loud.push(q); } const top = Math.max(...loud, 1e-6); return { pcm, rate: b.sampleRate, seconds: b.duration, level: (t) => Math.min(1, ((loud[Math.floor(t * 30)] || 0) / top) * 1.2) }; };
+/** Voices recorded somewhere else: one sound file for each line of castVoices(film, mode), in the same order. */
+export const recorded = async (film, files, { mode = "auto" } = {}) => { const lines = castVoices(film, mode); if (files.length !== lines.length) throw new Error(`The film has ${lines.length} lines, but there are ${files.length} recordings.`); const out = []; for (const [i, line] of lines.entries()) out.push({ ...line, ...(await fromSound(files[i])) }); return out; };
