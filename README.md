@@ -247,6 +247,7 @@ These belong to other creators, so their files are not in this repo. If you alre
 | --- | --- |
 | KazChart (`kazchart-skill`) | Narrated ocean and nature explainers in a deep-sea documentary style |
 | Warden AI Story Shorts (`zelva-story-video`) | True-story vertical Shorts in a hand-drawn 2D style |
+| Sachin Tech Horror Reels (`sachin-tech-horror-reels`) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style |
 
 Own one of these and want it included? Open a pull request with the skill and an open licence.
 

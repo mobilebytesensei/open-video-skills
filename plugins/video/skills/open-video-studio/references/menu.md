@@ -464,6 +464,20 @@ Skill: `zelva-story-video`. True-story vertical Shorts in a hand-drawn 2D style.
 | Start a new Short | Start at the skill's topic phase |
 | Put my clips together | Ask for the clips and voiceover, then start at the skill's assembly phase |
 
+### Sachin Tech Horror Reels (companion, show only if installed)
+
+Skill: `sachin-tech-horror-reels`. Hindi and Hinglish horror series in a dark stitched-cloth 3D style.
+
+- **Best for:** Ghost stories told in parts, with talking faces, captions and horror sound.
+- **Limits:** Vertical only. You make the voice yourself, in ElevenLabs.
+- **Needs:** Node 22, Chrome, ffmpeg, Python; ElevenLabs for the voice. **Cost:** Free; your ElevenLabs plan for the voice.
+
+| Action | What to do |
+| --- | --- |
+| Start a new horror series | Start at the skill's stories step |
+| Make a reel from my voice | Ask for the script and the voice recording, then start at the skill's voice step |
+| Make the next part | Follow the skill's next part step |
+
 ## 8. Create your own skill
 
 Save your own style or method, for yourself or to share
