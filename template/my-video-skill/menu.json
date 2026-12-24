@@ -1,8 +1,11 @@
 {
-  "category": "write, style or generate",
+  "category": "story, voice, direct, footage, finish or style",
   "label": "My Video Skill",
   "summary": "What it makes, in under 100 characters",
+  "best_for": "The ideas and videos it suits best",
+  "limits": "What it cannot do, or does badly",
   "needs": "Nothing",
+  "cost": "Free",
   "actions": [
     { "label": "What the user picks", "do": "What Claude asks for, and which part of SKILL.md it follows" }
   ]

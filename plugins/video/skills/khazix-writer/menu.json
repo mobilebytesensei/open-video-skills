@@ -1,11 +1,23 @@
 {
-  "category": "write",
+  "category": "story",
   "label": "Khazix Writer (Chinese)",
   "summary": "Long Chinese articles for WeChat in a warm, conversational style, by Khazix",
+  "best_for": "Chinese long-form articles, and Chinese narration based on them",
+  "limits": "Chinese only, and written for articles rather than video",
   "needs": "Nothing",
+  "cost": "Free",
   "actions": [
-    { "label": "Write an article", "do": "Ask for the topic, material and any real experience to include, then follow every step" },
-    { "label": "Check my topic idea", "do": "Ask for the idea, then do step 1 only and suggest stronger angles" },
-    { "label": "Improve my draft", "do": "Ask for the draft, then apply references/quality-check.md and keep the user's facts" }
+    {
+      "label": "Write an article",
+      "do": "Ask for the topic, material and any real experience to include, then follow every step"
+    },
+    {
+      "label": "Check my topic idea",
+      "do": "Ask for the idea, then do step 1 only and suggest stronger angles"
+    },
+    {
+      "label": "Improve my draft",
+      "do": "Ask for the draft, then apply references/quality-check.md and keep the user's facts"
+    }
   ]
 }

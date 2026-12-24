@@ -1,0 +1,19 @@
+{
+  "category": "direct",
+  "label": "Story and Shots",
+  "summary": "Quick beats, shot list and storyboard with review points",
+  "best_for": "Simple videos of up to about ten shots, ads and social clips",
+  "limits": "Lighter on acting, blocking and style than Cinematic Director",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Plan my shots",
+      "do": "Take the script and make the beats and the shot list"
+    },
+    {
+      "label": "Adapt a long story",
+      "do": "Follow references/serial-and-adaptation.md"
+    }
+  ]
+}

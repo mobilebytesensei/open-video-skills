@@ -8,9 +8,12 @@ Every skill belongs to one type of work in the menu:
 
 | `category` | Type of work | Examples |
 | --- | --- | --- |
-| `write` | Write a story or script | Research, hooks, scripts, articles, script reviews |
-| `style` | Make a video in a ready style | A finished look with its own method, from idea to video |
-| `generate` | Generate or edit footage with AI | Video, image, speech or music models, editing, captions |
+| `story` | Story and script | Ideas, research, hooks, scripts, script reviews |
+| `voice` | Voice and sound | Narration, characters, dubbing, sound effects, music |
+| `direct` | Direction and camera | Shot lists, camera moves, light, acting, consistent characters |
+| `footage` | Pictures and clips | Prompts, image and video tools |
+| `finish` | Final cut and checks | Editing, captions, sound mix, quality checks |
+| `style` | Whole video in a ready style | A finished look with its own method, from idea to video |
 
 If none fits, suggest a new type in an issue first.
 
@@ -20,14 +23,14 @@ If none fits, suggest a new type in an issue first.
 - Do not include other people's videos, frames, music, voices, fonts or scripts unless their licence allows it. Name the source and licence of anything you include.
 - To bring in someone else's openly licensed skill, see [Skills that come from another project](#skills-that-come-from-another-project).
 - Do not add skills that copy a known character or a real person's likeness or voice without permission.
-- If a good skill cannot be copied here, it can be a companion instead. Add its name, type of work and actions to `plugins/video/skills/video-studio/companions.json`. The menu then shows it to people who already have it, and none of its files are copied.
+- If a good skill cannot be copied here, link to it. Add it to `catalog.json` in `plugins/video/skills/open-video-studio/`, with its licence and limits. If it has no public repo, use `companions.json`: the studio then offers it to people who already have it. None of its files are copied.
 
 ## Add a skill
 
 1. Fork the repo and create a branch from `dev`.
 2. Copy `template/my-video-skill` to `plugins/video/skills/your-skill-name`.
 3. Write `SKILL.md`. The folder name and the `name` field must match. Set `license` and `author`.
-4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it `needs`, and the `actions` a user can pick. For each action, `do` tells Claude what to ask for and which part of `SKILL.md` to follow.
+4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it is `best_for`, its `limits`, what it `needs`, its `cost`, and the `actions` a user can pick. The studio recommends skills from this, so be honest about the limits. For each action, `do` tells Claude what to ask for and which part of `SKILL.md` to follow.
 5. Add it to the menu and README, and check everything:
 
    ```bash
@@ -35,7 +38,7 @@ If none fits, suggest a new type in an issue first.
    python3 scripts/validate.py --fix
    ```
 
-6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`. Say "show me the video menu" and pick your skill.
+6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`. Give the studio an idea that suits your skill, and check that it is recommended for the right reason.
 7. Open a pull request to `dev`.
 
 ## Skills that come from another project
@@ -44,7 +47,7 @@ If none fits, suggest a new type in an issue first.
 
 **Copied skills** stay the same as their source. This also works if you keep your skill in your own repo and want it included here.
 
-1. Add an entry under `copied`: the skill name, its `repo`, `branch` and `path`, the licence file and licence, the author, one English sentence, and the full id of the commit to start from.
+1. Add an entry under `copied`: the skill name, its `repo`, `branch` and `path`, the licence file and licence, the author, and the full id of the commit to start from. Optional: one sentence in `english` if the skill is in another language, and `include` or `exclude` lists of files and folders.
 2. Create `plugins/video/skills/<name>/menu.json`.
 3. Run `python3 scripts/sync_upstreams.py --apply --force`, then `python3 scripts/validate.py --fix`.
 4. Add the author to the README credits.

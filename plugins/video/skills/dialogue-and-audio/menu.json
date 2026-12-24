@@ -1,0 +1,23 @@
+{
+  "category": "voice",
+  "label": "Dialogue and Mix",
+  "summary": "Line timing, subtitles, lip sync, dubbing and loudness for AI video",
+  "best_for": "Fitting speech to shots, subtitles, and putting a video into another language",
+  "limits": "Plans and mixes sound. It does not generate voices by itself",
+  "needs": "ffmpeg for mixing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Time my lines to the shots",
+      "do": "Ask for the script and shot list, then plan the time for each line"
+    },
+    {
+      "label": "Put my video in another language",
+      "do": "Follow references/localization-and-lipsync.md"
+    },
+    {
+      "label": "Balance voice and music",
+      "do": "Follow references/mix.md"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     {
       "name": "video",
       "source": "./plugins/video",
-      "description": "Pick a type of work and Claude guides you: write stories, make videos in a ready style, generate footage, or create your own skill"
+      "description": "Turn one idea into a finished video: story, voice in any language, direction, footage and final cut, with the best skill recommended at each step"
     }
   ]
 }

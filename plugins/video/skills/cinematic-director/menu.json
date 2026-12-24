@@ -1,0 +1,27 @@
+{
+  "category": "direct",
+  "label": "Cinematic Director",
+  "summary": "A full director: beats, blocking, shot list, camera, light, sound and edit plan",
+  "best_for": "Short films, drama, horror, action and trailers that must feel like cinema",
+  "limits": "More detail than a simple talking or explainer video needs",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Direct my story",
+      "do": "Take the approved story and make the beat sheet, director book, blocking and shot list"
+    },
+    {
+      "label": "Pick a director style",
+      "do": "Offer three lenses that suit the story, then apply one"
+    },
+    {
+      "label": "Write the picture and video prompts",
+      "do": "Use modes E and F for the approved shot list"
+    },
+    {
+      "label": "Fix a shot that went wrong",
+      "do": "Ask what went wrong, then use mode J"
+    }
+  ]
+}

@@ -55,13 +55,22 @@ def digest(folder):
     return total.hexdigest()
 
 
-def read_tree(folder, commit, path):
-    """Return the regular files under a path. Refuse links, submodules and odd paths."""
-    files = {}
-    for line in filter(None, git(folder, "ls-tree", "-r", "-z", commit, "--", f"{path}/").split("\0")):
+def is_wanted(relative, item):
+    """Apply the optional `include` and `exclude` lists of files and folders."""
+    def inside(names):
+        return any(relative == name or relative.startswith(f"{name}/") for name in names)
+    return ("include" not in item or inside(item["include"])) and not inside(item.get("exclude", []))
+
+
+def read_tree(folder, commit, item):
+    """Return the regular files of a skill. Refuse links, submodules and odd paths."""
+    files, base = {}, "" if item["path"] == "." else f"{item['path']}/"
+    for line in filter(None, git(folder, "ls-tree", "-r", "-z", commit, "--", base or ".").split("\0")):
         details, name = line.split("\t", 1)
         mode, _, blob = details.split()
-        relative = name[len(path) + 1:]
+        relative = name[len(base):]
+        if not is_wanted(relative, item):
+            continue
         if mode not in ("100644", "100755") or ".." in Path(relative).parts:
             raise ValueError(f"{name} is not a plain file")
         files[relative] = git(folder, "cat-file", "blob", blob, text=False)
@@ -74,7 +83,8 @@ def add_credit(source, item, commit):
     meta = yaml.safe_load(match.group(1)) if match else None
     if not isinstance(meta, dict) or meta.get("name") != item["skill"]:
         raise ValueError("SKILL.md no longer has the expected name")
-    meta["description"] = f"{item['english']}\n{str(meta.get('description', '')).strip()}\n"
+    if item.get("english"):
+        meta["description"] = f"{item['english']}\n{str(meta.get('description', '')).strip()}\n"
     meta["license"] = item["license"]
     extra = meta.get("metadata") if isinstance(meta.get("metadata"), dict) else {}
     meta["metadata"] = {**extra, "author": item["author"], "source": f"https://github.com/{item['repo']}", "source-commit": commit}
@@ -83,7 +93,7 @@ def add_credit(source, item, commit):
 
 
 def pull(folder, item, commit):
-    files = read_tree(folder, commit, item["path"])
+    files = read_tree(folder, commit, item)
     if "SKILL.md" not in files:
         raise ValueError("SKILL.md was removed or moved")
     files["SKILL.md"] = add_credit(files["SKILL.md"].decode("utf-8"), item, commit).encode("utf-8")
@@ -119,6 +129,9 @@ def sync_copied(item, apply, force):
     with tempfile.TemporaryDirectory() as folder:
         new = fetch(item["repo"], item["branch"], item["commit"], folder)
         changed = changes(folder, item["commit"], new, [item["path"], item["license_file"]])
+        base = "" if item["path"] == "." else f"{item['path']}/"
+        changed = [(status, name) for status, name in changed if name == item["license_file"]
+                   or name.startswith(base) and is_wanted(name[len(base):], item)]
         if not changed and not force:
             return None
         if any(name == item["license_file"] or Path(name).name.upper().startswith("LICEN") for _, name in changed):

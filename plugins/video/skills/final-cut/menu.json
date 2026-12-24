@@ -1,0 +1,19 @@
+{
+  "category": "finish",
+  "label": "Final Cut",
+  "summary": "Joins pictures, clips, voice, music, sounds and captions into one video",
+  "best_for": "Finishing any video made in this studio, vertical or wide",
+  "limits": "Simple cuts and camera moves. For complex effects, use a video editor",
+  "needs": "Python, Pillow, numpy, ffmpeg",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Build my video",
+      "do": "Follow every step"
+    },
+    {
+      "label": "Preview it first",
+      "do": "Do steps 1 and 2, then stop after the contact sheet"
+    }
+  ]
+}

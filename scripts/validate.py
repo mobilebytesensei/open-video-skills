@@ -15,8 +15,9 @@ from sync_upstreams import digest
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "video"
 SKILLS = PLUGIN / "skills"
-STUDIO = SKILLS / "video-studio"
+STUDIO = SKILLS / "open-video-studio"
 MENU = STUDIO / "references" / "menu.md"
+CATALOG = STUDIO / "references" / "catalog.md"
 README = ROOT / "README.md"
 START, END = "<!-- skills:start -->", "<!-- skills:end -->"
 MAX_BYTES = 5 * 1024 * 1024
@@ -73,6 +74,8 @@ def check_menu(where, item, categories):
     check(item.get("category") in categories, where, f"`category` must be one of: {', '.join(categories)}")
     check(text_ok(item.get("label"), 40), where, "`label` must be plain text of 1 to 40 characters")
     check(text_ok(item.get("summary"), 100), where, "`summary` must be plain text of 1 to 100 characters")
+    for key, limit in (("best_for", 140), ("limits", 140), ("needs", 100), ("cost", 60)):
+        check(text_ok(item.get(key), limit), where, f"`{key}` must be plain text of 1 to {limit} characters")
     actions = item.get("actions")
     if not isinstance(actions, list) or not 1 <= len(actions) <= 8:
         errors.append(f"{where}: `actions` must list 1 to 8 actions")
@@ -89,10 +92,24 @@ def build_menu(categories, skills, companions):
         lines += [f"## {number}. {category['label']}", "", category["summary"], ""]
         for items, note in ((skills, ""), (companions, " (companion, show only if installed)")):
             for item in (i for i in items if i["category"] == category["id"]):
-                needs = f" Needs: {item['needs']}." if item.get("needs", "Nothing") != "Nothing" else ""
-                lines += [f"### {item['label']}{note}", "", f"Skill: `{item['name']}`. {item['summary']}.{needs}", ""]
+                lines += [f"### {item['label']}{note}", "", f"Skill: `{item['name']}`. {item['summary']}.", ""]
+                lines += [f"- **Best for:** {item['best_for']}.", f"- **Limits:** {item['limits']}."]
+                lines += [f"- **Needs:** {item['needs']}. **Cost:** {item['cost']}.", ""]
                 lines += ["| Action | What to do |", "| --- | --- |"]
                 lines += [f"| {a['label']} | {a['do']} |" for a in item["actions"]] + [""]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def build_catalog(categories, catalog):
+    lines = ["# More skills to recommend", "", "Generated from `catalog.json`. These are not included. The user can install them from their own repos.", ""]
+    for category in categories:
+        rows = [i for i in catalog if i["category"] == category["id"]]
+        if rows:
+            lines += [f"## {category['label']}", ""]
+            for item in rows:
+                lines += [f"- **{item['name']}** ([{item['repo']}](https://github.com/{item['repo']}), {item['license']}): "
+                          f"{item['summary']}. Best for: {item['best_for']}. Limits: {item['limits']}."]
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -101,11 +118,10 @@ def build_readme_list(categories, skills):
     for number, category in enumerate(categories, 1):
         lines += [f"### {number}. {category['label']}", "", f"{category['summary']}.", ""]
         rows = [i for i in skills if i["category"] == category["id"]]
-        lines += ["| Skill | What it does | You can pick | Needs | Licence |", "| --- | --- | --- | --- | --- |"]
+        lines += ["| Skill | What it does | Best for | Needs |", "| --- | --- | --- | --- |"]
         for item in rows:
-            picks = "<br>".join(a["label"] for a in item["actions"])
             link = f"[{item['label']}](plugins/video/skills/{item['name']})"
-            lines.append(f"| {link} | {item['summary']} | {picks} | {item['needs']} | {item['license']} |")
+            lines.append(f"| {link} | {item['summary']} | {item['best_for']} | {item['needs']} |")
         lines.append("")
     return "\n".join(lines).rstrip()
 
@@ -145,9 +161,6 @@ def check_skill(folder, categories):
         return None
     item = load_json(folder / "menu.json")
     if not check_menu(f"{name}/menu.json", item, categories):
-        return None
-    if not text_ok(item.get("needs"), 100):
-        errors.append(f"{name}/menu.json: `needs` must be plain text; write Nothing if there are no requirements")
         return None
     return {**item, "name": name, "license": str(meta.get("license"))}
 
@@ -190,10 +203,17 @@ def main():
         where = f"companions.json: {item.get('name')}"
         check_menu(where, item, ids)
         check(not (SKILLS / str(item.get("name"))).exists(), where, "is already included; remove it from companions")
+    catalog = load_json(STUDIO / "catalog.json")
+    for item in catalog:
+        where = f"catalog.json: {item.get('name')}"
+        check(item.get("category") in ids and re.fullmatch(r"[\w.-]+/[\w.-]+", str(item.get("repo"))), where, "needs a valid `category` and `repo`")
+        for key in ("name", "license", "summary", "best_for", "limits"):
+            check(text_ok(item.get(key), 140), where, f"`{key}` must be plain text of 1 to 140 characters")
     check_files()
     if not errors:
         readme = README.read_text(encoding="utf-8")
         sync(MENU, build_menu(categories, skills, companions), "--fix" in sys.argv[1:])
+        sync(CATALOG, build_catalog(categories, catalog), "--fix" in sys.argv[1:])
         if readme.count(START) == 1 and readme.count(END) == 1:
             head, tail = readme.split(START)[0], readme.split(END)[1]
             content = f"{head}{START}\n{build_readme_list(categories, skills)}\n{END}{tail}"

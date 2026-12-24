@@ -1,0 +1,19 @@
+{
+  "category": "direct",
+  "label": "Camera and Look",
+  "summary": "Camera moves, light, colour and lens choices for one shot or a whole video",
+  "best_for": "Making plain shots feel cinematic, and choosing one look",
+  "limits": "Works on shots you already have. It does not plan the story",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Choose the camera moves",
+      "do": "Take the shot list and choose one move for each shot, with a reason"
+    },
+    {
+      "label": "Choose the look",
+      "do": "Offer three looks for the story, then write the chosen one as a rule for every shot"
+    }
+  ]
+}

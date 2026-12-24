@@ -1,10 +1,19 @@
 {
-  "category": "write",
+  "category": "story",
   "label": "Deep Research (HV Analysis)",
   "summary": "Sourced report on a product, company, idea or person, by Khazix",
+  "best_for": "Explainers, documentaries and true stories that need solid facts first",
+  "limits": "Researches but does not write the video script. Its PDF layout is Chinese",
   "needs": "Web search; Python for PDF or HTML",
+  "cost": "Free",
   "actions": [
-    { "label": "Research a topic", "do": "Ask what to research, then follow the skill in the user's language. The PDF layout is Chinese, so deliver Markdown for other languages" },
-    { "label": "Find the story in a topic", "do": "Ask for the topic, research it, then give a one-page summary with the turning points, sources and three story angles" }
+    {
+      "label": "Research a topic",
+      "do": "Ask what to research, then follow the skill in the user's language. The PDF layout is Chinese, so deliver Markdown for other languages"
+    },
+    {
+      "label": "Find the story in a topic",
+      "do": "Ask for the topic, research it, then give a one-page summary with the turning points, sources and three story angles"
+    }
   ]
 }

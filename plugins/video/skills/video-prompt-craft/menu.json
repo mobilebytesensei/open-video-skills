@@ -1,0 +1,23 @@
+{
+  "category": "footage",
+  "label": "Video Prompt Writer",
+  "summary": "Turns each shot into a clear prompt for any video or image tool",
+  "best_for": "Every AI video, whichever tool you use",
+  "limits": "Writes prompts. You still need a tool to make the clips",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Write my prompts",
+      "do": "Take the approved shot list and write one prompt for each shot"
+    },
+    {
+      "label": "Fix a weak prompt",
+      "do": "Follow references/prompt-diagnosis-and-reframe.md"
+    },
+    {
+      "label": "Animate a picture",
+      "do": "Follow references/i2v-prompting.md"
+    }
+  ]
+}

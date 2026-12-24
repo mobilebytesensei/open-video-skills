@@ -1,0 +1,19 @@
+{
+  "category": "finish",
+  "label": "Edit Real Footage",
+  "summary": "Cuts talking videos from the transcript and makes short clips",
+  "best_for": "Interviews, vlogs, podcasts and other videos you filmed",
+  "limits": "Not for making new footage",
+  "needs": "ffmpeg; a transcript tool",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Edit my footage",
+      "do": "Ask for the footage and goal, then follow the workflow"
+    },
+    {
+      "label": "Cut a long video into shorts",
+      "do": "Follow references/short-form-repurposing.md"
+    }
+  ]
+}

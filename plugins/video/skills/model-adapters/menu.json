@@ -1,0 +1,19 @@
+{
+  "category": "footage",
+  "label": "Tool Chooser",
+  "summary": "Picks a video tool and fits your prompts to it",
+  "best_for": "Choosing between Veo, Kling, Runway, Sora, Luma, Pika, Hailuo and Muse",
+  "limits": "Tool limits and prices change often, so check them before paying",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Which tool should I use?",
+      "do": "Ask about the budget and accounts, then follow references/model-routing-and-cost.md"
+    },
+    {
+      "label": "Fit my prompts to a tool",
+      "do": "Ask which tool, then apply its adapter"
+    }
+  ]
+}

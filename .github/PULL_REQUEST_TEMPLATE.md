@@ -9,7 +9,7 @@
 - [ ] It includes no keys, passwords or personal details
 - [ ] I described what every script does, and any network access it needs
 - [ ] I filled in `menu.json` and ran `python3 scripts/validate.py --fix`
-- [ ] I picked it from the menu in Claude and it worked
+- [ ] I ran the studio with a fitting idea, and it recommended and used the skill correctly
 
 ## Example prompt and result
 

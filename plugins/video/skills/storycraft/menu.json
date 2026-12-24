@@ -1,0 +1,27 @@
+{
+  "category": "story",
+  "label": "Storycraft",
+  "summary": "Full story design for fiction and true stories, in any language and length",
+  "best_for": "Emotional stories, mystery, horror, twists, short films, documentaries and series",
+  "limits": "A lot of depth for a simple 15-second video",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Write the story for my idea",
+      "do": "Ask only what would change the design, then use Architect mode and Draft mode for the chosen length"
+    },
+    {
+      "label": "Give me story ideas",
+      "do": "Use Spark mode and give five options"
+    },
+    {
+      "label": "Fix my story",
+      "do": "Ask for the story, then use Doctor mode and Revise mode"
+    },
+    {
+      "label": "Write a documentary script",
+      "do": "Use Documentary mode"
+    }
+  ]
+}

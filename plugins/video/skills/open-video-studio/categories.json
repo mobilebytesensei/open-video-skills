@@ -1,0 +1,9 @@
+[
+  { "id": "story", "label": "Story and script", "summary": "Find the idea, research it, and write the story or script" },
+  { "id": "voice", "label": "Voice and sound", "summary": "Narration and dialogue in any language, sound effects and music" },
+  { "id": "direct", "label": "Direction and camera", "summary": "Shots, camera moves, light, acting and a consistent cast" },
+  { "id": "footage", "label": "Pictures and clips", "summary": "Write the prompts and make the images and video" },
+  { "id": "finish", "label": "Final cut and checks", "summary": "Join everything, add captions, mix the sound and check it" },
+  { "id": "style", "label": "Whole video in a ready style", "summary": "One skill that makes the complete video in its own look" },
+  { "id": "create", "label": "Create your own skill", "summary": "Save your own style or method, for yourself or to share" }
+]

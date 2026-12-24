@@ -1,0 +1,19 @@
+{
+  "category": "voice",
+  "label": "Mirli Voice Story",
+  "summary": "Many voices on a timeline, made on your computer with the free Mirli app",
+  "best_for": "Audio drama and dialogue with several characters",
+  "limits": "Needs the Mirli app running, and each voice model has its own licence",
+  "needs": "Claude Code; the Mirli app connected",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Voice a scene",
+      "do": "Ask for the script and cast, then follow the workflow"
+    },
+    {
+      "label": "Make one narration",
+      "do": "Ask for the text, then use mirli.speak"
+    }
+  ]
+}
