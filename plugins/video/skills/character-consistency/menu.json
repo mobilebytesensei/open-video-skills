@@ -1,0 +1,19 @@
+{
+  "category": "direct",
+  "label": "Same Character Every Shot",
+  "summary": "Keeps faces, clothes and objects the same in every shot",
+  "best_for": "Any video where a person or product appears more than once",
+  "limits": "Reduces changes between shots but cannot remove them all",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Lock my characters",
+      "do": "List everything that repeats, then write one fixed description and reference sheet for each"
+    },
+    {
+      "label": "Fix a character that keeps changing",
+      "do": "Compare the shots, find what changed, then correct the fixed description"
+    }
+  ]
+}

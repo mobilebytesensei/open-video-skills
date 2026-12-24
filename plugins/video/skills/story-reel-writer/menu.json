@@ -1,11 +1,23 @@
 {
-  "category": "write",
+  "category": "story",
   "label": "Story Reel Writer",
-  "summary": "Story hooks and scripts for Reels, Shorts and TikTok",
+  "summary": "Fast story hooks and scripts for Reels, Shorts and TikTok",
+  "best_for": "Personal stories, business stories and quick social videos of 15 to 90 seconds",
+  "limits": "Not made for long films or complex plots",
   "needs": "Nothing",
+  "cost": "Free",
   "actions": [
-    { "label": "Give me hooks", "do": "Ask for the topic, then do steps 1 and 2 only and stop after the three hooks" },
-    { "label": "Write a full script", "do": "Ask for the topic and length (default 60 seconds), then follow every step" },
-    { "label": "Review my script", "do": "Ask for the script, then follow Reviewing an existing script" }
+    {
+      "label": "Give me hooks",
+      "do": "Ask for the topic, then do steps 1 and 2 only and stop after the three hooks"
+    },
+    {
+      "label": "Write a full script",
+      "do": "Ask for the topic and length (default 60 seconds), then follow every step"
+    },
+    {
+      "label": "Review my script",
+      "do": "Ask for the script, then follow Reviewing an existing script"
+    }
   ]
 }

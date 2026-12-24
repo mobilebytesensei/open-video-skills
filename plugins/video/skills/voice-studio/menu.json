@@ -1,0 +1,27 @@
+{
+  "category": "voice",
+  "label": "Voice Studio",
+  "summary": "Pick the language, voice and emotion, then make the voiceover and captions",
+  "best_for": "Narration and characters in any language, free voices, your own voice or a sample",
+  "limits": "Free voices vary by language. Some are not allowed in videos that earn money",
+  "needs": "Python and ffmpeg for free voices; a GPU for voice samples",
+  "cost": "Free, or your ElevenLabs credits",
+  "actions": [
+    {
+      "label": "Make a voiceover",
+      "do": "Start at step 1"
+    },
+    {
+      "label": "Choose the language and voice for me",
+      "do": "Do steps 1 to 3 and give three options"
+    },
+    {
+      "label": "Use my voice or a sample",
+      "do": "Start at step 1, then follow Use a voice sample"
+    },
+    {
+      "label": "Use my own recording",
+      "do": "Follow Use a recording, then step 6"
+    }
+  ]
+}

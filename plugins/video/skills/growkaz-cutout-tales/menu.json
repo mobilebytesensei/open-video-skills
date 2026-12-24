@@ -2,10 +2,22 @@
   "category": "style",
   "label": "GrowKaz Cutout Tales",
   "summary": "Narrated 2D cutout story scenes, drawn in code and rendered to MP4",
+  "best_for": "Narrated explainers and life stories with no image or video AI",
+  "limits": "One cartoon look. New sets and characters take extra code",
   "needs": "Python, pycairo, ffmpeg",
+  "cost": "Free",
   "actions": [
-    { "label": "Make a short scene", "do": "Ask for the character, setting and length (default 20 seconds), then follow the workflow" },
-    { "label": "Turn my voiceover into a video", "do": "Ask for the voiceover file and its script, then follow the pipeline for a narrated video" },
-    { "label": "Show me a preview first", "do": "Ask for the idea, then plan the shots and stop after the QC contact sheet" }
+    {
+      "label": "Make a short scene",
+      "do": "Ask for the character, setting and length (default 20 seconds), then follow the workflow"
+    },
+    {
+      "label": "Turn my voiceover into a video",
+      "do": "Ask for the voiceover file and its script, then follow the pipeline for a narrated video"
+    },
+    {
+      "label": "Show me a preview first",
+      "do": "Ask for the idea, then plan the shots and stop after the QC contact sheet"
+    }
   ]
 }

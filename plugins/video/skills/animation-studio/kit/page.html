@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111}canvas{display:block;height:100vh;margin:auto}</style>
+<canvas></canvas>
+<script type="module">
+const name = new URLSearchParams(location.search).get("film");
+const film = await import(`./films/${name}/film.js`);
+const { width, height, seconds } = film.settings, screen = document.querySelector("canvas");
+Object.assign(screen, { width, height });
+const c = screen.getContext("2d", { willReadFrequently: true });
+window.info = { ...film.settings, cues: film.cues || [] };
+window.draw = (t) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.filter = "none"; film.draw(c, t); };
+window.shot = (t, quality) => { window.draw(t); return screen.toDataURL("image/jpeg", quality).split(",")[1]; };
+window.draw(0); window.ready = true;
+if (!navigator.webdriver) { const start = performance.now(), play = () => { window.draw(((performance.now() - start) / 1000) % seconds); requestAnimationFrame(play); }; play(); }
+</script>

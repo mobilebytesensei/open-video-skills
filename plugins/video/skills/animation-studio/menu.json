@@ -1,0 +1,15 @@
+{
+  "category": "animate",
+  "label": "Animation Studio",
+  "summary": "Designs and draws rich 2D films in code: characters, living worlds, light, sound",
+  "best_for": "Turning any subject, even a plain object, into a small animated film with a full world",
+  "limits": "Takes several review rounds. Best for films under a minute, or one scene at a time",
+  "needs": "Node, Playwright, ffmpeg; Python and numpy for sound",
+  "cost": "Free",
+  "actions": [
+    { "label": "Make an animated film from my idea", "do": "Follow every step" },
+    { "label": "Show me worlds for my subject", "do": "Do step 1 only, and offer three different worlds" },
+    { "label": "Design a character", "do": "Design one original character in the kit and render a sheet of its poses and expressions" },
+    { "label": "Improve an animation I have", "do": "Use the review list in step 5 on the user's animation, then fix the weakest points or explain how to" }
+  ]
+}

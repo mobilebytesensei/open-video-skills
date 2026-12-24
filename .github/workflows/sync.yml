@@ -21,7 +21,6 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       BASE: ${{ github.event.repository.default_branch }}
-      REPORTS: ${{ runner.temp }}/reports
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - run: echo "REPORTS=$RUNNER_TEMP/reports" >> "$GITHUB_ENV"
       - name: Compare with the sources
         run: python scripts/sync_upstreams.py --apply --reports "$REPORTS"
       - name: Open or update an issue for skills that need a person

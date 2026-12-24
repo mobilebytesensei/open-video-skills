@@ -1,49 +1,100 @@
 # Open Video Skills
 
-Write stories and make videos with Claude, by picking from a menu. Everything comes in one plugin that works in both Claude and Claude Code, and you can add skills of your own.
+Give Claude one idea, and make a finished video step by step: story, voice, direction, pictures and final cut. At each step, the studio recommends the best skill for your idea, and you approve the result before moving on.
 
-[How it works](#how-it-works) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
+It works in both Claude and Claude Code, in any language. This is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
-This is an independent community project. It is not affiliated with or endorsed by Anthropic.
+[Quick start](#quick-start) · [How it works](#how-it-works) · [2D animation](#2d-animation) · [Languages and voices](#languages-and-voices) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
+
+## Quick start
+
+After [installing](#use-it-in-claude), type this with your idea, in any language:
+
+```
+/video:open-video-studio A lighthouse keeper finds a letter he wrote 40 years ago
+```
+
+Or just say: **"Open video studio. My idea is..."**
 
 ## How it works
 
-Say **"show me the video menu"**. You pick three things, and the right skill takes over:
-
 ```
-1. Type of work        2. Skill                   3. Action
-
-Write a story       →  Story Reel Writer       →  Give me hooks
-or script              Khazix Writer              Write a full script
-                       Deep Research              Review my script
-
-Make a video in     →  Red Thread True Stories →  Start a new story
-a ready style          GrowKaz Cutout Tales       Use my story idea
-                                                  Write the script only
-                                                  Build the video from my pictures
-
-Generate or edit    →  WanGP                   →  Set it up
-footage with AI                                   Make a video from text or a picture
-                                                  ...
-
-Create your own     →  Build a skill           →  Make a new skill
-skill                                             Improve a skill I have
-                                                  Share my skill with everyone
+Your idea
+   ↓   the studio asks where it will be posted, the language, and what tools you have
+1  Story                 recommends story skills → you choose → script → you approve
+   ↓
+2  Voice and sound       suggests language, voice and emotion → short test → you approve
+   ↓
+3  Direction and camera  shots, camera, light, same characters → you approve
+   ↓
+4  Pictures and clips    choose one:
+   ↓                       AI clips      prompts → cost → one or two tests → the rest → checks
+   ↓                       2D animation  choose a world → approve the look → draw → review → fix
+   ↓
+5  Final cut             joins it all, with captions, music and sound
+   ↓
+Finished video, with a title and description
 ```
 
-When an action finishes, you are offered a next step, such as turning your new script into a video. If you already know what you want, just ask for it and the menu is skipped.
+A recommendation looks like this:
+
+> **1. Storycraft (recommended)**
+> Fit: Strong. Your idea is a mystery with a twist, which it plans clue by clue.
+> Good to know: more questions than the quick option. Free.
+>
+> **2. Story Reel Writer**
+> Fit: Good. Faster, and made for videos under 90 seconds.
+> Good to know: less depth for the twist. Free.
+
+- **In a hurry?** Choose "use all recommendations". It still asks before spending money or credits.
+- **Only need one thing?** Ask for it: "write a horror script", "make a Hindi voiceover", "plan my shots", "animate a key and a lock".
+- **Prefer to browse?** Say "show me the menu".
+- **Stopped halfway?** In Claude Code, open the same folder and say "continue my video".
+
+Fit is Claude's judgement for your idea, with its reason. It is not a test score.
+
+## 2D animation
+
+Ask for a video about a key and a lock, and you should not get just a key and a lock. Animation Studio gives the subject a place, a time of day, light, characters who want something, and a world that reacts. Everything is drawn in code, so it needs no image or video AI, and no credits.
+
+![Four moments from a film: a sleepy padlock on a garden door at night, a small key waving at it, the key turning in the lock, and the door opening to a golden garden](media/key-and-lock.jpg)
+
+These are frames from [the example film](plugins/video/skills/animation-studio/kit/films/key-and-lock/film.js), made with this skill. To make your own:
+
+```
+/video:animation-studio A video about a battery that is almost empty
+```
+
+It offers different worlds for your idea, plans the shots, then draws, reviews and fixes its own frames before the final video. Six more animation skills cover talking people, clay and paper looks, children's stories and long documentaries. See [the list](#skills).
+
+This works best in Claude Code. In Claude, turn on code execution and keep films short.
+
+## Languages and voices
+
+Write your idea, story and captions in any language. The studio suggests languages for your audience, shows the full list, or lets you type any language or mix, such as "Bhojpuri" or "Hinglish".
+
+| Voice option | Languages | Your own voice sample | Cost | Videos that earn money |
+| --- | --- | --- | --- | --- |
+| Kokoro | English, Hindi, Spanish, French, Italian, Portuguese | No | Free, any computer | Yes |
+| Chatterbox | 23 | Yes | Free, best with a graphics card | Yes |
+| OmniVoice | 646 | Yes | Free, best with a graphics card | No, its licence does not allow it |
+| ElevenLabs | 90 or more | Yes | Your account and credits | Depends on your plan |
+| Your own recording | Every language | Not needed | Free | Yes |
+
+Quality differs by language, and the studio shows which ones have strong, good or limited support. No voice engine speaks every language on Earth, but your own recording always works.
+
+**Voice samples:** use only your own voice, or the voice of someone who agreed. The studio asks before using a sample.
 
 ## Which one should I use?
 
-The skills and the menu are the same in both. What differs is where the work runs.
-
 | | Claude (web, desktop, phone) | Claude Code |
 | --- | --- | --- |
-| Best for | Stories, scripts, research, planning | Building videos, and working with files on your computer |
-| Files | Attach them to the chat, and download the results | Reads and saves in your project folder |
-| WanGP on your own GPU | Helps with setup, prompts and settings. It cannot reach WanGP at its default local address | Can run WanGP when both are on the same computer |
-| Skills that render video | Needs code execution turned on. Better for short videos | Needs Python and ffmpeg installed. Better for longer videos |
-| Making skills to share | Drafts the skill with you | Drafts, checks and opens the pull request |
+| Best for | Stories, scripts, research, shot lists and prompts | The whole video, from idea to finished file |
+| Free voices | May not work, because their models must be downloaded | Yes |
+| Your graphics card and WanGP | Cannot reach them | Yes, on the same computer |
+| 2D animation | Short films, with code execution turned on. May not work if its browser cannot be downloaded | Yes |
+| Final video | Short videos, with code execution turned on | Any length |
+| Progress | Stays in the chat | Saved in a project folder you can return to |
 
 Many people write in Claude and build in Claude Code.
 
@@ -59,10 +110,9 @@ On a Team or Enterprise plan, an owner may need to allow this first.
 
 **Every time**
 
-1. Start a new chat and say **"show me the video menu"**. You can also type `/` and pick `video-studio`.
-2. Pick a type of work, a skill and an action. Say "back" or "menu" at any time.
-3. Answer its questions, and attach your voiceover, pictures or clips if it asks for them.
-4. Download the result, or pick one of the next steps it offers.
+1. Start a new chat. Type `/` and pick `open-video-studio`, or say "open video studio" with your idea.
+2. Choose at each step, or use all recommendations.
+3. Attach your voice sample, recording, pictures or clips when it asks.
 
 **Update:** open the marketplace or plugin in Plugins and choose **Check for updates**. New skills appear in new chats.
 
@@ -82,113 +132,164 @@ Use one way, not both, or the skills can load twice.
 
 **Every time**
 
-1. Make a folder for your video, and start Claude Code in it:
+1. Start Claude Code in a new folder for your video:
 
    ```bash
    mkdir my-video && cd my-video
    claude
    ```
 
-2. Say "show me the video menu", or run `/video:video-studio`.
-3. Pick a type of work, a skill and an action. To skip the menu, run a skill directly, such as `/video:story-reel-writer`.
-4. Put your voiceover, pictures or clips in the folder. The finished files are saved there too.
+2. Run `/video:open-video-studio` followed by your idea.
+3. Everything is saved in that folder: story, voice, shot list, clips and final video.
+
+You need Python and ffmpeg to make voices and videos, and Node for 2D animation. Claude helps you install the rest when a step needs it.
 
 **Update:** run `/plugin marketplace update open-video-skills`, then `/reload-plugins`. If the plugin came from your Claude account, update it there instead.
 
-## A full example, from idea to video
-
-1. **Research:** pick *Write a story or script*, then *Deep Research*, then *Find the story in a topic*.
-2. **Script:** pick *Story Reel Writer*, then *Write a full script*. Or let *Red Thread True Stories* write its own.
-3. **Voice:** record the script yourself, or make it with a voice tool.
-4. **Pictures or clips:** make them with *WanGP* or any other tool.
-5. **Video:** pick *Make a video in a ready style*, then *Red Thread True Stories*, then *Build the video from my pictures*.
-
-You can do steps 1 to 3 in Claude and the rest in Claude Code. Save the script as a file and put it in your video folder, because chats do not carry over.
-
 ## Skills
 
+Every skill also works by itself, such as `/video:voice-studio`.
+
 <!-- skills:start -->
-### 1. Write a story or script
+### 1. Story and script
 
-Research, hooks, scripts and articles, before any video is made.
+Find the idea, research it, and write the story or script.
 
-| Skill | What it does | You can pick | Needs | Licence |
-| --- | --- | --- | --- | --- |
-| [Deep Research (HV Analysis)](plugins/video/skills/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Research a topic<br>Find the story in a topic | Web search; Python for PDF or HTML | MIT |
-| [Khazix Writer (Chinese)](plugins/video/skills/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Write an article<br>Check my topic idea<br>Improve my draft | Nothing | MIT |
-| [Story Reel Writer](plugins/video/skills/story-reel-writer) | Story hooks and scripts for Reels, Shorts and TikTok | Give me hooks<br>Write a full script<br>Review my script | Nothing | MIT |
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Deep Research (HV Analysis)](plugins/video/skills/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
+| [Khazix Writer (Chinese)](plugins/video/skills/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
+| [Story Reel Writer](plugins/video/skills/story-reel-writer) | Fast story hooks and scripts for Reels, Shorts and TikTok | Personal stories, business stories and quick social videos of 15 to 90 seconds | Nothing |
+| [Storycraft](plugins/video/skills/storycraft) | Full story design for fiction and true stories, in any language and length | Emotional stories, mystery, horror, twists, short films, documentaries and series | Nothing |
 
-### 2. Make a video in a ready style
+### 2. Voice and sound
 
-Pick a finished look and get a complete video.
+Narration and dialogue in any language, sound effects and music.
 
-| Skill | What it does | You can pick | Needs | Licence |
-| --- | --- | --- | --- | --- |
-| [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Make a short scene<br>Turn my voiceover into a video<br>Show me a preview first | Python, pycairo, ffmpeg | MIT |
-| [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | Start a new story<br>Use my story idea<br>Write the script only<br>Build the video from my pictures | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool | MIT |
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Dialogue and Mix](plugins/video/skills/dialogue-and-audio) | Line timing, subtitles, lip sync, dubbing and loudness for AI video | Fitting speech to shots, subtitles, and putting a video into another language | ffmpeg for mixing |
+| [Mirli Sound Effects](plugins/video/skills/soundbox-sfx) | Sound effects and ambience made on your computer with the free Mirli app | Footsteps, doors, weather, crowds and background sound without credits | Claude Code; the Mirli app connected |
+| [Mirli Voice Story](plugins/video/skills/soundbox-voice-story) | Many voices on a timeline, made on your computer with the free Mirli app | Audio drama and dialogue with several characters | Claude Code; the Mirli app connected |
+| [Voice Studio](plugins/video/skills/voice-studio) | Pick the language, voice and emotion, then make the voiceover and captions | Narration and characters in any language, free voices, your own voice or a sample | Python and ffmpeg for free voices; a GPU for voice samples |
 
-### 3. Generate or edit footage with AI
+### 3. Direction and camera
 
-Make clips, images, speech or music with AI models.
+Shots, camera moves, light, acting and a consistent cast.
 
-| Skill | What it does | You can pick | Needs | Licence |
-| --- | --- | --- | --- | --- |
-| [WanGP](plugins/video/skills/wangp) | Video, images, speech and music with open models on your own GPU | Set it up<br>Make a video from text or a picture<br>Edit or extend a video<br>Make an image, speech or music<br>Fix a problem | WanGP, a supported GPU | MIT |
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Same Character Every Shot](plugins/video/skills/character-consistency) | Keeps faces, clothes and objects the same in every shot | Any video where a person or product appears more than once | Nothing |
+| [Camera and Look](plugins/video/skills/cinematic-direction) | Camera moves, light, colour and lens choices for one shot or a whole video | Making plain shots feel cinematic, and choosing one look | Nothing |
+| [Cinematic Director](plugins/video/skills/cinematic-director) | A full director: beats, blocking, shot list, camera, light, sound and edit plan | Short films, drama, horror, action and trailers that must feel like cinema | Nothing |
+| [Story and Shots](plugins/video/skills/story-and-shots) | Quick beats, shot list and storyboard with review points | Simple videos of up to about ten shots, ads and social clips | Nothing |
 
-### 4. Create your own skill
+### 4. Pictures and clips
+
+Write the prompts and make the images and video.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Tool Chooser](plugins/video/skills/model-adapters) | Picks a video tool and fits your prompts to it | Choosing between Veo, Kling, Runway, Sora, Luma, Pika, Hailuo and Muse | Nothing |
+| [Muse Video 2 Guide](plugins/video/skills/muse-video-2) | Multi-shot clips, extensions and edits with Meta Muse Video 2 | People who have access to Muse Video 2 | Muse Video 2 access |
+| [Video Prompt Writer](plugins/video/skills/video-prompt-craft) | Turns each shot into a clear prompt for any video or image tool | Every AI video, whichever tool you use | Nothing |
+| [WanGP](plugins/video/skills/wangp) | Video, images, speech and music with open models on your own GPU | Unlimited clips without paying for each one, and private work | WanGP, a supported GPU |
+
+### 5. Final cut and checks
+
+Join everything, add captions, mix the sound and check it.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Join and Export](plugins/video/skills/assembly-and-delivery) | Joins finished clips without quality loss and exports for each platform | Clips that are already final, and wide, tall and square versions | ffmpeg |
+| [Edit Real Footage](plugins/video/skills/editing-existing-footage) | Cuts talking videos from the transcript and makes short clips | Interviews, vlogs, podcasts and other videos you filmed | ffmpeg; a transcript tool |
+| [Final Cut](plugins/video/skills/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
+| [Quality Check](plugins/video/skills/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
+
+### 6. 2D animation and characters
+
+Characters, living worlds and animated films, drawn in code without image or video AI.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Character Rig Guide](plugins/video/skills/2d-character-rig-animation) | How to build a layered 2D puppet with poses, faces and joints, by calesthio | A character who appears in many shots or episodes | Nothing |
+| [Animated Documentary](plugins/video/skills/animated-documentary) | Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai | Longer true stories and history with a narrator, in wide format | Node, Remotion, ffmpeg; ElevenLabs |
+| [Motion Feel](plugins/video/skills/animation-principles) | Timing, easing and the twelve principles for any tool, by iart.ai | Fixing motion that looks stiff, floaty or cheap | Nothing |
+| [Animation Studio](plugins/video/skills/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
+| [CharAI People](plugins/video/skills/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
+| [Ten Looks in Code](plugins/video/skills/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
+| [Story Animator](plugins/video/skills/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
+
+### 7. Whole video in a ready style
+
+One skill that makes the complete video in its own look.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
+| [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
+
+### 8. Create your own skill
 
 Save your own style or method, for yourself or to share.
 
-| Skill | What it does | You can pick | Needs | Licence |
-| --- | --- | --- | --- | --- |
-| [Build a skill](plugins/video/skills/video-studio) | Guides you through making, improving or sharing a video or writing skill | Make a new skill<br>Improve a skill I have<br>Share my skill with everyone | Nothing | MIT |
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Build a skill](plugins/video/skills/open-video-studio) | Guides you through making, improving or sharing a video or writing skill | Keeping your own style, format or method for next time | Nothing |
 <!-- skills:end -->
 
 ### Companion skills
 
-These belong to other creators, so their files are not in this repo. If you already have one turned on in Claude, it appears in the menu too.
+These belong to other creators, so their files are not in this repo. If you already have one turned on in Claude, the studio can recommend it.
 
-| Skill | Type of work | What it does |
-| --- | --- | --- |
-| KazChart (`kazchart-skill`) | Make a video in a ready style | Narrated ocean and nature explainers in a deep-sea documentary style |
-| Warden AI Story Shorts (`zelva-story-video`) | Make a video in a ready style | True-story vertical Shorts in a hand-drawn 2D style |
+| Skill | What it does |
+| --- | --- |
+| KazChart (`kazchart-skill`) | Narrated ocean and nature explainers in a deep-sea documentary style |
+| Warden AI Story Shorts (`zelva-story-video`) | True-story vertical Shorts in a hand-drawn 2D style |
 
 Own one of these and want it included? Open a pull request with the skill and an open licence.
+
+### More good skills
+
+The studio also knows [other open-source skills](plugins/video/skills/open-video-studio/references/catalog.md) that are not included here. It can recommend one with its link, and you decide whether to install it. We checked each licence, but have not tested them all, so read a skill before you use it.
+
+## Create your own
+
+Say "help me create my own video skill". Claude asks what it should make, drafts it, and tries it with you. Then you choose:
+
+- **Keep it private:** it stays in your own Claude, and the studio recommends it when it fits.
+- **Share it:** Claude helps you open a pull request, so that everyone can use it.
 
 ## How skills stay up to date
 
 Every Monday, an automatic check compares this repo with the projects it builds on. Nothing changes until a maintainer has read it and merged it.
 
-| Skill | Source | When the source changes |
-| --- | --- | --- |
-| Khazix Writer, Deep Research | [khazix-skills](https://github.com/KKKKhazix/khazix-skills) | The new version is copied into a pull request |
-| WanGP | [WanGP](https://github.com/deepbeepmeep/WanGP) and its guides | An issue lists what changed, so our skill can be updated to match |
-| All others | Made for this collection | Updated here through pull requests |
+- **Copied skills:** a new version is put into a pull request.
+- **Skills about a tool, such as WanGP:** an issue lists what changed, so our skill can be updated to match.
+- **Skills made here:** updated through pull requests.
 
-The check stops and asks a person if a source changes its licence. The exact version in use is recorded in [upstreams.json](upstreams.json).
-
-**To get updates yourself,** follow the update step for [Claude](#use-it-in-claude) or [Claude Code](#use-it-in-claude-code) above. Updating this plugin does not update tools on your computer, such as WanGP, so update those separately.
+The check stops and asks a person if a source changes its licence. The exact versions in use are in [upstreams.json](upstreams.json). Updating this plugin does not update tools on your computer, such as WanGP.
 
 ## Credits
 
-- **Khazix Writer** (`khazix-writer`) and **Deep Research** (`hv-analysis`) are by 数字生命卡兹克 (Khazix), from [khazix-skills](https://github.com/KKKKhazix/khazix-skills), under the MIT licence. Their instructions are in Chinese. Here they have a short English description, source details and a menu entry added; the rest is unchanged. The original repo has more skills.
-- **GrowKaz Cutout Tales** is by Grow With Kaz, under the MIT licence.
-- **Story Reel Writer** adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula.
+Skills from other projects are included under the MIT licence, or Apache 2.0 for CharAI, with their licence files. We add source details and a menu entry, and leave the instructions unchanged.
 
-## Create your own
+| Skills | By | Source |
+| --- | --- | --- |
+| Storycraft | Murisixz | [storycraft](https://github.com/Murisixz/storycraft) |
+| Cinematic Director | wangzhang-wu | [DirectorSKILL](https://github.com/wuwangzhang1216/DirectorSKILL) |
+| Story and Shots, Camera and Look, Same Character Every Shot, Video Prompt Writer, Tool Chooser, Muse Video 2 Guide, Dialogue and Mix, Join and Export, Quality Check, Edit Real Footage | Smarty (svenkatreddy) | [universal-video-skills](https://github.com/svenkatreddy/universal-video-skills) |
+| Khazix Writer, Deep Research | 数字生命卡兹克 (Khazix) | [khazix-skills](https://github.com/KKKKhazix/khazix-skills) |
+| Mirli Voice Story, Mirli Sound Effects | Mirli contributors | [soundbox](https://github.com/mirli-ai/soundbox) |
+| CharAI People | riponcm | [CharAI](https://github.com/riponcm/CharAI) |
+| Ten Looks in Code | krisuuu2 | [code-animation-skill](https://github.com/krisuuu2/code-animation-skill) |
+| Animated Documentary | generalizingai | [claude-animated-documentary-skill](https://github.com/generalizingai/claude-animated-documentary-skill) |
+| Story Animator | Deenu Khan | [story-animator](https://github.com/deenukhan/story-animator) |
+| Character Rig Guide | calesthio | [generative-media-skills](https://github.com/calesthio/generative-media-skills) |
+| Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
+| GrowKaz Cutout Tales | Grow With Kaz | This repo |
 
-Pick **Create your own skill** in the menu, or say "help me create my own video skill". Claude asks what it should make, drafts it, and tries it with you. Then you choose:
-
-- **Keep it private:** it stays in your own Claude and shows up in your menu.
-- **Share it:** Claude helps you open a pull request, so that everyone can use it.
-
-## Try it
-
-- "Show me the video menu"
-- "Write a story Reel about my first failed app launch"
-- "Make a true story Short about an object that changed history"
-- "Make a 30-second cutout story about a lighthouse keeper"
-- "Help me create my own whiteboard explainer skill"
+Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
 
 ## Contribute
 
@@ -196,37 +297,31 @@ New skills and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), start
 
 ```
 open-video-skills/
-├── .claude-plugin/
-│   └── marketplace.json        tells Claude which plugin is here
-├── plugins/video/              the plugin you install
-│   ├── .claude-plugin/
-│   │   └── plugin.json
+├── .claude-plugin/marketplace.json     tells Claude which plugin is here
+├── plugins/video/                      the plugin you install
 │   └── skills/
-│       ├── video-studio/       the menu
-│       │   ├── SKILL.md
-│       │   ├── categories.json     types of work
-│       │   ├── companions.json     skills listed by name only
+│       ├── open-video-studio/          the studio
+│       │   ├── categories.json         types of work
+│       │   ├── catalog.json            good skills that are not included
+│       │   ├── companions.json         skills shown only to people who have them
 │       │   └── references/
+│       │       ├── stages.md           what each stage takes, makes and checks
 │       │       ├── menu.md             built automatically
-│       │       └── create-your-own.md
-│       └── your-skill/         one folder for each skill
-│           ├── SKILL.md            how the skill works
-│           ├── menu.json           its place in the menu, and its actions
-│           ├── references/         optional extra guides
-│           └── scripts/            optional code
-├── template/my-video-skill/    copy this to start a new skill
-├── scripts/
-│   ├── validate.py             checks everything and builds the menu
-│   └── sync_upstreams.py       pulls new versions from other projects
-├── upstreams.json              where copied and watched skills come from
-├── CONTRIBUTING.md
-└── CLAUDE.md                   rules Claude Code follows in this repo
+│       │       └── catalog.md          built automatically
+│       ├── voice-studio/               languages, voices and captions
+│       ├── animation-studio/           2D films drawn in code
+│       ├── final-cut/                  builds the finished video
+│       └── your-skill/
+│           ├── SKILL.md                how the skill works
+│           └── menu.json               what it is best for, its limits and its actions
+├── template/my-video-skill/            copy this to start a new skill
+├── scripts/validate.py                 checks everything and builds the lists
+├── scripts/sync_upstreams.py           pulls new versions from other projects
+└── upstreams.json                      where copied and watched skills come from
 ```
-
-The menu and the skill list above are built from these files with `python3 scripts/validate.py --fix`.
 
 Skills can include scripts that run on your computer. Read a skill before you use it, especially after an update.
 
 ## Licence
 
-[MIT](LICENSE), unless a skill's folder names another licence.
+[MIT](LICENSE), unless a skill's folder names another licence. Voices, models and tools that the skills use have their own licences.

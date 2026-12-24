@@ -1,0 +1,19 @@
+{
+  "category": "animate",
+  "label": "CharAI People",
+  "summary": "Side-view people and animals who walk, talk, hug and lip sync, by riponcm",
+  "best_for": "Scenes with people talking, walking or touching, with bodies that move correctly",
+  "limits": "Draws characters only, from the side. Scenery must come from another skill",
+  "needs": "Node, Chrome, ffmpeg",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Animate people from my script",
+      "do": "Copy this folder into the project and run its commands there, never in the installed plugin, then follow the skill"
+    },
+    {
+      "label": "Design a person",
+      "do": "Work in a project copy of this folder, then design a skin and show its sheet"
+    }
+  ]
+}

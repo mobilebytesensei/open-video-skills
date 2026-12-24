@@ -53,7 +53,7 @@ Show the script with its fact list, and wait for the user's approval. For anothe
 
 ## 4. Get the voice
 
-The user records the script or makes it with a voice tool of their choice. Do not copy a real person's voice without their consent. If there is no voice yet, plan with 2.5 words per second and adjust later.
+Use the `voice-studio` skill, or let the user record the script or make it with a tool of their choice. Do not copy a real person's voice without their consent. If there is no voice yet, plan with 2.5 words per second and adjust later.
 
 Get caption times from a transcript with word times if a tool is available. Otherwise split the voice length across the sentences by word count, and tell the user that the captions are approximate.
 
@@ -70,15 +70,15 @@ Read `references/picture-guide.md` for the look and the prompt pattern. Pictures
 
 ## 6. Build the video
 
-Write `story.json` beside the pictures, as described in `references/story-file.md`. Then run:
+The video is built by the `final-cut` skill in this same plugin, whose folder sits beside this one. Write `story.json` beside the pictures, as described in `../final-cut/references/story-file.md`, with `"look": "print"`. Then run:
 
 ```bash
 pip install pillow numpy
-python3 scripts/build.py story.json --sheet sheet.jpg
-python3 scripts/build.py story.json --out story.mp4
+python3 ../final-cut/scripts/build.py story.json --sheet sheet.jpg
+python3 ../final-cut/scripts/build.py story.json --out story.mp4
 ```
 
-The first command makes a contact sheet with one frame for each shot. Look at it before the full build. The script gives every picture the same ink, paper and red, moves the camera in small steps like stop motion, adds the captions, and mixes the voice and music.
+Use the full path to `build.py` when the pictures are in another folder. The first command makes a contact sheet with one frame for each shot. Look at it before the full build. The script gives every picture the same ink, paper and red, moves the camera in small steps like stop motion, adds the captions, and mixes the voice and music.
 
 ## 7. Check and deliver
 

@@ -1,0 +1,19 @@
+{
+  "category": "voice",
+  "label": "Mirli Sound Effects",
+  "summary": "Sound effects and ambience made on your computer with the free Mirli app",
+  "best_for": "Footsteps, doors, weather, crowds and background sound without credits",
+  "limits": "Needs the Mirli app running. It does not make speech",
+  "needs": "Claude Code; the Mirli app connected",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Make the sounds for my video",
+      "do": "List the sounds each shot needs, get approval, then follow the workflow"
+    },
+    {
+      "label": "Make one sound",
+      "do": "Ask what it should sound like, then follow the workflow"
+    }
+  ]
+}

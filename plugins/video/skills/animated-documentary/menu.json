@@ -1,0 +1,19 @@
+{
+  "category": "animate",
+  "label": "Animated Documentary",
+  "summary": "Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai",
+  "best_for": "Longer true stories and history with a narrator, in wide format",
+  "limits": "Long to make. Its steps expect an ElevenLabs voice",
+  "needs": "Node, Remotion, ffmpeg; ElevenLabs",
+  "cost": "ElevenLabs credits; Remotion is paid for some companies",
+  "actions": [
+    {
+      "label": "Make a documentary",
+      "do": "State the voice cost and wait for a yes, then follow the skill"
+    },
+    {
+      "label": "Plan one first",
+      "do": "Do only the research, script and shot plan"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "name": "Story Skills",
+    "repo": "danjdewhurst/story-skills",
+    "category": "story",
+    "license": "MIT",
+    "summary": "24 skills for planning, drafting and revising fiction",
+    "best_for": "Novels, long series and stories with many chapters",
+    "limits": "Made for books. More than a short video needs"
+  },
+  {
+    "name": "Screenwriting Skills",
+    "repo": "jtydhr88/screenwriting-skills",
+    "category": "story",
+    "license": "MIT",
+    "summary": "27 skills for film, television and stage writing",
+    "best_for": "Feature scripts, television series and Chinese drama",
+    "limits": "Quotes published scripts that its licence does not cover, so keep it for private study"
+  },
+  {
+    "name": "Drama Skills",
+    "repo": "zenstory-ai/drama-skills",
+    "category": "story",
+    "license": "MIT",
+    "summary": "Complete Chinese short-drama production, from novel to final cut",
+    "best_for": "Chinese vertical dramas with many episodes",
+    "limits": "Instructions are in Chinese"
+  },
+  {
+    "name": "Shuohao Skills",
+    "repo": "eternityspring/shuohao-skills",
+    "category": "story",
+    "license": "Apache-2.0",
+    "summary": "Turns novels into characters, scripts, staging and storyboards",
+    "best_for": "Adapting a novel into a Chinese short drama",
+    "limits": "Instructions are in Chinese"
+  },
+  {
+    "name": "ElevenLabs Skills",
+    "repo": "elevenlabs/skills",
+    "category": "voice",
+    "license": "MIT",
+    "summary": "Official guides for speech, music, sound effects and dubbing",
+    "best_for": "The widest choice of polished paid voices",
+    "limits": "Needs an ElevenLabs account, and uses credits"
+  },
+  {
+    "name": "Visual Skills",
+    "repo": "smixs/visual-skills",
+    "category": "direct",
+    "license": "CC-BY-4.0",
+    "summary": "Film direction and exact prompts for Seedance, Kling and Veo",
+    "best_for": "Detailed storyboards for those three tools",
+    "limits": "Its skills are named only video and image, which can clash with others"
+  },
+  {
+    "name": "Cinema Skills",
+    "repo": "DenisHumen/cinema-skills",
+    "category": "direct",
+    "license": "MIT",
+    "summary": "Small film-school skills for script, acting, framing and light",
+    "best_for": "Acting notes, lens choice and lighting plans",
+    "limits": "Adds a request to star and follow the author at the end of tasks"
+  },
+  {
+    "name": "Cinematic Skills",
+    "repo": "AustinZ21/cinematic-skills",
+    "category": "direct",
+    "license": "MIT",
+    "summary": "Camera direction, and still pictures turned into moving film",
+    "best_for": "Real camera movement through still pictures",
+    "limits": "Needs extra software for depth and 3D"
+  },
+  {
+    "name": "Ink to Film",
+    "repo": "yingwang/inktofilm",
+    "category": "style",
+    "license": "MIT",
+    "summary": "Turns a screenplay into a film and checks each shot against the story",
+    "best_for": "AI short films with automatic retries",
+    "limits": "Uses paid video generation"
+  },
+  {
+    "name": "Video Shotcraft",
+    "repo": "Vincentwei1021/video-shotcraft",
+    "category": "style",
+    "license": "Apache-2.0",
+    "summary": "Product videos made in code with real screen captures",
+    "best_for": "App, website and product launch videos",
+    "limits": "Not for stories. Needs Node and Remotion"
+  },
+  {
+    "name": "Explainer Video",
+    "repo": "doorlessai/explainer-video",
+    "category": "style",
+    "license": "MIT",
+    "summary": "Animated explainers in many channel-inspired templates",
+    "best_for": "Maps, science and business explainers without image AI",
+    "limits": "Some templates copy the look of named channels, so change them before publishing"
+  },
+  {
+    "name": "Stickman Video Director",
+    "repo": "doorlessai/stickman-video-director",
+    "category": "style",
+    "license": "MIT",
+    "summary": "Scripts turned into stickman and whiteboard videos",
+    "best_for": "Simple faceless videos and whiteboard lessons",
+    "limits": "Some styles imitate known studios, so choose an original one"
+  },
+  {
+    "name": "Animated Shorts",
+    "repo": "mromidev/claude-animated-shorts",
+    "category": "style",
+    "license": "MIT",
+    "summary": "Vertical cartoon stories with 2D characters in a 3D world",
+    "best_for": "Colourful cartoon Shorts of about a minute",
+    "limits": "One look. Needs Node and Remotion"
+  },
+  {
+    "name": "Remotion Skill",
+    "repo": "haidrrrry/claude-remotion-skill",
+    "category": "style",
+    "license": "MIT",
+    "summary": "Motion graphics made in code with Remotion",
+    "best_for": "Titles, charts, logos and text animation",
+    "limits": "Remotion itself needs a paid licence for some companies"
+  },
+  {
+    "name": "Claude Shorts",
+    "repo": "AgriciDaniel/claude-shorts",
+    "category": "finish",
+    "license": "MIT",
+    "summary": "Cuts long videos into short clips with animated captions",
+    "best_for": "Turning podcasts and talks into Shorts",
+    "limits": "Needs Node, and works best with a GPU"
+  },
+  {
+    "name": "Animation Styles",
+    "repo": "deenukhan/animation-styles",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "39 ready animation looks drawn in code",
+    "best_for": "Choosing a look by eye before you start",
+    "limits": "Large download, about 37 MB"
+  },
+  {
+    "name": "Claude Animation Skill",
+    "repo": "buildwithhanif/claude-animation-skill",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Hand-drawn animated films made in code",
+    "best_for": "A loose, sketched look",
+    "limits": "Needs its own install"
+  },
+  {
+    "name": "Animation Engine",
+    "repo": "nocodehack/animation-engine",
+    "category": "animate",
+    "license": "Apache-2.0",
+    "summary": "Engine for animated scenes made in code",
+    "best_for": "People who want a separate engine to build on",
+    "limits": "Needs setup and some coding"
+  },
+  {
+    "name": "Line Art Animation",
+    "repo": "JDhruv14/line-art-animation",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Animated line drawings",
+    "best_for": "Simple, elegant line films",
+    "limits": "One look"
+  },
+  {
+    "name": "Code Cartoon",
+    "repo": "famfamfam/code-cartoon",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Cartoons drawn in code",
+    "best_for": "Short comic scenes",
+    "limits": "One look"
+  },
+  {
+    "name": "SVG Creator",
+    "repo": "upbrew-tech/svg-creator-skill",
+    "category": "animate",
+    "license": "Apache-2.0",
+    "summary": "Draws and animates SVG pictures",
+    "best_for": "Icons, logos and small loops for websites",
+    "limits": "Not made for story films"
+  },
+  {
+    "name": "Animation Principles for Screens",
+    "repo": "dylantarre/animation-principles",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "The twelve principles for apps and websites",
+    "best_for": "Buttons, menus and app motion",
+    "limits": "Focused on interfaces, not films"
+  }
+]

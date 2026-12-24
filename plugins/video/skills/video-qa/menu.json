@@ -1,0 +1,19 @@
+{
+  "category": "finish",
+  "label": "Quality Check",
+  "summary": "Checks every clip and cut before you publish",
+  "best_for": "Finding changed faces, jumps, bad hands and weak clips",
+  "limits": "Finds problems. Fixing them means making the clip again",
+  "needs": "ffmpeg for contact sheets",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Check my clips",
+      "do": "Ask for the clips and shot list, then follow the workflow"
+    },
+    {
+      "label": "Check my plan before I pay",
+      "do": "Follow references/preflight-audit.md"
+    }
+  ]
+}

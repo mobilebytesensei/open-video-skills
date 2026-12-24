@@ -1,0 +1,69 @@
+# The stages
+
+Each stage hands its approved result to the next one.
+
+## 1. Story
+
+- **Takes:** the idea, language, audience, length and mood.
+- **Makes:** an approved script in the video's language, with a name for every speaker. True stories also need a fact list with sources.
+- **Choosing:** real events or explainers need research first. Quick social stories suit Story Reel Writer. Mystery, emotion, horror, twists, series and longer films suit Storycraft.
+- **Length:** plan about 2.5 spoken words per second for English, then adjust for the language. Shorten for pauses and scenes without speech.
+- **Check:** something changes by the end, the opening makes a stranger want to stay, and it fits the length.
+
+## 2. Voice
+
+- **Takes:** the approved script.
+- **Makes:** `voice.wav` and `captions.json`, with a voice and emotion chosen for each speaker.
+- **Choosing:** start with Voice Studio. It suggests voices by story, emotion, audience and language, and accepts a voice sample or a recording. For many characters on a timeline, use Mirli if it is connected.
+- **Order:** the voice comes before the shots because its real timing decides how long each shot is. If the clips will speak by themselves, approve the lines and the voice style here, then make the speech in stage 4.
+- **Check:** the user has listened to a short sample before the full voice is made. Names and numbers are said correctly.
+
+## 3. Direction
+
+- **Takes:** the script, and the real length of each line.
+- **Makes:** a shot list, fixed descriptions of characters and places, and one look for the whole video.
+- **Shot list columns:** number, seconds, line covered, what we see, who is in it, shot size and angle, one camera move, light, sound.
+- **Choosing:** drama, action, horror and anything with acting suit Cinematic Director. Up to about ten simple shots suit Story and Shots. Add Camera and Look to improve plain shots, and Same Character Every Shot when anyone appears twice.
+- **Check:** every shot has a reason, one main action and one camera move. The seconds add up to the voice length.
+
+## 4. Pictures and clips
+
+- **Takes:** the approved shot list, characters and look.
+- **Makes:** one prompt for each shot, then the pictures or clips.
+- **Choosing:**
+
+| The user has | Suggest |
+| --- | --- |
+| A connected image or video tool | That tool, with its cost |
+| An account with a video tool | Prompts fitted by Tool Chooser. The user makes the clips and brings them back |
+| A strong graphics card | WanGP |
+| None of these, or a wish for 2D animation | Animation Studio, which designs and draws it in code for free. See 2D animation below |
+
+- **Steps:** write the prompts, check the plan, state the cost, make one or two tests, check them, then make the rest.
+- **Check:** use Quality Check on each clip. Remake only the ones that fail.
+
+### 2D animation
+
+Animation needs no image or video AI, but it needs design. Never settle for the subject alone on a plain background: a video about a key and a lock needs a place, a time of day, light, living details and characters who want something.
+
+| The idea needs | Suggest |
+| --- | --- |
+| A designed world with characters or living objects | Animation Studio |
+| People who walk, talk and touch, seen from the side | CharAI People, with the world from Animation Studio |
+| Clay, paper, woodblock, glass or another handmade look | Ten Looks in Code |
+| A true story of 3 to 12 minutes, in wide format | Animated Documentary |
+| A gentle story for children with a narrator | Story Animator |
+| One character in many episodes | Character Rig Guide first, then Animation Studio |
+| An animation that already exists but feels stiff | Motion Feel |
+
+- **Choose this in stage 3**, because it changes the shot list: write what the world does in each shot, as well as the hero.
+- **Order:** offer two or three worlds, approve one still picture of the world and characters, then the beats, then the full animation.
+- **Check:** use the review list in Animation Studio, with at least three rounds.
+
+## 5. Final cut
+
+- **Takes:** the clips or pictures, `voice.wav`, `captions.json`, and any music and sounds.
+- **Makes:** the finished video for the place it will be posted.
+- **Choosing:** Final Cut builds the whole video. Join and Export suits clips that are already final. Edit Real Footage suits filmed material.
+- **Music and sounds:** suggest them from the mood of each part. Use only music that the user may publish.
+- **Check:** look at the contact sheet, listen to the start, middle and end, and check that the captions are correct and clear of faces.

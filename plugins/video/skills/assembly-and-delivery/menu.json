@@ -1,0 +1,19 @@
+{
+  "category": "finish",
+  "label": "Join and Export",
+  "summary": "Joins finished clips without quality loss and exports for each platform",
+  "best_for": "Clips that are already final, and wide, tall and square versions",
+  "limits": "Clips must match in size, speed and format before joining",
+  "needs": "ffmpeg",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Join my clips",
+      "do": "Ask for the clips in order, then follow the workflow"
+    },
+    {
+      "label": "Export for each platform",
+      "do": "Follow references/exports.md"
+    }
+  ]
+}

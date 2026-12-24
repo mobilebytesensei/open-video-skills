@@ -1,0 +1,19 @@
+{
+  "category": "footage",
+  "label": "Muse Video 2 Guide",
+  "summary": "Multi-shot clips, extensions and edits with Meta Muse Video 2",
+  "best_for": "People who have access to Muse Video 2",
+  "limits": "Only for this one tool",
+  "needs": "Muse Video 2 access",
+  "cost": "Depends on your plan",
+  "actions": [
+    {
+      "label": "Make a clip",
+      "do": "Follow the generation steps"
+    },
+    {
+      "label": "Extend or edit a clip",
+      "do": "Follow references/extension-and-editing.md"
+    }
+  ]
+}
