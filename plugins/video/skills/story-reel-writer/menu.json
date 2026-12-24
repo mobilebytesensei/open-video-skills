@@ -1,0 +1,11 @@
+{
+  "category": "write",
+  "label": "Story Reel Writer",
+  "summary": "Story hooks and scripts for Reels, Shorts and TikTok",
+  "needs": "Nothing",
+  "actions": [
+    { "label": "Give me hooks", "do": "Ask for the topic, then do steps 1 and 2 only and stop after the three hooks" },
+    { "label": "Write a full script", "do": "Ask for the topic and length (default 60 seconds), then follow every step" },
+    { "label": "Review my script", "do": "Ask for the script, then follow Reviewing an existing script" }
+  ]
+}

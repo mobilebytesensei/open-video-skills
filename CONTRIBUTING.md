@@ -1,32 +1,40 @@
 # Contributing
 
-Thanks for helping. You can add a new video skill, improve one, or report a problem in an issue.
+Thanks for helping. You can add a new video or writing skill, improve one, or report a problem in an issue.
 
 ## What fits
 
-Skills that help Claude make videos: scripts, visual styles, animation, generation, editing, captions, sound or publishing.
+Every skill belongs to one type of work in the menu:
+
+| `category` | Type of work | Examples |
+| --- | --- | --- |
+| `write` | Write a story or script | Hooks, scripts, story structure, script reviews |
+| `style` | Make a video in a ready style | A finished look with its own method, from idea to video |
+| `generate` | Generate or edit footage with AI | Video, image, speech or music models, editing, captions |
+
+If none fits, suggest a new type in an issue first.
 
 ## Only share what you may share
 
 - You made the skill, or its owner lets you publish it under an open licence.
 - Do not include other people's videos, frames, music, voices, fonts or scripts unless their licence allows it. Name the source and licence of anything you include.
 - Do not add skills that copy a known character or a real person's likeness or voice without permission.
-- If a good skill cannot be copied here, open an issue with a link to it instead.
+- If a good skill cannot be copied here, it can be a companion instead. Add its name, type of work and actions to `plugins/video/skills/video-studio/companions.json`. The menu then shows it to people who already have it, and none of its files are copied.
 
 ## Add a skill
 
 1. Fork the repo and create a branch from `dev`.
 2. Copy `template/my-video-skill` to `plugins/video/skills/your-skill-name`.
 3. Write `SKILL.md`. The folder name and the `name` field must match. Set `license` and `author`.
-4. Add a row for it in `README.md` and in `plugins/video/skills/video-studio/SKILL.md`.
-5. Check it:
+4. Fill in `menu.json`: the `category`, a `label`, a `summary`, what it `needs`, and the `actions` a user can pick. For each action, `do` tells Claude what to ask for and which part of `SKILL.md` to follow.
+5. Add it to the menu and README, and check everything:
 
    ```bash
    pip install pyyaml
-   python3 scripts/validate.py
+   python3 scripts/validate.py --fix
    ```
 
-6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`.
+6. Try it in Claude Code with `claude --plugin-dir ./plugins/video`. Say "show me the video menu" and pick your skill.
 7. Open a pull request to `dev`.
 
 ## Rules for skill files

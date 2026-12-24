@@ -1,0 +1,22 @@
+[
+  {
+    "id": "write",
+    "label": "Write a story or script",
+    "summary": "Hooks, scripts and reviews, before any video is made"
+  },
+  {
+    "id": "style",
+    "label": "Make a video in a ready style",
+    "summary": "Pick a finished look and get a complete video"
+  },
+  {
+    "id": "generate",
+    "label": "Generate or edit footage with AI",
+    "summary": "Make clips, images, speech or music with AI models"
+  },
+  {
+    "id": "create",
+    "label": "Create your own skill",
+    "summary": "Save your own style or method, for yourself or to share"
+  }
+]

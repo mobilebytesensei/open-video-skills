@@ -1,9 +1,9 @@
 {
   "name": "video",
-  "description": "Community skills for making videos: scripts, animated styles, and generation on your own GPU",
+  "description": "Pick a type of work and Claude guides you: write stories, make videos in a ready style, generate footage, or create your own skill",
   "author": { "name": "mobilebytesensei and contributors" },
   "homepage": "https://github.com/mobilebytesensei/open-video-skills",
   "repository": "https://github.com/mobilebytesensei/open-video-skills",
   "license": "MIT",
-  "keywords": ["video", "animation", "shorts", "reels", "wangp"]
+  "keywords": ["video", "animation", "storytelling", "script", "shorts", "reels", "wangp"]
 }
