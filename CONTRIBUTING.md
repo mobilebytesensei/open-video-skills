@@ -13,6 +13,7 @@ Every skill belongs to one type of work in the menu:
 | `direct` | Direction and camera | Shot lists, camera moves, light, acting, consistent characters |
 | `footage` | Pictures and clips | Prompts, image and video tools |
 | `finish` | Final cut and checks | Editing, captions, sound mix, quality checks |
+| `animate` | 2D animation and characters | Characters, worlds and films drawn in code |
 | `style` | Whole video in a ready style | A finished look with its own method, from idea to video |
 
 If none fits, suggest a new type in an issue first.

@@ -1,9 +1,9 @@
 {
   "name": "video",
-  "description": "Turn one idea into a finished video: story, voice in any language, direction, footage and final cut, with the best skill recommended at each step",
+  "description": "Turn one idea into a finished video: story, voice in any language, direction, AI clips or 2D animation, and final cut, with the best skill recommended at each step",
   "author": { "name": "mobilebytesensei and contributors" },
   "homepage": "https://github.com/mobilebytesensei/open-video-skills",
   "repository": "https://github.com/mobilebytesensei/open-video-skills",
   "license": "MIT",
-  "keywords": ["video", "animation", "storytelling", "script", "shorts", "reels", "wangp"]
+  "keywords": ["video", "animation", "2d-animation", "characters", "storytelling", "script", "shorts", "reels", "wangp"]
 }

@@ -6,7 +6,7 @@
     {
       "name": "video",
       "source": "./plugins/video",
-      "description": "Turn one idea into a finished video: story, voice in any language, direction, footage and final cut, with the best skill recommended at each step"
+      "description": "Turn one idea into a finished video: story, voice in any language, direction, AI clips or 2D animation, and final cut, with the best skill recommended at each step"
     }
   ]
 }
