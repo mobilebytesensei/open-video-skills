@@ -37,10 +37,28 @@ Each stage hands its approved result to the next one.
 | A connected image or video tool | That tool, with its cost |
 | An account with a video tool | Prompts fitted by Tool Chooser. The user makes the clips and brings them back |
 | A strong graphics card | WanGP |
-| None of these | A style skill that draws in code, or still pictures with camera moves in Final Cut |
+| None of these, or a wish for 2D animation | Animation Studio, which designs and draws it in code for free. See 2D animation below |
 
 - **Steps:** write the prompts, check the plan, state the cost, make one or two tests, check them, then make the rest.
 - **Check:** use Quality Check on each clip. Remake only the ones that fail.
+
+### 2D animation
+
+Animation needs no image or video AI, but it needs design. Never settle for the subject alone on a plain background: a video about a key and a lock needs a place, a time of day, light, living details and characters who want something.
+
+| The idea needs | Suggest |
+| --- | --- |
+| A designed world with characters or living objects | Animation Studio |
+| People who walk, talk and touch, seen from the side | CharAI People, with the world from Animation Studio |
+| Clay, paper, woodblock, glass or another handmade look | Ten Looks in Code |
+| A true story of 3 to 12 minutes, in wide format | Animated Documentary |
+| A gentle story for children with a narrator | Story Animator |
+| One character in many episodes | Character Rig Guide first, then Animation Studio |
+| An animation that already exists but feels stiff | Motion Feel |
+
+- **Choose this in stage 3**, because it changes the shot list: write what the world does in each shot, as well as the hero.
+- **Order:** offer two or three worlds, approve one still picture of the world and characters, then the beats, then the full animation.
+- **Check:** use the review list in Animation Studio, with at least three rounds.
 
 ## 5. Final cut
 

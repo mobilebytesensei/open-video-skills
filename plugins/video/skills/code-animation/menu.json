@@ -1,0 +1,19 @@
+{
+  "category": "animate",
+  "label": "Ten Looks in Code",
+  "summary": "Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2",
+  "best_for": "Short films and loops with a strong handmade look",
+  "limits": "Some looks are heavy to render, and a few need Blender",
+  "needs": "Node, Chrome, ffmpeg; Blender for some looks",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Show me the looks",
+      "do": "List the named looks with one line on what each suits, then recommend one for the idea"
+    },
+    {
+      "label": "Make a film in one look",
+      "do": "Copy the kit into the project, work there, and follow the skill"
+    }
+  ]
+}

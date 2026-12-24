@@ -295,7 +295,103 @@ Skill: `video-qa`. Checks every clip and cut before you publish.
 | Check my clips | Ask for the clips and shot list, then follow the workflow |
 | Check my plan before I pay | Follow references/preflight-audit.md |
 
-## 6. Whole video in a ready style
+## 6. 2D animation and characters
+
+Characters, living worlds and animated films, drawn in code without image or video AI
+
+### Character Rig Guide
+
+Skill: `2d-character-rig-animation`. How to build a layered 2D puppet with poses, faces and joints, by calesthio.
+
+- **Best for:** A character who appears in many shots or episodes.
+- **Limits:** A guide, not a drawing tool. Use it with Animation Studio.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Plan a reusable character | Follow the skill, and use the kit from animation-studio to draw it if there is no other tool |
+| Check my character rig | Use the skill's checks on the user's character and list what to fix |
+
+### Animated Documentary
+
+Skill: `animated-documentary`. Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai.
+
+- **Best for:** Longer true stories and history with a narrator, in wide format.
+- **Limits:** Long to make. Its steps expect an ElevenLabs voice.
+- **Needs:** Node, Remotion, ffmpeg; ElevenLabs. **Cost:** ElevenLabs credits; Remotion is paid for some companies.
+
+| Action | What to do |
+| --- | --- |
+| Make a documentary | State the voice cost and wait for a yes, then follow the skill |
+| Plan one first | Do only the research, script and shot plan |
+
+### Motion Feel
+
+Skill: `animation-principles`. Timing, easing and the twelve principles for any tool, by iart.ai.
+
+- **Best for:** Fixing motion that looks stiff, floaty or cheap.
+- **Limits:** A guide. It does not draw anything.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Fix how my animation moves | Look at the animation, name what is wrong, and give exact timing and easing changes |
+| Choose timing for a move | Give the length and easing for the move the user describes |
+
+### Animation Studio
+
+Skill: `animation-studio`. Designs and draws rich 2D films in code: characters, living worlds, light, sound.
+
+- **Best for:** Turning any subject, even a plain object, into a small animated film with a full world.
+- **Limits:** Takes several review rounds. Best for films under a minute, or one scene at a time.
+- **Needs:** Node, Playwright, ffmpeg; Python and numpy for sound. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make an animated film from my idea | Follow every step |
+| Show me worlds for my subject | Do step 1 only, and offer three different worlds |
+| Design a character | Design one original character in the kit and render a sheet of its poses and expressions |
+| Improve an animation I have | Use the review list in step 5 on the user's animation, then fix the weakest points or explain how to |
+
+### CharAI People
+
+Skill: `charai`. Side-view people and animals who walk, talk, hug and lip sync, by riponcm.
+
+- **Best for:** Scenes with people talking, walking or touching, with bodies that move correctly.
+- **Limits:** Draws characters only, from the side. Scenery must come from another skill.
+- **Needs:** Node, Chrome, ffmpeg. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Animate people from my script | Copy this folder into the project and run its commands there, never in the installed plugin, then follow the skill |
+| Design a person | Work in a project copy of this folder, then design a skin and show its sheet |
+
+### Ten Looks in Code
+
+Skill: `code-animation`. Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2.
+
+- **Best for:** Short films and loops with a strong handmade look.
+- **Limits:** Some looks are heavy to render, and a few need Blender.
+- **Needs:** Node, Chrome, ffmpeg; Blender for some looks. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Show me the looks | List the named looks with one line on what each suits, then recommend one for the idea |
+| Make a film in one look | Copy the kit into the project, work there, and follow the skill |
+
+### Story Animator
+
+Skill: `story-animator`. Narrated 2D stories for children, fables and festivals, by Deenu Khan.
+
+- **Best for:** Gentle stories for children with a narrator, about a minute long.
+- **Limits:** One storybook look. Its steps expect an ElevenLabs voice.
+- **Needs:** Node, Remotion, ffmpeg; ElevenLabs. **Cost:** ElevenLabs credits; Remotion is paid for some companies.
+
+| Action | What to do |
+| --- | --- |
+| Animate my story | State the voice cost and wait for a yes, then follow the skill |
+
+## 7. Whole video in a ready style
 
 One skill that makes the complete video in its own look
 
@@ -353,7 +449,7 @@ Skill: `zelva-story-video`. True-story vertical Shorts in a hand-drawn 2D style.
 | Start a new Short | Start at the skill's topic phase |
 | Put my clips together | Ask for the clips and voiceover, then start at the skill's assembly phase |
 
-## 7. Create your own skill
+## 8. Create your own skill
 
 Save your own style or method, for yourself or to share
 

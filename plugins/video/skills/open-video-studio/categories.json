@@ -4,6 +4,7 @@
   { "id": "direct", "label": "Direction and camera", "summary": "Shots, camera moves, light, acting and a consistent cast" },
   { "id": "footage", "label": "Pictures and clips", "summary": "Write the prompts and make the images and video" },
   { "id": "finish", "label": "Final cut and checks", "summary": "Join everything, add captions, mix the sound and check it" },
+  { "id": "animate", "label": "2D animation and characters", "summary": "Characters, living worlds and animated films, drawn in code without image or video AI" },
   { "id": "style", "label": "Whole video in a ready style", "summary": "One skill that makes the complete video in its own look" },
   { "id": "create", "label": "Create your own skill", "summary": "Save your own style or method, for yourself or to share" }
 ]

@@ -1,0 +1,19 @@
+{
+  "category": "animate",
+  "label": "Motion Feel",
+  "summary": "Timing, easing and the twelve principles for any tool, by iart.ai",
+  "best_for": "Fixing motion that looks stiff, floaty or cheap",
+  "limits": "A guide. It does not draw anything",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Fix how my animation moves",
+      "do": "Look at the animation, name what is wrong, and give exact timing and easing changes"
+    },
+    {
+      "label": "Choose timing for a move",
+      "do": "Give the length and easing for the move the user describes"
+    }
+  ]
+}

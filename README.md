@@ -4,7 +4,7 @@ Give Claude one idea, and make a finished video step by step: story, voice, dire
 
 It works in both Claude and Claude Code, in any language. This is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Languages and voices](#languages-and-voices) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
+[Quick start](#quick-start) · [How it works](#how-it-works) · [2D animation](#2d-animation) · [Languages and voices](#languages-and-voices) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Updates](#how-skills-stay-up-to-date) · [Contribute](#contribute)
 
 ## Quick start
 
@@ -50,6 +50,22 @@ A recommendation looks like this:
 - **Stopped halfway?** In Claude Code, open the same folder and say "continue my video".
 
 Fit is Claude's judgement for your idea, with its reason. It is not a test score.
+
+## 2D animation
+
+Ask for a video about a key and a lock, and you should not get just a key and a lock. Animation Studio gives the subject a place, a time of day, light, characters who want something, and a world that reacts. Everything is drawn in code, so it needs no image or video AI, and no credits.
+
+![Four moments from a film: a sleepy padlock on a garden door at night, a small key waving at it, the key turning in the lock, and the door opening to a golden garden](media/key-and-lock.jpg)
+
+These are frames from [the example film](plugins/video/skills/animation-studio/kit/films/key-and-lock/film.js), made with this skill. To make your own:
+
+```
+/video:animation-studio A video about a battery that is almost empty
+```
+
+It offers different worlds for your idea, plans the shots, then draws, reviews and fixes its own frames before the final video. Six more animation skills cover talking people, clay and paper looks, children's stories and long documentaries. See [the list](#skills).
+
+This works best in Claude Code. In Claude, turn on code execution and keep films short.
 
 ## Languages and voices
 
@@ -187,7 +203,21 @@ Join everything, add captions, mix the sound and check it.
 | [Final Cut](plugins/video/skills/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
 | [Quality Check](plugins/video/skills/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
 
-### 6. Whole video in a ready style
+### 6. 2D animation and characters
+
+Characters, living worlds and animated films, drawn in code without image or video AI.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Character Rig Guide](plugins/video/skills/2d-character-rig-animation) | How to build a layered 2D puppet with poses, faces and joints, by calesthio | A character who appears in many shots or episodes | Nothing |
+| [Animated Documentary](plugins/video/skills/animated-documentary) | Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai | Longer true stories and history with a narrator, in wide format | Node, Remotion, ffmpeg; ElevenLabs |
+| [Motion Feel](plugins/video/skills/animation-principles) | Timing, easing and the twelve principles for any tool, by iart.ai | Fixing motion that looks stiff, floaty or cheap | Nothing |
+| [Animation Studio](plugins/video/skills/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
+| [CharAI People](plugins/video/skills/charai) | Side-view people and animals who walk, talk, hug and lip sync, by riponcm | Scenes with people talking, walking or touching, with bodies that move correctly | Node, Chrome, ffmpeg |
+| [Ten Looks in Code](plugins/video/skills/code-animation) | Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2 | Short films and loops with a strong handmade look | Node, Chrome, ffmpeg; Blender for some looks |
+| [Story Animator](plugins/video/skills/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
+
+### 7. Whole video in a ready style
 
 One skill that makes the complete video in its own look.
 
@@ -196,7 +226,7 @@ One skill that makes the complete video in its own look.
 | [GrowKaz Cutout Tales](plugins/video/skills/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
 | [Red Thread True Stories](plugins/video/skills/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
 
-### 7. Create your own skill
+### 8. Create your own skill
 
 Save your own style or method, for yourself or to share.
 
@@ -239,7 +269,7 @@ The check stops and asks a person if a source changes its licence. The exact ver
 
 ## Credits
 
-Skills from other projects are included under the MIT licence, with their licence files. We add source details and a menu entry, and leave the instructions unchanged.
+Skills from other projects are included under the MIT licence, or Apache 2.0 for CharAI, with their licence files. We add source details and a menu entry, and leave the instructions unchanged.
 
 | Skills | By | Source |
 | --- | --- | --- |
@@ -248,6 +278,12 @@ Skills from other projects are included under the MIT licence, with their licenc
 | Story and Shots, Camera and Look, Same Character Every Shot, Video Prompt Writer, Tool Chooser, Muse Video 2 Guide, Dialogue and Mix, Join and Export, Quality Check, Edit Real Footage | Smarty (svenkatreddy) | [universal-video-skills](https://github.com/svenkatreddy/universal-video-skills) |
 | Khazix Writer, Deep Research | 数字生命卡兹克 (Khazix) | [khazix-skills](https://github.com/KKKKhazix/khazix-skills) |
 | Mirli Voice Story, Mirli Sound Effects | Mirli contributors | [soundbox](https://github.com/mirli-ai/soundbox) |
+| CharAI People | riponcm | [CharAI](https://github.com/riponcm/CharAI) |
+| Ten Looks in Code | krisuuu2 | [code-animation-skill](https://github.com/krisuuu2/code-animation-skill) |
+| Animated Documentary | generalizingai | [claude-animated-documentary-skill](https://github.com/generalizingai/claude-animated-documentary-skill) |
+| Story Animator | Deenu Khan | [story-animator](https://github.com/deenukhan/story-animator) |
+| Character Rig Guide | calesthio | [generative-media-skills](https://github.com/calesthio/generative-media-skills) |
+| Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
 | GrowKaz Cutout Tales | Grow With Kaz | This repo |
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
@@ -270,6 +306,7 @@ open-video-skills/
 │       │       ├── menu.md             built automatically
 │       │       └── catalog.md          built automatically
 │       ├── voice-studio/               languages, voices and captions
+│       ├── animation-studio/           2D films drawn in code
 │       ├── final-cut/                  builds the finished video
 │       └── your-skill/
 │           ├── SKILL.md                how the skill works

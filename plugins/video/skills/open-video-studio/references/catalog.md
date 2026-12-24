@@ -23,6 +23,16 @@ Generated from `catalog.json`. These are not included. The user can install them
 
 - **Claude Shorts** ([AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts), MIT): Cuts long videos into short clips with animated captions. Best for: Turning podcasts and talks into Shorts. Limits: Needs Node, and works best with a GPU.
 
+## 2D animation and characters
+
+- **Animation Styles** ([deenukhan/animation-styles](https://github.com/deenukhan/animation-styles), MIT): 39 ready animation looks drawn in code. Best for: Choosing a look by eye before you start. Limits: Large download, about 37 MB.
+- **Claude Animation Skill** ([buildwithhanif/claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill), MIT): Hand-drawn animated films made in code. Best for: A loose, sketched look. Limits: Needs its own install.
+- **Animation Engine** ([nocodehack/animation-engine](https://github.com/nocodehack/animation-engine), Apache-2.0): Engine for animated scenes made in code. Best for: People who want a separate engine to build on. Limits: Needs setup and some coding.
+- **Line Art Animation** ([JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation), MIT): Animated line drawings. Best for: Simple, elegant line films. Limits: One look.
+- **Code Cartoon** ([famfamfam/code-cartoon](https://github.com/famfamfam/code-cartoon), MIT): Cartoons drawn in code. Best for: Short comic scenes. Limits: One look.
+- **SVG Creator** ([upbrew-tech/svg-creator-skill](https://github.com/upbrew-tech/svg-creator-skill), Apache-2.0): Draws and animates SVG pictures. Best for: Icons, logos and small loops for websites. Limits: Not made for story films.
+- **Animation Principles for Screens** ([dylantarre/animation-principles](https://github.com/dylantarre/animation-principles), MIT): The twelve principles for apps and websites. Best for: Buttons, menus and app motion. Limits: Focused on interfaces, not films.
+
 ## Whole video in a ready style
 
 - **Ink to Film** ([yingwang/inktofilm](https://github.com/yingwang/inktofilm), MIT): Turns a screenplay into a film and checks each shot against the story. Best for: AI short films with automatic retries. Limits: Uses paid video generation.

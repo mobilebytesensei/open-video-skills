@@ -133,5 +133,68 @@
     "summary": "Cuts long videos into short clips with animated captions",
     "best_for": "Turning podcasts and talks into Shorts",
     "limits": "Needs Node, and works best with a GPU"
+  },
+  {
+    "name": "Animation Styles",
+    "repo": "deenukhan/animation-styles",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "39 ready animation looks drawn in code",
+    "best_for": "Choosing a look by eye before you start",
+    "limits": "Large download, about 37 MB"
+  },
+  {
+    "name": "Claude Animation Skill",
+    "repo": "buildwithhanif/claude-animation-skill",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Hand-drawn animated films made in code",
+    "best_for": "A loose, sketched look",
+    "limits": "Needs its own install"
+  },
+  {
+    "name": "Animation Engine",
+    "repo": "nocodehack/animation-engine",
+    "category": "animate",
+    "license": "Apache-2.0",
+    "summary": "Engine for animated scenes made in code",
+    "best_for": "People who want a separate engine to build on",
+    "limits": "Needs setup and some coding"
+  },
+  {
+    "name": "Line Art Animation",
+    "repo": "JDhruv14/line-art-animation",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Animated line drawings",
+    "best_for": "Simple, elegant line films",
+    "limits": "One look"
+  },
+  {
+    "name": "Code Cartoon",
+    "repo": "famfamfam/code-cartoon",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Cartoons drawn in code",
+    "best_for": "Short comic scenes",
+    "limits": "One look"
+  },
+  {
+    "name": "SVG Creator",
+    "repo": "upbrew-tech/svg-creator-skill",
+    "category": "animate",
+    "license": "Apache-2.0",
+    "summary": "Draws and animates SVG pictures",
+    "best_for": "Icons, logos and small loops for websites",
+    "limits": "Not made for story films"
+  },
+  {
+    "name": "Animation Principles for Screens",
+    "repo": "dylantarre/animation-principles",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "The twelve principles for apps and websites",
+    "best_for": "Buttons, menus and app motion",
+    "limits": "Focused on interfaces, not films"
   }
 ]

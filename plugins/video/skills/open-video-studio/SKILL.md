@@ -59,6 +59,7 @@ Show up to three options, best first:
 - **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, look, and what the user can run and spend.
 - **Strong** means it is made for this. **Good** means it works with small changes. **Possible** means there is a clear gap, so name the gap.
 - Give the reason from the user's own idea. Never invent a score, percentage, benchmark or star rating.
+- For animation, compare the skills in the 2D animation section of `references/stages.md`, and describe the world you would build, not only the subject.
 - Leave out a skill that cannot run here, or say what it needs first.
 - If the user asks for more, show the rest, then `references/catalog.md`. Those are not included. Give the link and its limits, and let the user install them. Do not install anything without their yes.
 

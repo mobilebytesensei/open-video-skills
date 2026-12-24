@@ -1,0 +1,15 @@
+{
+  "category": "animate",
+  "label": "Story Animator",
+  "summary": "Narrated 2D stories for children, fables and festivals, by Deenu Khan",
+  "best_for": "Gentle stories for children with a narrator, about a minute long",
+  "limits": "One storybook look. Its steps expect an ElevenLabs voice",
+  "needs": "Node, Remotion, ffmpeg; ElevenLabs",
+  "cost": "ElevenLabs credits; Remotion is paid for some companies",
+  "actions": [
+    {
+      "label": "Animate my story",
+      "do": "State the voice cost and wait for a yes, then follow the skill"
+    }
+  ]
+}
