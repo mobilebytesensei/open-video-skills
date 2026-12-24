@@ -1,6 +1,8 @@
 # Open Video Skills
 
-Write stories and make videos with Claude, by picking from a menu. Everything comes in one plugin, and you can add skills of your own.
+Write stories and make videos with Claude, by picking from a menu. Everything comes in one plugin that works in both Claude and Claude Code, and you can add skills of your own.
+
+[How it works](#how-it-works) · [Use it in Claude](#use-it-in-claude) · [Use it in Claude Code](#use-it-in-claude-code) · [Skills](#skills) · [Create your own](#create-your-own) · [Contribute](#contribute)
 
 This is an independent community project. It is not affiliated with or endorsed by Anthropic.
 
@@ -31,18 +33,77 @@ skill                                             Improve a skill I have
 
 When an action finishes, you are offered a next step, such as turning your new script into a video. If you already know what you want, just ask for it and the menu is skipped.
 
-## Install
+## Which one should I use?
 
-**Claude on the web or desktop:** open Plugins, then Add, then Add marketplace. Enter `mobilebytesensei/open-video-skills` and add the `video` plugin. It also reaches Claude Code when you sign in there with the same Claude account.
+The skills and the menu are the same in both. What differs is where the work runs.
 
-**Claude Code only:**
+| | Claude (web, desktop, phone) | Claude Code |
+| --- | --- | --- |
+| Best for | Stories, scripts, research, planning | Building videos, and working with files on your computer |
+| Files | Attach them to the chat, and download the results | Reads and saves in your project folder |
+| WanGP on your own GPU | Helps with setup, prompts and settings. It cannot reach WanGP at its default local address | Can run WanGP when both are on the same computer |
+| Skills that render video | Needs code execution turned on. Better for short videos | Needs Python and ffmpeg installed. Better for longer videos |
+| Making skills to share | Drafts the skill with you | Drafts, checks and opens the pull request |
+
+Many people write in Claude and build in Claude Code.
+
+## Use it in Claude
+
+**Set up once, on the web or desktop**
+
+1. Open **Plugins**, then **Add**, then **Add marketplace**. If your sidebar shows **Customize**, Plugins is inside it.
+2. Enter `mobilebytesensei/open-video-skills`.
+3. Add the **video** plugin and make sure it is turned on.
+
+On a Team or Enterprise plan, an owner may need to allow this first.
+
+**Every time**
+
+1. Start a new chat and say **"show me the video menu"**. You can also type `/` and pick `video-studio`.
+2. Pick a type of work, a skill and an action. Say "back" or "menu" at any time.
+3. Answer its questions, and attach your voiceover, pictures or clips if it asks for them.
+4. Download the result, or pick one of the next steps it offers.
+
+**Update:** open the marketplace or plugin in Plugins and choose **Check for updates**. New skills appear in new chats.
+
+## Use it in Claude Code
+
+**Set up once.** If you added the plugin in Claude, sign in to Claude Code with the same account and restart it. The plugin arrives by itself, so skip the commands below.
+
+Otherwise, run these inside Claude Code:
 
 ```
 /plugin marketplace add mobilebytesensei/open-video-skills
 /plugin install video@open-video-skills
+/reload-plugins
 ```
 
-Use one of the two, not both, or the skills can load twice.
+Use one way, not both, or the skills can load twice.
+
+**Every time**
+
+1. Make a folder for your video, and start Claude Code in it:
+
+   ```bash
+   mkdir my-video && cd my-video
+   claude
+   ```
+
+2. Say "show me the video menu", or run `/video:video-studio`.
+3. Pick a type of work, a skill and an action. To skip the menu, run a skill directly, such as `/video:story-reel-writer`.
+4. Put your voiceover, pictures or clips in the folder. The finished files are saved there too.
+
+**Update:** run `/plugin marketplace update open-video-skills`, then `/reload-plugins`. If the plugin came from your Claude account, update it there instead.
+
+## A full example, from idea to video
+
+1. **Research:** pick *Write a story or script*, then *Deep Research*, then *Find the story in a topic*.
+2. **Script:** pick *Story Reel Writer*, then *Write a full script*. Or let *Red Thread True Stories* write its own.
+3. **Voice:** record the script yourself, or make it with a voice tool.
+4. **Pictures or clips:** make them with *WanGP* or any other tool.
+5. **Video:** pick *Make a video in a ready style*, then *Red Thread True Stories*, then *Build the video from my pictures*.
+
+You can do steps 1 to 3 in Claude and the rest in Claude Code. Save the script as a file and put it in your video folder, because chats do not carry over.
 
 ## Skills
 
@@ -120,13 +181,29 @@ Pick **Create your own skill** in the menu, or say "help me create my own video 
 New skills and fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), start from the [template](template/my-video-skill), and open a pull request to `dev`.
 
 ```
-plugins/video/skills/
-├── video-studio/          the menu
-│   ├── categories.json    types of work
-│   └── companions.json    skills listed by name only
-└── your-skill/
-    ├── SKILL.md           how the skill works
-    └── menu.json          its place in the menu, and its actions
+open-video-skills/
+├── .claude-plugin/
+│   └── marketplace.json        tells Claude which plugin is here
+├── plugins/video/              the plugin you install
+│   ├── .claude-plugin/
+│   │   └── plugin.json
+│   └── skills/
+│       ├── video-studio/       the menu
+│       │   ├── SKILL.md
+│       │   ├── categories.json     types of work
+│       │   ├── companions.json     skills listed by name only
+│       │   └── references/
+│       │       ├── menu.md             built automatically
+│       │       └── create-your-own.md
+│       └── your-skill/         one folder for each skill
+│           ├── SKILL.md            how the skill works
+│           ├── menu.json           its place in the menu, and its actions
+│           ├── references/         optional extra guides
+│           └── scripts/            optional code
+├── template/my-video-skill/    copy this to start a new skill
+├── scripts/validate.py         checks everything and builds the menu
+├── CONTRIBUTING.md
+└── CLAUDE.md                   rules Claude Code follows in this repo
 ```
 
 The menu and the skill list above are built from these files with `python3 scripts/validate.py --fix`.
