@@ -316,6 +316,22 @@
   "host-step-by-step": {"kind": "explainer", "also": ["how-to"], "title": {"hi": "ब्रेड क्यों फूलती है, चार चरणों में"}},
   "host-step-by-step-hi": {"kind": "explainer", "also": ["how-to"], "title": {"en": "Why Bread Rises, in Four Steps"}},
   "host-news-explained": {"kind": "news", "also": ["explainer"], "title": {"hi": "दो रुपये ज़्यादा: आपके लिए इसका मतलब"}},
-  "host-news-explained-hi": {"kind": "news", "also": ["explainer"], "title": {"en": "Two Rupees More: What It Means for You"}}
+  "host-news-explained-hi": {"kind": "news", "also": ["explainer"], "title": {"en": "Two Rupees More: What It Means for You"}},
+  "origin-of-a-river": {"kind": "devotional", "also": ["story"], "title": {"hi": "गंगा धरती पर कैसे आईं?"}},
+  "origin-of-a-river-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "How the Ganga Came Down to Earth"}},
+  "meaning-of-a-name": {"kind": "devotional", "also": ["explainer"], "title": {"hi": "गणेश जी को एकदंत क्यों कहते हैं?"}},
+  "meaning-of-a-name-hi": {"kind": "devotional", "also": ["explainer"], "title": {"en": "Why Is Ganesha Called Ekadanta?"}},
+  "teaching-three-doors": {"kind": "devotional", "also": ["story"], "title": {"hi": "राई के दाने"}},
+  "teaching-three-doors-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Mustard Seed"}},
+  "retold-for-children": {"kind": "devotional", "also": ["kids", "story"], "title": {"hi": "एक आम, और दुनिया का चक्कर"}},
+  "retold-for-children-hi": {"kind": "devotional", "also": ["kids", "story"], "title": {"en": "Round the World for a Mango"}},
+  "series-midnight-cook": {"kind": "story", "title": {"hi": "आधी रात का रसोइया"}},
+  "series-midnight-cook-hi": {"kind": "story", "title": {"en": "The Midnight Cook"}},
+  "series-bottom-drawer": {"kind": "story", "title": {"hi": "सबसे नीचे वाली दराज़"}},
+  "series-bottom-drawer-hi": {"kind": "story", "title": {"en": "The Bottom Drawer"}},
+  "series-third-flatmate": {"kind": "story", "also": ["comedy"], "title": {"hi": "तीसरा साथी"}},
+  "series-third-flatmate-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "The Third Flatmate"}},
+  "series-first-day": {"kind": "story", "also": ["comedy"], "title": {"hi": "लाइन किसे कहते हैं?"}},
+  "series-first-day-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "What Is a Line?"}}
  }
 }
