@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { direct, read, suggest } from "./director.js"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -27,11 +27,12 @@ const claude = async ({ system, prompt, schema }) => {
   return body.content.filter((part) => part.type === "text").map((part) => part.text).join("");
 };
 
+const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undefined);
 /** A film from a request, on top of a template if one is given. */
-const makeFilm = async ({ prompt, template: id, format, language, words, style }) => {
+const makeFilm = async ({ prompt, template: id, format, language, words, style, look }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
-  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: ["characters", "host", "explainer", "story", "narrator"].includes(style) ? style : undefined }, claude);
+  const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };
 

@@ -102,9 +102,13 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 
 **Before you show it,** run `node render.mjs film.json --lint`. It finds people who overlap or are cut off, words that are too fast or too long, missing speakers and more, and says how to fix each. `repair(recipe)` fixes the simple ones without changing a word. Still look at the sheet.
 
-**Quicker work:** `--preview` is small and fast, `--shot 3` makes one shot, `--workers 2` uses more of the computer, `--poster` makes a cover, and `--tracks folder` saves voice, music and effects apart. On two processor cores without a graphics card, one second of vertical film took about 2.2 seconds to draw with one worker, and 1.4 with two.
+**Quicker work:** `--preview` is small and fast, `--shot 3` makes one shot, `--workers 2` uses more of the computer, `--fast` lets the browser compress the film itself, `--poster` makes a cover, and `--tracks folder` saves voice, music and effects apart. On two processor cores without a graphics card, one second of film takes about 2.8 seconds to draw in vertical, 2.6 in wide and 1.5 in square, with one worker. Two workers need about 40% less.
 
-**Not in the library?** Use the nearest part, tell the user, and keep a list. `register()` and `--pack folder` add parts from outside: copy `packs/sample`. A pack is code, so read one before you load it.
+**Not in the library?** Use the nearest part, tell the user, and keep a list. `register()` and `--pack folder` add parts from outside: copy `packs/sample`.
+
+**Someone has to walk past, seen from the side?** `node charai.mjs film.json --out films/walk/skins`, run here, turns the people that the recipe designs into side-view characters for `../charai`. Draw that shot there, render it at the same size and speed, and join it to the other shots with ffmpeg.
+
+ A pack is code, so read one before you load it.
 
 ## Hook people in the first three seconds
 
@@ -168,6 +172,7 @@ node render.mjs film.json --voices              # everyone who speaks in this st
   - `basic`: understandable, but a robot voice, such as German, Turkish or Chinese. For work that matters, use `--speech`.
 - **A name said wrongly:** `say` in the film: `{ "Xiaomi": "Shao-mee" }`. Captions keep the real spelling. `voices`: `{ "grandma": "hf_beta" }` keeps a voice for a character through the film.
 - **Another voice engine in a page:** `speak(film, { provider })`. The provider gets the words, language, feeling and power of each line, and returns the sound.
+- **Another voice program for a video file:** `VOICE="my-voice --lang {language} --out {out} {text}" node render.mjs film.json --provider host/voice.mjs`. It works with any program that turns one line into one sound file, such as a voice model that the user runs. Check the licence of a voice before the film is published: some good open Hindi voices allow no commercial use.
 - **Any other voice:** run `--lines`, make one sound file for each line with `voice-studio`, ElevenLabs or a recording, name them in order (`01.wav`, `02.wav`), and run `node render.mjs film.json --speech folder`. Mouths and timing follow them too.
 
 Changing the language changes how words are said. It does not translate them, so write the captions in the new language as well. Listen to the result before you deliver it.

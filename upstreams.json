@@ -194,6 +194,7 @@
       "include": [
         "SKILL.md",
         "NOTICE",
+        "film.html",
         "package.json",
         "actions",
         "src",
@@ -225,7 +226,7 @@
       "license": "Apache-2.0",
       "author": "riponcm",
       "commit": "a3749aeebc61a78ad84cbde23e1bc037d3916130",
-      "digest": "b621d76a90f1fb547256ecbd1c5d1fa1d6ee58eac31a1650bc38ea4e1040246d"
+      "digest": "1cba0706b26603c18e34865a9b11746007bbf5496de842ffb54632c75b97cb74"
     },
     {
       "skill": "code-animation",
