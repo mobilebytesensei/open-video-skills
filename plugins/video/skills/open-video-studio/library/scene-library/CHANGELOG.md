@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.13.0
+
+Old recipes draw exactly the same pictures.
+
+- **Every kind of video now has six or more templates in English and in Hindi.** There are 48 new ones. Hindi had none for news, one for comparison, and few or none for products, greetings, comedy and documentaries. A test keeps it that way.
+- **28 films in a second language**, with the same pictures and their own words: 25 in Hindi (greetings, products, comedy, motivation, documentaries and more) and three in English.
+- **Ten new shapes, each in English and Hindi:** three headlines, one story explained, the weather, a match report, good news, true or false, odd one out, more or less, three rounds, and the meaning of a festival.
+- The news templates show made-up news from an invented town, with "Sample news" on the picture. Their prompts ask for real, checked news in its place.
+
 ## 2.12.0
 
 Old recipes draw exactly the same pictures. Some templates have other music: see the last point.
