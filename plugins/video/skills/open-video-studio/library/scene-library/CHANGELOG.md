@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.4.0
+
+Old recipes draw exactly the same pictures.
+
+- **Four more styles for `closed`:** `punch` (bold capitals, and each word lands when it is said), `clean` (a tidy line), `keyword` (only the word that matters, big in the middle) and `keypop` (every word alone, with a jump). They use the word times of `speech` when it has them, and an estimate otherwise.
+- **Playbooks for writers:** `parts().playbooks` and `parts().structure`, also in the registry, and `playbookText(ids)` for a prompt. The kinds of hook, proof, middle and ending have fixed ids. The director uses the same rules.
+- `scriptCheck` also gives `structure`: `{ mode, hook, proof, process, cta, answer, tips }`. The score is the same as before.
+
 ## 2.3.0
 
 Old recipes draw exactly the same pictures.

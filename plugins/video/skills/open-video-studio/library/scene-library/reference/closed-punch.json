@@ -1,0 +1,21 @@
+{
+ "about": "Closed captions punch",
+ "film": {
+  "title": "closed-punch",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "style": "narrator",
+  "closed": "punch",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "stage",
+    "caption": "One word at a time, until the end."
+   }
+  ]
+ }
+}
