@@ -77,6 +77,7 @@ Every field here is optional. Use them where they help the story.
 | To get | Set |
 | --- | --- |
 | **A documentary, a journey or years** | `scene` in a shot, in place of a world and people: `{ "draw": "board", "options": { "surface": "cork", "end": "all", "cards": [{ "kind": "photo", "text": "The station", "old": true, "photo": { "world": "station", "cast": [{ "who": "man" }] } }, { "kind": "date", "note": "MAY", "text": "1931" }] } }`. Kinds: `photo`, `portrait`, `frame` (all take `src` for a real picture), `paper`, `number`, `date`, `note`, `map`. `route` and `globe` take `places` with `name`, `note`, `lat`, `lon`; `timeline` takes `items` with `when`, `text`, `photo`. Use style `narrator`, and only true facts and positions |
+| **A person from a big cast** | `who: "cast-0042"`: 2,400 people who do not exist, always the same by number. Find one with `browseCast({ region: "india", role: "teacher", sex: "f" })` in `engine/people.js`, or in `cast.json` |
 | **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`, `soft3d` (like small vinyl toys). Any recipe plays in any look |
 | **Cuts like a real film** | `camera: "scene"`: everyone first, then closer on each speaker, and the listener's face after a strong line |
 | **A chosen picture** | `framing`: `wide`, `full`, `medium`, `close`, `extreme`, `two`, `over`. `focus`: `"2"` for the second person, `"prop1"` for a prop. `cuts`: `[{ "at": 2, "framing": "close", "focus": "2" }]` changes it inside the shot |

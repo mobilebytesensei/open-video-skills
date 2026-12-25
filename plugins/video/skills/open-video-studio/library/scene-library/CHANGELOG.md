@@ -6,6 +6,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.5.0
+
+Old recipes draw exactly the same pictures.
+
+- **A cast of 2,400 people:** `who: "cast-0001"` to `"cast-2400"`, in a shot, in `host`, in a series and in `change.hero`. They come from 12 regions, in three ages, with 30 jobs. None of them is a real person. The number decides everything, so nobody changes in a later release.
+- `castMember(index)`, `castById(id)` and `browseCast({ region, role, age, sex, words, from, count })` for a picker. `cast.json` is the list, and `previews/cast/` has 24 sheets with 100 faces each: `cast` in `registry.json` says how to find a face.
+
 ## 2.4.0
 
 Old recipes draw exactly the same pictures.
