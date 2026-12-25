@@ -85,7 +85,7 @@ test("a step with the value - is left out everywhere", () => {
 test("a layout says which slot is too long, too full or empty", () => {
   const film = E.layoutFilm({ title: "Test", design: "old-atlas", scenes: [{ say: "One.", layout: "points", title: "Fine", points: ["a", "b"] }, { say: "Two.", layout: "points", title: "T".repeat(41), points: ["x".repeat(43)] }, { say: "Three.", layout: "quote", quote: "Hello" }, { say: "Four.", layout: "nothing" }] }), found = E.lint(film).filter((v) => v.problem !== "same").map((v) => `${v.shot} ${v.text}`);
   assert.equal(found.filter((v) => v.startsWith("1 ")).length, 0); assert.ok(found.some((v) => /^2 title has 41 letters, and 40 fit/.test(v))); assert.ok(found.some((v) => /^2 points has 1 items/.test(v))); assert.ok(found.some((v) => /^2 Item 1 of points has 43/.test(v))); assert.ok(found.some((v) => /^3 The slot who/.test(v))); assert.ok(found.some((v) => /^4 There is no layout/.test(v)));
-  const p = E.parts(); assert.equal(p.layouts.length, 27); assert.equal(p.designs.length, 60); for (const l of p.layouts) assert.deepEqual(E.lint(E.layoutFilm({ scenes: [{ say: "x", layout: l.id, ...Object.fromEntries(l.slots.map((s) => [s.name, s.example])) }] })).filter((v) => v.level === "error"), [], l.id);
+  const p = E.parts(); assert.equal(p.layouts.length, 29); assert.equal(p.designs.length, 60); for (const l of p.layouts) assert.deepEqual(E.lint(E.layoutFilm({ scenes: [{ say: "x", layout: l.id, ...Object.fromEntries(l.slots.map((s) => [s.name, s.example])) }] })).filter((v) => v.level === "error"), [], l.id);
   const t = templates.find((v) => v.id === "explain-upi"), f = E.fill(t, {}, { look: "old-atlas" }); assert.equal(f.shots[0].scene.options.design, "old-atlas"); assert.equal(E.normalise(f).film.look, "cartoon"); assert.deepEqual(E.normalise(f).notes, []);
 });
 
@@ -108,4 +108,10 @@ test("each speaker can have a voice of their own", () => {
   assert.ok(cast.every((l) => l.voice === { owl: "bm_george", buzz: "af_bella", man: "am_adam" }[l.by]));
   const story = templates.find((v) => E.linesOf(v).some((l) => l.by === "narrator") && v.language === "en"), told = E.linesOf(story, { change: { voices: { narrator: "am_adam" } } });
   assert.ok(told.filter((l) => l.by === "narrator").every((l) => l.voice === "am_adam"));
+});
+
+test("an answer opens when the voice says the marked word", () => {
+  const t = templates.find((v) => v.id === "quiz-fill-blank"), film = E.createFilm(E.fill(t)), line = film.lines[1];
+  assert.equal(line.stress.length, 1); assert.match(line.text.split(/\s+/)[line.stress[0]], /nine/);
+  for (const v of templates) for (const s of E.fill(v).shots) if (["guess", "blank"].includes(s.scene?.options?.layout) || s.scene?.options?.when === "word") assert.match(s.caption, /\*[^*]+\*/, `${v.id}: mark the answer in "${s.caption}"`);
 });

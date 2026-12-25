@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.16.0
+
+Old recipes draw exactly the same pictures. Ten quiz templates changed: see the third point.
+
+- **13 new shapes, each in English and Hindi**, which complete the first batches of #56, #60, #61 and #62. Quiz: four options from easy to hard, guess the picture, fill in the blank, rapid fire. Comparison: the price of one use, then against now, the surprise winner. Documentary: one place then and now, a life in five cards. Presenter: one question, three reasons, step by step, and a piece of news explained.
+- **Two new layouts:** `guess` (a dark shape of a prop and a clue, then the picture and its name) and `blank` (a sentence with `___`, and the word drops in). `quiz` also takes `round`, a small label on top.
+- **An answer opens when the voice says it.** `when: "word"` in the layouts `quiz` and `reveal` waits for the first *marked* word of the spoken line. `guess` and `blank` do so by themselves. The quiz templates of 2.11 and 2.13 use it now: before, the voice said the answer first.
+- `{{per(price, times)}}` in a caption or a slot is a price divided by how often a thing is used.
+
 ## 2.15.1
 
 - **Fixed: a thin band across the map of the scene `journey`** (#95). It was one island of Fiji on the date line, drawn all the way around the world. Maps that reach about 17 degrees south lose that band, and nothing else in them changes. Of the templates, only `explain-journey-hi` and `explain-journey-en` look different. The owner agreed to this change to old pictures.

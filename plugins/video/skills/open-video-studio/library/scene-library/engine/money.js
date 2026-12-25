@@ -17,5 +17,5 @@ export const short = (n, unit = "₹", language = "en") => { const hi = language
 export const spoken = (n, unit = "₹", language = "en") => { const hi = language === "hi", text = short(n, unit, language).replace(unit, ""), name = { "₹": hi ? "रुपये" : "rupees", $: hi ? "डॉलर" : "dollars", "€": "euros", "£": "pounds" }[unit]; return name ? `${text} ${name}` : short(n, unit, language); };
 /** What {{sum(a, b, c)}} in a template may be. The words in brackets are numbers or keys of inputs. */
 export const SUMS = {
-  sip: (m, r, y) => sip(m, r, y), sipin: (m, r, y) => m * 12 * y, sipgain: (m, r, y) => sip(m, r, y) - m * 12 * y, grow: (a, r, y) => grow(a, r, y), inflate: (a, r, y) => inflate(a, r, y), emi: (l, r, y) => emiOf(l, r, y).emi, firstinterest: (l, r) => (l * r) / 1200, interest: (l, r, y) => emiOf(l, r, y).interest, total: (l, r, y) => emiOf(l, r, y).interest + l, say: (n) => n, show: (n) => n,
+  sip: (m, r, y) => sip(m, r, y), sipin: (m, r, y) => m * 12 * y, sipgain: (m, r, y) => sip(m, r, y) - m * 12 * y, grow: (a, r, y) => grow(a, r, y), inflate: (a, r, y) => inflate(a, r, y), emi: (l, r, y) => emiOf(l, r, y).emi, firstinterest: (l, r) => (l * r) / 1200, interest: (l, r, y) => emiOf(l, r, y).interest, total: (l, r, y) => emiOf(l, r, y).interest + l, per: (price, times) => price / Math.max(1, times), say: (n) => n, show: (n) => n,
 };
