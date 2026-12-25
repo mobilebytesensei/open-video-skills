@@ -1,0 +1,140 @@
+{
+ "about": "Every place, one shot each",
+ "film": {
+  "title": "worlds-2",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "festival",
+    "light": "morning",
+    "camera": "hold",
+    "effect": "confetti"
+   },
+   {
+    "seconds": 1.5,
+    "world": "castle",
+    "light": "sunset",
+    "camera": "push-in",
+    "effect": "hearts"
+   },
+   {
+    "seconds": 1.5,
+    "world": "haunted",
+    "light": "night",
+    "camera": "pull-back",
+    "effect": "fireflies"
+   },
+   {
+    "seconds": 1.5,
+    "world": "clouds",
+    "light": "storm",
+    "camera": "pan-left",
+    "effect": "sparkles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "studio",
+    "light": "winter",
+    "camera": "pan-right",
+    "effect": "bubbles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "livingroom",
+    "light": "neon",
+    "camera": "crane-down",
+    "effect": "lightning"
+   },
+   {
+    "seconds": 1.5,
+    "world": "diningroom",
+    "light": "spooky",
+    "camera": "crane-up",
+    "effect": "fireworks"
+   },
+   {
+    "seconds": 1.5,
+    "world": "balcony",
+    "light": "day",
+    "camera": "follow",
+    "effect": "sunrays"
+   },
+   {
+    "seconds": 1.5,
+    "world": "bathroom",
+    "light": "morning",
+    "camera": "shake",
+    "effect": "speedlines"
+   },
+   {
+    "seconds": 1.5,
+    "world": "courtyard",
+    "light": "sunset",
+    "camera": "speaker",
+    "effect": "smoke"
+   },
+   {
+    "seconds": 1.5,
+    "world": "temple",
+    "light": "night",
+    "camera": "hold",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "mosque",
+    "light": "storm",
+    "camera": "push-in",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "church",
+    "light": "winter",
+    "camera": "pull-back",
+    "effect": "snow"
+   },
+   {
+    "seconds": 1.5,
+    "world": "market",
+    "light": "neon",
+    "camera": "pan-left",
+    "effect": "petals"
+   },
+   {
+    "seconds": 1.5,
+    "world": "teastall",
+    "light": "spooky",
+    "camera": "pan-right",
+    "effect": "leaves"
+   },
+   {
+    "seconds": 1.5,
+    "world": "restaurant",
+    "light": "day",
+    "camera": "crane-down",
+    "effect": "confetti"
+   },
+   {
+    "seconds": 1.5,
+    "world": "cafe",
+    "light": "morning",
+    "camera": "crane-up",
+    "effect": "hearts"
+   },
+   {
+    "seconds": 1.5,
+    "world": "hospital",
+    "light": "sunset",
+    "camera": "follow",
+    "effect": "fireflies"
+   }
+  ]
+ }
+}

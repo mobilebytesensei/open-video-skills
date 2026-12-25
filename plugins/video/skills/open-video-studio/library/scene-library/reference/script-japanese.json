@@ -1,0 +1,27 @@
+{
+ "about": "Letters of japanese",
+ "film": {
+  "title": "script-japanese",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "closed": "word",
+  "captions": "none",
+  "style": "narrator",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "kitchen",
+    "caption": "おばあちゃんには秘密があった",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

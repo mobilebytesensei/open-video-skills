@@ -1,0 +1,19 @@
+name: "Missing part"
+description: "Paste the table from: node wanted.mjs plans/"
+title: "Missing parts from "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: films
+    attributes:
+      label: "How many films were counted"
+      description: ""
+    validations:
+      required: true
+  - type: textarea
+    id: table
+    attributes:
+      label: "Table"
+      description: "The output of wanted.mjs."
+    validations:
+      required: true

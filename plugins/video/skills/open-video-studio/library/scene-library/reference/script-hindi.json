@@ -1,0 +1,27 @@
+{
+ "about": "Letters of hindi",
+ "film": {
+  "title": "script-hindi",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "closed": "word",
+  "captions": "none",
+  "style": "narrator",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "kitchen",
+    "caption": "दादी के पास एक राज़ था।",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,623 @@
+{
+ "about": "Every prop, five in a shot",
+ "film": {
+  "title": "props-2",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "tablapair",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "camera",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "mobile",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "tablet",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "gamepad",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "satellite",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "telescope",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "globe",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "bag",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "suitcase",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "passport",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "ticket",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "compass",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "treasuremap",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "bicycle",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "scooter",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "motorbike",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "autorickshaw",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "bus",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "truck",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "taxi",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "train",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "aeroplane",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "helicopter",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "ship",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "tractor",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "ambulance",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "stethoscope",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "syringe",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "pills",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "hospitalbed",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "wheelchair",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "weights",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "cricketbat",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "football",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "goal",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "wickets",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "medal",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "cash",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "wallet",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "creditcard",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "atm",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "cashregister",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "scale",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "gavel",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "letter",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "postbox",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "newspaper",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "document",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "parcel",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "bricks",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "hammer",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "toolbox",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "ladder",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "crane",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "cone",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "trafficlight",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "busstop",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "fence",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "haystack",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "cow",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "hen",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "wheat",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "pumpkin",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "scarecrow",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "nest",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "snowman",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "christmastree",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "rangoli",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "firecracker",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "mask",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "flag",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "candle",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "crystalball",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "wand",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "sword",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "shield",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "cauldron",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "castle",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "temple",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "mosque",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "church",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "stall",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "cart",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "reception",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "locker",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "handcuffs",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "bomb",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "magnifier",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "hourglass",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "calendar",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "box",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "bin",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "hat",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "crown",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   }
+  ]
+ }
+}

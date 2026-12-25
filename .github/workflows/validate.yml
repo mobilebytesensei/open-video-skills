@@ -25,3 +25,20 @@ jobs:
         with:
           node-version: "22"
       - run: node plugins/video/skills/open-video-studio/library/scene-library/build.mjs --check
+  scene-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install pyyaml && npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+      - run: node check.mjs
+        working-directory: plugins/video/skills/open-video-studio/library/scene-library

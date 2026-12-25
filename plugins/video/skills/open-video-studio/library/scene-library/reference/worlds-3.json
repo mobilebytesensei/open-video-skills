@@ -1,0 +1,140 @@
+{
+ "about": "Every place, one shot each",
+ "film": {
+  "title": "worlds-3",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "clinic",
+    "light": "sunset",
+    "camera": "hold",
+    "effect": "lightning"
+   },
+   {
+    "seconds": 1.5,
+    "world": "bank",
+    "light": "night",
+    "camera": "push-in",
+    "effect": "fireworks"
+   },
+   {
+    "seconds": 1.5,
+    "world": "station",
+    "light": "storm",
+    "camera": "pull-back",
+    "effect": "sunrays"
+   },
+   {
+    "seconds": 1.5,
+    "world": "train",
+    "light": "winter",
+    "camera": "pan-left",
+    "effect": "speedlines"
+   },
+   {
+    "seconds": 1.5,
+    "world": "busride",
+    "light": "neon",
+    "camera": "pan-right",
+    "effect": "smoke"
+   },
+   {
+    "seconds": 1.5,
+    "world": "busstop",
+    "light": "spooky",
+    "camera": "crane-down",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "carride",
+    "light": "day",
+    "camera": "crane-up",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "traffic",
+    "light": "morning",
+    "camera": "follow",
+    "effect": "snow"
+   },
+   {
+    "seconds": 1.5,
+    "world": "airport",
+    "light": "sunset",
+    "camera": "shake",
+    "effect": "petals"
+   },
+   {
+    "seconds": 1.5,
+    "world": "schoolgate",
+    "light": "night",
+    "camera": "speaker",
+    "effect": "leaves"
+   },
+   {
+    "seconds": 1.5,
+    "world": "playground",
+    "light": "storm",
+    "camera": "hold",
+    "effect": "confetti"
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "light": "winter",
+    "camera": "push-in",
+    "effect": "hearts"
+   },
+   {
+    "seconds": 1.5,
+    "world": "cricketground",
+    "light": "neon",
+    "camera": "pull-back",
+    "effect": "fireflies"
+   },
+   {
+    "seconds": 1.5,
+    "world": "gym",
+    "light": "spooky",
+    "camera": "pan-left",
+    "effect": "sparkles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "park",
+    "light": "day",
+    "camera": "pan-right",
+    "effect": "bubbles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "riverbank",
+    "light": "morning",
+    "camera": "crane-down",
+    "effect": "lightning"
+   },
+   {
+    "seconds": 1.5,
+    "world": "mountainroad",
+    "light": "sunset",
+    "camera": "crane-up",
+    "effect": "fireworks"
+   },
+   {
+    "seconds": 1.5,
+    "world": "weddinghall",
+    "light": "night",
+    "camera": "follow",
+    "effect": "sunrays"
+   }
+  ]
+ }
+}

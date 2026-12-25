@@ -61,7 +61,7 @@ export const scoreLine = (line) => {
 };
 /** Check a film (from createFilm). Gives { score, of: 100, hook, checks: [{ ok, label, fix }] }. */
 export const hookCheck = (film) => {
-  const { film: f, lines, starts, settings } = film, first = f.shots[0], opening = lines[0]?.text || plain(first.caption) || "", words = plain(f.open?.words), said = new Set((opening.toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || [])), shown = words.toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || [], same = shown.filter((w) => said.has(w)).length / Math.max(1, shown.length), last = lines.at(-1)?.text || plain(f.shots.at(-1).caption) || "", late = lines.filter((l) => l.t > settings.seconds * 0.3 && l.t < settings.seconds * 0.8), feels = new Set(lines.filter((l) => l.power > 0.4).map((l) => l.feel)), lead = starts[0], line = scoreLine(opening), longest = Math.max(...f.shots.map((s) => s.seconds / Math.max(1, s.talk.length)));
+  const { film: f, lines, starts, settings } = film, first = f.shots[0], opening = lines[0]?.text || plain(first.caption) || "", words = plain(f.open?.words), said = new Set((opening.toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || [])), shown = words.toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || [], same = shown.filter((w) => said.has(w)).length / Math.max(1, shown.length), last = lines.at(-1)?.text || plain(f.shots.at(-1).caption) || "", late = lines.filter((l) => l.t > settings.seconds * 0.3 && l.t < settings.seconds * 0.8), feels = new Set(lines.filter((l) => l.power > 0.4).map((l) => l.feel)), lead = starts[0], line = scoreLine(opening), long = f.mode === "long", longest = Math.max(...f.shots.map((s) => s.seconds / Math.max(1, s.talk.length, (s.cuts?.length || 0) + 1, Math.ceil((s.cast.reduce((n, a) => n + (a.beats?.length || 0), 0) + (s.elements?.length || 0) + 1) / 2))));
   const row = (ok, of, label, fix) => ({ ok: !!ok, got: ok ? of : 0, of, label, fix });
   const checks = [...line.checks,
     row(!STATIC.has(f.open?.event), 8, "Something happens on the screen in the first second", "Choose an opening event, such as a flash-forward, eyes in the dark or a knock on the glass."),
@@ -70,8 +70,8 @@ export const hookCheck = (film) => {
     row(!lines[0] || (lines[0].power >= 0.5 && lines[0].feel !== "plain"), 4, "The first line is said with feeling", "Give the first line a feeling."),
     row(!late.length || late.some((l) => GAP.test(l.text) || STAKE.test(l.text) || /[?!…]/.test(l.text)), 5, "A turn in the middle", "Add a \"but\" or a new question halfway."),
     row(lines.length < 4 || feels.size >= 3, 4, "The feelings change", "Let the feelings move, such as from calm to worried to shocked."),
-    row(longest <= 6.5, 3, "The picture or the speaker changes often", "Split shots that stay longer than 6 seconds."),
-    row(settings.seconds <= 60, 3, "Short enough to finish", "Cut it to a minute or less."),
+    row(long ? longest <= 14 : longest <= 6.5, 3, "The picture or the speaker changes often", long ? "Give shots over 14 seconds a cut, a beat or something on the screen." : "Split shots that stay longer than 6 seconds."),
+    long ? row(film.chapters?.length >= Math.min(3, Math.floor(settings.seconds / 80)), 3, "Chapters give a long film new beginnings", "Add a chapter about every minute, and open each one with a new question.") : row(settings.seconds <= 60, 3, "Short enough to finish", "Cut it to a minute or less, or set mode to long."),
     row(last && count(last) <= 14, 3, "It ends on one clear line", "End on one short line that answers the first one, or changes what it meant.")];
   return { score: checks.reduce((n, q) => n + q.got, 0), of: checks.reduce((n, q) => n + q.of, 0), hook: line.score, checks };
 };

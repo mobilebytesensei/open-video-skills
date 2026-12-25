@@ -23,6 +23,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
 - **"Just make it", a template, or a quick visual:** open `scene-library` in `library/`. It turns a prompt into an animated film on a ready template, with no questions if the user wants none.
 - **"Show me templates":** open `library/scene-library/registry.json`. Ask for the visual type first (2D cartoon, documentary board or 3D film), then filter by purpose, mood, language and length, and offer three with their previews. Each type in `visuals` names the skill that makes it.
+- **A finished script, a series with the same cast, another art style, or close-ups and charts in a cartoon:** open `scene-library` and follow Direct it like a film.
 - **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.

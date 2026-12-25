@@ -1,0 +1,59 @@
+{
+ "about": "The storytelling style characters",
+ "film": {
+  "title": "told-characters",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "style": "characters",
+  "host": "teacher",
+  "closed": "pop",
+  "format": "vertical",
+  "font": "baloo",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "street",
+    "caption": "This is how it began",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "bedroom",
+    "camera": "speaker",
+    "caption": "Nobody was home",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 30
+     },
+     {
+      "who": "dog",
+      "x": 72
+     }
+    ],
+    "talk": [
+     {
+      "by": 1,
+      "say": "The door was *open* when I came.",
+      "feel": "suspense",
+      "power": 80
+     },
+     {
+      "by": 2,
+      "say": "But I have the only key!",
+      "feel": "shocked",
+      "power": 95
+     }
+    ]
+   }
+  ]
+ }
+}

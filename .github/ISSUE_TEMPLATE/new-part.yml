@@ -1,0 +1,41 @@
+name: "New part"
+description: "A character, place, prop, action, effect or sound for the Scene Library"
+title: "New part: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What kind"
+      description: ""
+      options:
+        - "Character"
+        - "Place"
+        - "Prop"
+        - "Action or face"
+        - "Effect"
+        - "Music or sound"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: "Name"
+      description: "Such as: tea stall"
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: "Which stories need it"
+      description: "One or two films you would make with it."
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "How it looks or sounds"
+      description: "Your own description. No characters or logos that belong to somebody else."
+    validations:
+      required: false

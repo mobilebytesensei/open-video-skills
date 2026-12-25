@@ -1,0 +1,69 @@
+{
+ "about": "Beats, a seat, a cup that changes hands, looks and faces",
+ "film": {
+  "title": "acting",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 12,
+    "world": "livingroom",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": -15,
+      "beats": [
+       {
+        "at": 0.2,
+        "to": 32
+       },
+       {
+        "at": 2.4,
+        "action": "sit"
+       },
+       {
+        "at": 6.2,
+        "action": "drink"
+       },
+       {
+        "at": 9,
+        "action": "laugh",
+        "face": "laughing"
+       }
+      ]
+     },
+     {
+      "who": "man",
+      "x": 72,
+      "holds": "mug",
+      "wears": "hat",
+      "beats": [
+       {
+        "at": 9.2,
+        "action": "laugh",
+        "face": "happy",
+        "holds": "none",
+        "look": "1"
+       }
+      ]
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "give",
+      "at": 3.4,
+      "seconds": 2.4,
+      "a": 2,
+      "b": 1,
+      "what": "mug"
+     }
+    ]
+   }
+  ]
+ }
+}

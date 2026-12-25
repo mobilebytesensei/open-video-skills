@@ -1,0 +1,70 @@
+# The handoff between a host application and this library
+
+For an application that already has channels, episodes, scripts, voices or rendering. The host never copies engine code: it pins a release, sends a package, and gets a plan back. The exact fields are in `host/host.schema.json` and `recipe.schema.json`.
+
+## Who does what
+
+| The host owns | The library owns |
+| --- | --- |
+| The idea, the script and the facts | Templates, looks and all parts |
+| Voices, and which words are approved | Direction: places, cast, acting, camera, timing |
+| Review, notes and approval | The drawing, the music and the sound effects |
+| Model access and keys | The instructions and schemas for the model |
+| Rendering machines, storage and publishing | Checks: `lint`, `scriptCheck`, `hookCheck` |
+
+The host does not edit the staging of a recipe by hand. It uses `redo`, or changes the documented fields.
+
+## The path
+
+```js
+import { plan, produce, redo } from "./host/host.mjs";
+
+const first = await produce(episode, { ask, templates });       // a package in, a plan out
+const voices = await makeVoices(first.lines);                   // the host's own voices
+const ready = plan(first.recipe, { speech: voices });           // the real timing
+const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { speech: voices });
+```
+
+`ask` is the host's own model access: `async ({ system, prompt, schema }) => text or object`. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
+
+**The package:** `script` (scenes with narration and lines), or a `prompt`, or a `template` with `words`. Add `series`, `format`, `language`, `seconds`, `take`, `speech` and `meta` when you have them.
+
+**The plan:** `recipe`, `code` (changes when anything drawn or said changes, so use it as a cache key), `notes`, `lint`, `lines`, `timing`, `wanted` (parts that were missing), `check` and your `meta`, unchanged.
+
+**A series** keeps the cast, voices, places, look, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.
+
+## Your own voices
+
+Send one entry for each of `plan.lines`, in the same order. Only `seconds` is needed:
+
+```json
+[{ "seconds": 2.4, "levels": [0, 0.3, 0.8], "words": [{ "text": "Look", "from": 0, "to": 0.3 }] }]
+```
+
+`levels` is the loudness 30 times a second and moves the mouth. `words` times the captions. `mouth` and `strong` make it better if you know them. No sound is decoded. Then either mix the voice yourself over `--music-only`, or give `pcm` and `rate`.
+
+## Render
+
+```bash
+node render.mjs film.json --speech lines.json --music-only --tracks sound/   # the picture, with music and effects
+node render.mjs film.json --speech lines.json --shot 3                       # one shot, for review
+node render.mjs film.json --speech lines.json --frames f --from 0 --to 449   # part of the frames, on any machine
+node render.mjs film.json --speech lines.json --join f                       # put them together
+node render.mjs film.json --fonts fonts/                                     # fill the font folder once, then work without a network
+```
+
+Frames depend on the time alone, so frames drawn apart are the same as frames drawn together. In your own renderer, `createFilm(recipe, { speech })` gives `draw(c, seconds)`, `shot(i)`, `still(i)`, `cues` and `settings`. It also works in a worker.
+
+## Pickers, labels and results
+
+- Build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
+- Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
+- To say what worked, send rows with `template`, `hook`, `look`, `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
+
+## Upgrade
+
+1. Read `CHANGELOG.md`. Saved recipes go through `migrate()` by themselves, and `made.release` says where each one came from.
+2. Run `node compare.mjs --from scene-library-v2.0.0 --to scene-library-v2.1.0 your-recipes/`. It draws your films with both releases and shows what changed.
+3. Pin the new release.
+
+A release has one-file bundles without voice code (`scene-library.js`, `scene-director.js`), types, the schemas and the data. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.

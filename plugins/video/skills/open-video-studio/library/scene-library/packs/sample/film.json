@@ -1,0 +1,4 @@
+{ "title": "The Crow and the Potter", "uses": ["sample"], "style": "characters", "closed": "pop", "captions": "none", "music": "calm", "open": { "event": "none" }, "shots": [
+  { "seconds": 3, "world": "quilt", "camera": "scene", "cast": [{ "who": "crow", "x": 28 }, { "who": "potter", "x": 72 }], "props": [{ "what": "windchime", "x": 50, "place": "air" }], "talk": [{ "by": 1, "say": "Do the planets make pots?" }, { "by": 2, "say": "Look up, and tell me." }] },
+  { "seconds": 3, "scene": { "draw": "orbit", "options": { "planets": 5 } } },
+  { "seconds": 3, "world": "lighthouse", "light": "night", "effect": "embers", "cast": [{ "who": "crow", "x": 40, "action": "cheer" }] } ] }

@@ -60,7 +60,7 @@ export const hop = (t, start, length, a, b, height) => {
 
 // ---- Drawing ----
 export const at = (c, x, y, turn, sx, sy, draw) => { c.save(); c.translate(x, y); if (turn) c.rotate(turn); c.scale(sx, sy); draw(); c.restore(); };
-export const canvas = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.ceil(w), height: Math.ceil(h) });
+export const canvas = (w, h) => (typeof document === "undefined" ? new OffscreenCanvas(Math.ceil(w), Math.ceil(h)) : Object.assign(document.createElement("canvas"), { width: Math.ceil(w), height: Math.ceil(h) }));
 /** Draw something heavy once, then reuse it. Optional blur gives depth of field. */
 const baked = new Map();
 export const bake = (name, w, h, draw, blur = 0) => {

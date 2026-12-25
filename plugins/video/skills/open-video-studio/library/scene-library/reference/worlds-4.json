@@ -1,0 +1,140 @@
+{
+ "about": "Every place, one shot each",
+ "film": {
+  "title": "worlds-4",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "cinema",
+    "light": "night",
+    "camera": "hold",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "courtroom",
+    "light": "storm",
+    "camera": "push-in",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "policestation",
+    "light": "winter",
+    "camera": "pull-back",
+    "effect": "snow"
+   },
+   {
+    "seconds": 1.5,
+    "world": "factory",
+    "light": "neon",
+    "camera": "pan-left",
+    "effect": "petals"
+   },
+   {
+    "seconds": 1.5,
+    "world": "buildingsite",
+    "light": "spooky",
+    "camera": "pan-right",
+    "effect": "leaves"
+   },
+   {
+    "seconds": 1.5,
+    "world": "wheatfield",
+    "light": "day",
+    "camera": "crane-down",
+    "effect": "confetti"
+   },
+   {
+    "seconds": 1.5,
+    "world": "ricefield",
+    "light": "morning",
+    "camera": "crane-up",
+    "effect": "hearts"
+   },
+   {
+    "seconds": 1.5,
+    "world": "ploughedfield",
+    "light": "sunset",
+    "camera": "follow",
+    "effect": "fireflies"
+   },
+   {
+    "seconds": 1.5,
+    "world": "lift",
+    "light": "night",
+    "camera": "shake",
+    "effect": "sparkles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "corridor",
+    "light": "storm",
+    "camera": "speaker",
+    "effect": "bubbles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "library",
+    "light": "winter",
+    "camera": "hold",
+    "effect": "lightning"
+   },
+   {
+    "seconds": 1.5,
+    "world": "bedroomkids",
+    "light": "neon",
+    "camera": "push-in",
+    "effect": "fireworks"
+   },
+   {
+    "seconds": 1.5,
+    "world": "newsroom",
+    "light": "spooky",
+    "camera": "pull-back",
+    "effect": "sunrays"
+   },
+   {
+    "seconds": 1.5,
+    "world": "rooftopnight",
+    "light": "day",
+    "camera": "pan-left",
+    "effect": "speedlines"
+   },
+   {
+    "seconds": 1.5,
+    "world": "cave",
+    "light": "morning",
+    "camera": "pan-right",
+    "effect": "smoke"
+   },
+   {
+    "seconds": 1.5,
+    "world": "island",
+    "light": "sunset",
+    "camera": "crane-down",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "pirateship",
+    "light": "night",
+    "camera": "crane-up",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "arena",
+    "light": "storm",
+    "camera": "follow",
+    "effect": "snow"
+   }
+  ]
+ }
+}

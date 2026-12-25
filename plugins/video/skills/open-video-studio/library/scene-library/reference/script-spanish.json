@@ -1,0 +1,27 @@
+{
+ "about": "Letters of spanish",
+ "film": {
+  "title": "script-spanish",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "closed": "word",
+  "captions": "none",
+  "style": "narrator",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "kitchen",
+    "caption": "La abuela tenía un secreto",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

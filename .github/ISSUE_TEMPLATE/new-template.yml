@@ -1,0 +1,34 @@
+name: "New template"
+description: "A film that others can reuse with their own words"
+title: "New template: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: idea
+    attributes:
+      label: "The idea in one sentence"
+      description: ""
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: "Its own shape"
+      description: "What is different from the templates that exist: the turn, the speakers, the ending."
+    validations:
+      required: true
+  - type: textarea
+    id: words
+    attributes:
+      label: "What a user can change"
+      description: "Such as: name, place, number."
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: "Recipe, if you have one"
+      description: ""
+      render: json
+    validations:
+      required: false

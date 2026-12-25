@@ -1,0 +1,420 @@
+{
+ "about": "Every action and a seat",
+ "film": {
+  "title": "actions",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "idle"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "walk"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "run"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "hop"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "wave"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "point"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "talk"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "think"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "cheer"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "dance"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "laugh"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "sad"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "scared"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "surprised"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "angry"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "tired"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "sleep"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "fly"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "float"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "spin"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "nod"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "push"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "tell"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "whisper"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "shrug"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "plead"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "stomp"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "cry"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "proud"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "lean"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "sit"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "kneel"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "lie"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "eat"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "drink"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "cook"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "type"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "call"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "photo"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "carry"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "give"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "take"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "throw"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "catch"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "clap"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "facepalm"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "namaste"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "pray"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "bow"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "hide"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "sneak"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "fall"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "getup"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "jump"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "shiver"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "yawn"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "woman",
+      "x": 14,
+      "action": "shout"
+     },
+     {
+      "who": "boy",
+      "x": 38,
+      "action": "love"
+     },
+     {
+      "who": "bear",
+      "x": 62,
+      "action": "hold"
+     },
+     {
+      "who": "cup",
+      "x": 86,
+      "action": "read"
+     }
+    ]
+   }
+  ]
+ }
+}

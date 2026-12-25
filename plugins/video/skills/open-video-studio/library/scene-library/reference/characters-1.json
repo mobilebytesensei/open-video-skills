@@ -1,0 +1,191 @@
+{
+ "about": "Every character, three in a shot",
+ "film": {
+  "title": "characters-1",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 20,
+      "face": "normal"
+     },
+     {
+      "who": "boy",
+      "x": 50,
+      "face": "happy"
+     },
+     {
+      "who": "schoolgirl",
+      "x": 80,
+      "face": "excited"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "toddler",
+      "x": 20,
+      "face": "sad"
+     },
+     {
+      "who": "woman",
+      "x": 50,
+      "face": "crying"
+     },
+     {
+      "who": "man",
+      "x": 80,
+      "face": "worried"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "mother",
+      "x": 20,
+      "face": "scared"
+     },
+     {
+      "who": "father",
+      "x": 50,
+      "face": "surprised"
+     },
+     {
+      "who": "grandma",
+      "x": 80,
+      "face": "angry"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "grandpa",
+      "x": 20,
+      "face": "tender"
+     },
+     {
+      "who": "farmer",
+      "x": 50,
+      "face": "sly"
+     },
+     {
+      "who": "villager",
+      "x": 80,
+      "face": "proud"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "doctor",
+      "x": 20,
+      "face": "sleepy"
+     },
+     {
+      "who": "teacher",
+      "x": 50,
+      "face": "shy"
+     },
+     {
+      "who": "chef",
+      "x": 80,
+      "face": "disgusted"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "coder",
+      "x": 20,
+      "face": "confused"
+     },
+     {
+      "who": "businesswoman",
+      "x": 50,
+      "face": "love"
+     },
+     {
+      "who": "businessman",
+      "x": 80,
+      "face": "laughing"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "courier",
+      "x": 20,
+      "face": "smug"
+     },
+     {
+      "who": "artist",
+      "x": 50,
+      "face": "normal"
+     },
+     {
+      "who": "astronaut",
+      "x": 80,
+      "face": "happy"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "hero",
+      "x": 20,
+      "face": "excited"
+     },
+     {
+      "who": "king",
+      "x": 50,
+      "face": "sad"
+     },
+     {
+      "who": "queen",
+      "x": 80,
+      "face": "crying"
+     }
+    ]
+   }
+  ]
+ }
+}
