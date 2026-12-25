@@ -9,7 +9,7 @@ import { speechFrom } from "./speech-data.js";
 import { FRAMINGS, PAIRS, act as stage, cutAt, direct, lookAt, startOf } from "./staging.js";
 import { RECIPE, RELEASE, codeOf, migrate, newer } from "./version.js";
 import { withCast } from "./people.js";
-import { drawClosed, CLOSED } from "./captions.js";
+import { drawClosed, CLOSED, wordsOf } from "./captions.js";
 import { FEELINGS, feelingOf, plain } from "./feelings.js";
 import { FONTS, fontOf, stackOf } from "./fonts.js";
 import { OPENERS, bend, drawEvent, drawPeek, drawWords, eventFor, leadOf } from "./openers.js";
@@ -96,9 +96,11 @@ const icons = new Map(), icon = (c, id, x, y, size, t, look) => {
   if (!PROPS.includes(id)) return; const key = `${id}|${look}`; if (!icons.has(key)) { const S = 640, probe = canvas(S, S).getContext("2d", { willReadFrequently: true }); prop(probe, id, { x: S / 2, y: S * 0.8, s: 1, k: (v) => v, t: 1, level: 0.8 }); const d = probe.getImageData(0, 0, S, S).data; let a = S, b = 0, top = S, low = 0; for (let j = 0; j < S; j += 2) for (let i = 0; i < S; i += 2) if (d[(j * S + i) * 4 + 3] > 150) { a = Math.min(a, i); b = Math.max(b, i); top = Math.min(top, j); low = Math.max(low, j); } icons.set(key, b > a ? { x: (a + b) / 2 - S / 2, y: (top + low) / 2 - S * 0.8, size: Math.max(b - a, low - top) } : { x: 0, y: -100, size: 200 }); }
   const m = icons.get(key), z = size / m.size; prop(c, id, { x: x - m.x * z, y: y - m.y * z, s: z, k: (v) => v, t, level: 0.8 });
 };
-const drawScene = (c, s, t, film, e) => { const m = MOODS[s.light]; if (EXPLAINERS[s.scene.draw] || WORDS[s.scene.draw]) useLook(film.look, t); c.save(); c.fillStyle = "#12101c"; c.fillRect(0, 0, e.W, e.H); SCENES[s.scene.draw].draw(c, { t, seconds: s.seconds, W: e.W, H: e.H, G: e.G, accent: film.accent, options: s.scene.options, colour: tinter(s.light), q: { font: FONT, weight: WEIGHT }, icon: (g, id, x, y, size) => icon(g, id, x, y, size, t, film.look), photo: (g, spec, x, y, w, h, at) => photo(g, spec, x, y, w, h, at, film) }); c.restore(); return { ...m, main: null }; };
+/** When the first *marked* word of a shot is spoken, so that an answer can appear with it. */
+const cueOf = (lines) => { const line = lines?.find((l) => l.stress?.length); if (!line) return null; const w = (line.words ||= wordsOf(line))[line.stress[0]]; return w ? line.at + w.from : null; };
+const drawScene = (c, s, t, film, e, lines) => { const m = MOODS[s.light]; if (EXPLAINERS[s.scene.draw] || WORDS[s.scene.draw]) useLook(film.look, t); c.save(); c.fillStyle = "#12101c"; c.fillRect(0, 0, e.W, e.H); SCENES[s.scene.draw].draw(c, { t, seconds: s.seconds, W: e.W, H: e.H, G: e.G, accent: film.accent, options: s.scene.options, cue: cueOf(lines), colour: tinter(s.light), q: { font: FONT, weight: WEIGHT }, icon: (g, id, x, y, size) => icon(g, id, x, y, size, t, film.look), photo: (g, spec, x, y, w, h, at) => photo(g, spec, x, y, w, h, at, film) }); c.restore(); return { ...m, main: null }; };
 const drawShot = (c, s, t, film, e0, lines) => {
-  if (s.scene?.draw && SCENES[s.scene.draw]) return drawScene(c, s, t, film, e0); const style = useLook(film.look, t); t = stepped(style, t);
+  if (s.scene?.draw && SCENES[s.scene.draw]) return drawScene(c, s, t, film, e0, lines); const style = useLook(film.look, t); t = stepped(style, t);
   const m = style.sky ? { ...MOODS[s.light], sky: style.night && MOODS[s.light].dark > 0.5 ? style.night : style.sky, dark: 0 } : MOODS[s.light], tinted = tinter(s.light), k = style.tint || s.set.colour ? lookTint(s.set.colour ? (hex) => mix(tinted(hex), s.set.colour, hex === "#2a1a35" ? 0 : 0.34) : tinted) : tinted, body = (who) => bodyOf(film, who), own = WORLDS[s.world].tags.some((v) => ["show", "tech", "space"].includes(v)), e = { ...e0, t, k, m, film, mood: s.light, accent: film.accent };
   const people = s.cast.map((a, i) => ({ a, i, p: place(a, i, s, t, e) }));
   stage(people, s, t, film, e, lines); for (const q of people) if (q.a.depth) { q.p.scale *= 1 + q.a.depth * 0.0032; q.p.near = q.a.depth * 0.9; } else q.p.near = 0; const now0 = cutAt(s, t, lines), focus = people.length ? people.reduce((q, v) => q + v.p.x, 0) / people.length : e.W / 2, shotCamera = camera(s.camera === "scene" ? "push-in" : s.camera, ease.sine(clamp(t / s.seconds)), t, e, focus), turn = lines?.filter((l) => l.who >= 0 && people[l.who]) || [];

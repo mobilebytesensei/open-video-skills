@@ -109,3 +109,9 @@ test("each speaker can have a voice of their own", () => {
   const story = templates.find((v) => E.linesOf(v).some((l) => l.by === "narrator") && v.language === "en"), told = E.linesOf(story, { change: { voices: { narrator: "am_adam" } } });
   assert.ok(told.filter((l) => l.by === "narrator").every((l) => l.voice === "am_adam"));
 });
+
+test("an answer opens when the voice says the marked word", () => {
+  const t = templates.find((v) => v.id === "quiz-fill-blank"), film = E.createFilm(E.fill(t)), line = film.lines[1];
+  assert.equal(line.stress.length, 1); assert.match(line.text.split(/\s+/)[line.stress[0]], /nine/);
+  for (const v of templates) for (const s of E.fill(v).shots) if (["guess", "blank"].includes(s.scene?.options?.layout) || s.scene?.options?.when === "word") assert.match(s.caption, /\*[^*]+\*/, `${v.id}: mark the answer in "${s.caption}"`);
+});
