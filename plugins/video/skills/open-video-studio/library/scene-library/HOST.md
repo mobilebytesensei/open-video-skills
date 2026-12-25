@@ -30,7 +30,7 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 
 - `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
-- `screen`: a short text for the screen, such as "The sleeping king" or "100 days". The library chooses how and where it appears.
+- `screen`: a short text for the screen, such as "The sleeping king" or "100 days". The library chooses how and where it appears. It keeps off the faces, and `lint` says `face-covered` when there is no room.
 
 A field that the library does not know is named in `plan.notes`, so nothing is lost without a word.
 

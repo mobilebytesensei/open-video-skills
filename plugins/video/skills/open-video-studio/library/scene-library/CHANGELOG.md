@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.6.0
+
+Old recipes draw exactly the same pictures. A script that is staged again puts its `screen` text in another place.
+
+- **Text on the screen keeps off the faces.** `place: "clear"` for a title or a number looks for a free place above, below or beside every face while it is shown, and makes the card smaller when it must. The `screen` text of a script uses it.
+- `lint` has a new warning, `face-covered`, for any title or number that covers a face. `createFilm(...).faces(shot)` gives the boxes.
+- `description.speakers` in the registry counts the characters who really have a line, and `description.voices` names them, with `narrator` for the narrator.
+
 ## 2.5.0
 
 Old recipes draw exactly the same pictures.
