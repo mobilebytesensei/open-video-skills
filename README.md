@@ -119,6 +119,8 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 
 **Characters really talk.** They argue, joke and answer each other. The camera follows the speaker, mouths move with the sound, and each one has its own voice, for free, on your own device. Voices are natural in English (American, British, Indian), Hindi, Spanish, French, Italian and Brazilian Portuguese. Tamil, Telugu, Marathi, Bengali, Urdu and about 45 others use real voices with an accent, and the rest use a basic robot voice. You can also use your own recordings or ElevenLabs.
 
+**More voices for video files.** Ask for "the other voices" to get ten more, free, in 31 languages such as Hindi, German, Turkish, Arabic and Japanese. If you have a voice app such as Voicebox, Mirli or VoiceStudio open on your computer, a film can use its voices too. Check the licence of the voice model before you sell a film.
+
 **[Browse and play every template](https://mobilebytesensei.github.io/open-video-skills/)** in your browser. You can change the words, give it voices and save the video there. Typed prompts need Claude, or [your own server](#for-your-website).
 
 ## For your website

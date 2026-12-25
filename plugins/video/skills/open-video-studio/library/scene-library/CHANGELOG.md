@@ -25,7 +25,7 @@ Old recipes still draw exactly the same pictures: all 78 cartoon templates of 1.
 - `lint`, `repair`, `scriptCheck` and `openings`. `timing` and speech as plain data, without a browser.
 - `film.shot(i)`, `film.still(i)`, separate sound tracks, and voices from another engine.
 - `directScript`, `stageScript`, `series`, takes, and redoing one shot. `toTemplate`, `vary`, and swapping the hero, place and look of any template.
-- `render.mjs`: one shot, a range of frames, several workers, a preview, a poster, a cast sheet, separate tracks, work without a network, `--fast` for compressing in the browser, and `--provider` for another voice program (`host/voice.mjs`). A `.vtt` caption file that says which release and template made the film.
+- `render.mjs`: one shot, a range of frames, several workers, a preview, a poster, a cast sheet, separate tracks, work without a network, `--fast` for compressing in the browser, and `--provider` for other voices: `supertonic` (ten free voices in 31 languages), `speech-app` (Voicebox, Mirli, VoiceStudio and similar apps) and `voice` (any program). A `.vtt` caption file that says which release and template made the film.
 - `charai.mjs`: the people of a recipe as side-view characters for CharAI.
 - `register()` and packs. A catalogue with a picture or sound for every part. Types, a recipe schema, and one-file bundles. `compare.mjs` and `check.mjs`. `HOST.md`.
 
