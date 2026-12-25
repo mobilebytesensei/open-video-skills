@@ -112,6 +112,18 @@ const opened = await SceneLibrary.open({ id: "my-script", inputs: [], film }, { 
 
 A scene can also have `scene: { draw: "flow", options }` for an explainer drawing, or its own `design`.
 
+## Start a channel
+
+`starters.json` has ten series, one for each niche. Show `catalogue.json#starters`, and let the person choose one. Then the first ten films need no model:
+
+```js
+const { starters } = await (await fetch(`${assets}starters.json`)).json(), s = starters.find((v) => v.id === "start-history");
+const template = films.find((t) => t.id === s.templates.hi), words = { ...s.episodes.hi[0], episode: "1" };
+const film = await SceneLibrary.open(template, { words, assets, speech });
+```
+
+For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
+
 ## Pickers, labels and results
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. First `kinds`, then `templates` with that `kind` or with it in `also`, then `defaults` and `changes`. Offer only the styles in the template's `styles`. Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.

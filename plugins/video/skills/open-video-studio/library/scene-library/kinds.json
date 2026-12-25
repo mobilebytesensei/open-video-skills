@@ -212,6 +212,26 @@
   "words-word": {"kind": "explainer", "also": ["quiz", "how-to"], "title": {"hi": "अचानक मिली अच्छी चीज़ का शब्द"}},
   "words-word-hi": {"kind": "explainer", "also": ["quiz", "how-to"], "title": {"en": "An English Word, Explained in Hindi"}},
   "words-case": {"kind": "true-story", "also": ["documentary"], "title": {"hi": "वह गोंद जो चिपकता नहीं था"}},
-  "words-case-hi": {"kind": "true-story", "also": ["documentary"], "title": {"en": "The Glue That Never Stuck"}}
+  "words-case-hi": {"kind": "true-story", "also": ["documentary"], "title": {"en": "The Glue That Never Stuck"}},
+  "start-finance": {"kind": "explainer", "also": ["how-to"], "title": {"hi": "पैसों का एक नियम (सीरीज़)"}},
+  "start-finance-hi": {"kind": "explainer", "also": ["how-to"], "title": {"en": "Money Rule of the Day (series, in Hindi)"}},
+  "start-business": {"kind": "explainer", "also": ["true-story"], "title": {"hi": "ये पैसा कैसे कमाते हैं? (सीरीज़)"}},
+  "start-business-hi": {"kind": "explainer", "also": ["true-story"], "title": {"en": "How Do They Make Money? (series, in Hindi)"}},
+  "start-kids-science": {"kind": "kids", "also": ["explainer"], "title": {"hi": "बिप के बड़े सवाल (सीरीज़)"}},
+  "start-kids-science-hi": {"kind": "kids", "also": ["explainer"], "title": {"en": "Big Questions with Bip (series, in Hindi)"}},
+  "start-scams": {"kind": "explainer", "also": ["true-story", "how-to"], "title": {"hi": "नाना और ठगी की चाल (सीरीज़)"}},
+  "start-scams-hi": {"kind": "explainer", "also": ["true-story", "how-to"], "title": {"en": "Nana Knows the Trick (series, in Hindi)"}},
+  "start-history": {"kind": "true-story", "also": ["facts"], "title": {"hi": "तीन तारीख़ों में इतिहास (सीरीज़)"}},
+  "start-history-hi": {"kind": "true-story", "also": ["facts"], "title": {"en": "History in Three Dates (series, in Hindi)"}},
+  "start-what-if": {"kind": "explainer", "also": ["facts"], "title": {"hi": "अगर ऐसा हो तो? (सीरीज़)"}},
+  "start-what-if-hi": {"kind": "explainer", "also": ["facts"], "title": {"en": "What If? (series, in Hindi)"}},
+  "start-tech": {"kind": "how-to", "also": ["explainer"], "title": {"hi": "देव के साथ दो टैप (सीरीज़)"}},
+  "start-tech-hi": {"kind": "how-to", "also": ["explainer"], "title": {"en": "Two Taps with Dev (series, in Hindi)"}},
+  "start-language": {"kind": "how-to", "also": ["explainer"], "title": {"hi": "एक छोटा सबक़ (सीरीज़)"}},
+  "start-language-hi": {"kind": "how-to", "also": ["explainer"], "title": {"en": "One Small Lesson (series, in Hindi)"}},
+  "start-comedy": {"kind": "comedy", "title": {"hi": "चाय और वोल्ट (सीरीज़)"}},
+  "start-comedy-hi": {"kind": "comedy", "title": {"en": "Chai and Volt (series, in Hindi)"}},
+  "start-drama": {"kind": "story", "title": {"hi": "दूसरी मंज़िल (सीरीज़)"}},
+  "start-drama-hi": {"kind": "story", "title": {"en": "The Second Floor (series, in Hindi)"}}
  }
 }

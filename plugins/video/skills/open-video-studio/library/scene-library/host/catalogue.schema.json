@@ -112,6 +112,9 @@
     },
     "module": {
      "$ref": "#/$defs/file"
+    },
+    "starters": {
+     "$ref": "#/$defs/file"
     }
    }
   },
@@ -1292,6 +1295,95 @@
   "retired": {
    "type": "object",
    "description": "Old ids that still work, and the id to show instead."
+  },
+  "starters": {
+   "type": "array",
+   "description": "Series to start a channel with, one for each niche. The words of the first ten episodes are in files.starters.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "show",
+     "cast",
+     "place",
+     "templates",
+     "rules",
+     "episodes",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "show": {
+      "$ref": "#/$defs/label"
+     },
+     "cast": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "who",
+        "name"
+       ],
+       "properties": {
+        "who": {
+         "type": "string"
+        },
+        "name": {
+         "$ref": "#/$defs/label"
+        }
+       }
+      }
+     },
+     "place": {
+      "type": "string"
+     },
+     "design": {
+      "type": "string"
+     },
+     "music": {
+      "type": "string"
+     },
+     "preview": {
+      "type": "string"
+     },
+     "languages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "templates": {
+      "type": "object",
+      "description": "The template for each language.",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What to take care of in this niche."
+     },
+     "episodes": {
+      "type": "object",
+      "description": "The titles of the episodes for each language.",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
   }
  }
 }
