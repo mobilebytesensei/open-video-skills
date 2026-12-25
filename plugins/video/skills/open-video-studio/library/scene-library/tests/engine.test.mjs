@@ -88,3 +88,7 @@ test("a layout says which slot is too long, too full or empty", () => {
   const p = E.parts(); assert.equal(p.layouts.length, 27); assert.equal(p.designs.length, 60); for (const l of p.layouts) assert.deepEqual(E.lint(E.layoutFilm({ scenes: [{ say: "x", layout: l.id, ...Object.fromEntries(l.slots.map((s) => [s.name, s.example])) }] })).filter((v) => v.level === "error"), [], l.id);
   const t = templates.find((v) => v.id === "explain-upi"), f = E.fill(t, {}, { look: "old-atlas" }); assert.equal(f.shots[0].scene.options.design, "old-atlas"); assert.equal(E.normalise(f).film.look, "cartoon"); assert.deepEqual(E.normalise(f).notes, []);
 });
+
+test("every starter has ten episodes in two languages, and each one makes another film", () => {
+  const { starters } = json("starters.json"); assert.equal(starters.length, 10); for (const s of starters) for (const [code, id] of Object.entries(s.templates)) { const t = templates.find((v) => v.id === id), films = s.episodes[code].map((words, i) => E.fill(t, { ...words, episode: i + 1 })); assert.equal(films.length, 10, id); assert.equal(new Set(films.map((f) => JSON.stringify(f.shots))).size, 10); for (const f of films) { assert.deepEqual(E.normalise(f).notes, [], id); assert.ok(!/\{\{/.test(JSON.stringify(f)), id); const seconds = E.createFilm(f).settings.seconds; assert.ok(seconds > 12 && seconds < 45, `${id}: ${seconds}`); } }
+});

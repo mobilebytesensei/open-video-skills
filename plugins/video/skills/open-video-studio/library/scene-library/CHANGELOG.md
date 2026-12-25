@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.12.0
+
+Old recipes draw exactly the same pictures. Some templates have other music: see the last point.
+
+- **Ten starters for a channel** (#71): personal finance, business stories, science for kids, scams, history, what-if science, comedy, micro-drama, AI and tech how-tos, and languages. Each is a series with a fixed cast, place, design and goodbye, with one template in English and one in Hindi, and its **first ten episodes written out in both**. They are in `starters.json`, and in `catalogue.json#starters`.
+- `build.mjs` fills every template with every episode, and stops when a word is missing or does not fit.
+- A date in the layout `timeline` may hold a time: "9:02: the ships open fire".
+- **Fixed: 28 templates named a song that does not exist**, so they played `happy`. They play `lofi`, `calm` or `festive` now, and a recipe with an unknown song gets a note.
+
 ## 2.11.0
 
 Old recipes draw exactly the same pictures.
