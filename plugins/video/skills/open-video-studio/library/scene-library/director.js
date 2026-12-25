@@ -1,5 +1,5 @@
 // Turns a request in any language into a film recipe. Works in a browser and on a server: you give it `ask`, which sends the text to Claude.
-import { codeOf, fill, LIMITS, normalise, parts, plain, repair } from "./engine/draw.js";
+import { codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair } from "./engine/draw.js";
 import { doing, goesOn, nearest, reading } from "./reading.js";
 import { readScript, scenesOf } from "./engine/check.js";
 
@@ -96,6 +96,7 @@ HOW TO MAKE IT GOOD
   6. The first line is a promise. The end keeps it, with an answer that is better than the viewer's guess. Never open with something that the film does not show or explain.
   hook is "punch", except for prayers, lullabies and grief.
 - openings: 3 other ways to open this same film, each with its own say, words and event. The user can swap them in.
+${playbookText(["retention", "ending"]).split("\n").filter((v) => v.startsWith("- ")).join("\n")}
 - STORY. Choose the shape that suits the idea, and use its beats, feelings, cameras and light as a guide. Join the beats with "but" and "therefore", never with "and then". Know the last line before you write the first. Open a second question before you close the first one. Something new must be seen, learned or lost in every shot. The last line changes what the first one meant, or leads straight back into it.
 - For a storyteller: talk to one person, not to a crowd. Short sentence. Short sentence. Then a longer one that runs and pulls the listener along. Use smells, sounds and small objects. Slow down before the worst moment, and whisper it.
 - Never promise something that the film does not show.

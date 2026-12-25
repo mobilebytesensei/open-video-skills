@@ -107,7 +107,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 | **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
 | **8 ways to tell it** | Storyteller, talking characters, talking host, host with an explainer, host with characters, explainer, story with a narrator, narrator only |
 | **Sound** | 29 music tracks and 32 effects, free to use, and room for your own files |
-| **Words** | 13 closed caption styles, 56 fonts, and an `.srt` file |
+| **Words** | 17 closed caption styles, 56 fonts, and an `.srt` file |
 | **24 hooks, 14 openings** | The first three seconds: something happens on the screen, a line you cannot leave, and big words that work without sound. It improves your chances, but nobody can promise a viral video |
 | **22 feelings** | Chosen from the script. The voice, face, hands, listener and camera all act them, down to a real whisper |
 | **10 story shapes** | Each beat has its feeling, camera and light |

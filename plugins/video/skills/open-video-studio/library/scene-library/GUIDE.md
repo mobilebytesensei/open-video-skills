@@ -150,7 +150,7 @@ Limits: it is clear acting, not a film star. Sadness, joy, fear and whispers com
 Names are in `registry.json` under `parts`, and `index.html` lets the user hear and see all of them.
 
 - **Music:** 29 pieces in `music`. **Sounds:** 32 effects, up to 4 in a shot's `sounds`. All are made in code and free to use, also in videos that earn money.
-- **Closed captions:** 13 styles in `closed`. They show the spoken words in time with the voice, and replace bubbles. An `.srt` file is saved beside the video. Natural voices give the time of each word. For other voices and recordings, times are worked out from the length of the words, so they are close, not exact.
+- **Closed captions:** 17 styles in `closed`. They show the spoken words in time with the voice, and replace bubbles. An `.srt` file is saved beside the video. Natural voices give the time of each word. For other voices and recordings, times are worked out from the length of the words, so they are close, not exact.
 - **Fonts:** 56 in `font`. A script that the font does not have, such as Tamil, gets a matching one by itself.
 - **The user's own audio:** on the page, they drop files under Add your own sound. A file becomes music, an effect or a spoken line with lip movement, or helps to find a library voice of the same height. They can also mix two voices into a new one. Files stay in their browser. In code: `createFilm(recipe, { sounds: { music, hits } })` with `openSound(file)`, and `speak(film, { own: { 0: file } })` for a recorded line.
 - A real copy of someone's voice needs `voice-studio` and that person's permission. Use music only if the user may publish it.
