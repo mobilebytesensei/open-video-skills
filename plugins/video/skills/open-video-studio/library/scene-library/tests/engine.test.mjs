@@ -73,3 +73,11 @@ test("a schema offers names only, and the three shapes", () => {
   const all = [], walk = (v, at) => { if (v && typeof v === "object") { if (Array.isArray(v.enum)) all.push([at, v.enum]); for (const [k, q] of Object.entries(v)) walk(q, `${at}.${k}`); } }; for (const f of ["schema.json", "recipe.schema.json"]) { const s = JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), "utf8")); walk(s, f); assert.deepEqual(s.properties.format.enum, ["vertical", "wide", "square"]); }
   for (const [at, list] of all) assert.ok(list.every((v) => ["string", "number"].includes(typeof v)), at);
 });
+
+test("sums about money are right, and are written in words", async () => {
+  const M = await import("../engine/money.js"), near = (a, b, d) => assert.ok(Math.abs(a - b) < d, `${a} is not ${b}`); near(M.sip(5000, 12, 20), 4995740, 1); near(M.sip(1000, 0, 2), 24000, 1e-6); near(M.inflate(100, 6, 20), 320.71, 0.01); const l = M.emiOf(3000000, 8.5, 20); near(l.emi, 26034.7, 0.1); near(l.years.reduce((n, y) => n + y.principal, 0), 3000000, 0.01); near(l.interest, l.emi * 240 - 3000000, 0.01); assert.equal(M.short(4995740), "₹50 lakh"); assert.equal(M.short(25000000, "₹", "hi"), "₹2.5 करोड़"); assert.equal(M.short(9999999), "₹1 crore"); assert.equal(M.short(1234567, "$"), "$1.23 million"); assert.equal(M.spoken(192.4), "192 rupees");
+  const t = templates.find((v) => v.id === "explain-sip"), film = E.fill(t, { monthly: "10,000", rate: "0", years: "5" }); assert.match(film.shots[0].caption, /10,000 rupees .* 5 years.*\*6 lakh rupees\*/); assert.equal(film.shots[0].scene.options.title, "₹10,000 every month");
+});
+test("a step with the value - is left out everywhere", () => {
+  const t = templates.find((v) => v.id === "explain-upi"), all = E.fill(t), less = E.fill(t, { step5: "-", say5: "-", note5: "-", icon5: "-" }); assert.equal(all.shots.length, 7); assert.equal(less.shots.length, 6); assert.ok(less.shots.every((s) => s.scene.options.steps.length === 4)); assert.ok(!JSON.stringify([all, less]).includes("\\u0001"));
+});

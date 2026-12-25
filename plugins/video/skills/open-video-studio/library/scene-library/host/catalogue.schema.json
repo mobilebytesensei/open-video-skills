@@ -340,6 +340,10 @@
         "max": {
          "type": "integer",
          "description": "How many letters fit, measured with lint()."
+        },
+        "optional": {
+         "type": "boolean",
+         "description": "The value \"-\" leaves out the step, row or shot that uses it."
         }
        }
       }

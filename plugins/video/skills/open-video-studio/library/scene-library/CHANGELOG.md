@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.10.0
+
+Old recipes draw exactly the same pictures.
+
+- **Explainers: a new visual type, and a new engine in `catalogue.json`** (#84). 21 templates in English and Hindi: a service step by step, savings that grow, prices then and now, where an EMI goes, how a scam works, two sides compared, the inside of a phone, an air conditioner and an engine, a journey on a map, a timeline and a countdown. Each one is a shape that takes words, numbers and pictures.
+- **Nine drawn scenes** for them: `flow`, `growth`, `loan`, `prices`, `versus`, `ranking`, `signs`, `journey` and `cutaway`. `at` says which step is shown, and the scene moves there from the step before. `tone` is `night`, `paper`, `leaf` or `alarm`.
+- **Sums in templates.** `{{sip(monthly, rate, years)}}` in a caption becomes "50 lakh rupees". Also `sipin`, `sipgain`, `grow`, `inflate`, `emi`, `firstinterest`, `interest`, `total`, `say`, and `show` for a title. They are in `engine/money.js`.
+- **The value `-` leaves a step out.** An input with `optional: true` may get it, and then its shot, step or row is gone. So one template makes a film of 3 to 6 steps.
+- `journey` has real coast lines from Natural Earth (public domain), finer in South Asia. It shows no borders.
+- `lint` no longer says that all shots look the same when every shot is a drawn scene.
+
 ## 2.9.0
 
 Old recipes draw exactly the same pictures.

@@ -4,9 +4,9 @@ import { LOOKS } from "./look.js";
 import { EFFECTS, WORLDS, addProp } from "./world.js";
 import { MANNERS } from "./voices.js";
 import { LATER } from "./later.js";
-import { SCENERY } from "./scenes.js";
+import { EXPLAINERS } from "./explain.js"; import { SCENERY } from "./scenes.js";
 /** Scenes that a pack or a host draws itself: { id: { label, about, seconds, draw(c, { t, seconds, W, H, G, accent, options, colour }) } }. */
-export const SCENES = { ...SCENERY };
+export const SCENES = { ...SCENERY, ...EXPLAINERS };
 export const PACKS = {};
 const id = (v) => { if (!/^[a-z][a-z0-9-]{1,39}$/.test(v)) throw new Error(`"${v}" cannot be a name. Use lowercase letters, numbers and hyphens.`); return v; };
 /** A pack may keep a name that came into the library after 2.1.0, because the pack may be older than the part. Then its own drawing is used, and its films stay the same. */
