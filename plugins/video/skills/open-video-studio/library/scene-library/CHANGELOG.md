@@ -6,6 +6,18 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.3.0
+
+Old recipes draw exactly the same pictures.
+
+- **Documentaries that the engine draws.** A shot can be a whole drawn scene instead of a place with people: `scene: { draw: "board", options: { ... } }`.
+  - `board`: one camera over photos, portraits, film frames, papers, dates, numbers, notes and maps, joined by a thread. A photo can be your own picture, or a place of the library with characters in it, and `old: true` makes it brown.
+  - `route`: a line from place to place on a real map. `globe`: the earth turns from place to place. Places have `name`, `note`, `lat` and `lon`. The maps show land, and no borders.
+  - `timeline`: years on a line, with a few words and a picture.
+  - They are in `parts().scenes` and in the catalogue as `scenes`, each with `fields`, a `sample` and a preview. With `full`, the director can ask for them.
+- **A 3D style:** the look `soft3d`, with round shapes, soft light and no outlines. Every recipe can use it.
+- **Twelve new templates:** six documentaries and six 3D films, 145 in all. A template in the registry has `plays`: `browser` (the engine draws it) or `studio`. Use it instead of `visual` to know what your page can play.
+
 ## 2.2.1
 
 Fixes for hosts that send a finished script. Films that are already saved draw the same pictures. A script that is staged again without a model can get another place or another cast.

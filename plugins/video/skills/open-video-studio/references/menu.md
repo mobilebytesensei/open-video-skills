@@ -453,7 +453,7 @@ Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woo
 Open: `library/scene-library/GUIDE.md`. Ready templates, characters and places that turn a prompt into an animated film in minutes.
 
 - **Best for:** Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories.
-- **Limits:** Seven drawn art styles, no real footage. Voices are natural in 6 languages and accented or robotic in others.
+- **Limits:** Eight drawn art styles, no real footage. Voices are natural in 6 languages and accented or robotic in others.
 - **Needs:** Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices. **Cost:** Free; a website pays for its own Claude API use.
 
 | Action | What to do |

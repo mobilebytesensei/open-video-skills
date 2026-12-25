@@ -1,5 +1,6 @@
 // Information on the screen: titles, numbers, lists, charts, maps, pictures and the brand. All of it is drawn from the time alone.
 import { TAU, alpha, box, clamp, curve, ease, lerp, mix, oval, seg } from "./stage.js";
+import { sceneryPictures } from "./scenes.js";
 
 /** What a shot can show, with the fields each one reads. */
 export const ELEMENTS = {
@@ -12,8 +13,10 @@ export const CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];
 /** The part of each format that no app covers with buttons: left, top, right and bottom, from 0 to 1. */
 export const SAFE = { vertical: [0.06, 0.11, 0.86, 0.8], wide: [0.05, 0.06, 0.95, 0.9], square: [0.06, 0.06, 0.94, 0.88] };
 const pictures = new Map();
+/** A picture that is open already, or undefined. */
+export const pictureOf = (src) => pictures.get(src);
 /** Open the pictures of a film before it is drawn: shot elements and the logo. Resolves when all are ready or have failed. */
-export const loadPictures = (film) => Promise.all([...new Set([film.brand.logo, ...film.shots.flatMap((s) => s.elements.map((v) => v.src))].filter(Boolean))].map(async (src) => { if (pictures.get(src)) return; try { const data = await (await fetch(src)).blob(); pictures.set(src, await createImageBitmap(data)); } catch { pictures.set(src, null); } }));
+export const loadPictures = (film) => Promise.all([...new Set([film.brand.logo, ...film.shots.flatMap((s) => [...s.elements.map((v) => v.src), ...(s.scene?.draw ? sceneryPictures(s.scene.options) : [])])].filter(Boolean))].map(async (src) => { if (pictures.get(src)) return; try { const data = await (await fetch(src)).blob(); pictures.set(src, await createImageBitmap(data)); } catch { pictures.set(src, null); } }));
 /** The addresses that could not be opened. */
 export const lostPictures = () => [...pictures].filter(([, v]) => !v).map(([k]) => k);
 /** Give a picture that the host has already opened. */
@@ -30,6 +33,7 @@ const pair = (v) => { const m = /^(.*?)[:=]\s*(-?[\d.,]+)\s*(.*)$/.exec(v); retu
 const count = (n, whole) => { const digits = (String(whole).split(".")[1] || "").length; return Number(n.toFixed(digits)).toLocaleString("en-US", { minimumFractionDigits: digits }); };
 const ink = (hex) => (([1, 3, 5].reduce((n, i, j) => n + parseInt(hex.slice(i, i + 2), 16) * [0.3, 0.59, 0.11][j], 0)) > 150 ? INK : "#ffffff");
 
+export { card, count, ink, measure, write };
 /** Where the elements go: { e, area: { x, y, w, h } }. `high` keeps room for captions. */
 const area = (e, format) => { const [l, t, r, b] = SAFE[format]; return { x: e.W * l, y: e.H * t, w: e.W * (r - l), h: e.H * (b - t), right: e.W * r, bottom: e.H * b }; };
 /** Draw one element. t is seconds since it began, left the seconds until it goes. */
