@@ -26,7 +26,8 @@ export { SAFE, givePicture, loadPictures, lostPictures } from "./info.js";
 export { register } from "./packs.js";
 export { speechData, speechFrom } from "./speech-data.js";
 export { RECIPE, RELEASE, codeOf, migrate } from "./version.js";
-export { drawCast, lint, repair, scriptCheck, timing } from "./check.js";
+export { settle } from "./ready.js";
+export { drawCast, ignoredIn, lint, repair, scriptCheck, timing } from "./check.js";
 export { createFilm, normalise };
 
 /** Every name that a recipe can use. */

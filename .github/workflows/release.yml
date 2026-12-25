@@ -31,4 +31,4 @@ jobs:
         working-directory: plugins/video/skills/open-video-studio/library/scene-library
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$TAG" "$TAG.zip" dist/scene-library.js dist/scene-library.min.js dist/scene-library.d.ts dist/scene-director.js dist/recipe.schema.json dist/registry.json dist/templates.json dist/SHA256SUMS --target "$GITHUB_SHA" --title "Scene Library ${TAG#scene-library-v}" --notes-file CHANGELOG.md
+        run: gh release create "$TAG" "$TAG.zip" dist/scene-library.js dist/scene-library.min.js dist/scene-library.global.js dist/scene-library.d.ts dist/scene-host.js dist/scene-director.js dist/host.schema.json dist/recipe.schema.json dist/registry.json dist/templates.json dist/SHA256SUMS --target "$GITHUB_SHA" --title "Scene Library ${TAG#scene-library-v}" --notes-file CHANGELOG.md

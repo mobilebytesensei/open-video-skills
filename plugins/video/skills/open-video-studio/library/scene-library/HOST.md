@@ -17,7 +17,7 @@ The host does not edit the staging of a recipe by hand. It uses `redo`, or chang
 ## The path
 
 ```js
-import { plan, produce, redo } from "./host/host.mjs";
+import { plan, produce, redo } from "./scene-host.js";         // from the release. In the source it is host/host.mjs
 
 const first = await produce(episode, { ask, templates });       // a package in, a plan out
 const voices = await makeVoices(first.lines);                   // the host's own voices
@@ -27,9 +27,16 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 
 `ask` is the host's own model access: `async ({ system, prompt, schema }) => text or object`. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
 
+**A scene** has `narration` or `lines`. Two more fields help the picture:
+
+- `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
+- `screen`: a short text for the screen, such as "The sleeping king" or "100 days". The library chooses how and where it appears.
+
+A field that the library does not know is named in `plan.notes`, so nothing is lost without a word.
+
 **The package:** `script` (scenes with narration and lines), or a `prompt`, or a `template` with `words`. Add `series`, `format`, `language`, `seconds`, `take`, `speech` and `meta` when you have them.
 
-**The plan:** `recipe`, `code` (changes when anything drawn or said changes, so use it as a cache key), `notes`, `lint`, `lines`, `timing`, `wanted` (parts that were missing), `check` and your `meta`, unchanged.
+**The plan:** `recipe`, `code` (changes when anything drawn or said changes, so use it as a cache key), `notes`, `lint`, `lines`, `timing`, `wanted` (parts that the package or the model named and the library does not have, with the part that was used instead), `check` and your `meta`, unchanged.
 
 **A series** keeps the cast, voices, places, look, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.
 
@@ -55,6 +62,8 @@ node render.mjs film.json --fonts fonts/                                     # f
 
 Frames depend on the time alone, so frames drawn apart are the same as frames drawn together. In your own renderer, `createFilm(recipe, { speech })` gives `draw(c, seconds)`, `shot(i)`, `still(i)`, `cues` and `settings`. It also works in a worker.
 
+**Before the first frame**, call `await loadFonts(fontsFor(film.film))`, `await loadPictures(film.film)` and `await settle(film)`, in that order. A browser that has just started can draw the first frames a little differently. `settle` draws until the picture stays the same, and tells you in `changed` what was different. `render.mjs` does this by itself.
+
 ## Pickers, labels and results
 
 - Build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
@@ -67,4 +76,14 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 2. Run `node compare.mjs --from scene-library-v2.0.0 --to scene-library-v2.1.0 your-recipes/`. It draws your films with both releases and shows what changed.
 3. Pin the new release.
 
-A release has one-file bundles without voice code (`scene-library.js`, `scene-director.js`), types, the schemas and the data. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.
+## Which file
+
+| File | Use it for |
+| --- | --- |
+| `scene-host.js` | The handoff: `produce`, `plan`, `redo`, `takes`, `openings`, and the whole library. For a server or a module page |
+| `scene-library.js`, `scene-library.min.js` | Drawing, checks, music and sounds, as a module |
+| `scene-library.global.js` | The same, as a classic script that defines `SceneLibrary`. For a page that you build as text, with the engine inside a `<script>` |
+| `scene-director.js` | Only the instructions and schemas for the model |
+| `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
+
+Use one of the first four in a page, not two: each holds its own copy of the library, so a pack that you register in one is unknown to the other. None of them has voice code. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.
