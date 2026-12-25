@@ -3,11 +3,14 @@ import { ACTIONS, CAST } from "./cast.js";
 import { LOOKS } from "./look.js";
 import { EFFECTS, WORLDS, addProp } from "./world.js";
 import { MANNERS } from "./voices.js";
+import { LATER } from "./later.js";
 /** Scenes that a pack or a host draws itself: { id: { label, about, seconds, draw(c, { t, seconds, W, H, G, accent, options, colour }) } }. */
 export const SCENES = {};
 export const PACKS = {};
 const id = (v) => { if (!/^[a-z][a-z0-9-]{1,39}$/.test(v)) throw new Error(`"${v}" cannot be a name. Use lowercase letters, numbers and hyphens.`); return v; };
-const add = (to, from, check, pack, kind, list) => { for (const [name, v] of Object.entries(from || {})) { id(name); if (to[name] && to[name].pack !== pack) throw new Error(`${kind} "${name}" is already in the library. Give yours another name, such as ${pack}-${name}.`); check(v, name); if (typeof v === "object") v.pack = pack; to[name] = v; list.push(name); } };
+/** A pack may keep a name that came into the library after 2.1.0, because the pack may be older than the part. Then its own drawing is used, and its films stay the same. */
+const late = (kind, name) => (LATER[`${kind}s`] || []).includes(name);
+const add = (to, from, check, pack, kind, list) => { for (const [name, v] of Object.entries(from || {})) { id(name); if (to[name] && to[name].pack !== pack && !late(kind, name)) throw new Error(`${kind} "${name}" is already in the library. Give yours another name, such as ${pack}-${name}.`); check(v, name); if (typeof v === "object") v.pack = pack; to[name] = v; list.push(name); } };
 const need = (ok, text) => { if (!ok) throw new Error(text); };
 /**
  * register({ id, label, licence, characters, worlds, props, effects, actions, looks, scenes, voices })
