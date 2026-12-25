@@ -14,6 +14,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
+| `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
 | `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
 
 ## Take work
