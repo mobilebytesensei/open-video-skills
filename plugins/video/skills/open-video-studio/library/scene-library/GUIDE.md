@@ -183,6 +183,18 @@ node render.mjs film.json --voices              # everyone who speaks in this st
 
 Changing the language changes how words are said. It does not translate them, so write the captions in the new language as well. Listen to the result before you deliver it.
 
+## Write any type of video
+
+Every type has a skill in `type-skills/`: story, kids, explainer, documentary, true-story, facts, news, how-to, comparison, quiz, motivation, devotional, comedy, product and greeting.
+
+1. Find the type of the request in `kinds.json`, and read `type-skills/<type>.md`. If two fit, take the one that matches what the viewer should feel or do.
+2. Choose a template of that type whose **shape** fits. Its sample subject does not matter.
+3. Write every field new, in the language of the request. Lines of the template that are not fields must change too, when they belong to the sample.
+4. Go through **Check** and **Never** of the skill. Look up each fact that is not common knowledge, and tell the user which ones you could not check.
+5. Make the film, and look at the sheet.
+
+An app does the same with one call: see "One sentence in, a film out" in `HOST.md`.
+
 ## Use it on a website
 
 The website's server asks Claude for a recipe. The page plays it. Ask what the website is built with, then adapt `server.mjs` and the snippet below to it. For current API details, check the Claude API documentation, because models and limits change.
@@ -196,13 +208,13 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `director.js`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
 | Address | Send | Get |
 | --- | --- | --- |
-| `POST /api/create` | `prompt`, and maybe `template`, `format`, `style`, `language`, `words` | Chooses the skill itself. `{ kind: "film", film }` or `{ kind: "text", skill, text }` |
+| `POST /api/create` | `prompt`, and maybe `type` (a type of video), `template`, `format`, `language`, `words`, `facts`, `avoid`, `tone` | Chooses the job, the type and the template itself. `{ kind: "film", type, template, film, words, facts, problems }` or `{ kind: "text", skill, text }` |
 | `POST /api/film` | The same | Always a film |
 
 5. Play it, let the visitor edit words, and save a video with `record()` in the browser or `render.mjs` on a server.

@@ -50,6 +50,34 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 
 **A series** keeps the cast, voices, places, look, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.
 
+## One sentence in, a film out
+
+```js
+import { create } from "./scene-host.js";
+const [films, kinds, catalogue, { kinds: skills }] = await Promise.all(["templates", "kinds", "catalogue", "type-skills"].map(readJson)); // files of the release
+
+const made = await create({ prompt: "भारत की नदियों पर एक क्विज़" }, { ask, films, kinds, skills, catalogue });
+made.film;       // a recipe: play it, draw it, or give it to plan()
+made.problems;   // empty when every check passed
+made.facts;      // [{ claim, sure: "given" | "sure" | "check" }]: check these before you publish
+```
+
+It asks the model twice: once to choose the type, the template and the language, and once for the words. A mistake costs one more call, up to `tries` (2). With `template` there is no first question, and with `kind` only templates of that type are offered.
+
+| Send | What it does |
+| --- | --- |
+| `prompt` | The user's own sentence, in any language |
+| `kind` or `template` | What the user picked. Both can be left out |
+| `language`, `format`, `tone`, `change` | `change` is the same as everywhere: `{ look: "old-atlas", voices: { … } }` |
+| `facts` | Facts that you have checked. The film uses these and adds no others. **Always send them for `news`** |
+| `words` | Fields to keep exactly, such as a price or a name |
+| `avoid` | Subjects that the channel has already used |
+
+- **Two ways to write.** `mode: "words"`: the pictures stay, and every word is new. `made.words` and `made.source` fill your form: after a person changes a word, `fill(made.source, made.words)` makes the film again. `mode: "whole"`: the template's lines were its story, so the film is written new, in the way of `direct()`. `catalogue.json` says which one a template is, in `writes`.
+- **The skills** are plain text in `type-skills/<kind>.md`, and together in `type-skills.json`. Put one in your own system prompt when you write scripts yourself. `chooseQuestion()`, `writeQuestion()` and `checkWords()` are the steps of `create()`, for a host that wants its own order.
+- The system prompt is the same for all requests of one type, so prompt caching works.
+- A film with `problems` still plays. Show it with the list, or call `create()` again.
+
 ## Your own voices
 
 Send one entry for each of `plan.lines`, in the same order. Only `seconds` is needed:

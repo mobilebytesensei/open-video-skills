@@ -16,6 +16,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
+| `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |
 | `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
 
 ## Take work

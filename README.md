@@ -141,10 +141,11 @@ That starts a working example with a gallery and one entry point:
 
 | Your site sends | It gets |
 | --- | --- |
-| `POST /api/create` with a `prompt`, and maybe a `template` | The right skill is chosen for it: a film to play, or a text such as a script or a hook |
+| `POST /api/create` with a `prompt`, and maybe a `type` or a `template` | The type of video, the template and the skill are chosen for it, every word is written and checked: a film to play, or a text such as a script or a hook |
 
 - **[registry.json](plugins/video/skills/open-video-studio/library/scene-library/registry.json)** lists every template, with its preview, prompt and fields, and every part.
 - **[HOST.md](plugins/video/skills/open-video-studio/library/scene-library/HOST.md)** is for an app that already has its own scripts, voices or rendering: what to send, what comes back, and how to upgrade safely.
+- **[type-skills](plugins/video/skills/open-video-studio/library/scene-library/type-skills)** holds one skill for each of the 15 types of video, such as quiz, news and kids. Your server, or Claude in a chat, writes by them.
 - **[skills.json](plugins/video/skills/open-video-studio/library/scene-library/skills.json)** lists every skill, and marks the ones that a website can run. Voices, AI clips and editing need Claude or Claude Code.
 - **[The guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md#use-it-on-a-website)** shows how to add it to your own site, save videos, and stay safe. Keep your API key on the server, and add sign-in and spending limits before you go public.
 

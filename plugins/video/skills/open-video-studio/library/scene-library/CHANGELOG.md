@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.17.0
+
+Old recipes draw exactly the same pictures.
+
+- **One sentence in, a finished film out.** `create({ prompt }, { ask, films, kinds, skills, catalogue })` in `scene-host.js` chooses the type of video and a template, writes every word, checks the answer, and sends mistakes back to the model. `ask` is your own access to the Claude API.
+- **A skill for each of the 15 types of video,** in `type-skills/`: how to choose the shape, how to write it, what goes on the screen, what to check, and what never to do. They are also in `type-skills.json` for your own prompts, and Claude uses the same files in a chat.
+- The check finds fields that are empty or too long, a wrong script, an answer that does not match its number in a quiz, and words of the sample that stayed. `openTemplate()` opens the fixed lines of a template too, so that nothing of the sample is left in a film about something else.
+- `facts` in the answer lists every claim, with `given`, `sure` or `check`. Pass `facts` in the request to allow only your own checked facts.
+- `catalogue.json`: `skill` for each kind, and `writes` for each template: `words` when the fields hold the film, `whole` when the film itself is written. `max` is exact for fields in a layout, and often higher than before.
+- `server.mjs`: `POST /api/film` and `/api/create` take `type`, `facts`, `avoid` and `tone`, and return the same.
+
 ## 2.16.0
 
 Old recipes draw exactly the same pictures. Ten quiz templates changed: see the third point.
