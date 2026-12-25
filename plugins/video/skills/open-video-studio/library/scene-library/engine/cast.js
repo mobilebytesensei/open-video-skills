@@ -1,6 +1,6 @@
 // Characters. Each one stands on y 0 and is about 260 units tall. Colours go through k(), which applies the light of the scene.
 import { TAU, at, blink, box, clamp, curve, ease, eye, form, glow, hash, keys, leaf, limb, mix, mouth, oval, radial, ring, seg, shadow } from "./stage.js";
-import { edge, paint } from "./look.js";
+import { edge, limbTint, paint } from "./look.js";
 
 const INK = "#2a1a35", PI = Math.PI;
 const rect = (c, x, y, w, h, r) => () => box(c, x, y, w, h, r);
@@ -95,8 +95,8 @@ const face = (c, k, p, { y, size = 25, gap = 38, x = 0, skin, iris = "#5a3420", 
   }
   mouth(c, x + lx * 6, y + mouthY, mouthW, { open: p.open, smile: p.smile, round: p.round, line, teeth });
 };
-const legs = (c, k, p, { hip = 62, gap = 24, colour, shoe = "#c8413b", width = 18 }) => { for (const s of [-1, 1]) { const a = p.step ? Math.sin(p.step * TAU + (s > 0 ? PI : 0)) : 0, lift = p.step ? Math.max(0, Math.cos(p.step * TAU + (s > 0 ? PI : 0))) * 20 : 0, fx = s * gap * (1 + 0.55 * (p.sit || 0)) + a * 26, fy = -8 - lift - (p.sit || 0) * 34; limb(c, [s * gap * 0.85, -hip], [fx, fy], { upper: hip * 0.5, lower: hip * 0.54, bend: p.sit ? -s : -1, width, fill: k(colour), line: edge(k, colour, INK), outline: 4 }); solid(c, k, () => { c.beginPath(); c.ellipse(fx + 6, fy + 1, 22, 11, a * 0.12, 0, TAU); }, shoe, { width: 4, size: 24 }); } };
-const arms = (c, k, p, { y, x, colour, hand = "#fff6e6", reach = 118, width = 17, only }) => { for (const s of [-1, 1]) { if (only && only !== s) continue; const g = s < 0 ? p.left : p.right, from = [s * x, y], aim = p.aim?.[s < 0 ? 0 : 1], to = aim || [g[0] * reach + s * (x - 40), y + 20 + g[1] * reach], r = limb(c, from, to, { upper: reach * 0.42, lower: reach * 0.46, bend: -s, width, fill: k(colour), line: edge(k, colour, INK), outline: 4 }); solid(c, k, () => oval(c, r.end[0], r.end[1], 13), hand, { width: 4, size: 20 }); if (s > 0) p.grip = r.end; else p.gripLeft = r.end; } };
+const legs = (c, k, p, { hip = 62, gap = 24, colour, shoe = "#c8413b", width = 18 }) => { for (const s of [-1, 1]) { const a = p.step ? Math.sin(p.step * TAU + (s > 0 ? PI : 0)) : 0, lift = p.step ? Math.max(0, Math.cos(p.step * TAU + (s > 0 ? PI : 0))) * 20 : 0, fx = s * gap * (1 + 0.55 * (p.sit || 0)) + a * 26, fy = -8 - lift - (p.sit || 0) * 34; limb(c, [s * gap * 0.85, -hip], [fx, fy], { upper: hip * 0.5, lower: hip * 0.54, bend: p.sit ? -s : -1, width, fill: limbTint(k, colour), line: edge(k, colour, INK), outline: 4 }); solid(c, k, () => { c.beginPath(); c.ellipse(fx + 6, fy + 1, 22, 11, a * 0.12, 0, TAU); }, shoe, { width: 4, size: 24 }); } };
+const arms = (c, k, p, { y, x, colour, hand = "#fff6e6", reach = 118, width = 17, only }) => { for (const s of [-1, 1]) { if (only && only !== s) continue; const g = s < 0 ? p.left : p.right, from = [s * x, y], aim = p.aim?.[s < 0 ? 0 : 1], to = aim || [g[0] * reach + s * (x - 40), y + 20 + g[1] * reach], r = limb(c, from, to, { upper: reach * 0.42, lower: reach * 0.46, bend: -s, width, fill: limbTint(k, colour), line: edge(k, colour, INK), outline: 4 }); solid(c, k, () => oval(c, r.end[0], r.end[1], 13), hand, { width: 4, size: 20 }); if (s > 0) p.grip = r.end; else p.gripLeft = r.end; } };
 
 /** Objects and small creatures: a body with a face, arms and legs. */
 const thing = ({ draw, face: f, arm = {}, leg = {}, colour, limbs = "#3b2b52", height = 210, tags = [] }) => ({ height, tags, kind: "thing", stiff: !leg, draw: (c, p, k) => {

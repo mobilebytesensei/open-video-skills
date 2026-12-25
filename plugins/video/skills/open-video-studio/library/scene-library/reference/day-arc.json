@@ -1,0 +1,75 @@
+{
+ "about": "One day as an arc, and the machine room",
+ "film": {
+  "captions": "none",
+  "closed": "clean",
+  "style": "narrator",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "accent": "#ff8c1a",
+  "shots": [
+   {
+    "seconds": 3,
+    "world": "machineroom",
+    "cast": [
+     {
+      "who": "coder",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 9,
+    "scene": {
+     "draw": "dayarc",
+     "options": {
+      "items": [
+       {
+        "when": "6 AM",
+        "text": "Water first"
+       },
+       {
+        "when": "1 PM",
+        "text": "Ten minutes outside"
+       },
+       {
+        "when": "9 PM",
+        "text": "Phone away"
+       }
+      ],
+      "photo": {
+       "world": "balcony",
+       "cast": [
+        {
+         "who": "woman",
+         "x": 50
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "seconds": 6,
+    "scene": {
+     "draw": "dayarc",
+     "options": {
+      "items": [
+       {
+        "when": "सुबह 6",
+        "text": "पहले पानी"
+       },
+       {
+        "when": "रात 9",
+        "text": "फ़ोन दूर"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "title": "day-arc"
+ }
+}

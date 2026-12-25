@@ -5,6 +5,7 @@
 //   fps                                   how many drawings a second (0 is every frame)
 //   sky, behind(c, e), after(c, w, h, t)  other sky colours, something over the background, something over the whole picture
 import { TAU, form, hash, mix, radial } from "./stage.js";
+import { moreLooks } from "./more-looks.js";
 
 const INK = "#2a1a35", bright = (hex) => { const n = (i) => parseInt(hex.slice(i, i + 2), 16); return (n(1) * 0.3 + n(3) * 0.59 + n(5) * 0.11) / 255; };
 const vivid = (hex, by) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), g = (v[0] + v[1] + v[2]) / 3; return `#${v.map((q) => Math.round(Math.min(255, Math.max(0, g + (q - g) * by))).toString(16).padStart(2, "0")).join("")}`; };
@@ -31,16 +32,17 @@ export const LOOKS = {
     behind: (c, e) => { c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = radial(c, e.W / 2, e.G - e.H * 0.18, e.H * 0.5, "rgba(255,196,96,0.42)", "rgba(255,150,60,0.12)", "rgba(255,120,40,0)"); c.fillRect(-e.W, -e.H, e.W * 3, e.H * 3); c.restore(); }, after: (c, w, h) => over(c, w, h, fibres(c, "cloth", 1500, 0.1)) },
   clay: { label: "Soft clay", about: "Rounded clay shapes with no outline, moved by hand", tags: ["craft", "kids", "funny"], fps: 12,
     paint: (c, k, path, fill, extra) => { form(c, path, { fill: k(fill), shade: null, rim: null, line: null }); c.save(); path(); c.clip(); const size = extra.size || 90; for (let i = 1; i < 11; i++) { c.save(); c.translate(-size * 0.028 * i, -size * 0.038 * i); path(); c.rect(5000, -5000, -10000, 10000); c.fillStyle = "rgba(60,20,70,0.045)"; c.fill("evenodd"); c.restore(); } for (let i = 1; i < 4; i++) { c.save(); c.translate(size * 0.035 * i, size * 0.045 * i); path(); c.rect(5000, -5000, -10000, 10000); c.globalCompositeOperation = "screen"; c.fillStyle = "rgba(255,244,220,0.17)"; c.fill("evenodd"); c.restore(); } c.restore(); }, tint: (hex, near) => (hex === INK && near ? "#4a3040" : hex) },
-  comic: { label: "Comic book", about: "Bold ink, strong colour and printed dots", tags: ["action", "funny", "hero"], fps: 0, tint: (hex) => (hex === INK ? "#0f0a14" : vivid(hex, 1.35)),
+  comic: { details: true, label: "Comic book", about: "Bold ink, strong colour and printed dots", tags: ["action", "funny", "hero"], fps: 0, tint: (hex) => (hex === INK ? "#0f0a14" : vivid(hex, 1.35)),
     paint: (c, k, path, fill, extra) => form(c, path, { fill: k(fill), shade: dots(c, "rgba(20,10,40,0.5)"), rim: null, line: extra.line === null ? null : "#0f0a14", width: (extra.width || 5) * 1.7, size: (extra.size || 90) * 1.25, light: [-0.6, -0.8], detail: extra.detail }),
     behind: (c, e) => { c.save(); c.globalAlpha = 0.16; c.fillStyle = dots(c, "#1c1030"); c.fillRect(-e.W, -e.H, e.W * 3, e.H * 3); c.restore(); } },
-  soft3d: { label: "Soft 3D", about: "Round, smooth shapes with soft light and deep shadows, like small vinyl toys", tags: ["3d", "kids", "product", "premium"], fps: 0, soft: true,
+  soft3d: { label: "Soft 3D", about: "Round, smooth shapes with soft light and deep shadows, like small vinyl toys", tags: ["3d", "kids", "product", "premium"], fps: 0, soft: true, details: true,
     tint: (hex, near) => (hex === INK ? (near ? "#3c2440" : "#6a5a86") : near ? vivid(hex, 1.08) : mix(hex, "#cfd6f2", 0.16)),
     paint: (c, k, path, fill, extra) => { const size = extra.size || 90, m = c.getTransform(), s = Math.hypot(m.a, m.b), far = 9000 * s + 6000, base = k(fill), dim = /^#[0-9a-f]{6}$/i.test(base) ? [1, 3, 5].map((i, n) => Math.round(parseInt(base.slice(i, i + 2), 16) * [0.34, 0.24, 0.42][n])).join() : "50,16,80", inside = (dx, dy, blur, colour, mode) => { c.save(); c.globalCompositeOperation = mode; c.shadowColor = colour; c.shadowBlur = blur * s; c.shadowOffsetX = dx * s - far; c.shadowOffsetY = dy * s; c.setTransform(m.a, m.b, m.c, m.d, m.e + far, m.f); path(); c.rect(5000, -5000, -10000, 10000); c.fillStyle = "#000"; c.fill("evenodd"); c.restore(); };
       c.save(); path(); c.fillStyle = base; c.fill(); c.clip(); if (extra.detail) extra.detail(); inside(-size * 0.09, -size * 0.13, size * 0.34, `rgba(${dim},0.6)`, "source-atop"); inside(size * 0.035, size * 0.05, size * 0.07, "rgba(255,248,230,0.42)", "source-atop"); c.restore(); },
     behind: (c, e) => { const g = c.createLinearGradient(0, e.G - e.H * 0.5, 0, e.G + 40); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(236,232,255,0.3)"); c.fillStyle = g; c.fillRect(-e.W, -e.H, e.W * 3, e.H * 3); },
     after: (c, w, h) => { over(c, w, h, radial(c, w * 0.3, h * 0.18, Math.hypot(w, h) * 0.8, "rgba(255,240,214,0.2)", "rgba(255,236,220,0.05)", "rgba(40,16,70,0.16)")); } },
 };
+Object.assign(LOOKS, moreLooks({ INK, bright, vivid, pattern, dots, fibres, over, drawing: () => ({ count: ++count, step }) }));
 let now = LOOKS.cartoon, near = false;
 /** Choose the look before a picture is drawn. t is the time of the film. */
 export const useLook = (id, t = 0) => { now = LOOKS[id] || LOOKS.cartoon; step = Math.floor(t * (now.fps || 8) + 1e-6); count = 0; near = false; return now; };
@@ -48,7 +50,9 @@ export const nearLayer = (v) => { near = v; };
 /** Time in the steps of the look: paper and pixels do not move on every frame. */
 export const stepped = (look, t) => (look.fps ? Math.floor(t * look.fps + 1e-6) / look.fps : t);
 /** Paint one solid shape in the look of the film. `base` is the normal options. */
-export const paint = (c, k, path, fill, extra, base) => { if (!now.paint) return form(c, path, { fill: k(fill), ...base, line: k(INK), ...extra }); now.paint(c, k, path, fill, { ...base, ...extra }, null, near); if (extra.detail && now !== LOOKS.comic && now !== LOOKS.soft3d) { c.save(); path(); c.clip(); extra.detail(); c.restore(); } };
+export const paint = (c, k, path, fill, extra, base) => { if (!now.paint) return form(c, path, { fill: k(fill), ...base, line: k(INK), ...extra }); now.paint(c, k, path, fill, { ...base, ...extra }, null, near); if (extra.detail && !now.details) { c.save(); path(); c.clip(); extra.detail(); c.restore(); } };
+/** The colour of an arm or a leg. */
+export const limbTint = (k, fill) => (now.limb ? now.limb(fill) : k(fill));
 /** The line around an arm or a leg: ink, or a darker tone of the same colour in a look without lines. */
 export const edge = (k, fill, line) => { if (!now.soft) return k(line); const base = k(fill); return /^#[0-9a-f]{6}$/i.test(base) ? mix(base, "#2a1040", 0.32) : k(line); };
 /** The colours of the look on top of the light of the scene. */

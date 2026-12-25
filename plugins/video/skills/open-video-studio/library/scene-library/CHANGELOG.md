@@ -6,6 +6,16 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.8.0
+
+Old recipes draw exactly the same pictures.
+
+- **13 more art styles for `look`:** `ink`, `spotlight`, `popup`, `blocky`, `candy`, `glass`, `madhubani`, `warli`, `miniature`, `inkwash`, `woodblock`, `blueprint` and `anime`, 21 in all. The folk styles are drawn from simple motifs, and copy no artwork.
+- In the registry, a look has `suits`: six templates that show it at its best.
+- **A new drawn scene, `dayarc`:** the sun moves over one day and stops at each hour. **A new place, `machineroom`.**
+- Four new templates made for these styles, 162 in all.
+- For your own look with `register`: `night` is the sky after dark, and `limb` the colour of an arm or a leg.
+
 ## 2.7.0
 
 Old recipes draw exactly the same pictures.

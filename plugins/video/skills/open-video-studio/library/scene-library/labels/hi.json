@@ -1,6 +1,7 @@
 {
  "about": "Hindi labels. A part without one uses its English label.",
  "worlds": {
+  "machineroom": "मशीन रूम",
   "creatorstudio": "क्रिएटर स्टूडियो",
   "studydesk": "लकड़ी की दीवार और मेज़",
   "podcastroom": "पॉडकास्ट रूम",
