@@ -9,7 +9,7 @@ Two answers: true or false, more or less. Three or four answers: questions that 
 2. A question fits in one breath and has exactly one right answer.
 3. Wrong answers are of the same kind and length as the right one, and tempting. No joke answers.
 4. Change the place of the right answer. Not always B.
-5. The spoken line reads the question, waits, and gives the answer with one reason of up to eight words.
+5. The spoken line reads the question, gives a moment to think, and then says the answer with one reason of up to eight words. The moment is a short countdown ("three, two, one…") or a small hint, and not the same in every question. In Hindi, count "तीन, दो, एक…" and never read out English letters.
 6. **Put *stars* around the answer in the spoken line, and around nothing before it.** The answer opens on the screen when the voice says that word.
 7. The end is kind to somebody with one point.
 

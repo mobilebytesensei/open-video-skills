@@ -10,7 +10,9 @@ Under 5: counting, animals, one new thing in each shot. From 5: a small hero wit
 3. Repeat one line three times. The third time, change one word. That is the joke.
 4. The hero solves it, with help, and not by magic or by an adult.
 5. Feelings have names: scared, proud, sorry. They end safe.
-6. Ask the child one thing they can do with their hands or voice.
+6. The hero and the friends talk. A narrator only joins their lines. In a bedtime story too.
+7. A story has at least five shots: the wish, the fear, a try that fails, a friend who helps, and calm.
+8. Ask the child one thing they can do with their hands or voice.
 
 ## On the screen
 One big number or word at a time. No small text.
