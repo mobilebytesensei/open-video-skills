@@ -280,6 +280,16 @@
   "compare-three-rounds": {"kind": "comparison", "also": ["how-to"], "title": {"hi": "ट्रेन या हवाई जहाज़? तीन राउंड"}},
   "compare-three-rounds-hi": {"kind": "comparison", "also": ["how-to"], "title": {"en": "Train or Plane? Three Rounds"}},
   "festival-meaning": {"kind": "devotional", "also": ["explainer"], "title": {"hi": "दीपावली पर दीये क्यों जलाते हैं?"}},
-  "festival-meaning-hi": {"kind": "devotional", "also": ["explainer"], "title": {"en": "Why Do We Light Lamps on Diwali?"}}
+  "festival-meaning-hi": {"kind": "devotional", "also": ["explainer"], "title": {"en": "Why Do We Light Lamps on Diwali?"}},
+  "explain-rain": {"kind": "explainer", "also": ["kids", "facts"], "title": {"hi": "मानसून की बारिश कहाँ से आती है?"}},
+  "explain-rain-hi": {"kind": "explainer", "also": ["kids", "facts"], "title": {"en": "Where Does Rain Come From?"}},
+  "explain-digestion": {"kind": "explainer", "also": ["kids", "facts"], "title": {"hi": "खाना पेट में जाकर कहाँ जाता है?"}},
+  "explain-digestion-hi": {"kind": "explainer", "also": ["kids", "facts"], "title": {"en": "What Happens to Your Lunch?"}},
+  "explain-map-values": {"kind": "explainer", "also": ["facts"], "title": {"hi": "सबसे ज़्यादा बारिश कहाँ होती है?"}},
+  "explain-map-values-hi": {"kind": "explainer", "also": ["facts"], "title": {"en": "Where Does It Rain the Most?"}},
+  "explain-trend": {"kind": "explainer", "also": ["facts", "documentary"], "title": {"hi": "इंसान कितने साल जीता है?"}},
+  "explain-trend-hi": {"kind": "explainer", "also": ["facts", "documentary"], "title": {"en": "How Long Do People Live?"}},
+  "explain-hundred": {"kind": "explainer", "also": ["facts", "kids"], "title": {"hi": "अगर दुनिया में सिर्फ़ 100 लोग होते"}},
+  "explain-hundred-hi": {"kind": "explainer", "also": ["facts", "kids"], "title": {"en": "If the World Were 100 People"}}
  }
 }

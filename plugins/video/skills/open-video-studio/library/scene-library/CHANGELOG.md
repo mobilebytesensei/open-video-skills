@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.15.0
+
+Old recipes draw exactly the same pictures.
+
+- **The second batch of explainers.** Ten templates, five in English and five in Hindi: where rain comes from (the monsoon in Hindi), what happens to your lunch, where it rains the most, how long people live, and the world as 100 people.
+- The scene `cutaway` has two more drawings: `rain` and `digestion`, with five parts each.
+- Three new scenes: `spots` (a real map with a circle for each value), `trend` (a line over the years) and `crowd` (a hundred little people in groups). They take `design` like the other explainers.
+- The numbers come from the World Meteorological Organization and climate averages of 1991 to 2020 (rain), the United Nations, World Population Prospects 2024 (people), and Our World in Data (how long people live).
+
 ## 2.14.0
 
 Old recipes draw exactly the same pictures.
