@@ -53,4 +53,4 @@ These are a contract. Add to them, but never rename or remove without a new firs
 
 ## Releases
 
-A maintainer cuts them. Move "Next" in `CHANGELOG.md` under the new number, change the number in `package.json` and `engine/version.js`, run `node build.mjs --previews` and `node check.mjs`, merge, and push the tag `scene-library-v2.1.0`. The workflow builds the files and attaches them to the release. Things that are merged but not released are listed under "Next".
+A maintainer cuts them. Move "Next" in `CHANGELOG.md` under the new number, change the number in `package.json` and `engine/version.js`, run `node build.mjs --previews` and `node check.mjs`, merge, and push the tag `scene-library-v2.1.0`, or open **Release the Scene Library** on the Actions page and press **Run workflow**. The workflow builds the files and attaches them to the release. Things that are merged but not released are listed under "Next".
