@@ -384,6 +384,25 @@
        "voice": {
         "type": "string"
        },
+       "speakers": {
+        "type": "array",
+        "description": "Everybody who speaks, in the order they start. Give your own voice to each id, or a voice of the library with change.voices.",
+        "items": {
+         "type": "object",
+         "required": ["id", "label", "voice", "sex", "pitch", "pace", "lines"],
+         "properties": {
+          "id": {"type": "string", "description": "The same as by in linesOf(). narrator is the voice that nobody on the screen has."},
+          "label": {"type": "object"},
+          "voice": {"type": "string", "description": "An id from voices."},
+          "sex": {"type": "string", "description": "woman or man"},
+          "age": {"type": "string", "enum": ["child", "adult", "old"]},
+          "pitch": {"type": "number", "description": "1 is the voice's own height. Two speakers may share a voice with another pitch."},
+          "pace": {"type": "number"},
+          "effect": {"type": "string"},
+          "lines": {"type": "integer"}
+         }
+        }
+       },
        "captions": {
         "type": "string"
        },
