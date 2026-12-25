@@ -1,0 +1,48 @@
+{
+ "about": "The look madhubani",
+ "film": {
+  "title": "look-madhubani",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "look": "madhubani",
+  "captions": "clean",
+  "shots": [
+   {
+    "seconds": 3,
+    "world": "courtyard",
+    "camera": "push-in",
+    "caption": "Grandma has a secret",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 30,
+      "action": "tell"
+     },
+     {
+      "who": "boy",
+      "x": 72,
+      "action": "laugh",
+      "holds": "kite"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "forest",
+    "light": "night",
+    "effect": "fireflies",
+    "camera": "hold",
+    "caption": "It lives in the trees",
+    "cast": [
+     {
+      "who": "owl",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

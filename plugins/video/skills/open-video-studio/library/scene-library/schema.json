@@ -286,7 +286,20 @@
     "shadow",
     "clay",
     "comic",
-    "soft3d"
+    "soft3d",
+    "ink",
+    "spotlight",
+    "popup",
+    "blocky",
+    "candy",
+    "glass",
+    "madhubani",
+    "warli",
+    "miniature",
+    "inkwash",
+    "woodblock",
+    "blueprint",
+    "anime"
    ]
   },
   "wanted": {
@@ -824,6 +837,7 @@
        "creatorstudio",
        "studydesk",
        "podcastroom",
+       "machineroom",
        "newsroom",
        "rooftopnight",
        "cave",

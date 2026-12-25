@@ -441,7 +441,7 @@
    "label": "Scene Library",
    "summary": "Ready templates, characters and places that turn a prompt into an animated film in minutes",
    "best_for": "Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories",
-   "limits": "Eight drawn art styles, no real footage. Voices are natural in 6 languages and accented or robotic in others",
+   "limits": "21 drawn art styles, no real footage. Voices are natural in 6 languages and accented or robotic in others",
    "needs": "Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices",
    "cost": "Free; a website pays for its own Claude API use",
    "website": "film",
