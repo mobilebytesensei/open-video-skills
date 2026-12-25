@@ -6,6 +6,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.17.1
+
+- **Fixed in `server.mjs`:** it refused `reading.js`, so the page opened and none of its buttons worked. The checks now open the page in a real browser and make a film.
+- **Fixed in the example page:** an idea went into the template of the example that was open, because the page took it for the visitor's choice. Now Claude chooses, unless the visitor picks a template or a type of video.
+- The page shows the type, the shape that was used, and the facts to check.
+- `create()` takes the name of a language as well as its code: "Bengali" or "bn".
+
 ## 2.17.0
 
 Old recipes draw exactly the same pictures.

@@ -58,7 +58,7 @@ const create = async (input) => {
 
 const seen = new Map(), allowed = (who) => { const now = Date.now(), recent = (seen.get(who) || []).filter((t) => now - t < 60000); if (seen.size > 5000) seen.clear(); seen.set(who, [...recent, now]); return recent.length < Number(perMinute); };
 const body = (request) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > 40000) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|(registry|schema|templates|skills)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3)$/;
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|reading\.js|(registry|schema|templates|skills|kinds)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3)$/;
 
 createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
