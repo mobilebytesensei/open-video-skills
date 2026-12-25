@@ -21,6 +21,7 @@ export { fontsFor, loadFonts } from "./fonts.js";
 export { hookCheck, scoreLine } from "./hooks.js";
 export { plain } from "./feelings.js";
 export { playbookText } from "./playbook.js";
+export { CAST_CHOICES, CAST_SIZE, browseCast, castById, castMember } from "./people.js";
 export { loudnessOf, openSound, pitchOf, soundtrack, tracks } from "./sound.js";
 export { addVoice, castVoices, dropVoice, languageInfo, ownVoices } from "./voices.js";
 export { LIMITS, PROFILES } from "./film.js";

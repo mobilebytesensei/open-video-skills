@@ -1,0 +1,48 @@
+{
+ "about": "People of the cast, named by number",
+ "film": {
+  "title": "cast-people",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "style": "characters",
+  "shots": [
+   {
+    "seconds": 3,
+    "world": "cafe",
+    "cast": [
+     {
+      "who": "cast-0042",
+      "x": 28,
+      "action": "talk"
+     },
+     {
+      "who": "cast-1310",
+      "x": 72,
+      "action": "laugh"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "cast": [
+     {
+      "who": "cast-0007",
+      "x": 20,
+      "action": "walk",
+      "to": 60
+     },
+     {
+      "who": "cast-2400",
+      "x": 80,
+      "action": "wave"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -99,6 +99,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 | --- | --- |
 | **129 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | **74 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
+| **A cast of 2,400** | People who do not exist, from 12 regions, with 30 jobs. Name one by number, such as `cast-0042`, and it is the same person in every film |
 | **72 places** | Living room, market, tea stall, train, hospital, courtroom, cricket ground, rice field, space and more, with your own sign, crowd and colour |
 | **8 art styles** | Soft 3D, cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
 | **Your own cast** | Describe people, animals and things. They look the same in every shot and every episode |
