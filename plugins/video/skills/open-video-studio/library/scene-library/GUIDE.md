@@ -76,7 +76,8 @@ Every field here is optional. Use them where they help the story.
 
 | To get | Set |
 | --- | --- |
-| **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`. Any recipe plays in any look |
+| **A documentary, a journey or years** | `scene` in a shot, in place of a world and people: `{ "draw": "board", "options": { "surface": "cork", "end": "all", "cards": [{ "kind": "photo", "text": "The station", "old": true, "photo": { "world": "station", "cast": [{ "who": "man" }] } }, { "kind": "date", "note": "MAY", "text": "1931" }] } }`. Kinds: `photo`, `portrait`, `frame` (all take `src` for a real picture), `paper`, `number`, `date`, `note`, `map`. `route` and `globe` take `places` with `name`, `note`, `lat`, `lon`; `timeline` takes `items` with `when`, `text`, `photo`. Use style `narrator`, and only true facts and positions |
+| **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`, `soft3d` (like small vinyl toys). Any recipe plays in any look |
 | **Cuts like a real film** | `camera: "scene"`: everyone first, then closer on each speaker, and the listener's face after a strong line |
 | **A chosen picture** | `framing`: `wide`, `full`, `medium`, `close`, `extreme`, `two`, `over`. `focus`: `"2"` for the second person, `"prop1"` for a prop. `cuts`: `[{ "at": 2, "framing": "close", "focus": "2" }]` changes it inside the shot |
 | **Acting inside a shot** | `beats` on a character: `[{ "at": 1, "to": 40 }, { "at": 3, "action": "sit" }, { "line": 2, "face": "shocked" }]`. `line` starts it with that spoken line, which is safer than seconds |

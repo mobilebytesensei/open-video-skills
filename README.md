@@ -71,15 +71,15 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 133 templates in three visual types:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 145 templates in three visual types:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 72 places and 7 art styles | 117 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
-| **Documentary board** | A camera gliding over photos, maps, papers and stamps | 7 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | A few minutes |
-| **3D film** | Puppets, clay, products and names, with real light | 9 | [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) | About 5 to 25 minutes for a short film without a graphics card |
+| **2D cartoon** | Drawn characters who talk, in 72 places and 8 art styles | 117 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **Documentary board** | A camera gliding over photos, maps, a globe, papers and years | 13 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (6) and [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) (7) | At once in the browser, or a few minutes |
+| **3D film** | Soft toys in the browser, or puppets, clay, products and names with real light | 15 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (6) and [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) (9) | At once in the browser. With real light, about 5 to 25 minutes for a short film without a graphics card |
 
 In the gallery, filter them by visual type, what it is for, mood, how it is told, language and length. Ask Claude the same way: "show me spooky 3D templates", or "a true story template in Hindi".
 
@@ -97,10 +97,10 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 
 | | |
 | --- | --- |
-| **117 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
+| **129 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | **74 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **72 places** | Living room, market, tea stall, train, hospital, courtroom, cricket ground, rice field, space and more, with your own sign, crowd and colour |
-| **7 art styles** | Cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
+| **8 art styles** | Soft 3D, cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
 | **Your own cast** | Describe people, animals and things. They look the same in every shot and every episode |
 | **Directing** | Close-ups and cuts, 60 actions, people who hug, argue or hand over a cup, titles, lists and charts on the screen, your logo and an end card |
 | **Your own script** | Every word stays as you wrote it. Change one shot with a note such as "closer, and make her angry" |

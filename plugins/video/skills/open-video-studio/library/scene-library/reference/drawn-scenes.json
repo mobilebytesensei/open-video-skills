@@ -1,0 +1,178 @@
+{
+ "about": "The four drawn scenes: board, route, globe and timeline",
+ "film": {
+  "style": "narrator",
+  "captions": "none",
+  "closed": "classic",
+  "open": {
+   "event": "none"
+  },
+  "hook": "none",
+  "accent": "#e0a23c",
+  "shots": [
+   {
+    "seconds": 9,
+    "caption": "In 1931, a man walked into this station.",
+    "scene": {
+     "draw": "board",
+     "options": {
+      "surface": "cork",
+      "end": "all",
+      "cards": [
+       {
+        "kind": "photo",
+        "old": true,
+        "text": "The station",
+        "photo": {
+         "world": "station",
+         "cast": [
+          {
+           "who": "man",
+           "x": 50
+          }
+         ]
+        }
+       },
+       {
+        "kind": "date",
+        "note": "MAY",
+        "text": "1931"
+       },
+       {
+        "kind": "paper",
+        "note": "The Daily Post",
+        "text": "Man vanishes from moving train"
+       },
+       {
+        "kind": "number",
+        "value": 214,
+        "text": "people on the train"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "seconds": 6,
+    "scene": {
+     "draw": "route",
+     "options": {
+      "places": [
+       {
+        "name": "Delhi",
+        "note": "628",
+        "lat": 28.6,
+        "lon": 77.2
+       },
+       {
+        "name": "Baghdad",
+        "note": "800s",
+        "lat": 33.3,
+        "lon": 44.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "seconds": 6,
+    "scene": {
+     "draw": "globe",
+     "options": {
+      "places": [
+       {
+        "name": "Mumbai",
+        "lat": 19,
+        "lon": 72.8
+       },
+       {
+        "name": "London",
+        "lat": 51.5,
+        "lon": -0.1
+       }
+      ],
+      "hub": true
+     }
+    }
+   },
+   {
+    "seconds": 6,
+    "scene": {
+     "draw": "timeline",
+     "options": {
+      "items": [
+       {
+        "when": "1969",
+        "text": "The first step on the moon",
+        "photo": {
+         "world": "space",
+         "cast": [
+          {
+           "who": "astronaut",
+           "x": 50
+          }
+         ]
+        }
+       },
+       {
+        "when": "1972",
+        "text": "The last one, so far"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "seconds": 6,
+    "scene": {
+     "draw": "board",
+     "options": {
+      "surface": "wood",
+      "cards": [
+       {
+        "kind": "map",
+        "text": "Kolkata",
+        "lat": 22.6,
+        "lon": 88.4
+       },
+       {
+        "kind": "frame",
+        "text": "1947",
+        "photo": {
+         "world": "street",
+         "cast": [
+          {
+           "who": "woman",
+           "x": 50,
+           "action": "walk"
+          }
+         ]
+        }
+       },
+       {
+        "kind": "note",
+        "text": "Who had the key?"
+       },
+       {
+        "kind": "portrait",
+        "text": "Asha Rao",
+        "note": "Teacher",
+        "photo": {
+         "world": "library",
+         "framing": "close",
+         "cast": [
+          {
+           "who": "teacher",
+           "x": 50
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "title": "drawn-scenes"
+ }
+}

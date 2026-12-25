@@ -1,0 +1,2 @@
+import { open } from "./browser.mjs"; import { readFileSync, writeFileSync } from "node:fs";
+const v = await open(); const [,, file, out, ...ts] = process.argv; const r = JSON.parse(readFileSync(file)); const i = await v.load(r, 0.6); console.log(i.notes, i.starts); const t0=Date.now(); let n=0; for (const t of ts) writeFileSync(`${out}-${String(n++).padStart(2,"0")}.jpg`, await v.shot(+t, 0.85)); console.log((Date.now()-t0)/ts.length, "ms each"); await v.close(); process.exit(0);
