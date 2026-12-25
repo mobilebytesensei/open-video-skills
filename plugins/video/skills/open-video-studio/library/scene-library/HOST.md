@@ -77,6 +77,7 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 ## Pickers, labels and results
 
 - Build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
+- Serve the pictures from your own address. Each `preview`, `sample` and `clip` is a path from the top of the release, so put your address in front of it and not `base` or `media`, which only work while the library's repository is public. After a download, run `sha256sum -c SHA256SUMS`: it lists every file.
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
 - To say what worked, send rows with `template`, `hook`, `look`, `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
 
