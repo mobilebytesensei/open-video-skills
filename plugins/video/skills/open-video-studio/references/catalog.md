@@ -24,7 +24,7 @@ Generated from `catalog.json`. These are not included. The user can install them
 
 - **Claude Shorts** ([AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts), MIT): Cuts long videos into short clips with animated captions. Best for: Turning podcasts and talks into Shorts. Limits: Needs Node, and works best with a GPU.
 
-## 2D animation and characters
+## 2D and 3D animation
 
 - **Animation Styles** ([deenukhan/animation-styles](https://github.com/deenukhan/animation-styles), MIT): 39 ready animation looks drawn in code. Best for: Choosing a look by eye before you start. Limits: Large download, about 37 MB.
 - **Claude Animation Skill** ([buildwithhanif/claude-animation-skill](https://github.com/buildwithhanif/claude-animation-skill), MIT): Hand-drawn animated films made in code. Best for: A loose, sketched look. Limits: Needs its own install.
@@ -33,6 +33,11 @@ Generated from `catalog.json`. These are not included. The user can install them
 - **Code Cartoon** ([famfamfam/code-cartoon](https://github.com/famfamfam/code-cartoon), MIT): Cartoons drawn in code. Best for: Short comic scenes. Limits: One look.
 - **SVG Creator** ([upbrew-tech/svg-creator-skill](https://github.com/upbrew-tech/svg-creator-skill), Apache-2.0): Draws and animates SVG pictures. Best for: Icons, logos and small loops for websites. Limits: Not made for story films.
 - **Animation Principles for Screens** ([dylantarre/animation-principles](https://github.com/dylantarre/animation-principles), MIT): The twelve principles for apps and websites. Best for: Buttons, menus and app motion. Limits: Focused on interfaces, not films.
+- **Blender Skills by EL4CTEO** ([EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), MIT): 28 guides and 45 checked tools for almost any Blender task. Best for: Rigging, lip shapes, smoke, cloth and realistic 3D that 3D Studio cannot make. Limits: Needs Blender 5.2 or 5.3, and a graphics card for realistic films.
+- **Claude Blender Skills** ([mromidev/claude-blender-skills](https://github.com/mromidev/claude-blender-skills), MIT): Realistic Blender films step by step: a drone flight, a forest road, a car story. Best for: Camera flights through a city, a forest or snow. Limits: Few subjects. Needs Blender and a graphics card.
+- **Blender Skills by arjun988** ([arjun988/blender-skills](https://github.com/arjun988/blender-skills), MIT): 95 short guides on every part of Blender work. Best for: Artists who already use Blender and want advice on one step. Limits: Advice more than finished films. Works best with a live Blender.
+- **Blender Skill Pack** ([RobLe3/cc-blender-skill](https://github.com/RobLe3/cc-blender-skill), MIT): 30 skills that turn a sentence into Blender models, light and pictures. Best for: Modelling objects by talking to a live Blender. Limits: Needs Blender connected to Claude. Its own list says what does not work yet.
+- **Claude Modeling Skills** ([colinurbs/claude-modeling-skills](https://github.com/colinurbs/claude-modeling-skills), MIT): Measured 3D models from reference pictures, and game assets. Best for: A real object that must have the right size and shape. Limits: Made for models and games, not for films.
 
 ## Whole video in a ready style
 

@@ -196,5 +196,50 @@
     "summary": "Hooks, scripts, captions and platform advice for Shorts, Reels and TikTok",
     "best_for": "Many hook ideas and advice for one platform",
     "limits": "May mention its sponsor, Vyral. It cannot promise views"
+  },
+  {
+    "name": "Blender Skills by EL4CTEO",
+    "repo": "EL4CTEO/blender-skills",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "28 guides and 45 checked tools for almost any Blender task",
+    "best_for": "Rigging, lip shapes, smoke, cloth and realistic 3D that 3D Studio cannot make",
+    "limits": "Needs Blender 5.2 or 5.3, and a graphics card for realistic films"
+  },
+  {
+    "name": "Claude Blender Skills",
+    "repo": "mromidev/claude-blender-skills",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Realistic Blender films step by step: a drone flight, a forest road, a car story",
+    "best_for": "Camera flights through a city, a forest or snow",
+    "limits": "Few subjects. Needs Blender and a graphics card"
+  },
+  {
+    "name": "Blender Skills by arjun988",
+    "repo": "arjun988/blender-skills",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "95 short guides on every part of Blender work",
+    "best_for": "Artists who already use Blender and want advice on one step",
+    "limits": "Advice more than finished films. Works best with a live Blender"
+  },
+  {
+    "name": "Blender Skill Pack",
+    "repo": "RobLe3/cc-blender-skill",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "30 skills that turn a sentence into Blender models, light and pictures",
+    "best_for": "Modelling objects by talking to a live Blender",
+    "limits": "Needs Blender connected to Claude. Its own list says what does not work yet"
+  },
+  {
+    "name": "Claude Modeling Skills",
+    "repo": "colinurbs/claude-modeling-skills",
+    "category": "animate",
+    "license": "MIT",
+    "summary": "Measured 3D models from reference pictures, and game assets",
+    "best_for": "A real object that must have the right size and shape",
+    "limits": "Made for models and games, not for films"
   }
 ]

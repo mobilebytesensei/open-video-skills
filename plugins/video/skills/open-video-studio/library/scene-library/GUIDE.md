@@ -14,14 +14,27 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `templates.json`: the full recipes. `previews/`: one picture for each template.
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
 - `skills.json`: every skill in the studio, for websites. It is generated.
+- `taxonomy.json`: the names of the visual types, purposes, moods and lengths.
+- `sound.mjs`: lets another film skill use these acted voices, music and sounds: `node sound.mjs say lines.json out/`, then `mix`.
 
 If the user wants a new look, a world that is not here, or very fine acting, use Animation Studio (`animation-studio`) instead. For a voice sample, stronger acting or another engine, use `voice-studio`, then `--speech` below.
 
 ## Choose a template
 
+Templates of every visual type are listed together in `registry.json`, and sorted by:
+
+| Field | Meaning |
+| --- | --- |
+| `visual` | How it looks and which skill makes it: `cartoon` (here), `documentary` (`documentary-studio`), `three-d` (`3d-studio`) |
+| `purpose` | What it is for: story, true story, comedy, learning, business, motivation, family, greeting |
+| `mood`, `told` | How it feels, and who speaks: a storyteller, characters, a host, a narrator, or nobody |
+| `language`, `length` | The language of the words, and short, medium or long |
+
+`visuals` in the registry gives the command that makes each type. `more` names other looks in the studio that have no templates.
+
 1. Search titles, tags, ideas and prompts in `registry.json` for the user's idea. Think about its shape, not only its subject: a tired battery can carry a film about burnout.
 2. Show up to three, best first, each with its preview picture, one line on why it fits, and its fields. Offer "no template" too.
-3. To browse, show the categories first, then their templates. `index.html` shows everything, moving: run `node server.mjs` and open the address.
+3. To browse, ask for the visual type first, then the purpose or mood. Show only choices that have templates. `index.html` shows everything, moving: run `node server.mjs` and open the address.
 
 ## Make a film
 
@@ -134,7 +147,7 @@ Visitor picks a template and writes an idea
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
 2. Copy `engine/`, `director.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
-3. Show the gallery from `registry.json`: `preview`, `title`, `category`, `tags`. Make a form from each template's `inputs`.
+3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only `cartoon` templates play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
 | Address | Send | Get |
@@ -169,7 +182,7 @@ Before the site is public: keep the key in an environment variable on the server
 
 For the shared collection, follow `CONTRIBUTING.md` in the repo. Never edit these files inside an installed plugin.
 
-- **Template:** add it to `templates.json`. It needs its own idea and shape, not only new words. Keep it short, honest and useful with other subjects.
+- **Template:** add it to `templates.json` here, or in `documentary-studio` or `3d-studio`, with a `purpose` and `mood` from `taxonomy.json`. For those two, also add a picture, `previews/<id>.jpg` (432 pixels wide), and a sample film under 1 MB, `media/clips/<id>.mp4` in the repo. It needs its own idea and shape, not only new words. Keep it short, honest and useful with other subjects.
 - **Hook, story shape, opening event, feeling, font, caption style, music or sound:** add it to `engine/hooks.js`, `openers.js`, `feelings.js`, `fonts.js`, `captions.js` or `sound.js`. Fonts must be on Google Fonts and Fontsource with an open licence.
 - **Character, place, prop or effect:** add it to `engine/cast.js` or `engine/world.js` beside the others, with the same outline and light. It must be your own design, never a known character, logo or real person. Every colour passes through `k`, so that it changes with the light.
 - Then run `node build.mjs --previews`, look at the new previews, and run `python3 scripts/validate.py --fix`.

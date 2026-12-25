@@ -37,12 +37,12 @@ Each stage hands its approved result to the next one.
 | A connected image or video tool | That tool, with its cost |
 | An account with a video tool | Prompts fitted by Tool Chooser. The user makes the clips and brings them back |
 | A strong graphics card | WanGP |
-| None of these, or a wish for 2D animation | Animation Studio, which designs and draws it in code for free. See 2D animation below |
+| None of these, or a wish for animation | Animation Studio, which designs and draws it in code for free. See 2D and 3D animation below |
 
 - **Steps:** write the prompts, check the plan, state the cost, make one or two tests, check them, then make the rest.
 - **Check:** use Quality Check on each clip. Remake only the ones that fail.
 
-### 2D animation
+### 2D and 3D animation
 
 Animation needs no image or video AI, but it needs design. Never settle for the subject alone on a plain background: a video about a key and a lock needs a place, a time of day, light, living details and characters who want something.
 
@@ -53,6 +53,8 @@ Animation needs no image or video AI, but it needs design. Never settle for the 
 | People who walk, talk and touch, seen from the side | CharAI People, with the world from Animation Studio |
 | Something explained: how it works, a map, a chart, a product | Explainer Studio |
 | Clay, paper, woodblock, glass or another handmade look | Ten Looks in Code |
+| A true story, science fact or launch on a board of photos, maps and papers, up to about two minutes | Documentary Studio |
+| 3D: talking puppets, claymation, a product turning, a name reveal | 3D Studio. Say how long it takes to draw first |
 | A true story of 3 to 12 minutes, in wide format | Animated Documentary |
 | A gentle story for children with a narrator | Story Animator |
 | One character in many episodes | Character Rig Guide first, then Animation Studio |

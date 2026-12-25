@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 36 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D animation, cartoon, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
+description: One studio for videos and stories, with 39 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -22,6 +22,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **"Menu", or "what can I do here":** show the types of work from `references/menu.md`, then the skills, then the actions, one level at a time. Accept "back" and "menu" at any time.
 - **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
 - **"Just make it", a template, or a quick visual:** open `scene-library` in `library/`. It turns a prompt into an animated film on a ready template, with no questions if the user wants none.
+- **"Show me templates":** open `library/scene-library/registry.json`. Ask for the visual type first (2D cartoon, documentary board or 3D film), then filter by purpose, mood, language and length, and offer three with their previews. Each type in `visuals` names the skill that makes it.
 - **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
@@ -61,7 +62,7 @@ Show up to three options, best first:
 - **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, look, and what the user can run and spend.
 - **Strong** means it is made for this. **Good** means it works with small changes. **Possible** means there is a clear gap, so name the gap.
 - Give the reason from the user's own idea. Never invent a score, percentage, benchmark or star rating.
-- For animation, compare the skills in the 2D animation section of `references/stages.md`, and describe the world you would build, not only the subject.
+- For animation, compare the skills in the 2D and 3D animation section of `references/stages.md`, and describe the world you would build, not only the subject.
 - Leave out a skill that cannot run here, or say what it needs first.
 - If the user asks for more, show the rest, then `references/catalog.md`. Those are not included. Give the link and its limits, and let the user install them. Do not install anything without their yes.
 

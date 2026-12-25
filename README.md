@@ -29,7 +29,7 @@ Your idea
    ↓
 4  Pictures and clips    choose one:
    ↓                       AI clips      prompts → cost → one or two tests → the rest → checks
-   ↓                       2D animation  choose a world → approve the look → draw → review → fix
+   ↓                       2D or 3D      choose a world → approve the look → draw → review → fix
    ↓
 5  Final cut             joins it all, with captions, music and sound
    ↓
@@ -71,12 +71,29 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-The [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) is for when you want a video now. Pick a template, change the words or type a new idea, and get an animated film with captions, music and sound.
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 94 templates in three visual types:
+
+![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
+
+| Visual type | Looks like | Templates | Made by | How long it takes |
+| --- | --- | --- | --- | --- |
+| **2D cartoon** | Drawn characters who talk, in 23 places | 78 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **Documentary board** | A camera gliding over photos, maps, papers and stamps | 7 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | A few minutes |
+| **3D film** | Puppets, clay, products and names, with real light | 9 | [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) | About 5 to 25 minutes for a short film without a graphics card |
+
+In the gallery, filter them by visual type, what it is for, mood, how it is told, language and length. Ask Claude the same way: "show me spooky 3D templates", or "a true story template in Hindi".
+
+```
+/video:open-video-studio Use the 3D template clay-cookie, but with a stolen samosa
+```
+
+### In the 2D cartoon library
 
 ![Twelve of the templates: stories, lessons, adverts, festival greetings and spooky shorts, all drawn in one cartoon style](media/templates.jpg)
 
-| 78 templates | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
+| | |
 | --- | --- |
+| **78 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
 | **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
@@ -264,13 +281,14 @@ Join everything, add captions, mix the sound and check it.
 | [Final Cut](plugins/video/skills/open-video-studio/library/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
 | [Quality Check](plugins/video/skills/open-video-studio/library/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
 
-### 6. 2D animation and characters
+### 6. 2D and 3D animation
 
 Characters, living worlds and animated films, drawn in code without image or video AI.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
 | [Character Rig Guide](plugins/video/skills/open-video-studio/library/2d-character-rig-animation) | How to build a layered 2D puppet with poses, faces and joints, by calesthio | A character who appears in many shots or episodes | Nothing |
+| [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) | 3D films in Blender: talking puppets, claymation, products and names in built places | Short 3D stories, clay comedy, product turntables and name reveals | Blender or pip install bpy, Python, Node, Playwright and ffmpeg; 130 MB for voices |
 | [Animated Documentary](plugins/video/skills/open-video-studio/library/animated-documentary) | Cartoon true stories of 3 to 12 minutes with layered sets, by generalizingai | Longer true stories and history with a narrator, in wide format | Node, Remotion, ffmpeg; ElevenLabs |
 | [Motion Feel](plugins/video/skills/open-video-studio/library/animation-principles) | Timing, easing and the twelve principles for any tool, by iart.ai | Fixing motion that looks stiff, floaty or cheap | Nothing |
 | [Animation Studio](plugins/video/skills/open-video-studio/library/animation-studio) | Designs and draws rich 2D films in code: characters, living worlds, light, sound | Turning any subject, even a plain object, into a small animated film with a full world | Node, Playwright, ffmpeg; Python and numpy for sound |
@@ -285,6 +303,8 @@ One skill that makes the complete video in its own look.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
+| [Cinematic Film Engine](plugins/video/skills/open-video-studio/library/cinematic-film) | One camera glides over a board of photos, maps, documents and numbers, timed to the voice | Longer or special documentaries, launches and explainers that need their own scene code | Python, skia-python and ffmpeg |
+| [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | True stories on a board of photos, maps, papers and numbers, with an acted voice | History, crime, biographies, science facts, launches and family memories | Python, Node, Playwright and ffmpeg; 130 MB for voices |
 | [Explainer Studio](plugins/video/skills/open-video-studio/library/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
 | [GrowKaz Cutout Tales](plugins/video/skills/open-video-studio/library/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
 | [Red Thread True Stories](plugins/video/skills/open-video-studio/library/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
@@ -350,6 +370,7 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 | First 3 Seconds | Ootto | [claude-virality-skill](https://github.com/Ootto-AI/claude-virality-skill) |
 | 100 Hook Formulas | Roman Knox | [viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) |
 | Story That Holds | Artem Novitckii | [content-skills](https://github.com/artemnovitckii/content-skills) |
+| Cinematic Film Engine | exploraX (Moh4696) | [cinematic-skill](https://github.com/Moh4696/cinematic-skill) |
 | Keep Them Watching | Saif Alrefay | [retention-story-scripting](https://github.com/SaifMHAlrefay/retention-story-scripting) |
 | Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
 | GrowKaz Cutout Tales | Grow With Kaz | This repo |
@@ -359,6 +380,8 @@ WanGP and Explainer Studio are our own guides to other projects: [WanGP](https:/
 The hook and story method in the Scene Library was also shaped by reading [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) and [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) by Jakeschincariol, and [storytelling-skills](https://github.com/yaxeen/storytelling-skills) by yaxeen (all MIT). Its words and code are our own.
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
+
+Documentary Studio draws with the Cinematic Film Engine. Its coastlines come from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. 3D Studio runs [Blender](https://www.blender.org), which you install yourself.
 
 ## Contribute
 
@@ -380,6 +403,8 @@ open-video-skills/
 │       └── library/                    the skills inside the studio
 │           ├── voice-studio/           languages, voices and captions
 │           ├── animation-studio/       2D films drawn in code
+│           ├── documentary-studio/     true stories on a board of photos and maps
+│           ├── 3d-studio/              3D films in Blender
 │           ├── final-cut/              builds the finished video
 │           └── your-skill/
 │               ├── GUIDE.md            how the skill works
