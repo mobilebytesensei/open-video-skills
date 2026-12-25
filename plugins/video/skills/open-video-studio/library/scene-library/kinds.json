@@ -6,11 +6,11 @@
   {"id": "explainer", "label": {"en": "Explainer", "hi": "समझाने वाला"}, "template": "explain-inside-phone"},
   {"id": "documentary", "label": {"en": "Documentary", "hi": "डॉक्यूमेंट्री"}, "template": "around-the-world-first"},
   {"id": "true-story", "label": {"en": "True story", "hi": "सच्ची कहानी"}, "template": "case-file-clues"},
-  {"id": "facts", "label": {"en": "Facts", "hi": "तथ्य"}, "template": "host-fact"},
+  {"id": "facts", "label": {"en": "Facts", "hi": "तथ्य"}, "template": "words-myths"},
   {"id": "news", "label": {"en": "News", "hi": "समाचार"}, "template": "host-news"},
   {"id": "how-to", "label": {"en": "How to", "hi": "कैसे करें"}, "template": "chai-recipe"},
   {"id": "comparison", "label": {"en": "Comparison", "hi": "तुलना"}, "template": "explain-versus-hi"},
-  {"id": "quiz", "label": {"en": "Quiz", "hi": "क्विज़"}, "template": "myth-fact"},
+  {"id": "quiz", "label": {"en": "Quiz", "hi": "क्विज़"}, "template": "words-quiz"},
   {"id": "motivation", "label": {"en": "Motivation", "hi": "प्रेरणा"}, "template": "the-full-cup"},
   {"id": "devotional", "label": {"en": "Devotional and mythology", "hi": "भक्ति और पौराणिक"}, "template": "nachiketa-aur-yam"},
   {"id": "comedy", "label": {"en": "Comedy", "hi": "कॉमेडी"}, "template": "mosquito-trial"},
@@ -200,6 +200,18 @@
   "explain-timeline": {"kind": "explainer", "also": ["facts", "true-story"], "title": {"hi": "इंटरनेट, पाँच तारीख़ों में"}},
   "explain-timeline-hi": {"kind": "true-story", "also": ["explainer", "facts"], "title": {"en": "India's Way to the Moon"}},
   "explain-top5": {"kind": "facts", "also": ["explainer"], "title": {"hi": "पाँच सबसे ऊँचे पहाड़"}},
-  "explain-top5-hi": {"kind": "facts", "also": ["explainer"], "title": {"en": "The 5 Highest Mountains in the World"}}
+  "explain-top5-hi": {"kind": "facts", "also": ["explainer"], "title": {"en": "The 5 Highest Mountains in the World"}},
+  "words-myths": {"kind": "facts", "also": ["quiz", "explainer"], "title": {"hi": "तीन बातें जो सब ग़लत समझते हैं"}},
+  "words-myths-hi": {"kind": "facts", "also": ["quiz", "explainer"], "title": {"en": "Three Things Everybody Believes"}},
+  "words-number": {"kind": "facts", "also": ["explainer"], "title": {"hi": "एक संख्या: 71 प्रतिशत"}},
+  "words-number-hi": {"kind": "facts", "also": ["explainer"], "title": {"en": "One Number: 71 Percent, in Hindi"}},
+  "words-quiz": {"kind": "quiz", "also": ["facts", "kids"], "title": {"hi": "तीन सवाल, तीस सेकंड"}},
+  "words-quiz-hi": {"kind": "quiz", "also": ["facts", "kids"], "title": {"en": "Three Questions, in Hindi"}},
+  "words-tips": {"kind": "how-to", "also": ["motivation"], "title": {"hi": "रात के दो बजे जाग गए? तीन छोटे बदलाव"}},
+  "words-tips-hi": {"kind": "how-to", "also": ["motivation"], "title": {"en": "Three Tips for Better Sleep"}},
+  "words-word": {"kind": "explainer", "also": ["quiz", "how-to"], "title": {"hi": "अचानक मिली अच्छी चीज़ का शब्द"}},
+  "words-word-hi": {"kind": "explainer", "also": ["quiz", "how-to"], "title": {"en": "An English Word, Explained in Hindi"}},
+  "words-case": {"kind": "true-story", "also": ["documentary"], "title": {"hi": "वह गोंद जो चिपकता नहीं था"}},
+  "words-case-hi": {"kind": "true-story", "also": ["documentary"], "title": {"en": "The Glue That Never Stuck"}}
  }
 }

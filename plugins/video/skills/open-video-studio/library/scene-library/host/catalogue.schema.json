@@ -164,7 +164,8 @@
        "cartoon",
        "board",
        "3d",
-       "explainer"
+       "explainer",
+       "words"
       ]
      },
      "label": {
@@ -353,7 +354,8 @@
       "description": "What it was made with.",
       "properties": {
        "style": {
-        "type": "string"
+        "type": "string",
+        "description": "Empty for an explainer that has its own colours."
        },
        "characters": {
         "type": "array",
@@ -481,6 +483,20 @@
       "items": {
        "type": "string"
       }
+     },
+     "font": {
+      "type": "string",
+      "description": "The font that suits a design. open() uses the film's own font."
+     },
+     "dark": {
+      "type": "boolean"
+     },
+     "colours": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Top and bottom of the background, and two accents."
      }
     }
    }
@@ -753,7 +769,97 @@
   },
   "layouts": {
    "type": "array",
-   "description": "Empty until #66."
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview",
+     "slots"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "slots": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "name",
+        "type",
+        "optional"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "type": {
+         "enum": [
+          "text",
+          "list",
+          "number",
+          "prop",
+          "character",
+          "choice"
+         ]
+        },
+        "max": {
+         "type": "integer",
+         "description": "Letters in the text, or in each item of the list."
+        },
+        "least": {
+         "type": "integer"
+        },
+        "most": {
+         "type": "integer"
+        },
+        "options": {
+         "type": "array"
+        },
+        "optional": {
+         "type": "boolean"
+        },
+        "example": {}
+       }
+      }
+     }
+    }
+   },
+   "description": "The words on the screen: a shot with scene { draw: \"layout\", options: { layout, design, and its slots } }."
   },
   "lights": {
    "type": "array",

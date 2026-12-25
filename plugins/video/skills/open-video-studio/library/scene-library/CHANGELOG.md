@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.11.0
+
+Old recipes draw exactly the same pictures.
+
+- **27 layouts for words on the screen** (#66): hook, statement, big number, points, steps, compare, before and after, myth and fact, quote, new word, question, reveal, dates, bars, meter, score, verdict, somebody speaks, chat, recap, chapter, cause and effect, quiz, parts of a whole, tip or warning, ranking and call to action. A shot uses one with `scene: { draw: "layout", options: { layout, design, … } }`. Each has named slots with a limit, in `parts().layouts` and in `catalogue.json#layouts`.
+- **60 designs** for them: a background that moves, colours, cards and a way to write titles. Every layout works in every design. They are in `parts().designs`, and in `catalogue.json#styles` with the engines `words` and `explainer`.
+- **The explainers have a style picker now.** `open(template, { style: "old-atlas" })` draws any explainer or word film in that design. Without a style, an explainer keeps its own colours.
+- **`layoutFilm({ title, design, scenes })`** makes a narrated film from a script that says for each scene what is spoken and what is shown.
+- **`lint` checks the slots**: a text that is too long, a list with too many items, an empty slot, or a name that does not exist.
+- 12 templates of the new visual type and engine `words`, in English and Hindi: myths, one number, a quiz, tips, a word and a case.
+
 ## 2.10.0
 
 Old recipes draw exactly the same pictures.
