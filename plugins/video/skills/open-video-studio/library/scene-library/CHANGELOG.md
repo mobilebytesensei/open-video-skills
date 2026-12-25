@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.1.0
+
+Old recipes draw exactly the same pictures. **What changes for a host:** a narrated script that is staged without a model now has people and things in it, so its plan and its `code` are different from 2.0.0. Plans that a host has saved do not change.
+
+- A scene of a script can have `shows` (what the viewer should see, a guide for the staging) and `screen` (a short text for the screen). A field that the library does not know gives a note.
+- **Staging without a model:** whoever a line of the narrator names is on the screen, and does what the line says. A line that names nobody has the people of the line before, the main character of the series, or a storyteller. `empty: true` in the package leaves the place empty.
+- A character, place or look that a package names and the library does not have gets the nearest one, such as a rabbit for a deer, and is in `wanted`, with or without a model.
+- `lint` warns about a shot with nobody and nothing in it, also when it has a caption.
+- `settle(film)` waits until the film draws the same picture every time. `render.mjs` does this before the first frame, and says what was different.
+- **New files in a release:** `scene-host.js` (`produce`, `plan` and `redo` in one file, with the library in it), `scene-library.global.js` (a classic script for a page that holds the engine inside itself), and `host.schema.json` beside them.
+
 ## 2.0.0
 
 Old recipes still draw exactly the same pictures: all 78 cartoon templates of 1.0.0 were compared frame by frame, with no difference. **What changes for them is the sound:** every film now has the same loudness, the music makes room for the voice and for the turn of the story, and it ends on its home chord.

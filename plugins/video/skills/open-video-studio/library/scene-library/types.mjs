@@ -44,5 +44,13 @@ export function register(pack: Record<string, unknown>): Record<string, unknown>
 export function speechFrom(film: Recipe, data: SpeechLine[]): Line[]; export function speechData(speech: unknown[]): SpeechLine[];
 export function fontsFor(film: Recipe): { family: string; weight: number; part: string; range: string; text: string }[]; export function loadFonts(list: unknown[], wait?: number): Promise<unknown>;
 export function captionFile(film: Film, kind?: "srt" | "vtt"): string; export function drawCast(canvas: HTMLCanvasElement, recipe: Recipe): { width: number; height: number; characters: string[] };
+export function settle(film: Film, options?: { wait?: number; moments?: number; pause?: number }): Promise<{ ready: boolean; rounds: number; changed: string[] }>;
+/** The handoff of HOST.md. In a release, these are in scene-host.js. */
+export interface Package { script?: { scenes: { narration?: string; seconds?: number; shows?: string; screen?: string; lines?: { by?: string; say: string; seconds?: number; feel?: Feeling }[] }[] }; prompt?: string; template?: string; words?: Record<string, string>; change?: Change; series?: { characters?: Record<string, Design>; cast?: Record<string, string>; voices?: Record<string, string>; homes?: string[]; look?: string; [more: string]: unknown }; format?: "vertical" | "wide" | "square"; language?: string; seconds?: number; take?: number; speech?: (number | SpeechLine)[]; empty?: boolean; meta?: unknown }
+export interface Plan { recipe: Recipe; code: string; notes: string[]; lint: Problem[]; lines: { line: number; shot: number; speaker: string; name: string; text: string; voice: string; language: string; feel: Feeling; power: number }[]; timing: Timing; wanted: { kind: "character" | "world" | "prop" | "action" | "look"; name: string; usedInstead: string; shot: number }[]; meta?: unknown; check?: unknown }
+export type Ask = (question: { system: string; prompt: string; schema: unknown }) => Promise<string | object>;
+export function produce(episode: Package, options?: { ask?: Ask; templates?: Template[] }): Promise<Plan>;
+export function plan(recipe: Recipe, options?: { speech?: (number | SpeechLine)[]; notes?: string[]; wanted?: Plan["wanted"]; check?: unknown }): Plan;
+export function redo(recipe: Recipe, shot: number, note: string, ask: Ask, options?: { speech?: (number | SpeechLine)[] }): Promise<Plan>;
 export function parts(): Record<string, unknown>; export const SAFE: Record<"vertical" | "wide" | "square", [number, number, number, number]>;
 `; };
