@@ -15,6 +15,7 @@ Old recipes draw exactly the same pictures. **What changes for a host:** a narra
 - A character, place or look that a package names and the library does not have gets the nearest one, such as a rabbit for a deer, and is in `wanted`, with or without a model.
 - `lint` warns about a shot with nobody and nothing in it, also when it has a caption.
 - `settle(film)` waits until the film draws the same picture every time. `render.mjs` does this before the first frame, and says what was different.
+- The soft glow is drawn the same way from the first frame at each picture size.
 - **New files in a release:** `scene-host.js` (`produce`, `plan` and `redo` in one file, with the library in it), `scene-library.global.js` (a classic script for a page that holds the engine inside itself), and `host.schema.json` beside them.
 
 ## 2.0.0
