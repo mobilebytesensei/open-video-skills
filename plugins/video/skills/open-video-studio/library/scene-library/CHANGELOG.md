@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.19.0
+
+Old recipes draw exactly the same pictures. This release comes from four more films made with the real Claude API.
+
+- **Long films no longer fail with "The answer was too long".** The model thinks before it answers, and that counts towards `max_tokens`, so a story in Hindi ran out of room. The example server now allows 48,000 tokens (`MAX_TOKENS`), reads the answer as it arrives, and tries once more with less thinking.
+- `ask` also gets `effort`. It is `"low"` for the question that only chooses a template: pass it on as `output_config.effort`.
+- **`lint` has a new warning, `card-on-face`:** a list, a comparison, a chart, a map or a quote that hides a face. `repair` shows the people smaller, below the card.
+- **`repair` also ends a still shot** (`frozen`) with a cut to a closer picture. `create()` repairs every film that is written whole.
+- **The shape of the film follows the request.** "For YouTube" gives a wide film. A film that is written whole is vertical when nothing is said, also when its template is square.
+- The skills for true stories, greetings and comparisons are sharper: a record is named exactly, a grandmother is not called by her name, and every round has a winner.
+
 ## 2.18.0
 
 Old recipes draw exactly the same pictures. This release comes from the first films made with the real Claude API.

@@ -7,7 +7,7 @@ Facts side by side: rows. A game: three rounds with a score. Money: the price of
 ## Write it
 1. Compare for one clear situation: "for a trip of 400 kilometres", not "which is better".
 2. Both sides win at least once, and for a real reason.
-3. The same question to both sides in each round, in the same unit.
+3. Every round has a winner. Drop a round where both are the same, unless that is the surprise. The same question to both sides in each round, in the same unit.
 4. Put the round that decides last.
 5. Say who wins **here**, and when the other one is the right choice.
 6. The last line asks the viewer for their side, in one word.
