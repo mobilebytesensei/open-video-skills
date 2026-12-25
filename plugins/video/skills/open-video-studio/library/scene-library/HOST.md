@@ -25,7 +25,7 @@ const ready = plan(first.recipe, { speech: voices });           // the real timi
 const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { speech: voices });
 ```
 
-`ask` is the host's own model access: `async ({ system, prompt, schema }) => text or object`. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
+`ask` is the host's own model access: `async ({ system, prompt, schema, effort }) => text or object`. `effort` is `"low"` when the question is only a choice: pass it on as `output_config.effort`. Current Claude models think before they answer, and that thinking counts towards `max_tokens`, so allow at least 48,000 for a whole film and stream the answer. A film in Hindi needs more than one in English. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
 
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 

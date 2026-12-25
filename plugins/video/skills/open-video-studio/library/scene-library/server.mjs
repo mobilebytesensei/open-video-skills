@@ -11,22 +11,34 @@ import { fileURLToPath } from "node:url";
 import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write } from "./writer.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
-const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, ALLOW_ORIGIN: origin = "" } = process.env;
+const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
 const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills, kinds = JSON.parse(readFileSync(join(root, "kinds.json"), "utf8")), typed = typeSkills(), room = new Map();
 /** How many letters fit in each field of a template. */
 const limitsOf = (t) => { if (!room.has(t.id)) room.set(t.id, Object.fromEntries((t.inputs || []).map((i) => [i.key, roomFor(t, i)]).filter(([, n]) => n))); return room.get(t.id); };
 const problem = (status, message) => Object.assign(new Error(message), { status });
 
-/** One call to the Messages API. With a schema, the answer is JSON that fits it. */
-const claude = async ({ system, prompt, schema }) => {
-  if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first.");
-  const send = (format) => fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(180000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: 16000, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: format ? prompt : `${prompt}${schema ? `\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}` : ""}` }], ...(format && { output_config: { format } }) }) });
-  let response = await send(schema && { type: "json_schema", schema }), body = await response.json().catch(() => ({}));
-  if (response.status === 400 && schema && /schema/i.test(body.error?.message || "")) { response = await send(); body = await response.json().catch(() => ({})); } // the recipe is checked again after this, so plain JSON is safe too
-  if (!response.ok) { console.error("Claude API:", response.status, body.error?.message); throw problem(response.status === 429 || response.status === 529 ? 503 : 502, response.status === 429 || response.status === 529 ? "Claude is busy. Try again in a minute." : "The Claude API did not accept the request. See the server log."); }
-  if (body.stop_reason === "refusal") throw problem(422, "Claude could not make this one. Try a different idea.");
-  if (body.stop_reason === "max_tokens") throw problem(422, "The answer was too long. Ask for a shorter film.");
-  return body.content.filter((part) => part.type === "text").map((part) => part.text).join("");
+/** Reads an answer that arrives in pieces, so a long one does not run into a time limit. Gives { stop_reason, text }. */
+const readStream = async (response) => {
+  const out = { stop_reason: "", text: "" }, words = new TextDecoder(); let rest = "";
+  const line = (v) => { if (!v.startsWith("data:")) return; const e = JSON.parse(v.slice(5)); if (e.type === "error") throw problem(503, "Claude is busy. Try again in a minute."); if (e.type === "content_block_delta" && e.delta.type === "text_delta") out.text += e.delta.text; if (e.type === "message_delta") out.stop_reason = e.delta.stop_reason || out.stop_reason; };
+  for await (const bit of response.body) { rest += words.decode(bit, { stream: true }); const lines = rest.split(/\r?\n/); rest = lines.pop(); lines.forEach(line); }
+  if (rest) line(rest); if (!out.stop_reason) throw problem(502, "The answer from Claude stopped half way. Try again."); return out;
+};
+/** One call to the Messages API. With a schema, the answer is JSON that fits it. `effort` is how long the model may think: "low" is enough for a choice. Thinking counts as part of the answer, so the limit is high. */
+const claude = async ({ system, prompt, schema, effort }) => {
+  if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first."); let form = Boolean(schema), think = effort, response, wrong;
+  const send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: Number(maxTokens) || 48000, stream: true, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}` }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
+  for (let n = 0; n < 3; n++) {
+    response = await send(); if (response.ok) break; wrong = (await response.json().catch(() => ({}))).error?.message || "";
+    if (response.status === 400 && think && /effort/i.test(wrong)) think = ""; // an older model
+    else if (response.status === 400 && form && /schema/i.test(wrong)) form = false; // the recipe is checked again after this, so plain JSON is safe too
+    else break;
+  }
+  if (!response.ok) { console.error("Claude API:", response.status, wrong); const busy = [429, 503, 529].includes(response.status); throw problem(busy ? 503 : 502, busy ? "Claude is busy. Try again in a minute." : "The Claude API did not accept the request. See the server log."); }
+  let answer; if (/event-stream/.test(response.headers.get("content-type") || "")) answer = await readStream(response); else { const all = await response.json(); answer = { stop_reason: all.stop_reason, text: all.content.filter((part) => part.type === "text").map((part) => part.text).join("") }; }
+  if (answer.stop_reason === "refusal") throw problem(422, "Claude could not make this one. Try a different idea.");
+  if (answer.stop_reason === "max_tokens") { if (effort !== "low") return claude({ system, prompt, schema, effort: "low" }); throw problem(422, "The answer was too long. Ask for a shorter film."); }
+  return answer.text;
 };
 
 const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undefined);
@@ -52,7 +64,7 @@ const create = async (input) => {
   if (input.template || input.type) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
   const texts = skills.filter((s) => s.website === "text"), names = ["film", ...texts.map((s) => s.name)];
   const system = `Choose who does a job for a video website. Answer "film" when the user wants something to watch: a video, animation, visual, reel, scene, greeting, explainer or advert, or when they only give an idea. Choose another name only when they clearly ask for words, such as a script, a hook, ideas or a shot list.\n\nfilm: makes an animated film\n${texts.map((s) => `${s.name}: ${s.summary}. Best for: ${s.best_for}`).join("\n")}`;
-  const { job } = read(await claude({ system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
+  const { job } = read(await claude({ effort: "low", system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
   return texts.some((s) => s.name === job) ? makeText(input, job) : makeFilm(input);
 };
 
