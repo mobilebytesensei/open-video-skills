@@ -40,6 +40,8 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 - `mode` is `short` or `long`. Leave it out: the library takes `long` when the script has more than 20 shots or a line over 200 letters. One line holds up to 600 letters, and `plan.notes` says so if a longer one is cut.
 - `title` is the film's title. Left out, it is the start of the first line.
 
+**Formats by name:** `parts().formats`, `adverts`, `deliveries` and `presenters` (also in `registry.json` under `parts`) are the shapes that a person picks: a talking head, a podcast clip, problem and answer, this or that. Each one has a `template` with that shape, and says which `style`, `closed`, `format` or place suits it.
+
 **The big cast:** `who: "cast-0001"` to `"cast-2400"` works wherever a character is named: a shot, `series.cast`, `host` and `change.hero`. For a picker, read `cast.json` and cut the face from `previews/cast/{sheet}.webp` at its `column` and `row` (see `cast` in `registry.json`), or call `browseCast()`. A number is always the same person.
 
 **Writing the script:** `parts().playbooks` (also `parts.playbooks` in `registry.json`) holds rules for the hook, the shape, the middle, the ending, sharing and honesty. `playbookText(["hook", "ending"])` gives them as text for your own prompt. `scriptCheck({ script }).structure` says what a finished script is made of: `mode`, `hook`, `proof`, `process`, `cta`, the line that `answer`s the opening, and `tips`. The ids are in `parts().structure`. It is a guess from the words, so help a writer with it and do not refuse a script.
