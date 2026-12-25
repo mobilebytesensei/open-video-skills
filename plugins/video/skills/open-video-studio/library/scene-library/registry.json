@@ -5940,7 +5940,7 @@
     "characters": 5,
     "speakers": 0,
     "hook": "eyes",
-    "look": "doodle",
+    "look": "clay",
     "formats": [
      "vertical",
      "wide",
@@ -5975,7 +5975,7 @@
    "format": "vertical",
    "style": "narrator",
    "told": "narrator",
-   "seconds": 29,
+   "seconds": 30,
    "length": "medium",
    "shots": 6,
    "preview": "previews/five-sleepy-animals.jpg",
