@@ -77,6 +77,7 @@ Every field here is optional. Use them where they help the story.
 | To get | Set |
 | --- | --- |
 | **A documentary, a journey or years** | `scene` in a shot, in place of a world and people: `{ "draw": "board", "options": { "surface": "cork", "end": "all", "cards": [{ "kind": "photo", "text": "The station", "old": true, "photo": { "world": "station", "cast": [{ "who": "man" }] } }, { "kind": "date", "note": "MAY", "text": "1931" }] } }`. Kinds: `photo`, `portrait`, `frame` (all take `src` for a real picture), `paper`, `number`, `date`, `note`, `map`. `route` and `globe` take `places` with `name`, `note`, `lat`, `lon`; `timeline` takes `items` with `when`, `text`, `photo`; `dayarc` takes `items` with an hour in `when`, and one `photo`. Use style `narrator`, and only true facts and positions |
+| **Something explained** | A shot with `scene: { draw: "flow", options: { title, steps: [{ icon, text, note }], at: 2 } }` and the spoken words in `caption`. Also `growth`, `loan`, `prices`, `versus`, `ranking`, `signs`, `journey` and `cutaway`: see `parts().scenes` for the options of each. Give every shot the same options and a higher `at`, with `transition: "cut"`, and the picture moves on by itself. Icons are prop names. Or start from a template with the id `explain-…` |
 | **A person from a big cast** | `who: "cast-0042"`: 2,400 people who do not exist, always the same by number. Find one with `browseCast({ region: "india", role: "teacher", sex: "f" })` in `engine/people.js`, or in `cast.json` |
 | **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`, `soft3d` (like small vinyl toys), `ink`, `spotlight`, `popup`, `blocky`, `candy`, `glass`, `madhubani`, `warli`, `miniature`, `inkwash`, `woodblock`, `blueprint`, `anime`. `suits` in the registry names six templates for each. Any recipe plays in any look |
 | **Cuts like a real film** | `camera: "scene"`: everyone first, then closer on each speaker, and the listener's face after a strong line |
@@ -195,7 +196,7 @@ Visitor picks a template and writes an idea
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
 2. Copy `engine/`, `director.js`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
-3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only `cartoon` templates play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
+3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
 | Address | Send | Get |
