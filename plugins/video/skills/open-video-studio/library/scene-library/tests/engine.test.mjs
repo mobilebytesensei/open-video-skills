@@ -101,3 +101,11 @@ test("every kind of video has six templates in English and in Hindi", () => {
   }
   assert.deepEqual(thin, []);
 });
+
+test("each speaker can have a voice of their own", () => {
+  const t = templates.find((v) => v.id === "mosquito-trial"), plain = E.linesOf(t), cast = E.linesOf(t, { change: { voices: { owl: "bm_george", buzz: "af_bella", man: "am_adam" } } });
+  assert.ok(new Set(plain.map((l) => l.by)).size > 1); assert.ok(plain.every((l) => l.pitch > 0 && l.pace > 0 && typeof l.effect === "string"));
+  assert.ok(cast.every((l) => l.voice === { owl: "bm_george", buzz: "af_bella", man: "am_adam" }[l.by]));
+  const story = templates.find((v) => E.linesOf(v).some((l) => l.by === "narrator") && v.language === "en"), told = E.linesOf(story, { change: { voices: { narrator: "am_adam" } } });
+  assert.ok(told.filter((l) => l.by === "narrator").every((l) => l.voice === "am_adam"));
+});

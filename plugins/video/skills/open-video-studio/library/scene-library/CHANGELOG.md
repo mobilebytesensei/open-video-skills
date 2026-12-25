@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.14.0
+
+Old recipes draw exactly the same pictures.
+
+- **Who speaks, and with which voice.** In `catalogue.json`, `defaults.speakers` of each template lists everybody who speaks, in order: `id`, `label`, `voice`, `sex`, `age`, `pitch`, `pace` and how many `lines`. A host can give each of them another voice.
+- `change.voices` sets a voice for each speaker: `{ narrator: "am_adam", owl: "bm_george" }`.
+- `linesOf()` also gives `pitch`, `pace` and `effect` for each line.
+
 ## 2.13.0
 
 Old recipes draw exactly the same pictures.

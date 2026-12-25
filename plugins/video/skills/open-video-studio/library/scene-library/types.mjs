@@ -25,7 +25,7 @@ export interface Limits { shots?: number; seconds?: number; caption?: number; ta
 export interface Options { quality?: number; speech?: SpeechLine[] | null; sounds?: unknown; limits?: Limits }
 export interface Timing { seconds: number; frames: number; fps: number; shots: { shot: number; start: number; seconds: number }[]; lines: { line: number; shot: number; speaker: string; text: string; start: number; seconds: number }[]; chapters: { shot: number; title: string; start: number }[] }
 export interface Template { id: string; title: string; inputs: { key: string; label: string; value: string; type?: string }[]; film: Recipe }
-export interface Change { hero?: string; place?: World; look?: Look; format?: Shape; music?: Music; voice?: Voice; language?: Language; accent?: string }
+export interface Change { hero?: string; place?: World; look?: Look; format?: Shape; music?: Music; voice?: Voice; /** One voice for each speaker: { narrator: "am_adam", owl: "bm_george" }. The ids are in defaults.speakers of catalogue.json. */ voices?: Record<string, string>; language?: Language; accent?: string }
 export const RELEASE: string; export const RECIPE: number; export const LIMITS: Record<"short" | "long", Required<Limits>>;
 export function normalise(recipe: Recipe | unknown, options?: { limits?: Limits }): { film: Recipe; notes: string[] };
 export function migrate(recipe: unknown): Recipe; export function codeOf(recipe: Recipe): string;
@@ -64,6 +64,6 @@ export function open(template: string | Template, options?: OpenOptions): Promis
 export interface LayoutScene { say?: string; seconds?: number; feel?: Feeling; layout?: Layout; design?: DesignName; scene?: { draw: string; options: Record<string, unknown> }; [slot: string]: unknown }
 /** A narrated film made of layouts alone. */
 export function layoutFilm(script: { title?: string; design?: DesignName; format?: Shape; language?: string; music?: Music; closed?: Closed | "none"; font?: Font; narrator?: string; scenes: LayoutScene[] }): Recipe;
-export function linesOf(template: Template, options?: { words?: Record<string, string>; change?: Change }): { text: string; by: string; voice: string; language: string; feel: string }[];
+export function linesOf(template: Template, options?: { words?: Record<string, string>; change?: Change }): { text: string; by: string; voice: string; language: string; feel: string; pitch: number; pace: number; effect: string }[];
 export function parts(): Record<string, unknown> & { shapes: Shape[]; formats: ReelFormat[] }; export const SAFE: Record<"vertical" | "wide" | "square", [number, number, number, number]>;
 `; };
