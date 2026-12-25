@@ -1,0 +1,1187 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "scene-library-catalogue-1",
+ "title": "catalogue.json of a Scene Library release",
+ "description": "The one file from which a host builds its screens. Fields may be added. None is ever taken away or changes its meaning.",
+ "$defs": {
+  "label": {
+   "type": "object",
+   "description": "A text in each language. en is always there; use it when another one is missing.",
+   "required": [
+    "en"
+   ],
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "file": {
+   "type": "object",
+   "required": [
+    "file",
+    "bytes",
+    "sha256"
+   ],
+   "properties": {
+    "file": {
+     "type": "string"
+    },
+    "bytes": {
+     "type": "integer"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  }
+ },
+ "type": "object",
+ "required": [
+  "name",
+  "schema",
+  "release",
+  "languages",
+  "files",
+  "kinds",
+  "engines",
+  "templates",
+  "styles",
+  "characters",
+  "cast",
+  "places",
+  "props",
+  "scenes",
+  "elements",
+  "layouts",
+  "lights",
+  "effects",
+  "captions",
+  "captionBoxes",
+  "music",
+  "sounds",
+  "voices",
+  "fonts",
+  "retired"
+ ],
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "schema": {
+   "const": 1
+  },
+  "release": {
+   "type": "string"
+  },
+  "about": {
+   "type": "string"
+  },
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "The languages of the labels."
+  },
+  "files": {
+   "type": "object",
+   "description": "The big files.",
+   "required": [
+    "films",
+    "cast",
+    "registry",
+    "recipe",
+    "engine",
+    "module"
+   ],
+   "properties": {
+    "films": {
+     "$ref": "#/$defs/file"
+    },
+    "cast": {
+     "$ref": "#/$defs/file"
+    },
+    "registry": {
+     "$ref": "#/$defs/file"
+    },
+    "recipe": {
+     "$ref": "#/$defs/file"
+    },
+    "engine": {
+     "$ref": "#/$defs/file"
+    },
+    "module": {
+     "$ref": "#/$defs/file"
+    }
+   }
+  },
+  "kinds": {
+   "type": "array",
+   "description": "The first choice a person makes.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "preview",
+     "templates",
+     "also"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "templates": {
+      "type": "integer",
+      "description": "Templates with this as their main kind."
+     },
+     "also": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "engines": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "styles"
+    ],
+    "properties": {
+     "id": {
+      "enum": [
+       "cartoon",
+       "board",
+       "3d",
+       "explainer"
+      ]
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "styles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "moods": {
+   "type": "array"
+  },
+  "audiences": {
+   "type": "array"
+  },
+  "lengths": {
+   "type": "array"
+  },
+  "spoken": {
+   "type": "array",
+   "description": "The languages that templates speak."
+  },
+  "templates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "also",
+     "title",
+     "idea",
+     "tags",
+     "audience",
+     "mood",
+     "language",
+     "formats",
+     "seconds",
+     "length",
+     "engine",
+     "plays",
+     "styles",
+     "voices",
+     "inputs",
+     "defaults",
+     "changes",
+     "preview",
+     "since",
+     "series"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     },
+     "also": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Other kinds it can be found under."
+     },
+     "title": {
+      "$ref": "#/$defs/label"
+     },
+     "idea": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "audience": {
+      "type": "string"
+     },
+     "mood": {
+      "type": "string"
+     },
+     "language": {
+      "type": "string",
+      "description": "What it says, not the language of its labels."
+     },
+     "formats": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "vertical",
+        "wide",
+        "square"
+       ]
+      }
+     },
+     "seconds": {
+      "type": "number"
+     },
+     "length": {
+      "enum": [
+       "short",
+       "medium",
+       "long"
+      ]
+     },
+     "engine": {
+      "type": "string"
+     },
+     "plays": {
+      "enum": [
+       "browser",
+       "studio"
+      ],
+      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it."
+     },
+     "styles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "The styles that open() may be given."
+     },
+     "best": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "The styles that suit it most."
+     },
+     "voices": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Who speaks, from the real lines."
+     },
+     "lines": {
+      "type": "integer",
+      "description": "How many lines are spoken."
+     },
+     "inputs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "key",
+        "type",
+        "label",
+        "value"
+       ],
+       "properties": {
+        "key": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "label": {
+         "$ref": "#/$defs/label"
+        },
+        "value": {
+         "type": "string"
+        },
+        "max": {
+         "type": "integer",
+         "description": "How many letters fit, measured with lint()."
+        }
+       }
+      }
+     },
+     "defaults": {
+      "type": "object",
+      "description": "What it was made with.",
+      "properties": {
+       "style": {
+        "type": "string"
+       },
+       "characters": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "places": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "scenes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "music": {
+        "type": "string"
+       },
+       "voice": {
+        "type": "string"
+       },
+       "captions": {
+        "type": "string"
+       },
+       "captionBox": {
+        "type": "string"
+       },
+       "format": {
+        "type": "string"
+       },
+       "accent": {
+        "type": "string"
+       }
+      }
+     },
+     "changes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What open() may change: hero, place, style, format, accent, music, voice, language."
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "clip": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "series": {
+      "type": "boolean"
+     },
+     "retired": {
+      "type": "string",
+      "description": "The id of the template that takes its place."
+     }
+    }
+   }
+  },
+  "styles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "engines",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "engines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "suits": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "characters": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "floats": {
+      "type": "boolean"
+     },
+     "sits": {
+      "type": "boolean"
+     },
+     "holds": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "cast": {
+   "type": "object",
+   "description": "2,400 more people, in files.cast. Each one has a place on a sheet.",
+   "required": [
+    "people",
+    "sheets",
+    "cell",
+    "across"
+   ]
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "props": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "fields": {}
+    }
+   }
+  },
+  "elements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "fields": {}
+    }
+   }
+  },
+  "layouts": {
+   "type": "array",
+   "description": "Empty until #66."
+  },
+  "lights": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "effects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "captions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "captionBoxes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "music": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "sample"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "sounds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "sample"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "voices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "sample"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "sex": {
+      "type": "string"
+     },
+     "language": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "fonts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "tags",
+     "since",
+     "preview",
+     "files"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "preview": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "sample": {
+      "type": "string",
+      "pattern": "^(previews|samples|media|fonts)/",
+      "description": "From the top of the release."
+     },
+     "since": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "pack": {
+      "type": "string"
+     },
+     "family": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "number"
+     },
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "file",
+        "range"
+       ],
+       "properties": {
+        "file": {
+         "type": "string",
+         "pattern": "^(previews|samples|media|fonts)/",
+         "description": "From the top of the release."
+        },
+        "range": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "retired": {
+   "type": "object",
+   "description": "Old ids that still work, and the id to show instead."
+  }
+ }
+}

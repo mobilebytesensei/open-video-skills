@@ -11,6 +11,12 @@
   { "label": "People who walk and talk", "about": "2D people with many actions", "skill": "charai" },
   { "label": "AI footage", "about": "Prompts for realistic clips", "skill": "video-prompt-craft" }
  ],
+ "engines": [
+  { "id": "cartoon", "label": "Cartoon", "about": "Drawn characters. Every style works", "visual": "cartoon", "not": [] },
+  { "id": "board", "label": "Documentary board", "about": "Photos, maps, papers and time lines. Four styles do not change a board, so they are not offered", "visual": "documentary", "not": ["clay", "comic", "blocky", "candy"] },
+  { "id": "3d", "label": "3D", "about": "Rounded characters with soft light. Another style makes the same film flat", "visual": "three-d", "only": ["soft3d"] }
+ ],
+ "audiences": { "everyone": { "en": "Everyone", "hi": "सभी" }, "children": { "en": "Children", "hi": "बच्चे" }, "adults": { "en": "Adults", "hi": "वयस्क" }, "customers": { "en": "Customers", "hi": "ग्राहक" } },
  "purposes": [
   { "id": "story", "label": "Stories", "about": "Tales, mystery, horror and wonder" },
   { "id": "true-story", "label": "True stories", "about": "History, crime and real people, with sources" },

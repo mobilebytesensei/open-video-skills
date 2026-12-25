@@ -74,9 +74,34 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **Before the first frame**, call `await loadFonts(fontsFor(film.film))`, `await loadPictures(film.film)` and `await settle(film)`, in that order. A browser that has just started can draw the first frames a little differently. `settle` draws until the picture stays the same, and tells you in `changed` what was different. `render.mjs` does this by itself.
 
+## Record it yourself
+
+If your application records a page frame by frame, use `open()`. It works the same for every template with `plays: "browser"`, whatever engine draws it.
+
+```html
+<script src="/scene-library/v2.9.0/scene-library.global.js"></script>
+<script type="module">
+  const assets = "/scene-library/v2.9.0/", films = await (await fetch(`${assets}templates.json`)).json();
+  const template = films.find((t) => t.id === "lost-star"), words = { child: "आशा" };
+  const lines = SceneLibrary.linesOf(template, { words });               // the words for your voices, in order
+  const film = await SceneLibrary.open(template, { words, style: "paper", format: "vertical", assets, speech: [2.1, 3.4] }); // one entry for each line
+  await film.ready;                                                      // rejects when a font or a picture is missing
+  for (let i = 0; i < film.duration * 30; i++) { film.seek(i / 30); /* film.canvas now shows this frame */ }
+</script>
+```
+
+- **`seek(t)` draws at once.** The picture is on `film.canvas` when it returns, and the same time gives the same picture.
+- `speech` sets the timing: an entry is a length in seconds, or `{ seconds, words, levels }` as in `recipe.schema.json`. Give one for each entry of `linesOf()`, in that order. Without `speech` the lengths are guessed, and a film with only written captions has no `lines`.
+- `film.lines` has `start` and `end` in seconds of the film. `film.cues` has `at`, `sound`, `volume` and `sample`, a path in the release. A cue with `loop` is a quiet background for the whole film: repeat it.
+- Fonts come from `assets`, and nothing is loaded from any other address. There is no font file for Korean, Japanese or Chinese letters, so `ready` rejects there. Emoji come from the computer that draws.
+- A template with a `picture` input needs a real address for it.
+- To put everything into one page, pass the template itself as above, and put the engine inside a `<script>`.
+
 ## Pickers, labels and results
 
-- Build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
+- **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. First `kinds`, then `templates` with that `kind` or with it in `also`, then `defaults` and `changes`. Offer only the styles in the template's `styles`. Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
+
+- An older way that still works: build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
 - Serve the pictures from your own address. Each `preview`, `sample` and `clip` is a path from the top of the release, so put your address in front of it and not `base` or `media`, which only work while the library's repository is public. After a download, run `sha256sum -c SHA256SUMS`: it lists every file.
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
 - To say what worked, send rows with `template`, `hook`, `look`, `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
@@ -95,6 +120,8 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 | `scene-library.js`, `scene-library.min.js` | Drawing, checks, music and sounds, as a module |
 | `scene-library.global.js` | The same, as a classic script that defines `SceneLibrary`. For a page that you build as text, with the engine inside a `<script>` |
 | `scene-director.js` | Only the instructions and schemas for the model |
+| `catalogue.json`, `catalogue.schema.json` | Everything the screens show, in one file |
+| `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
 | `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
 
 Use one of the first four in a page, not two: each holds its own copy of the library, so a pack that you register in one is unknown to the other. None of them has voice code. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.

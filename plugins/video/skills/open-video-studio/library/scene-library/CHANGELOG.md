@@ -6,6 +6,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.9.0
+
+Old recipes draw exactly the same pictures.
+
+- **`catalogue.json`: one file for all the screens of an application** (#84). Kinds of video, templates, styles, characters, places, props, scenes, captions, music, sounds, voices and fonts, each with an id, labels, tags, a picture or a sound, and `since`. A template says its kind, engine, styles, speakers, defaults, what can be changed, and how many letters fit in each input. `files` gives the size and sum of the films, the cast and the engine. Its shape is in `catalogue.schema.json`. It is only in a release.
+- **`open(template, options)`: one way to open any template and record the canvas yourself.** It gives `ready`, `seek(t)`, `canvas`, `duration`, `lines` and `cues`. `linesOf(template)` gives the words for the voices first. See "Record it yourself" in `HOST.md`.
+- **Fonts are in the release**, with their licences: every font of the library, Hindi letters, and one font for each of 12 other scripts. `open()` loads them from your address and never from another one.
+- Hindi labels for characters, places, props, styles, lights, effects, captions, music, sounds and template titles.
+- Three more sounds as files: the quiet background of `day`, `night` and `rain`.
+- Fixed: since 2.7.0, `parts().formats` holds the kinds of reel and not the shapes, so `format` in `schema.json`, `recipe.schema.json` and the types listed the wrong values. The shapes are now `parts().shapes`. `Package` has `mode` and `title` (#87).
+
 ## 2.8.0
 
 Old recipes draw exactly the same pictures.
