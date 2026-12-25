@@ -1,15 +1,18 @@
 name: Release the Scene Library
 
+# A maintainer opens this workflow on the Actions page and presses "Run workflow". It makes the tag and the release for the version in package.json.
+# Pushing the tag scene-library-v<version> does the same.
 on:
   push:
     tags: ["scene-library-v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -19,11 +22,13 @@ jobs:
       - name: Build the files
         working-directory: plugins/video/skills/open-video-studio/library/scene-library
         run: |
-          test "scene-library-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          tag="scene-library-v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$tag" = "$GITHUB_REF_NAME"; else test "$GITHUB_REF_NAME" = dev; fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
           node build.mjs --release dist
-          cd dist && zip -qr "../$GITHUB_REF_NAME.zip" .
+          cd dist && zip -qr "../$tag.zip" .
       - name: Attach them to a release
         working-directory: plugins/video/skills/open-video-studio/library/scene-library
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "$GITHUB_REF_NAME.zip" dist/scene-library.js dist/scene-library.min.js dist/scene-library.d.ts dist/scene-director.js dist/recipe.schema.json dist/registry.json dist/templates.json dist/SHA256SUMS --title "Scene Library ${GITHUB_REF_NAME#scene-library-v}" --notes-file CHANGELOG.md
+        run: gh release create "$TAG" "$TAG.zip" dist/scene-library.js dist/scene-library.min.js dist/scene-library.d.ts dist/scene-director.js dist/recipe.schema.json dist/registry.json dist/templates.json dist/SHA256SUMS --target "$GITHUB_SHA" --title "Scene Library ${TAG#scene-library-v}" --notes-file CHANGELOG.md
