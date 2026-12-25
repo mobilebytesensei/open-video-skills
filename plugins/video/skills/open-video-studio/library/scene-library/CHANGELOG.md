@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.2.1
+
+Fixes for hosts that send a finished script. Films that are already saved draw the same pictures. A script that is staged again without a model can get another place or another cast.
+
+- **No word is lost in silence.** A script with a line that a short film cannot hold gets the long limits by itself. `normalise` has a note when it cuts a line. The package also takes `mode` and `title`.
+- **`change` works for a script and for a prompt**, not only for a template: `hero`, `place`, `look`, `music`, `accent` and the others. A model gets the same wishes. A change that cannot be used has a note.
+- **A title is not a second person:** "the lion, king of the jungle" shows a lion and no king.
+- **A place that the script or `shows` names** comes before the home of the series, and before what happens there: a lion asleep in a forest is in the forest and not in a bedroom. A scene that names no place stays where the story was.
+
 ## 2.2.0
 
 Old recipes draw exactly the same pictures. **What changes for a host:** a sentence that names a deer, a crow, a tortoise, a hunter, a bell or a net now gets that part, where the simple staging used another animal or nothing before.

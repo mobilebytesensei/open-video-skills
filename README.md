@@ -98,7 +98,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 | | |
 | --- | --- |
 | **117 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
-| **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
+| **74 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **72 places** | Living room, market, tea stall, train, hospital, courtroom, cricket ground, rice field, space and more, with your own sign, crowd and colour |
 | **7 art styles** | Cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
 | **Your own cast** | Describe people, animals and things. They look the same in every shot and every episode |
@@ -111,7 +111,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 | **24 hooks, 14 openings** | The first three seconds: something happens on the screen, a line you cannot leave, and big words that work without sound. It improves your chances, but nobody can promise a viral video |
 | **22 feelings** | Chosen from the script. The voice, face, hands, listener and camera all act them, down to a real whisper |
 | **10 story shapes** | Each beat has its feeling, camera and light |
-| **And** | 195 props, 14 effects, 8 kinds of light, films from 15 seconds to many minutes |
+| **And** | 199 props, 14 effects, 8 kinds of light, films from 15 seconds to many minutes |
 
 ```
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi

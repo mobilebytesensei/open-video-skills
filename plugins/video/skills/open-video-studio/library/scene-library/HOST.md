@@ -36,6 +36,10 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 
 **The package:** `script` (scenes with narration and lines), or a `prompt`, or a `template` with `words`. Add `series`, `format`, `language`, `seconds`, `take`, `speech` and `meta` when you have them.
 
+- `change` is what a viewer picked: `hero`, `place`, `look`, `music`, `accent` and so on (see `changes` in `registry.json`). It works for a script, a prompt and a template, and the words stay the same. `place` is used where the script names no place. A change that cannot be used is in `plan.notes`.
+- `mode` is `short` or `long`. Leave it out: the library takes `long` when the script has more than 20 shots or a line over 200 letters. One line holds up to 600 letters, and `plan.notes` says so if a longer one is cut.
+- `title` is the film's title. Left out, it is the start of the first line.
+
 **The plan:** `recipe`, `code` (changes when anything drawn or said changes, so use it as a cache key), `notes`, `lint`, `lines`, `timing`, `wanted` (parts that the package or the model named and the library does not have, with the part that was used instead), `check` and your `meta`, unchanged.
 
 **A series** keeps the cast, voices, places, look, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.

@@ -68,14 +68,22 @@ const NOT_A_THING = new Set(["balance", "cards", "money", "light", "sign", "stan
 let things; const props = () => (things ||= parts().props.filter((p) => /^[a-z]{3,}$/.test(p) && !NOT_A_THING.has(p)).map((id) => ({ id, test: edge(`${BEFORE}\\s+(?:[\\p{L}]+\\s+){0,2}?${id}s?${id === "net" ? "(?!\\s+(?:profit|worth|result|income|loss|gain|weight|salary|pay|zero))" : ""}`) })));
 /** What somebody does in a sentence: the first thing after their name, or else in the whole sentence. Gives { action, face }. */
 export const doing = (text) => { let best = null; for (const [action, test] of VERBS) { const at = String(text).search(test); if (at >= 0 && (!best || at < best.at)) best = { at, action }; } return best ? { action: best.action, face: FACE[best.action] || "normal" } : null; };
+// A title is not a second person: "the lion, king of the jungle", "King Lion", "जंगल का राजा शेर", "a mother bear".
+const TITLES = ["king", "queen", "hero", "businessman", "teacher"], KIN = ["mother", "father", "grandma", "grandpa", "girl", "boy", "toddler", "woman", "man"], ANIMAL = new Set(["cat", "dog", "rabbit", "bear", "panda", "fox", "lion", "tiger", "elephant", "monkey", "owl", "penguin", "parrot", "mouse", "fish", "bee", "deer", "crow", "tortoise", "robot", "ghost"]);
+const untitled = (found, say) => found.filter((f, i) => {
+  const title = TITLES.includes(f.who), next = found[i + 1], last = found[i - 1], after = say.slice(f.end), until = next ? say.slice(f.end, next.at) : "", since = last ? say.slice(last.end, f.at) : ""; if (!title && !KIN.includes(f.who)) return true; const animal = (o) => o && ANIMAL.has(o.who);
+  if (animal(next) && /^\s+$/.test(until)) { const latin = /[a-z]$/i.test(say.slice(f.at, f.end)); if (latin || (title && (/(?:का|के|की)\s+$/u.test(say.slice(0, f.at)) || !/^\s+(?:को|से|पर|का|की|के)(?=\s)/u.test(say.slice(next.end))))) return false; }
+  if (!title) return true; if (next && /^\s+of\s+(?:the\s+|this\s+|all\s+(?:the\s+)?)?\p{L}+\s*(?:,\s*(?:the|a|an)?|(?:was|is)\s+(?:the|a|an))\s+$/iu.test(until)) return false;
+  return !(last && ((/^\s*(?:,|is|was)\s*(?:the|a|an|our|their)?\s+$/iu.test(since) && /^\s+of\b/i.test(after)) || /^\s*,?\s*(?:[\p{L}\p{M}]+\s+)?[\p{L}\p{M}]+\s+(?:का|के|की)\s+$/u.test(since)));
+});
 /**
  * Who and what a sentence names. `own` is { name: who } for the film's own characters and cast, and is looked at first.
  * Gives { people: [{ who, action, face }], props: [id] }, in the order of the sentence, at most three people and two things.
  */
 export const reading = (text, own = {}) => {
-  const say = String(text).replace(/\*/g, ""), found = []; const add = (who, test) => { test.lastIndex = 0; const m = test.exec(say); if (m && !found.some((f) => f.who === who || (m.index < f.end && m.index + m[0].length > f.at))) found.push({ who, at: m.index, end: m.index + m[0].length }); };
+  const say = String(text).replace(/\*/g, ""), found = []; const add = (who, test) => { test.lastIndex = 0; const m = test.exec(say); const kin = m && ANIMAL.has(who) ? found.findIndex((f) => KIN.includes(f.who) && f.at >= m.index && f.end < m.index + m[0].length) : -1; if (kin >= 0) found.splice(kin, 1); if (m && !found.some((f) => f.who === who || (m.index < f.end && m.index + m[0].length > f.at))) found.push({ who, at: m.index, end: m.index + m[0].length }); };
   for (const [name, who] of Object.entries(own).sort((a, b) => b[0].length - a[0].length)) if (name.trim().length > 1) add(who, edge(`${safe(name.trim())}(?:'s)?`)); for (const p of people()) add(p.id, p.test);
-  found.sort((a, b) => a.at - b.at); const list = found.slice(0, 3), named = list.map((f, i) => { const after = doing(say.slice(f.end, found[i + 1]?.at ?? say.length)); return { who: f.who, ...(after || (list.length === 1 && doing(say)) || { action: "idle", face: "normal" }) }; });
+  found.sort((a, b) => a.at - b.at); const real = untitled(found, say), list = real.slice(0, 3), named = list.map((f, i) => { const after = doing(say.slice(f.end, real[i + 1]?.at ?? say.length)); return { who: f.who, ...(after || (list.length === 1 && doing(say)) || { action: "idle", face: "normal" }) }; });
   const seen = props().flatMap((p) => { p.test.lastIndex = 0; const m = p.test.exec(say); return m ? [{ id: p.id, at: m.index }] : []; }).sort((a, b) => a.at - b.at).map((p) => p.id); return { people: named, props: [...new Set(seen)].slice(0, 2) };
 };
 /** Does a sentence go on about the people of the one before? */
