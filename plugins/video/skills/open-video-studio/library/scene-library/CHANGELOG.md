@@ -6,6 +6,16 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.18.0
+
+Old recipes draw exactly the same pictures. This release comes from the first films made with the real Claude API.
+
+- **Films that are written whole have room.** A story, a film for kids, a true story or a devotional one has at least five shots, and people speak for themselves. `seconds` in the request sets another length.
+- **They also list their facts.** Before, `facts` was always empty for them.
+- **A claim with a number, and one that is less than common knowledge, is marked `check`,** also when the model was sure.
+- The title, the lines and the sounds of a sample are not taken over: a title or a line that is the same goes back to the model once.
+- The quiz counts down or gives a hint before the answer. In Hindi it no longer reads out "ए, बी, सी, या डी?".
+
 ## 2.17.1
 
 - **Fixed in `server.mjs`:** it refused `reading.js`, so the page opened and none of its buttons worked. The checks now open the page in a real browser and make a film.

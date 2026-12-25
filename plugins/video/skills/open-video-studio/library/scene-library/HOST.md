@@ -72,6 +72,7 @@ It asks the model twice: once to choose the type, the template and the language,
 | `facts` | Facts that you have checked. The film uses these and adds no others. **Always send them for `news`** |
 | `words` | Fields to keep exactly, such as a price or a name |
 | `avoid` | Subjects that the channel has already used |
+| `seconds` | The length you want, for films that are written whole. Without it they have 30 to 60 seconds |
 
 - **Two ways to write.** `mode: "words"`: the pictures stay, and every word is new. `made.words` and `made.source` fill your form: after a person changes a word, `fill(made.source, made.words)` makes the film again. `mode: "whole"`: the template's lines were its story, so the film is written new, in the way of `direct()`. `catalogue.json` says which one a template is, in `writes`.
 - **The skills** are plain text in `type-skills/<kind>.md`, and together in `type-skills.json`. Put one in your own system prompt when you write scripts yourself. `chooseQuestion()`, `writeQuestion()` and `checkWords()` are the steps of `create()`, for a host that wants its own order.

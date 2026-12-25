@@ -10,7 +10,8 @@ One impossible thing in an ordinary place: horror and mystery. Two people and on
 3. One person wants one thing. Say what they lose if they fail.
 4. Join the shots with "but" and "so", never with "and then".
 5. Slow down before the worst moment. The shortest sentence of the film stands there.
-6. End on a picture or a line, not on a moral.
+6. People speak for themselves, in lines that only they would say.
+7. End on a picture or a line, not on a moral.
 
 ## On the screen
 Few words. A title or a time, such as "3:07 a.m.". Never the punch line before it is spoken.
