@@ -71,17 +71,17 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 215 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 263 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 76 places and 21 art styles | 154 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
-| **Documentary board** | A camera gliding over photos, maps, a globe, papers and years | 13 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (6) and [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) (7) | At once in the browser, or a few minutes |
-| **Explainer** | Steps, savings, loans, prices, comparisons, maps, dates, countdowns and the inside of machines, from your own words and numbers | 21 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **2D cartoon** | Drawn characters who talk, in 76 places and 21 art styles | 177 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **Documentary board** | A camera gliding over photos, maps, a globe, papers and years | 17 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (10) and [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) (7) | At once in the browser, or a few minutes |
+| **Explainer** | Steps, savings, loans, prices, comparisons, maps, dates, countdowns and the inside of machines, from your own words and numbers | 22 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **3D film** | Soft toys in the browser, or puppets, clay, products and names with real light | 15 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (6) and [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) (9) | At once in the browser. With real light, about 5 to 25 minutes for a short film without a graphics card |
-| **Words on screen** | Big words, lists, numbers, myths, quizzes and dates: 27 layouts in 60 designs | 12 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **Words on screen** | Big words, lists, numbers, myths, quizzes and dates: 27 layouts in 60 designs | 32 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 
 ![Six explainers: a payment step by step, a scam, a loan, a journey on a map, a countdown and the inside of a phone](media/explainers.jpg)
 

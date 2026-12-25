@@ -92,3 +92,12 @@ test("a layout says which slot is too long, too full or empty", () => {
 test("every starter has ten episodes in two languages, and each one makes another film", () => {
   const { starters } = json("starters.json"); assert.equal(starters.length, 10); for (const s of starters) for (const [code, id] of Object.entries(s.templates)) { const t = templates.find((v) => v.id === id), films = s.episodes[code].map((words, i) => E.fill(t, { ...words, episode: i + 1 })); assert.equal(films.length, 10, id); assert.equal(new Set(films.map((f) => JSON.stringify(f.shots))).size, 10); for (const f of films) { assert.deepEqual(E.normalise(f).notes, [], id); assert.ok(!/\{\{/.test(JSON.stringify(f)), id); const seconds = E.createFilm(f).settings.seconds; assert.ok(seconds > 12 && seconds < 45, `${id}: ${seconds}`); } }
 });
+
+test("every kind of video has six templates in English and in Hindi", () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url))), { kinds, templates: rows } = read("kinds.json"), all = read("templates.json"), thin = [];
+  for (const { id } of kinds) for (const hindi of [false, true]) {
+    const n = all.filter((t) => (t.language === "hi") === hindi && [rows[t.id].kind, ...(rows[t.id].also || [])].includes(id)).length;
+    if (n < 6) thin.push(`${id} ${hindi ? "hi" : "en"}: ${n}`);
+  }
+  assert.deepEqual(thin, []);
+});
