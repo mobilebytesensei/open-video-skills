@@ -77,7 +77,7 @@ Pick a template when you want a video now. Change the words or type a new idea, 
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 72 places and 7 art styles | 102 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **2D cartoon** | Drawn characters who talk, in 72 places and 7 art styles | 108 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **Documentary board** | A camera gliding over photos, maps, papers and stamps | 7 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | A few minutes |
 | **3D film** | Puppets, clay, products and names, with real light | 9 | [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) | About 5 to 25 minutes for a short film without a graphics card |
 
@@ -97,7 +97,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 
 | | |
 | --- | --- |
-| **102 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
+| **108 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
 | **72 places** | Living room, market, tea stall, train, hospital, courtroom, cricket ground, rice field, space and more, with your own sign, crowd and colour |
 | **7 art styles** | Cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
