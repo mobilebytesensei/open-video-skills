@@ -461,7 +461,7 @@ Open: `library/scene-library/GUIDE.md`. Ready templates, characters and places t
 | Show me templates for my idea | Follow Choose a template |
 | Tell a story with feeling | Follow Shape the story and Act the feelings, with the style storyteller, then Make a film |
 | Make characters talk to each other | Follow Choose how it is told, with the style characters, then Make a film |
-| Make a film from a prompt or template | Follow Make a film |
+| Make any type of video from one sentence: quiz, news, story | Follow Write any type of video, then Make a film |
 | Give a film better hooks | Follow Hook people in the first three seconds |
 | Choose voices, music, captions or fonts | Follow Give it voices and Music, sounds, fonts and captions. Ask for the language and accent only if the words do not show them |
 | Film my finished script, word for word | Follow A script that is already written, in Direct it like a film |

@@ -8,11 +8,13 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write } from "./writer.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, ALLOW_ORIGIN: origin = "" } = process.env;
-const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills;
+const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills, kinds = JSON.parse(readFileSync(join(root, "kinds.json"), "utf8")), typed = typeSkills(), room = new Map();
+/** How many letters fit in each field of a template. */
+const limitsOf = (t) => { if (!room.has(t.id)) room.set(t.id, Object.fromEntries((t.inputs || []).map((i) => [i.key, roomFor(t, i)]).filter(([, n]) => n))); return room.get(t.id); };
 const problem = (status, message) => Object.assign(new Error(message), { status });
 
 /** One call to the Messages API. With a schema, the answer is JSON that fits it. */
@@ -29,9 +31,11 @@ const claude = async ({ system, prompt, schema }) => {
 
 const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undefined);
 /** A film from a request, on top of a template if one is given. */
-const makeFilm = async ({ prompt, template: id, format, language, words, style, look }) => {
+const makeFilm = async ({ prompt, template: id, type, format, language, words, style, look, facts, avoid, tone }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
+  if (type && !kinds.kinds.some((k) => k.id === type)) throw problem(400, `There is no type called ${String(type).slice(0, 40)}.`); const shape = ["vertical", "wide", "square"].includes(format) ? format : undefined;
+  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
   const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };
@@ -45,7 +49,7 @@ const makeText = async ({ prompt, language }, name) => {
 
 /** The one entry point: it reads the request and chooses the right skill. */
 const create = async (input) => {
-  if (input.template) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
+  if (input.template || input.type) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
   const texts = skills.filter((s) => s.website === "text"), names = ["film", ...texts.map((s) => s.name)];
   const system = `Choose who does a job for a video website. Answer "film" when the user wants something to watch: a video, animation, visual, reel, scene, greeting, explainer or advert, or when they only give an idea. Choose another name only when they clearly ask for words, such as a script, a hook, ideas or a shot list.\n\nfilm: makes an animated film\n${texts.map((s) => `${s.name}: ${s.summary}. Best for: ${s.best_for}`).join("\n")}`;
   const { job } = read(await claude({ system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
