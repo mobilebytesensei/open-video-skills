@@ -6,3 +6,6 @@ __pycache__/
 /renders/
 **/kit/out/
 **/scene-library/voice/
+**/scene-library/dist/
+**/compare-result/
+**/pack-registry.json

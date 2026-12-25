@@ -1,0 +1,27 @@
+name: "What worked"
+description: "How templates and hooks did with real viewers"
+title: "What worked: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: rows
+    attributes:
+      label: "Results"
+      description: "Rows with template, hook, look, format, seconds, views, after3s and toEnd. No names, accounts, links or other personal data."
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: "Kind of channel and country"
+      description: "General, such as: cooking, India."
+    validations:
+      required: false
+  - type: textarea
+    id: learned
+    attributes:
+      label: "What you learned"
+      description: ""
+    validations:
+      required: false

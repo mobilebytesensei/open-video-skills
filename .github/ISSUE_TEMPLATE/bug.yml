@@ -1,0 +1,34 @@
+name: "Bug in a film"
+description: "A film looks or sounds wrong"
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: "What is wrong"
+      description: "Which second, and what you expected."
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: "The recipe"
+      description: "Copy recipe on the page, or your film.json. Take out private words first."
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: "Release"
+      description: "From made.release in the recipe, or the commit."
+    validations:
+      required: false
+  - type: input
+    id: where
+    attributes:
+      label: "Where"
+      description: "Browser and system, or render.mjs."
+    validations:
+      required: false

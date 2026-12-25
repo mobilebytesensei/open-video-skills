@@ -1,0 +1,873 @@
+{
+ "about": "Long form: 60 shots, chapters and more than one piece of music",
+ "film": {
+  "title": "long-four-minutes",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "mode": "long",
+  "format": "wide",
+  "captions": "clean",
+  "chapters": [
+   {
+    "shot": 1,
+    "title": "The house",
+    "music": "calm"
+   },
+   {
+    "shot": 21,
+    "title": "The door",
+    "music": "suspense"
+   },
+   {
+    "shot": 41,
+    "title": "The key",
+    "music": "epic"
+   }
+  ],
+  "shots": [
+   {
+    "seconds": 4,
+    "world": "meadow",
+    "light": "day",
+    "camera": "hold",
+    "caption": "Part 1 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "idle"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "forest",
+    "light": "morning",
+    "camera": "push-in",
+    "caption": "Part 2 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "walk"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "beach",
+    "light": "sunset",
+    "camera": "pull-back",
+    "caption": "Part 3 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "run"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "underwater",
+    "light": "night",
+    "camera": "pan-left",
+    "caption": "Part 4 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "hop"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "space",
+    "light": "storm",
+    "camera": "pan-right",
+    "caption": "Part 5 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "wave"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "desert",
+    "light": "winter",
+    "camera": "crane-down",
+    "caption": "Part 6 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "point"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "snow",
+    "light": "neon",
+    "camera": "crane-up",
+    "caption": "Part 7 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "talk"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "farm",
+    "light": "spooky",
+    "camera": "follow",
+    "caption": "Part 8 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "think"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "street",
+    "light": "day",
+    "camera": "shake",
+    "caption": "Part 9 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "cheer"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "city",
+    "light": "morning",
+    "camera": "speaker",
+    "caption": "Part 10 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "dance"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "classroom",
+    "light": "sunset",
+    "camera": "hold",
+    "caption": "Part 11 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "laugh"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "bedroom",
+    "light": "night",
+    "camera": "push-in",
+    "caption": "Part 12 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "sad"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "kitchen",
+    "light": "storm",
+    "camera": "pull-back",
+    "caption": "Part 13 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "scared"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "office",
+    "light": "winter",
+    "camera": "pan-left",
+    "caption": "Part 14 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "surprised"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "shop",
+    "light": "neon",
+    "camera": "pan-right",
+    "caption": "Part 15 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "angry"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "lab",
+    "light": "spooky",
+    "camera": "crane-down",
+    "caption": "Part 16 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "tired"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "circuit",
+    "light": "day",
+    "camera": "crane-up",
+    "caption": "Part 17 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "sleep"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "stage",
+    "light": "morning",
+    "camera": "follow",
+    "caption": "Part 18 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "fly"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "festival",
+    "light": "sunset",
+    "camera": "shake",
+    "caption": "Part 19 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "float"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "castle",
+    "light": "night",
+    "camera": "speaker",
+    "caption": "Part 20 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "spin"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "haunted",
+    "light": "storm",
+    "camera": "hold",
+    "caption": "Part 21 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "nod"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "clouds",
+    "light": "winter",
+    "camera": "push-in",
+    "caption": "Part 22 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "push"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "studio",
+    "light": "neon",
+    "camera": "pull-back",
+    "caption": "Part 23 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "tell"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "livingroom",
+    "light": "spooky",
+    "camera": "pan-left",
+    "caption": "Part 24 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "whisper"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "diningroom",
+    "light": "day",
+    "camera": "pan-right",
+    "caption": "Part 25 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "shrug"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "balcony",
+    "light": "morning",
+    "camera": "crane-down",
+    "caption": "Part 26 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "plead"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "bathroom",
+    "light": "sunset",
+    "camera": "crane-up",
+    "caption": "Part 27 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "stomp"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "courtyard",
+    "light": "night",
+    "camera": "follow",
+    "caption": "Part 28 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "cry"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "temple",
+    "light": "storm",
+    "camera": "shake",
+    "caption": "Part 29 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "proud"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "mosque",
+    "light": "winter",
+    "camera": "speaker",
+    "caption": "Part 30 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "lean"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "church",
+    "light": "neon",
+    "camera": "hold",
+    "caption": "Part 31 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "sit"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "market",
+    "light": "spooky",
+    "camera": "push-in",
+    "caption": "Part 32 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "kneel"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "teastall",
+    "light": "day",
+    "camera": "pull-back",
+    "caption": "Part 33 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "lie"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "restaurant",
+    "light": "morning",
+    "camera": "pan-left",
+    "caption": "Part 34 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "eat"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "cafe",
+    "light": "sunset",
+    "camera": "pan-right",
+    "caption": "Part 35 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "drink"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "hospital",
+    "light": "night",
+    "camera": "crane-down",
+    "caption": "Part 36 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "cook"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "clinic",
+    "light": "storm",
+    "camera": "crane-up",
+    "caption": "Part 37 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "type"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "bank",
+    "light": "winter",
+    "camera": "follow",
+    "caption": "Part 38 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "call"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "station",
+    "light": "neon",
+    "camera": "shake",
+    "caption": "Part 39 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "photo"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "train",
+    "light": "spooky",
+    "camera": "speaker",
+    "caption": "Part 40 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "carry"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "busride",
+    "light": "day",
+    "camera": "hold",
+    "caption": "Part 41 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "give"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "busstop",
+    "light": "morning",
+    "camera": "push-in",
+    "caption": "Part 42 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "take"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "carride",
+    "light": "sunset",
+    "camera": "pull-back",
+    "caption": "Part 43 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "throw"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "traffic",
+    "light": "night",
+    "camera": "pan-left",
+    "caption": "Part 44 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "catch"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "airport",
+    "light": "storm",
+    "camera": "pan-right",
+    "caption": "Part 45 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "clap"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "schoolgate",
+    "light": "winter",
+    "camera": "crane-down",
+    "caption": "Part 46 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "facepalm"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "playground",
+    "light": "neon",
+    "camera": "crane-up",
+    "caption": "Part 47 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "namaste"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "college",
+    "light": "spooky",
+    "camera": "follow",
+    "caption": "Part 48 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "pray"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "cricketground",
+    "light": "day",
+    "camera": "shake",
+    "caption": "Part 49 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "bow"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "gym",
+    "light": "morning",
+    "camera": "speaker",
+    "caption": "Part 50 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "hide"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "park",
+    "light": "sunset",
+    "camera": "hold",
+    "caption": "Part 51 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "sneak"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "riverbank",
+    "light": "night",
+    "camera": "push-in",
+    "caption": "Part 52 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "fall"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "mountainroad",
+    "light": "storm",
+    "camera": "pull-back",
+    "caption": "Part 53 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "getup"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "weddinghall",
+    "light": "winter",
+    "camera": "pan-left",
+    "caption": "Part 54 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "jump"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "cinema",
+    "light": "neon",
+    "camera": "pan-right",
+    "caption": "Part 55 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "shiver"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "courtroom",
+    "light": "spooky",
+    "camera": "crane-down",
+    "caption": "Part 56 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "yawn"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "policestation",
+    "light": "day",
+    "camera": "crane-up",
+    "caption": "Part 57 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "shout"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "factory",
+    "light": "morning",
+    "camera": "follow",
+    "caption": "Part 58 of the story",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 50,
+      "action": "love"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "buildingsite",
+    "light": "sunset",
+    "camera": "shake",
+    "caption": "Part 59 of the story",
+    "cast": [
+     {
+      "who": "dog",
+      "x": 50,
+      "action": "hold"
+     }
+    ]
+   },
+   {
+    "seconds": 4,
+    "world": "wheatfield",
+    "light": "night",
+    "camera": "speaker",
+    "caption": "Part 60 of the story",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50,
+      "action": "read"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "about": "Letters of tamil",
+ "film": {
+  "title": "script-tamil",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "closed": "word",
+  "captions": "none",
+  "style": "narrator",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "kitchen",
+    "caption": "பாட்டியிடம் ஒரு ரகசியம் இருந்தது.",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

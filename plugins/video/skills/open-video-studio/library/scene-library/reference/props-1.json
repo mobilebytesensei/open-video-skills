@@ -1,0 +1,655 @@
+{
+ "about": "Every prop, five in a shot",
+ "film": {
+  "title": "props-1",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "tree",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "pine",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "palm",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "bush",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "flower",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "mushroom",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "rock",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "cactus",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "shell",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "lamp",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "bench",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "sign",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "door",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "house",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "chest",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "table",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "desk",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "bed",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "bedlamp",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "picture",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "plant",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "pot",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "fruitbowl",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "chart",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "clock",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "screen",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "flask",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "microscope",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "watertank",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "antenna",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "diya",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "grave",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "charger",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "solarpanel",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "windmill",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "gift",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "balloon",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "cake",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "trophy",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "coins",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "books",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "computer",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "umbrella",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "campfire",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "tent",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "well",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "car",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "boat",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "lantern",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "heart",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "idea",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "mug",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "plate",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "rice",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "thali",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "samosa",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "pizza",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "burger",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "bread",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "apple",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "banana",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "mango",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "icecream",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "milk",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "juice",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "bottle",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "teapot",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "ladle",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "pan",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "knife",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "fridge",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "stove",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "sofa",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "armchair",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "chair",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "stool",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "charpai",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "television",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "mirror",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "shelf",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "bathtub",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "sink",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "toothbrush",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "soap",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "bucket",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "broom",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "fan",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "curtain",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "rug",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "cradle",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "toybear",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "ball",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "kite",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "blocks",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "swing",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "camera": "hold",
+    "props": [
+     {
+      "what": "slide",
+      "x": 10,
+      "size": "small"
+     },
+     {
+      "what": "drum",
+      "x": 30,
+      "size": "small"
+     },
+     {
+      "what": "guitar",
+      "x": 50,
+      "size": "small"
+     },
+     {
+      "what": "microphone",
+      "x": 70,
+      "size": "small"
+     },
+     {
+      "what": "speaker",
+      "x": 90,
+      "size": "small"
+     }
+    ]
+   }
+  ]
+ }
+}

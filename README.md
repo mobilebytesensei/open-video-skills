@@ -71,31 +71,39 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 94 templates in three visual types:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 118 templates in three visual types:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 23 places | 78 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **2D cartoon** | Drawn characters who talk, in 72 places and 7 art styles | 102 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **Documentary board** | A camera gliding over photos, maps, papers and stamps | 7 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | A few minutes |
 | **3D film** | Puppets, clay, products and names, with real light | 9 | [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) | About 5 to 25 minutes for a short film without a graphics card |
 
 In the gallery, filter them by visual type, what it is for, mood, how it is told, language and length. Ask Claude the same way: "show me spooky 3D templates", or "a true story template in Hindi".
 
 ```
+/video:open-video-studio Show me 3D templates
 /video:open-video-studio Use the 3D template clay-cookie, but with a stolen samosa
+/video:open-video-studio Make a documentary about a true story from Indian history
 ```
 
 ### In the 2D cartoon library
+
+![The same scene in seven art styles: cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book](media/looks.jpg)
 
 ![Twelve of the templates: stories, lessons, adverts, festival greetings and spooky shorts, all drawn in one cartoon style](media/templates.jpg)
 
 | | |
 | --- | --- |
-| **78 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
+| **102 templates** | Storytellers, talking characters, hosts and explainers, stories, lessons, business, money, social, festivals, planet and health, spooky |
 | **70 characters** | Families, workers, animals, and objects with faces, from a battery to the moon |
-| **23 places** | Meadow, city, classroom, under the sea, space, festival of lights, haunted hill and more |
+| **72 places** | Living room, market, tea stall, train, hospital, courtroom, cricket ground, rice field, space and more, with your own sign, crowd and colour |
+| **7 art styles** | Cartoon, paper cut-out, pencil doodle, pixel art, shadow puppets, soft clay and comic book. Any film plays in any of them |
+| **Your own cast** | Describe people, animals and things. They look the same in every shot and every episode |
+| **Directing** | Close-ups and cuts, 60 actions, people who hug, argue or hand over a cup, titles, lists and charts on the screen, your logo and an end card |
+| **Your own script** | Every word stays as you wrote it. Change one shot with a note such as "closer, and make her angry" |
 | **41 voices** | 119 languages and accents, chosen to suit each character, with moving mouths |
 | **8 ways to tell it** | Storyteller, talking characters, talking host, host with an explainer, host with characters, explainer, story with a narrator, narrator only |
 | **Sound** | 29 music tracks and 32 effects, free to use, and room for your own files |
@@ -103,7 +111,7 @@ In the gallery, filter them by visual type, what it is for, mood, how it is told
 | **24 hooks, 14 openings** | The first three seconds: something happens on the screen, a line you cannot leave, and big words that work without sound. It improves your chances, but nobody can promise a viral video |
 | **22 feelings** | Chosen from the script. The voice, face, hands, listener and camera all act them, down to a real whisper |
 | **10 story shapes** | Each beat has its feeling, camera and light |
-| **And** | 51 props, 31 actions, 14 effects, 8 kinds of light, 9 camera moves |
+| **And** | 195 props, 14 effects, 8 kinds of light, films from 15 seconds to many minutes |
 
 ```
 /video:open-video-studio Use the birthday template for my sister Asha, in Hindi
@@ -129,6 +137,7 @@ That starts a working example with a gallery and one entry point:
 | `POST /api/create` with a `prompt`, and maybe a `template` | The right skill is chosen for it: a film to play, or a text such as a script or a hook |
 
 - **[registry.json](plugins/video/skills/open-video-studio/library/scene-library/registry.json)** lists every template, with its preview, prompt and fields, and every part.
+- **[HOST.md](plugins/video/skills/open-video-studio/library/scene-library/HOST.md)** is for an app that already has its own scripts, voices or rendering: what to send, what comes back, and how to upgrade safely.
 - **[skills.json](plugins/video/skills/open-video-studio/library/scene-library/skills.json)** lists every skill, and marks the ones that a website can run. Voices, AI clips and editing need Claude or Claude Code.
 - **[The guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md#use-it-on-a-website)** shows how to add it to your own site, save videos, and stay safe. Keep your API key on the server, and add sign-in and spending limits before you go public.
 

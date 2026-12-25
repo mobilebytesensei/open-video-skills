@@ -1,0 +1,56 @@
+# Work on the Scene Library
+
+One page for people and assistants who start here. The library's guide is `GUIDE.md`. Applications that use it read `HOST.md`.
+
+## Where things are
+
+| Folder or file | What it is |
+| --- | --- |
+| `engine/film.js` | Cleans a recipe (`normalise`) and builds the film (`createFilm`) |
+| `engine/cast.js`, `world.js`, `more-props.js` | Characters and actions, places and effects, props as short drawings |
+| `engine/staging.js`, `info.js`, `look.js` | Acting and camera inside a shot, information on the screen, art styles |
+| `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
+| `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
+| `director.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
+| `reference/`, `tests/` | Films that must not change by accident, and tests |
+| `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
+
+## Take work
+
+1. Comment on the issue: "I am taking this". One issue, one branch named for it (`issue-19-places`), one pull request with `Closes #19`.
+2. An issue with no activity for a week is free again.
+3. If two pull requests change generated files, the second one merges `dev`, takes either version of those files, and runs `node build.mjs --previews`. That always solves the conflict.
+
+## Before a pull request
+
+```bash
+node build.mjs --previews     # after any change to parts or templates; then look at the new pictures
+node check.mjs                # everything that must pass, and a comparison with dev
+```
+
+Paste the last line of `check.mjs` into the pull request. If old films changed, say why.
+
+## What may only grow
+
+These are a contract. Add to them, but never rename or remove without a new first number in the version: recipe fields, part ids, the fields of `host/host.schema.json`, the shape of `registry.json`, and the names that `engine/draw.js` exports. A part that needs a better name keeps the old one in `ALIASES` in `engine/version.js`.
+
+## Rules for drawings
+
+- Draw from the time you are given and nothing else: no `Math.random`, no `Date`, no memory of the frame before. `hash(n)` gives a fixed "random" number.
+- Pass every colour through `k()`, and draw solid shapes with `solid()`, so that light and looks work.
+- Characters stand on y 0 and are about 260 high. Props stand on y 0. Nothing that belongs to somebody else.
+- `engine/stage.js` is the source. `build.mjs` copies it to `animation-studio/kit/stage.js`.
+
+## Add something
+
+- **Prop:** one line in `engine/more-props.js`. The top of that file explains the letters.
+- **Place:** `room()` or `outside()` in `engine/world.js` builds one from a colour, a floor and things that stand in it.
+- **Look:** an entry in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
+- **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
+- **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.
+- **Labels in a language:** a file in `labels/`, such as `ta.json`.
+
+## Releases
+
+A maintainer cuts them. Move "Next" in `CHANGELOG.md` under the new number, change the number in `package.json` and `engine/version.js`, run `node build.mjs --previews` and `node check.mjs`, merge, and push the tag `scene-library-v2.1.0`. The workflow builds the files and attaches them to the release. Things that are merged but not released are listed under "Next".

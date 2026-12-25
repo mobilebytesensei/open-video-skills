@@ -1,0 +1,23 @@
+// Add parts from outside the engine: a host's own, or a folder with a pack. The names join the lists that recipes, the schema and the director use.
+import { ACTIONS, CAST } from "./cast.js";
+import { LOOKS } from "./look.js";
+import { EFFECTS, WORLDS, addProp } from "./world.js";
+import { MANNERS } from "./voices.js";
+/** Scenes that a pack or a host draws itself: { id: { label, about, seconds, draw(c, { t, seconds, W, H, G, accent, options, colour }) } }. */
+export const SCENES = {};
+export const PACKS = {};
+const id = (v) => { if (!/^[a-z][a-z0-9-]{1,39}$/.test(v)) throw new Error(`"${v}" cannot be a name. Use lowercase letters, numbers and hyphens.`); return v; };
+const add = (to, from, check, pack, kind, list) => { for (const [name, v] of Object.entries(from || {})) { id(name); if (to[name] && to[name].pack !== pack) throw new Error(`${kind} "${name}" is already in the library. Give yours another name, such as ${pack}-${name}.`); check(v, name); if (typeof v === "object") v.pack = pack; to[name] = v; list.push(name); } };
+const need = (ok, text) => { if (!ok) throw new Error(text); };
+/**
+ * register({ id, label, licence, characters, worlds, props, effects, actions, looks, scenes, voices })
+ *   characters: { name: { height, tags, floats, draw(c, p, k) } }   worlds: { name: { label, tags, layers(e) } }   props: { name: { label, tags, draw(c, k, { t, level }) } }
+ *   effects: { name: (e) => (c) => {} }   actions: { name: (t) => pose }   looks: see look.js   scenes: see SCENES   voices: { character: { sex: "f", pitch: 1.1, pace: 1 } }
+ * Every drawing must depend on the time it is given and on nothing else, so that any frame can be drawn alone.
+ */
+export const register = (pack) => {
+  const name = id(pack.id || "own"), added = { id: name, label: pack.label || name, licence: pack.licence || "", about: pack.about || "", characters: [], worlds: [], props: [], effects: [], actions: [], looks: [], scenes: [] };
+  add(CAST, pack.characters, (v, n) => need(typeof v.draw === "function" && v.height > 0, `character "${n}" needs height and draw`), name, "character", added.characters); add(WORLDS, pack.worlds, (v, n) => { need(typeof v.layers === "function" && v.label, `world "${n}" needs label and layers`); v.tags ||= []; }, name, "world", added.worlds);
+  for (const [n, v] of Object.entries(pack.props || {})) { id(n); need(typeof v.draw === "function", `prop "${n}" needs draw`); addProp(n, v.draw, { label: v.label, tags: v.tags || [], pack: name }); added.props.push(n); } add(EFFECTS, pack.effects, (v, n) => need(typeof v === "function", `effect "${n}" must be a function`), name, "effect", added.effects); add(ACTIONS, pack.actions, (v, n) => need(typeof v === "function", `action "${n}" must be a function`), name, "action", added.actions);
+  add(LOOKS, pack.looks, (v, n) => { need(v.label, `look "${n}" needs a label`); v.fps ||= 0; v.tags ||= []; }, name, "look", added.looks); add(SCENES, pack.scenes, (v, n) => need(typeof v.draw === "function", `scene "${n}" needs draw`), name, "scene", added.scenes); for (const [n, v] of Object.entries(pack.voices || {})) MANNERS[n] = { sex: v.sex === "m" ? "m" : "f", pitch: +v.pitch || 1, pace: +v.pace || 1, effect: v.effect || "" }; PACKS[name] = added; return added;
+};

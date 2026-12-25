@@ -1,0 +1,27 @@
+{
+ "about": "Letters of arabic",
+ "film": {
+  "title": "script-arabic",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "closed": "word",
+  "captions": "none",
+  "style": "narrator",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "kitchen",
+    "caption": "كان لدى الجدة سر",
+    "cast": [
+     {
+      "who": "grandma",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+name: Release the Scene Library
+
+on:
+  push:
+    tags: ["scene-library-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build the files
+        working-directory: plugins/video/skills/open-video-studio/library/scene-library
+        run: |
+          test "scene-library-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+          node build.mjs --release dist
+          cd dist && zip -qr "../$GITHUB_REF_NAME.zip" .
+      - name: Attach them to a release
+        working-directory: plugins/video/skills/open-video-studio/library/scene-library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$GITHUB_REF_NAME.zip" dist/scene-library.js dist/scene-library.min.js dist/scene-library.d.ts dist/scene-director.js dist/recipe.schema.json dist/registry.json dist/templates.json dist/SHA256SUMS --title "Scene Library ${GITHUB_REF_NAME#scene-library-v}" --notes-file CHANGELOG.md

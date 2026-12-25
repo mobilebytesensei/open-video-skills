@@ -1,0 +1,270 @@
+{
+ "about": "Every framing, cuts inside a shot, focus on a prop and depth",
+ "film": {
+  "title": "camera",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "hold",
+    "framing": "auto",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "push-in",
+    "framing": "wide",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "prop1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "pull-back",
+    "framing": "full",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "pan-left",
+    "framing": "medium",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "prop1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "pan-right",
+    "framing": "close",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "crane-down",
+    "framing": "extreme",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "prop1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "crane-up",
+    "framing": "two",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "1"
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "follow",
+    "framing": "over",
+    "focus": "2",
+    "cast": [
+     {
+      "who": "man",
+      "x": 28,
+      "depth": -40
+     },
+     {
+      "who": "woman",
+      "x": 74,
+      "depth": 30
+     }
+    ],
+    "props": [
+     {
+      "what": "cake",
+      "x": 50
+     }
+    ],
+    "cuts": [
+     {
+      "at": 1,
+      "framing": "close",
+      "focus": "prop1"
+     }
+    ]
+   }
+  ]
+ }
+}

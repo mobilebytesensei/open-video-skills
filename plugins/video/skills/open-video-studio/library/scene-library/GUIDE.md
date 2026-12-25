@@ -13,11 +13,12 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `registry.json`: every template with its prompt, fields and preview, and every part by name. Search this first.
 - `templates.json`: the full recipes. `previews/`: one picture for each template.
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
+- `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
 - `skills.json`: every skill in the studio, for websites. It is generated.
 - `taxonomy.json`: the names of the visual types, purposes, moods and lengths.
 - `sound.mjs`: lets another film skill use these acted voices, music and sounds: `node sound.mjs say lines.json out/`, then `mix`.
 
-If the user wants a new look, a world that is not here, or very fine acting, use Animation Studio (`animation-studio`) instead. For a voice sample, stronger acting or another engine, use `voice-studio`, then `--speech` below.
+If the user wants a world or character that nobody could build from these parts, or very fine acting, use Animation Studio (`animation-studio`) instead. For a voice sample, stronger acting or another engine, use `voice-studio`, then `--speech` below.
 
 ## Choose a template
 
@@ -68,6 +69,46 @@ Set `style`. Use `storyteller` for a story, `hostexplainer` for how or why somet
 | `narrator` | One voice tells everything | `caption` |
 
 Use camera `speaker` for talking shots. It goes close and follows the voice. A shot waits until its last line is over.
+
+## Direct it like a film
+
+Every field here is optional. Use them where they help the story.
+
+| To get | Set |
+| --- | --- |
+| **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`. Any recipe plays in any look |
+| **Cuts like a real film** | `camera: "scene"`: everyone first, then closer on each speaker, and the listener's face after a strong line |
+| **A chosen picture** | `framing`: `wide`, `full`, `medium`, `close`, `extreme`, `two`, `over`. `focus`: `"2"` for the second person, `"prop1"` for a prop. `cuts`: `[{ "at": 2, "framing": "close", "focus": "2" }]` changes it inside the shot |
+| **Acting inside a shot** | `beats` on a character: `[{ "at": 1, "to": 40 }, { "at": 3, "action": "sit" }, { "line": 2, "face": "shocked" }]`. `line` starts it with that spoken line, which is safer than seconds |
+| **Two people together** | `pairs`: `[{ "kind": "give", "a": 2, "b": 1, "what": "mug", "at": 3 }]`. Also `handshake`, `hug`, `highfive`, `chase`, `argue`, `comfort` |
+| **Things in hands, and where they look** | `holds`, `wears`, `facing`, `look`, `intensity` (0 to 1), `depth` (-100 behind, 100 in front). In `talk`: `action` for the speaker, `react` for the listener |
+| **Information on the screen** | `elements`: `title`, `number`, `list`, `compare`, `bars`, `line`, `progress`, `map`, `quote`, `stamp`, `lower`, `icon`, `arrow`, `circle`, `picture`. Leave the caption empty where a list or chart is shown |
+| **A changed place** | `set`: `{ "sign": "RAO SWEETS", "crowd": 40, "colour": "#5fa3e0", "state": "messy" }` |
+| **A brand** | `brand`: `{ "name", "handle", "logo", "end": "Fresh every morning", "corner": "top-right" }`. `end` adds an end card |
+| **A film over 90 seconds** | `mode: "long"`, with `chapters`: `[{ "shot": 1, "title": "The house", "music": "calm" }]`. Up to 400 shots |
+
+**Their own cast.** Describe people, animals and things in `characters`, then use the name in `who`. They look the same in every shot. Show `node render.mjs film.json --cast` for approval: every character in every face.
+
+```json
+"characters": { "asha": { "builder": "person", "age": "teen", "style": "bob", "top": "hoodie", "colour": "#3fa7a0", "glasses": "#222222", "extras": ["headphones"] },
+                "mochi": { "builder": "animal", "ear": "long", "tail": "bush", "colour": "#c9d8f0" } }
+```
+
+The choices are in `parts.design` in `registry.json`, and every field is in `recipe.schema.json`. Do not copy a known character or a real person.
+
+**A script that is already written.** Never retype it. `directScript({ script, series }, ask)` in `director.js` adds places, cast and camera, and keeps every word. `stageScript` does it by simple rules, without a model. `series` keeps cast, voices, places and look the same in every episode. `takes` gives several stagings, and `redoShot(recipe, 3, "closer, and make her angry", ask)` changes one shot only. Check the script first with `scriptCheck`.
+
+**Any template can change** its hero, place, look, shape, colour, music and voice: `node render.mjs --template lost-star --hero panda --place beach --look clay`. `toTemplate(recipe)` turns a finished film into a template.
+
+**Before you show it,** run `node render.mjs film.json --lint`. It finds people who overlap or are cut off, words that are too fast or too long, missing speakers and more, and says how to fix each. `repair(recipe)` fixes the simple ones without changing a word. Still look at the sheet.
+
+**Quicker work:** `--preview` is small and fast, `--shot 3` makes one shot, `--workers 2` uses more of the computer, `--fast` lets the browser compress the film itself, `--poster` makes a cover, and `--tracks folder` saves voice, music and effects apart. On two processor cores without a graphics card, one second of film takes about 2.8 seconds to draw in vertical, 2.6 in wide and 1.5 in square, with one worker. Two workers need about 40% less.
+
+**Not in the library?** Use the nearest part, tell the user, and keep a list. `register()` and `--pack folder` add parts from outside: copy `packs/sample`.
+
+**Someone has to walk past, seen from the side?** `node charai.mjs film.json --out films/walk/skins`, run here, turns the people that the recipe designs into side-view characters for `../charai`. Draw that shot there, render it at the same size and speed, and join it to the other shots with ffmpeg.
+
+ A pack is code, so read one before you load it.
 
 ## Hook people in the first three seconds
 
@@ -129,6 +170,9 @@ node render.mjs film.json --voices              # everyone who speaks in this st
   - `natural`: American, British and Indian English, Hindi, Spanish, French, Italian and Brazilian Portuguese.
   - `close`: real voices borrowed for another language, such as Tamil, Marathi, Bengali, Urdu, Indonesian or Russian. Expect an accent and small slips. Ask someone who speaks it to check.
   - `basic`: understandable, but a robot voice, such as German, Turkish or Chinese. For work that matters, use `--speech`.
+- **A name said wrongly:** `say` in the film: `{ "Xiaomi": "Shao-mee" }`. Captions keep the real spelling. `voices`: `{ "grandma": "hf_beta" }` keeps a voice for a character through the film.
+- **Another voice engine in a page:** `speak(film, { provider })`. The provider gets the words, language, feeling and power of each line, and returns the sound.
+- **Another voice program for a video file:** `VOICE="my-voice --lang {language} --out {out} {text}" node render.mjs film.json --provider host/voice.mjs`. It works with any program that turns one line into one sound file, such as a voice model that the user runs. Check the licence of a voice before the film is published: some good open Hindi voices allow no commercial use.
 - **Any other voice:** run `--lines`, make one sound file for each line with `voice-studio`, ElevenLabs or a recording, name them in order (`01.wav`, `02.wav`), and run `node render.mjs film.json --speech folder`. Mouths and timing follow them too.
 
 Changing the language changes how words are said. It does not translate them, so write the captions in the new language as well. Listen to the result before you deliver it.
@@ -184,6 +228,6 @@ For the shared collection, follow `CONTRIBUTING.md` in the repo. Never edit thes
 
 - **Template:** add it to `templates.json` here, or in `documentary-studio` or `3d-studio`, with a `purpose` and `mood` from `taxonomy.json`. For those two, also add a picture, `previews/<id>.jpg` (432 pixels wide), and a sample film under 1 MB, `media/clips/<id>.mp4` in the repo. It needs its own idea and shape, not only new words. Keep it short, honest and useful with other subjects.
 - **Hook, story shape, opening event, feeling, font, caption style, music or sound:** add it to `engine/hooks.js`, `openers.js`, `feelings.js`, `fonts.js`, `captions.js` or `sound.js`. Fonts must be on Google Fonts and Fontsource with an open licence.
-- **Character, place, prop or effect:** add it to `engine/cast.js` or `engine/world.js` beside the others, with the same outline and light. It must be your own design, never a known character, logo or real person. Every colour passes through `k`, so that it changes with the light.
-- Then run `node build.mjs --previews`, look at the new previews, and run `python3 scripts/validate.py --fix`.
-- `engine/stage.js` is the same file as in `animation-studio/kit/`. Change both together.
+- **Character, place, prop, action, look or effect:** see `CONTRIBUTING.md` in this folder. It must be your own design, never a known character, logo or real person. Every colour passes through `k`, so that it changes with the light.
+- Then run `node build.mjs --previews`, look at the new previews, and run `node check.mjs`.
+- `engine/stage.js` is the source of the file in `animation-studio/kit/`. `build.mjs` copies it.

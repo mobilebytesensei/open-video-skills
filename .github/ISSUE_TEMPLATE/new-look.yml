@@ -1,0 +1,19 @@
+name: "New look"
+description: "An art style for the Scene Library"
+title: "New look: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "Name of the style"
+      description: "A general style, not the style of a living artist or a studio."
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: "How it draws"
+      description: "Outline, colour, shadow, texture, and how it moves."
+    validations:
+      required: true

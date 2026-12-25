@@ -441,7 +441,7 @@
    "label": "Scene Library",
    "summary": "Ready templates, characters and places that turn a prompt into an animated film in minutes",
    "best_for": "Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories",
-   "limits": "One cartoon look. Voices are natural in 6 languages and accented or robotic in others",
+   "limits": "Seven drawn art styles, no real footage. Voices are natural in 6 languages and accented or robotic in others",
    "needs": "Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices",
    "cost": "Free; a website pays for its own Claude API use",
    "website": "film",
@@ -452,8 +452,8 @@
     "Make a film from a prompt or template",
     "Give a film better hooks",
     "Choose voices, music, captions or fonts",
-    "Put the library on my website",
-    "Add a template, character or place"
+    "Film my finished script, word for word",
+    "Put the library on my website"
    ]
   },
   {

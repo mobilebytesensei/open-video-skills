@@ -1,0 +1,305 @@
+{
+ "about": "Every element, brand and end card",
+ "film": {
+  "title": "information-vertical",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "vertical",
+  "brand": {
+   "name": "Rao Foods",
+   "handle": "@rao",
+   "end": "Fresh every morning"
+  },
+  "shots": [
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "title",
+      "text": "A title",
+      "note": "a note"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "number",
+      "value": 1250,
+      "after": " km",
+      "text": "in a day"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "list",
+      "text": "Steps",
+      "items": [
+       "One",
+       "Two",
+       "Three"
+      ],
+      "style": "numbers"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "compare",
+      "text": "A",
+      "note": "B",
+      "items": [
+       "x"
+      ],
+      "right": [
+       "y"
+      ]
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "bars",
+      "text": "Bars",
+      "items": [
+       "a: 3",
+       "b: 8"
+      ]
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "line",
+      "items": [
+       "a: 3",
+       "b: 8",
+       "c: 5"
+      ]
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "progress",
+      "value": 72,
+      "text": "Battery"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "map",
+      "text": "Jaipur"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "quote",
+      "text": "Some words",
+      "note": "Me"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "stamp",
+      "text": "1987"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "lower",
+      "text": "Asha",
+      "note": "Teacher"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "icon",
+      "text": "★",
+      "y": 30
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "arrow",
+      "y": 52,
+      "text": "Here"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "circle",
+      "y": 58
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "office",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "teacher",
+      "x": 50
+     }
+    ],
+    "elements": [
+     {
+      "kind": "picture",
+      "style": "board",
+      "text": "Yours"
+     }
+    ]
+   }
+  ]
+ }
+}

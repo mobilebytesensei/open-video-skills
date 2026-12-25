@@ -1,0 +1,191 @@
+{
+ "about": "Every character, three in a shot",
+ "film": {
+  "title": "characters-2",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "student",
+      "x": 20,
+      "face": "normal"
+     },
+     {
+      "who": "cat",
+      "x": 50,
+      "face": "happy"
+     },
+     {
+      "who": "dog",
+      "x": 80,
+      "face": "excited"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "rabbit",
+      "x": 20,
+      "face": "sad"
+     },
+     {
+      "who": "bear",
+      "x": 50,
+      "face": "crying"
+     },
+     {
+      "who": "panda",
+      "x": 80,
+      "face": "worried"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "fox",
+      "x": 20,
+      "face": "scared"
+     },
+     {
+      "who": "lion",
+      "x": 50,
+      "face": "surprised"
+     },
+     {
+      "who": "tiger",
+      "x": 80,
+      "face": "angry"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "elephant",
+      "x": 20,
+      "face": "tender"
+     },
+     {
+      "who": "monkey",
+      "x": 50,
+      "face": "sly"
+     },
+     {
+      "who": "owl",
+      "x": 80,
+      "face": "proud"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "penguin",
+      "x": 20,
+      "face": "sleepy"
+     },
+     {
+      "who": "parrot",
+      "x": 50,
+      "face": "shy"
+     },
+     {
+      "who": "mouse",
+      "x": 80,
+      "face": "disgusted"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "fish",
+      "x": 20,
+      "face": "confused"
+     },
+     {
+      "who": "bluefish",
+      "x": 50,
+      "face": "love"
+     },
+     {
+      "who": "bee",
+      "x": 80,
+      "face": "laughing"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "battery",
+      "x": 20,
+      "face": "smug"
+     },
+     {
+      "who": "bulb",
+      "x": 50,
+      "face": "normal"
+     },
+     {
+      "who": "key",
+      "x": 80,
+      "face": "happy"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "lock",
+      "x": 20,
+      "face": "excited"
+     },
+     {
+      "who": "phone",
+      "x": 50,
+      "face": "sad"
+     },
+     {
+      "who": "laptop",
+      "x": 80,
+      "face": "crying"
+     }
+    ]
+   }
+  ]
+ }
+}

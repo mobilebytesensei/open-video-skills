@@ -1,0 +1,384 @@
+{
+ "about": "Characters that the recipe designs",
+ "film": {
+  "title": "own-characters",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "characters": {
+   "p0": {
+    "builder": "person",
+    "age": "child",
+    "build": "slim",
+    "style": "short",
+    "top": "tee",
+    "hat": "none",
+    "extras": [
+     "earrings"
+    ],
+    "skin": "#d9a67c",
+    "colour": "#3fa7a0"
+   },
+   "p1": {
+    "builder": "person",
+    "age": "teen",
+    "build": "normal",
+    "style": "spiky",
+    "top": "kurta",
+    "hat": "turban",
+    "extras": [
+     "flower"
+    ],
+    "skin": "#8f5a3a",
+    "colour": "#c74a7c"
+   },
+   "p2": {
+    "builder": "person",
+    "age": "adult",
+    "build": "broad",
+    "style": "bun",
+    "top": "saree",
+    "hat": "cap",
+    "extras": [
+     "headphones"
+    ],
+    "skin": "#f0c8a4",
+    "colour": "#5b4b9c"
+   },
+   "p3": {
+    "builder": "person",
+    "age": "elder",
+    "build": "round",
+    "style": "curly",
+    "top": "suit",
+    "hat": "chef",
+    "extras": [
+     "sunglasses"
+    ],
+    "skin": "#d9a67c",
+    "colour": "#3fa7a0"
+   },
+   "p4": {
+    "builder": "person",
+    "age": "child",
+    "build": "slim",
+    "style": "bald",
+    "top": "coat",
+    "hat": "straw",
+    "extras": [
+     "tilak"
+    ],
+    "skin": "#8f5a3a",
+    "colour": "#c74a7c"
+   },
+   "p5": {
+    "builder": "person",
+    "age": "teen",
+    "build": "normal",
+    "style": "long",
+    "top": "apron",
+    "hat": "crown",
+    "extras": [
+     "freckles"
+    ],
+    "skin": "#f0c8a4",
+    "colour": "#5b4b9c"
+   },
+   "p6": {
+    "builder": "person",
+    "age": "adult",
+    "build": "broad",
+    "style": "pony",
+    "top": "overalls",
+    "hat": "hijab",
+    "extras": [
+     "necklace"
+    ],
+    "skin": "#d9a67c",
+    "colour": "#3fa7a0"
+   },
+   "p7": {
+    "builder": "person",
+    "age": "elder",
+    "build": "round",
+    "style": "braids",
+    "top": "space",
+    "hat": "helmet",
+    "extras": [
+     "scarf"
+    ],
+    "skin": "#8f5a3a",
+    "colour": "#c74a7c"
+   },
+   "p8": {
+    "builder": "person",
+    "age": "child",
+    "build": "slim",
+    "style": "afro",
+    "top": "star",
+    "hat": "band",
+    "extras": [
+     "bag"
+    ],
+    "skin": "#f0c8a4",
+    "colour": "#5b4b9c"
+   },
+   "p9": {
+    "builder": "person",
+    "age": "teen",
+    "build": "normal",
+    "style": "wavy",
+    "top": "hoodie",
+    "hat": "none",
+    "extras": [
+     "garland"
+    ],
+    "skin": "#d9a67c",
+    "colour": "#3fa7a0"
+   },
+   "p10": {
+    "builder": "person",
+    "age": "adult",
+    "build": "broad",
+    "style": "bob",
+    "top": "uniform",
+    "hat": "turban",
+    "extras": [
+     "belt"
+    ],
+    "skin": "#8f5a3a",
+    "colour": "#c74a7c"
+   },
+   "p11": {
+    "builder": "person",
+    "age": "elder",
+    "build": "round",
+    "style": "side",
+    "top": "sports",
+    "hat": "cap",
+    "extras": [
+     "earrings"
+    ],
+    "skin": "#f0c8a4",
+    "colour": "#5b4b9c"
+   },
+   "p12": {
+    "builder": "person",
+    "age": "child",
+    "build": "slim",
+    "style": "mohawk",
+    "top": "jacket",
+    "hat": "chef",
+    "extras": [
+     "flower"
+    ],
+    "skin": "#d9a67c",
+    "colour": "#3fa7a0"
+   },
+   "p13": {
+    "builder": "person",
+    "age": "teen",
+    "build": "normal",
+    "style": "topknot",
+    "top": "sherwani",
+    "hat": "straw",
+    "extras": [
+     "headphones"
+    ],
+    "skin": "#8f5a3a",
+    "colour": "#c74a7c"
+   },
+   "t0": {
+    "builder": "thing",
+    "shape": "round",
+    "colour": "#7ab4ff"
+   },
+   "t1": {
+    "builder": "thing",
+    "shape": "box",
+    "colour": "#7ab4ff"
+   },
+   "t2": {
+    "builder": "thing",
+    "shape": "tall",
+    "colour": "#7ab4ff"
+   },
+   "t3": {
+    "builder": "thing",
+    "shape": "drop",
+    "colour": "#7ab4ff"
+   },
+   "t4": {
+    "builder": "thing",
+    "shape": "star",
+    "colour": "#7ab4ff"
+   },
+   "t5": {
+    "builder": "thing",
+    "shape": "cloud",
+    "colour": "#7ab4ff"
+   },
+   "zed": {
+    "builder": "animal",
+    "ear": "long",
+    "tail": "bush",
+    "colour": "#c9d8f0"
+   },
+   "tiny": {
+    "builder": "copy",
+    "of": "lion",
+    "size": 0.6
+   }
+  },
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "p0",
+      "x": 20
+     },
+     {
+      "who": "p1",
+      "x": 50
+     },
+     {
+      "who": "p2",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "p3",
+      "x": 20
+     },
+     {
+      "who": "p4",
+      "x": 50
+     },
+     {
+      "who": "p5",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "p6",
+      "x": 20
+     },
+     {
+      "who": "p7",
+      "x": 50
+     },
+     {
+      "who": "p8",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "p9",
+      "x": 20
+     },
+     {
+      "who": "p10",
+      "x": 50
+     },
+     {
+      "who": "p11",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "p12",
+      "x": 20
+     },
+     {
+      "who": "p13",
+      "x": 50
+     },
+     {
+      "who": "t0",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "t1",
+      "x": 20
+     },
+     {
+      "who": "t2",
+      "x": 50
+     },
+     {
+      "who": "t3",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "t4",
+      "x": 20
+     },
+     {
+      "who": "t5",
+      "x": 50
+     },
+     {
+      "who": "zed",
+      "x": 80
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "college",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "tiny",
+      "x": 20
+     }
+    ]
+   }
+  ]
+ }
+}

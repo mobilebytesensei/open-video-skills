@@ -1,0 +1,140 @@
+{
+ "about": "Every place, one shot each",
+ "film": {
+  "title": "worlds-1",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "light": "day",
+    "camera": "hold",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "forest",
+    "light": "morning",
+    "camera": "push-in",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "beach",
+    "light": "sunset",
+    "camera": "pull-back",
+    "effect": "snow"
+   },
+   {
+    "seconds": 1.5,
+    "world": "underwater",
+    "light": "night",
+    "camera": "pan-left",
+    "effect": "petals"
+   },
+   {
+    "seconds": 1.5,
+    "world": "space",
+    "light": "storm",
+    "camera": "pan-right",
+    "effect": "leaves"
+   },
+   {
+    "seconds": 1.5,
+    "world": "desert",
+    "light": "winter",
+    "camera": "crane-down",
+    "effect": "confetti"
+   },
+   {
+    "seconds": 1.5,
+    "world": "snow",
+    "light": "neon",
+    "camera": "crane-up",
+    "effect": "hearts"
+   },
+   {
+    "seconds": 1.5,
+    "world": "farm",
+    "light": "spooky",
+    "camera": "follow",
+    "effect": "fireflies"
+   },
+   {
+    "seconds": 1.5,
+    "world": "street",
+    "light": "day",
+    "camera": "shake",
+    "effect": "sparkles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "city",
+    "light": "morning",
+    "camera": "speaker",
+    "effect": "bubbles"
+   },
+   {
+    "seconds": 1.5,
+    "world": "classroom",
+    "light": "sunset",
+    "camera": "hold",
+    "effect": "lightning"
+   },
+   {
+    "seconds": 1.5,
+    "world": "bedroom",
+    "light": "night",
+    "camera": "push-in",
+    "effect": "fireworks"
+   },
+   {
+    "seconds": 1.5,
+    "world": "kitchen",
+    "light": "storm",
+    "camera": "pull-back",
+    "effect": "sunrays"
+   },
+   {
+    "seconds": 1.5,
+    "world": "office",
+    "light": "winter",
+    "camera": "pan-left",
+    "effect": "speedlines"
+   },
+   {
+    "seconds": 1.5,
+    "world": "shop",
+    "light": "neon",
+    "camera": "pan-right",
+    "effect": "smoke"
+   },
+   {
+    "seconds": 1.5,
+    "world": "lab",
+    "light": "spooky",
+    "camera": "crane-down",
+    "effect": "none"
+   },
+   {
+    "seconds": 1.5,
+    "world": "circuit",
+    "light": "day",
+    "camera": "crane-up",
+    "effect": "rain"
+   },
+   {
+    "seconds": 1.5,
+    "world": "stage",
+    "light": "morning",
+    "camera": "follow",
+    "effect": "snow"
+   }
+  ]
+ }
+}

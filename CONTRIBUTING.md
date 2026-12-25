@@ -44,11 +44,12 @@ If none fits, suggest a new type in an issue first.
 
 ## Add a template, character or place
 
-The Scene Library is the quickest way to help. Follow "Add to the library" in [its guide](plugins/video/skills/open-video-studio/library/scene-library/GUIDE.md), then run:
+The Scene Library is the quickest way to help. Take an [open issue](https://github.com/mobilebytesensei/open-video-skills/issues) by commenting on it, and read [its page for contributors](plugins/video/skills/open-video-studio/library/scene-library/CONTRIBUTING.md): where things are, the rules and how to add each kind of part. Then run:
 
 ```bash
 cd plugins/video/skills/open-video-studio/library/scene-library
 node build.mjs --previews
+node check.mjs
 ```
 
 This checks every name, updates `registry.json` and `schema.json`, and draws the missing previews. It needs Node and Playwright. Look at each new preview before you open a pull request.

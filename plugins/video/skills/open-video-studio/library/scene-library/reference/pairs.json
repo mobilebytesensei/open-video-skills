@@ -1,0 +1,175 @@
+{
+ "about": "Every pair action",
+ "film": {
+  "title": "pairs",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "handshake",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "hug",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "highfive",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "give",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "chase",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "argue",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   },
+   {
+    "seconds": 3,
+    "world": "park",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "girl",
+      "x": 25
+     },
+     {
+      "who": "bear",
+      "x": 78
+     }
+    ],
+    "pairs": [
+     {
+      "kind": "comfort",
+      "at": 0.2,
+      "seconds": 2,
+      "what": "mango"
+     }
+    ]
+   }
+  ]
+ }
+}

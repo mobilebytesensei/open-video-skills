@@ -1,0 +1,38 @@
+{
+ "about": "Opening event crack",
+ "film": {
+  "title": "opening-crack",
+  "hook": "punch",
+  "open": {
+   "event": "crack",
+   "words": "LOOK BEHIND",
+   "shot": 2
+  },
+  "music": "calm",
+  "captions": "clean",
+  "shots": [
+   {
+    "seconds": 4,
+    "world": "haunted",
+    "light": "spooky",
+    "caption": "It knows my name",
+    "cast": [
+     {
+      "who": "boy",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "corridor",
+    "cast": [
+     {
+      "who": "ghost",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

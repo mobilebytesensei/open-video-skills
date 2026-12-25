@@ -1,0 +1,65 @@
+{
+ "about": "Sign, colour, crowd and mess",
+ "film": {
+  "title": "places-changed",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "shop",
+    "camera": "hold",
+    "set": {
+     "sign": "RAO SWEETS",
+     "crowd": 60,
+     "colour": "#5fa3e0",
+     "state": "messy"
+    },
+    "cast": [
+     {
+      "who": "man",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "market",
+    "camera": "hold",
+    "set": {
+     "sign": "RAO SWEETS",
+     "crowd": 60,
+     "colour": "#e0564a",
+     "state": "messy"
+    },
+    "cast": [
+     {
+      "who": "man",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "cafe",
+    "camera": "hold",
+    "set": {
+     "sign": "RAO SWEETS",
+     "crowd": 60,
+     "colour": "",
+     "state": "messy"
+    },
+    "cast": [
+     {
+      "who": "man",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

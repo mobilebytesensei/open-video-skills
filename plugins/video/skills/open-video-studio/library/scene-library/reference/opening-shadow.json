@@ -1,0 +1,38 @@
+{
+ "about": "Opening event shadow",
+ "film": {
+  "title": "opening-shadow",
+  "hook": "punch",
+  "open": {
+   "event": "shadow",
+   "words": "LOOK BEHIND",
+   "shot": 2
+  },
+  "music": "calm",
+  "captions": "clean",
+  "shots": [
+   {
+    "seconds": 4,
+    "world": "haunted",
+    "light": "spooky",
+    "caption": "It knows my name",
+    "cast": [
+     {
+      "who": "boy",
+      "x": 50
+     }
+    ]
+   },
+   {
+    "seconds": 2,
+    "world": "corridor",
+    "cast": [
+     {
+      "who": "ghost",
+      "x": 50
+     }
+    ]
+   }
+  ]
+ }
+}

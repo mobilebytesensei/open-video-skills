@@ -1,0 +1,181 @@
+{
+ "about": "Every character, three in a shot",
+ "film": {
+  "title": "characters-3",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "captions": "none",
+  "format": "wide",
+  "shots": [
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "robot",
+      "x": 20,
+      "face": "normal"
+     },
+     {
+      "who": "coin",
+      "x": 50,
+      "face": "happy"
+     },
+     {
+      "who": "piggybank",
+      "x": 80,
+      "face": "excited"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "book",
+      "x": 20,
+      "face": "sad"
+     },
+     {
+      "who": "pencil",
+      "x": 50,
+      "face": "crying"
+     },
+     {
+      "who": "cup",
+      "x": 80,
+      "face": "worried"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "drop",
+      "x": 20,
+      "face": "scared"
+     },
+     {
+      "who": "sprout",
+      "x": 50,
+      "face": "surprised"
+     },
+     {
+      "who": "cloud",
+      "x": 80,
+      "face": "angry"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "sun",
+      "x": 20,
+      "face": "tender"
+     },
+     {
+      "who": "moon",
+      "x": 50,
+      "face": "sly"
+     },
+     {
+      "who": "star",
+      "x": 80,
+      "face": "proud"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "earth",
+      "x": 20,
+      "face": "sleepy"
+     },
+     {
+      "who": "heart",
+      "x": 50,
+      "face": "shy"
+     },
+     {
+      "who": "brain",
+      "x": 80,
+      "face": "disgusted"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "tooth",
+      "x": 20,
+      "face": "confused"
+     },
+     {
+      "who": "apple",
+      "x": 50,
+      "face": "love"
+     },
+     {
+      "who": "clock",
+      "x": 80,
+      "face": "laughing"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "gift",
+      "x": 20,
+      "face": "smug"
+     },
+     {
+      "who": "rocket",
+      "x": 50,
+      "face": "normal"
+     },
+     {
+      "who": "ghost",
+      "x": 80,
+      "face": "happy"
+     }
+    ]
+   },
+   {
+    "seconds": 1.5,
+    "world": "meadow",
+    "camera": "hold",
+    "cast": [
+     {
+      "who": "leafling",
+      "x": 20,
+      "face": "excited"
+     }
+    ]
+   }
+  ]
+ }
+}

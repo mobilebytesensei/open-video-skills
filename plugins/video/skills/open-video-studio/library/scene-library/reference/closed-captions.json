@@ -1,0 +1,21 @@
+{
+ "about": "Every closed-caption style is used by a told- film. This one has the rest, in long and short words",
+ "film": {
+  "title": "closed-captions",
+  "hook": "none",
+  "open": {
+   "event": "none"
+  },
+  "music": "calm",
+  "style": "narrator",
+  "closed": "neon",
+  "captions": "none",
+  "shots": [
+   {
+    "seconds": 2,
+    "world": "stage",
+    "caption": "One word at a time, until the end."
+   }
+  ]
+ }
+}
