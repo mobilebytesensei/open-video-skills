@@ -1,0 +1,23 @@
+{
+  "category": "style",
+  "label": "Cinematic Film Engine",
+  "summary": "One camera glides over a board of photos, maps, documents and numbers, timed to the voice",
+  "best_for": "Longer or special documentaries, launches and explainers that need their own scene code",
+  "limits": "Letters on the board must be Latin. For a quick film, start with Documentary Studio",
+  "needs": "Python, skia-python and ffmpeg",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Make a cinematic documentary",
+      "do": "Follow every step. For the voice, use Documentary Studio, step Voices"
+    },
+    {
+      "label": "Find free archive photos",
+      "do": "Follow references/archive.md, and record the licence of every picture"
+    },
+    {
+      "label": "Review a board film",
+      "do": "Follow the Review loop in references/film.md"
+    }
+  ]
+}

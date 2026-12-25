@@ -1,0 +1,32 @@
+{
+ "about": "How every template in the studio is sorted. A template names one purpose, one mood and its language. build.mjs refuses any other name, and works out the length and the visual type.",
+ "visuals": [
+  { "id": "cartoon", "label": "2D cartoon", "about": "Drawn characters who talk and act. Plays and saves in the browser", "plays": "browser", "skill": "scene-library", "file": "templates.json", "make": "node render.mjs --template {id} --voices" },
+  { "id": "documentary", "label": "Documentary board", "about": "One camera over photos, maps, papers and numbers, with a narrator", "plays": "studio", "skill": "documentary-studio", "file": "../documentary-studio/templates.json", "make": "python3 board.py --template {id}" },
+  { "id": "three-d", "label": "3D film", "about": "Puppets, products and names in built 3D places with real light", "plays": "studio", "skill": "3d-studio", "file": "../3d-studio/templates.json", "make": "python3 film3d.py --template {id}" }
+ ],
+ "more": [
+  { "label": "Motion graphics, maps and charts", "about": "132 more templates in their own project", "skill": "explainer-studio" },
+  { "label": "Ten graphic looks in code", "about": "Paper, pixels, ink and more", "skill": "code-animation" },
+  { "label": "People who walk and talk", "about": "2D people with many actions", "skill": "charai" },
+  { "label": "AI footage", "about": "Prompts for realistic clips", "skill": "video-prompt-craft" }
+ ],
+ "purposes": [
+  { "id": "story", "label": "Stories", "about": "Tales, mystery, horror and wonder" },
+  { "id": "true-story", "label": "True stories", "about": "History, crime and real people, with sources" },
+  { "id": "comedy", "label": "Comedy", "about": "Arguments, shows and jokes" },
+  { "id": "learn", "label": "Learn and explain", "about": "Science, money, safety and how things work" },
+  { "id": "business", "label": "Business and products", "about": "Launches, offers, names and hiring" },
+  { "id": "motivation", "label": "Motivation and social", "about": "Quotes, habits and causes" },
+  { "id": "family", "label": "Family and memories", "about": "Parents, letters and old photos" },
+  { "id": "greeting", "label": "Festivals and greetings", "about": "Birthdays, weddings and holidays" }
+ ],
+ "moods": [
+  { "id": "funny", "label": "Funny" }, { "id": "happy", "label": "Happy" }, { "id": "upbeat", "label": "Fast and upbeat" }, { "id": "emotional", "label": "Emotional" }, { "id": "calm", "label": "Calm" },
+  { "id": "curious", "label": "Curious" }, { "id": "suspense", "label": "Suspense" }, { "id": "spooky", "label": "Spooky" }, { "id": "premium", "label": "Premium" }
+ ],
+ "lengths": [
+  { "id": "short", "label": "Under 20 seconds", "below": 20 }, { "id": "medium", "label": "20 to 35 seconds", "below": 35 }, { "id": "long", "label": "Over 35 seconds", "below": 9999 }
+ ],
+ "languages": { "en": "English", "hi": "Hindi", "es": "Spanish" }
+}

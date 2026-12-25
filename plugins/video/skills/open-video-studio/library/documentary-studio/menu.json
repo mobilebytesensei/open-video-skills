@@ -1,0 +1,15 @@
+{
+  "category": "style",
+  "label": "Documentary Studio",
+  "summary": "True stories on a board of photos, maps, papers and numbers, with an acted voice",
+  "best_for": "History, crime, biographies, science facts, launches and family memories",
+  "limits": "Letters on the board must be Latin; voice and captions can be in other scripts",
+  "needs": "Python, Node, Playwright and ffmpeg; 130 MB for voices",
+  "cost": "Free",
+  "actions": [
+    { "label": "Tell a true story", "do": "Follow Make a film. Check every fact and keep the sources" },
+    { "label": "Show me documentary templates", "do": "Offer three from templates.json with their pictures in the Scene Library previews" },
+    { "label": "Make a film from my photos", "do": "Ask for three to six photos and what is true about each, then follow Make a film with --photos" },
+    { "label": "Launch my product", "do": "Use the template product-launch-board with true benefits only" }
+  ]
+}

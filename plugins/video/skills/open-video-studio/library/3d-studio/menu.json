@@ -1,0 +1,15 @@
+{
+  "category": "animate",
+  "label": "3D Studio",
+  "summary": "3D films in Blender: talking puppets, claymation, products and names in built places",
+  "best_for": "Short 3D stories, clay comedy, product turntables and name reveals",
+  "limits": "One toy-like style. Realistic 3D needs a graphics card and more time",
+  "needs": "Blender or pip install bpy, Python, Node, Playwright and ffmpeg; 130 MB for voices",
+  "cost": "Free, but slow without a graphics card",
+  "actions": [
+    { "label": "Make a 3D story", "do": "Follow Make a film, and say how long it will take before you start" },
+    { "label": "Make a claymation joke", "do": "Start from the template clay-cookie, with look clay" },
+    { "label": "Show my product or name in 3D", "do": "Use the template product-turntable or logo-3d with the user's words" },
+    { "label": "Make realistic 3D in Blender", "do": "Follow When this is not enough. Ask about the graphics card first" }
+  ]
+}

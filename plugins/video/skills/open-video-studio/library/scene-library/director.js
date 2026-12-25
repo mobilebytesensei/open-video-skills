@@ -95,7 +95,7 @@ export const request = ({ prompt = "", template, format, language, words, style 
 ].filter(Boolean).join("\n\n");
 
 /** Templates that share words with the request, best first. */
-export const suggest = (templates, prompt, most = 3) => { const words = new Set(String(prompt).toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || []); const score = (t) => (`${t.title} ${t.tags.join(" ")} ${t.category}`.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).reduce((n, w) => n + (words.has(w) ? 2 : 0), 0) + (`${t.idea} ${t.prompt}`.toLowerCase().match(/[\p{L}\p{N}]{5,}/gu) || []).reduce((n, w) => n + (words.has(w) ? 1 : 0), 0); return templates.map((t) => [score(t), t]).filter(([n]) => n > 1).sort((a, b) => b[0] - a[0]).slice(0, most).map(([, t]) => t); };
+export const suggest = (templates, prompt, most = 3) => { const words = new Set(String(prompt).toLowerCase().match(/[\p{L}\p{M}\p{N}]{3,}/gu) || []); const score = (t) => (`${t.title} ${t.tags.join(" ")} ${t.purpose} ${t.mood}`.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).reduce((n, w) => n + (words.has(w) ? 2 : 0), 0) + (`${t.idea} ${t.prompt}`.toLowerCase().match(/[\p{L}\p{N}]{5,}/gu) || []).reduce((n, w) => n + (words.has(w) ? 1 : 0), 0); return templates.map((t) => [score(t), t]).filter(([n]) => n > 1).sort((a, b) => b[0] - a[0]).slice(0, most).map(([, t]) => t); };
 
 /** Find the JSON in an answer, with or without words or a code block around it. */
 export const read = (answer) => { if (answer && typeof answer === "object") return answer; const v = String(answer), from = v.indexOf("{"), to = v.lastIndexOf("}"); if (from < 0 || to < from) throw new Error("The answer had no film in it."); return JSON.parse(v.slice(from, to + 1)); };

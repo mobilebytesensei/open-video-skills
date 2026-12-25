@@ -339,6 +339,17 @@
       "author": "Saif Alrefay",
       "commit": "ef46dac84be44a2d399c4827caf8e2d52b3e4832",
       "digest": "fca1f3c6efca39ee480d087d082a5e317c89d8f847b8d514da90dc412fe7b7e3"
+    },
+    {
+      "skill": "cinematic-film",
+      "repo": "Moh4696/cinematic-skill",
+      "branch": "main",
+      "path": "skills/cinematic-film",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "exploraX (Moh4696)",
+      "commit": "bf435561c6203f90f971300efe952b68b5ec3417",
+      "digest": "c427fe4fd2bcb501acc94a35427464c73a69c9c06128222701399564fd6ba1fb"
     }
   ],
   "watched": [

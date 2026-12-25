@@ -349,7 +349,7 @@ Open: `library/video-qa/GUIDE.md`. Checks every clip and cut before you publish.
 | Check my clips | Ask for the clips and shot list, then follow the workflow |
 | Check my plan before I pay | Follow references/preflight-audit.md |
 
-## 6. 2D animation and characters
+## 6. 2D and 3D animation
 
 Characters, living worlds and animated films, drawn in code without image or video AI
 
@@ -365,6 +365,21 @@ Open: `library/2d-character-rig-animation/GUIDE.md`. How to build a layered 2D p
 | --- | --- |
 | Plan a reusable character | Follow the skill, and use the kit from animation-studio to draw it if there is no other tool |
 | Check my character rig | Use the skill's checks on the user's character and list what to fix |
+
+### 3D Studio
+
+Open: `library/3d-studio/GUIDE.md`. 3D films in Blender: talking puppets, claymation, products and names in built places.
+
+- **Best for:** Short 3D stories, clay comedy, product turntables and name reveals.
+- **Limits:** One toy-like style. Realistic 3D needs a graphics card and more time.
+- **Needs:** Blender or pip install bpy, Python, Node, Playwright and ffmpeg; 130 MB for voices. **Cost:** Free, but slow without a graphics card.
+
+| Action | What to do |
+| --- | --- |
+| Make a 3D story | Follow Make a film, and say how long it will take before you start |
+| Make a claymation joke | Start from the template clay-cookie, with look clay |
+| Show my product or name in 3D | Use the template product-turntable or logo-3d with the user's words |
+| Make realistic 3D in Blender | Follow When this is not enough. Ask about the graphics card first |
 
 ### Animated Documentary
 
@@ -467,6 +482,35 @@ Open: `library/story-animator/GUIDE.md`. Narrated 2D stories for children, fable
 ## 7. Whole video in a ready style
 
 One skill that makes the complete video in its own look
+
+### Cinematic Film Engine
+
+Open: `library/cinematic-film/GUIDE.md`. One camera glides over a board of photos, maps, documents and numbers, timed to the voice.
+
+- **Best for:** Longer or special documentaries, launches and explainers that need their own scene code.
+- **Limits:** Letters on the board must be Latin. For a quick film, start with Documentary Studio.
+- **Needs:** Python, skia-python and ffmpeg. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a cinematic documentary | Follow every step. For the voice, use Documentary Studio, step Voices |
+| Find free archive photos | Follow references/archive.md, and record the licence of every picture |
+| Review a board film | Follow the Review loop in references/film.md |
+
+### Documentary Studio
+
+Open: `library/documentary-studio/GUIDE.md`. True stories on a board of photos, maps, papers and numbers, with an acted voice.
+
+- **Best for:** History, crime, biographies, science facts, launches and family memories.
+- **Limits:** Letters on the board must be Latin; voice and captions can be in other scripts.
+- **Needs:** Python, Node, Playwright and ffmpeg; 130 MB for voices. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Tell a true story | Follow Make a film. Check every fact and keep the sources |
+| Show me documentary templates | Offer three from templates.json with their pictures in the Scene Library previews |
+| Make a film from my photos | Ask for three to six photos and what is true about each, then follow Make a film with --photos |
+| Launch my product | Use the template product-launch-board with true benefits only |
 
 ### Explainer Studio
 

@@ -28,7 +28,7 @@
   },
   {
    "id": "animate",
-   "label": "2D animation and characters",
+   "label": "2D and 3D animation",
    "summary": "Characters, living worlds and animated films, drawn in code without image or video AI"
   },
   {
@@ -72,6 +72,23 @@
    "actions": [
     "Plan a reusable character",
     "Check my character rig"
+   ]
+  },
+  {
+   "name": "3d-studio",
+   "category": "animate",
+   "label": "3D Studio",
+   "summary": "3D films in Blender: talking puppets, claymation, products and names in built places",
+   "best_for": "Short 3D stories, clay comedy, product turntables and name reveals",
+   "limits": "One toy-like style. Realistic 3D needs a graphics card and more time",
+   "needs": "Blender or pip install bpy, Python, Node, Playwright and ffmpeg; 130 MB for voices",
+   "cost": "Free, but slow without a graphics card",
+   "website": "computer",
+   "actions": [
+    "Make a 3D story",
+    "Make a claymation joke",
+    "Show my product or name in 3D",
+    "Make realistic 3D in Blender"
    ]
   },
   {
@@ -199,6 +216,22 @@
    ]
   },
   {
+   "name": "cinematic-film",
+   "category": "style",
+   "label": "Cinematic Film Engine",
+   "summary": "One camera glides over a board of photos, maps, documents and numbers, timed to the voice",
+   "best_for": "Longer or special documentaries, launches and explainers that need their own scene code",
+   "limits": "Letters on the board must be Latin. For a quick film, start with Documentary Studio",
+   "needs": "Python, skia-python and ffmpeg",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Make a cinematic documentary",
+    "Find free archive photos",
+    "Review a board film"
+   ]
+  },
+  {
    "name": "code-animation",
    "category": "animate",
    "label": "Ten Looks in Code",
@@ -227,6 +260,23 @@
     "Time my lines to the shots",
     "Put my video in another language",
     "Balance voice and music"
+   ]
+  },
+  {
+   "name": "documentary-studio",
+   "category": "style",
+   "label": "Documentary Studio",
+   "summary": "True stories on a board of photos, maps, papers and numbers, with an acted voice",
+   "best_for": "History, crime, biographies, science facts, launches and family memories",
+   "limits": "Letters on the board must be Latin; voice and captions can be in other scripts",
+   "needs": "Python, Node, Playwright and ffmpeg; 130 MB for voices",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Tell a true story",
+    "Show me documentary templates",
+    "Make a film from my photos",
+    "Launch my product"
    ]
   },
   {
