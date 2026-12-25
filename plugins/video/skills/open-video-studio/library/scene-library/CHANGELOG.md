@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.7.0
+
+Old recipes draw exactly the same pictures.
+
+- **Formats and advert shapes by name:** `parts().formats` (11 kinds of reel) and `parts().adverts` (10 shapes with their beats), each with a `template` that has this shape. `parts().deliveries` maps four ways of telling to `style` and `closed`. All of it is in the registry too.
+- **Three sets for a presenter:** the places `creatorstudio`, `studydesk` and `podcastroom`. `parts().presenters` says which framings suit each one.
+- **13 new templates,** 158 in all.
+
 ## 2.6.0
 
 Old recipes draw exactly the same pictures. A script that is staged again puts its `screen` text in another place.

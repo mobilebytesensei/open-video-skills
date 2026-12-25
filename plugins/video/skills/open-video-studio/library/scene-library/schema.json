@@ -28,9 +28,181 @@
   "format": {
    "type": "string",
    "enum": [
-    "vertical",
-    "wide",
-    "square"
+    {
+     "id": "talking-head",
+     "label": "Talking head",
+     "family": "presenter",
+     "about": "One person, straight to the camera",
+     "format": "vertical",
+     "seconds": 45,
+     "style": "host",
+     "closed": "punch",
+     "template": "talk-to-camera",
+     "rules": [
+      "The first line is the hook, and the camera is close.",
+      "One idea in each shot, in the first person.",
+      "Change between a medium and a close picture, and show the thing itself every third shot."
+     ],
+     "presenter": "studio"
+    },
+    {
+     "id": "desk-lecture",
+     "label": "Desk lecture",
+     "family": "presenter",
+     "about": "A teacher explains one thing",
+     "format": "vertical",
+     "seconds": 90,
+     "style": "host",
+     "closed": "clean",
+     "template": "desk-lesson-compound",
+     "rules": [
+      "Say what it is, give one example, name the usual mistake, and end with one line to remember.",
+      "Calm voice, and numbers on the screen."
+     ],
+     "presenter": "desk"
+    },
+    {
+     "id": "webinar",
+     "label": "Mini-class",
+     "family": "presenter",
+     "about": "Presenter and pictures in turn, in numbered parts",
+     "format": "wide",
+     "seconds": 300,
+     "style": "hostexplainer",
+     "closed": "clean",
+     "template": "mini-class-sleep",
+     "rules": [
+      "Say the parts in one line first.",
+      "Each part has a number and an example that can be seen.",
+      "End with the parts again, and one next step."
+     ],
+     "presenter": "studio"
+    },
+    {
+     "id": "podcast",
+     "label": "Podcast clip",
+     "family": "presenter",
+     "about": "The best minute of a long talk",
+     "format": "vertical",
+     "seconds": 60,
+     "style": "characters",
+     "closed": "karaoke",
+     "template": "podcast-clip-advice",
+     "rules": [
+      "Start in the middle of the talk.",
+      "One strong opinion, told as a story.",
+      "No other pictures. The faces hold it."
+     ],
+     "presenter": "podcast"
+    },
+    {
+     "id": "reaction",
+     "label": "Reaction",
+     "family": "presenter",
+     "about": "A claim, an honest face, and the true answer",
+     "format": "vertical",
+     "seconds": 45,
+     "style": "host",
+     "closed": "keypop",
+     "template": "reaction-to-a-claim",
+     "rules": [
+      "Show the claim in its own words.",
+      "React first, then answer with one fact that you can prove."
+     ],
+     "presenter": "studio"
+    },
+    {
+     "id": "explainer",
+     "label": "Narrated explainer",
+     "family": "narrated",
+     "about": "A voice explains one thing",
+     "format": "vertical",
+     "seconds": 45,
+     "style": "hostexplainer",
+     "closed": "punch",
+     "template": "why-you-yawn",
+     "rules": [
+      "A question, three clear parts, one surprise.",
+      "Every line has its own picture."
+     ]
+    },
+    {
+     "id": "tutorial",
+     "label": "Step by step",
+     "family": "narrated",
+     "about": "Numbered steps to follow along",
+     "format": "vertical",
+     "seconds": 60,
+     "style": "narrator",
+     "closed": "box",
+     "template": "chai-recipe",
+     "rules": [
+      "What you need, then the steps, then the result.",
+      "Each step can be done before the next one starts."
+     ]
+    },
+    {
+     "id": "documentary",
+     "label": "Documentary",
+     "family": "narrated",
+     "about": "A true story with sources",
+     "format": "wide",
+     "seconds": 600,
+     "style": "narrator",
+     "closed": "clean",
+     "template": "around-the-world-first",
+     "rules": [
+      "Open in the middle, then go back.",
+      "Chapters that each change the story.",
+      "Only facts that can be checked, with their source."
+     ]
+    },
+    {
+     "id": "epic",
+     "label": "Epic tale",
+     "family": "story",
+     "about": "One event from an old story, true to its source",
+     "format": "vertical",
+     "seconds": 60,
+     "style": "narrator",
+     "closed": "karaoke",
+     "template": "nachiketa-aur-yam",
+     "rules": [
+      "One event only, as the source tells it.",
+      "Names, places and words are not invented.",
+      "The lesson comes from what happens."
+     ]
+    },
+    {
+     "id": "verse",
+     "label": "A verse and its meaning",
+     "family": "story",
+     "about": "A real verse, what it says, and today",
+     "format": "vertical",
+     "seconds": 60,
+     "style": "storyteller",
+     "closed": "keyword",
+     "template": "ek-shlok-ek-baat",
+     "rules": [
+      "Quote it exactly, and say where it is from.",
+      "Explain it in simple words, then show it in an ordinary day."
+     ]
+    },
+    {
+     "id": "life-story",
+     "label": "Life story",
+     "family": "story",
+     "about": "Ordinary people in a real place",
+     "format": "vertical",
+     "seconds": 45,
+     "style": "characters",
+     "closed": "names",
+     "template": "same-berth",
+     "rules": [
+      "A place that can be recognised.",
+      "A turn or a warm ending in the last part."
+     ]
+    }
    ]
   },
   "captions": {
@@ -649,6 +821,9 @@
        "corridor",
        "library",
        "bedroomkids",
+       "creatorstudio",
+       "studydesk",
+       "podcastroom",
        "newsroom",
        "rooftopnight",
        "cave",
