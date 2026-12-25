@@ -1,0 +1,4 @@
+// The whole handoff in one file, for a release: scene-host.js. It holds the library too, so that a pack you register is known to both.
+export { plan, produce, redo } from "./host.mjs";
+export { chooseTemplates, openings, spokenWords, takes, vary } from "../director.js";
+export * from "../engine/draw.js";
