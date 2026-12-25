@@ -97,6 +97,21 @@ If your application records a page frame by frame, use `open()`. It works the sa
 - A template with a `picture` input needs a real address for it.
 - To put everything into one page, pass the template itself as above, and put the engine inside a `<script>`.
 
+## A script, laid out scene by scene
+
+For a narrated video without characters, let your model choose a layout for each scene, and fill its slots. `catalogue.json#layouts` has the slots, with `max` letters, and `least` and `most` items for a list.
+
+```js
+const film = SceneLibrary.layoutFilm({ title: "Three myths", design: "old-atlas", scenes: [
+  { say: "You have heard all three.", layout: "hook", headline: "Three things everybody gets wrong" },
+  { say: "Lightning never strikes twice? It does.", layout: "myth-fact", myth: "It never strikes twice", fact: "Tall towers are hit every year" },
+] });
+const wrong = SceneLibrary.lint(film);            // send these back to the model: which slot, how long it is, how many letters fit
+const opened = await SceneLibrary.open({ id: "my-script", inputs: [], film }, { assets, speech });
+```
+
+A scene can also have `scene: { draw: "flow", options }` for an explainer drawing, or its own `design`.
+
 ## Pickers, labels and results
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. First `kinds`, then `templates` with that `kind` or with it in `also`, then `defaults` and `changes`. Offer only the styles in the template's `styles`. Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.

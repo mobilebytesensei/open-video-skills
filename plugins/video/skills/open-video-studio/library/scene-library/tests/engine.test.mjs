@@ -81,3 +81,10 @@ test("sums about money are right, and are written in words", async () => {
 test("a step with the value - is left out everywhere", () => {
   const t = templates.find((v) => v.id === "explain-upi"), all = E.fill(t), less = E.fill(t, { step5: "-", say5: "-", note5: "-", icon5: "-" }); assert.equal(all.shots.length, 7); assert.equal(less.shots.length, 6); assert.ok(less.shots.every((s) => s.scene.options.steps.length === 4)); assert.ok(!JSON.stringify([all, less]).includes("\\u0001"));
 });
+
+test("a layout says which slot is too long, too full or empty", () => {
+  const film = E.layoutFilm({ title: "Test", design: "old-atlas", scenes: [{ say: "One.", layout: "points", title: "Fine", points: ["a", "b"] }, { say: "Two.", layout: "points", title: "T".repeat(41), points: ["x".repeat(43)] }, { say: "Three.", layout: "quote", quote: "Hello" }, { say: "Four.", layout: "nothing" }] }), found = E.lint(film).filter((v) => v.problem !== "same").map((v) => `${v.shot} ${v.text}`);
+  assert.equal(found.filter((v) => v.startsWith("1 ")).length, 0); assert.ok(found.some((v) => /^2 title has 41 letters, and 40 fit/.test(v))); assert.ok(found.some((v) => /^2 points has 1 items/.test(v))); assert.ok(found.some((v) => /^2 Item 1 of points has 43/.test(v))); assert.ok(found.some((v) => /^3 The slot who/.test(v))); assert.ok(found.some((v) => /^4 There is no layout/.test(v)));
+  const p = E.parts(); assert.equal(p.layouts.length, 27); assert.equal(p.designs.length, 60); for (const l of p.layouts) assert.deepEqual(E.lint(E.layoutFilm({ scenes: [{ say: "x", layout: l.id, ...Object.fromEntries(l.slots.map((s) => [s.name, s.example])) }] })).filter((v) => v.level === "error"), [], l.id);
+  const t = templates.find((v) => v.id === "explain-upi"), f = E.fill(t, {}, { look: "old-atlas" }); assert.equal(f.shots[0].scene.options.design, "old-atlas"); assert.equal(E.normalise(f).film.look, "cartoon"); assert.deepEqual(E.normalise(f).notes, []);
+});
