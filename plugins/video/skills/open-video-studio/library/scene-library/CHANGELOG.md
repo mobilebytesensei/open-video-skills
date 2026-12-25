@@ -10,6 +10,7 @@ Nothing yet.
 
 Old recipes draw exactly the same pictures.
 
+- **A release now holds every picture, clip and sample** that `registry.json` names, at the same path (`previews/`, `samples/`, `media/clips/`), counted from the top of the release. `SHA256SUMS` covers all of them, so an application can serve them from its own address (#84).
 - **13 more art styles for `look`:** `ink`, `spotlight`, `popup`, `blocky`, `candy`, `glass`, `madhubani`, `warli`, `miniature`, `inkwash`, `woodblock`, `blueprint` and `anime`, 21 in all. The folk styles are drawn from simple motifs, and copy no artwork.
 - In the registry, a look has `suits`: six templates that show it at its best.
 - **A new drawn scene, `dayarc`:** the sun moves over one day and stops at each hour. **A new place, `machineroom`.**
