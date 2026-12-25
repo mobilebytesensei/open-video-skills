@@ -128,6 +128,7 @@ const HAT = {
   crown: (c, k) => { solid(c, k, poly(c, [[-60, -58], [-70, -122], [-34, -90], [0, -134], [34, -90], [70, -122], [60, -58]]), "#ffc93d"); for (const x of [-34, 0, 34]) dot(c, k, x, -72, 7, "#e0405a"); },
   hijab: (c, k, q) => solid(c, k, () => { c.beginPath(); c.ellipse(0, -14, 84, 92, 0, 0, TAU); c.ellipse(0, -4, 58, 62, 0, 0, TAU, true); }, q),
   helmet: (c, k) => { c.save(); c.globalAlpha *= 0.28; dot(c, k, 0, -12, 96, "#bfe6ff"); c.restore(); stroke(c, k, "#f4f6fb", 13, () => c.arc(0, -12, 96, 0, TAU)); stroke(c, k, INK, 4, () => c.arc(0, -12, 103, 0, TAU)); stroke(c, k, "#ffffff", 9, () => c.arc(0, -12, 76, PI * 1.12, PI * 1.38)); },
+  feather: (c, k, q) => { at(c, 44, -84, 0.5, 1, 1, () => { solid(c, k, () => curve(c, [[0, 6], [-15, -28], [0, -72], [13, -28]]), "#e8763c", { width: 4 }); stroke(c, k, "#fff3dc", 3, () => { c.moveTo(0, 0); c.lineTo(0, -52); }); }); solid(c, k, () => curve(c, [[-58, -54], [-50, -100], [-14, -116], [4, -102], [26, -114], [52, -92], [58, -54]]), q); solid(c, k, () => curve(c, [[-98, -58], [-50, -66], [50, -66], [98, -58], [54, -40], [-54, -40]]), mix(q, INK, 0.14)); stroke(c, k, "#f0cf8a", 9, () => { c.moveTo(-53, -68); c.quadraticCurveTo(0, -60, 53, -68); }); },
   band: (c, k, q) => { stroke(c, k, q, 15, () => { c.moveTo(-68, -48); c.quadraticCurveTo(0, -78, 68, -48); }); },
 };
 const TOP = {
@@ -156,7 +157,7 @@ const EXTRAS = {
 const BODY = { necklace: (c, k) => { for (let i = -3; i <= 3; i++) dot(c, k, i * 9, -128 + 16 - Math.abs(i) * 4, 5, "#ffd15c"); }, scarf: (c, k, q) => { solid(c, k, rect(c, -42, -150, 84, 22, 11), q); solid(c, k, rect(c, 12, -138, 22, 56, 8), q); }, bag: (c, k, q) => { stroke(c, k, q, 7, () => { c.moveTo(-30, -136); c.lineTo(44, -62); }); solid(c, k, rect(c, 26, -70, 50, 42, 8), q); }, garland: (c, k) => { for (let i = -6; i <= 6; i++) dot(c, k, i * 6.4, -132 + 62 - (i * i) * 1.7, 7.5, i % 2 ? "#ff9a2e" : "#ffc93d"); }, belt: (c, k) => { solid(c, k, rect(c, -46, -56, 92, 14, 4), "#5a3a2a", { width: 3 }); solid(c, k, rect(c, -10, -59, 20, 20, 3), "#ffd15c", { width: 3 }); } };
 const AGES = { child: { size: 0.82, head: 1.06 }, teen: { size: 0.92 }, adult: {}, elder: { size: 0.93, hair: "#d9d6dd" } }, BUILDS = { slim: 0.86, normal: 1, broad: 1.16, round: 1.34 };
 /** What a recipe may say about its own people and animals. Shown in schema.json. */
-export const DESIGN = { ages: Object.keys(AGES), builds: Object.keys(BUILDS), hair: ["short", "spiky", "bun", "curly", "bald", "long", "pony", "braids", "afro", "wavy", "bob", "side", "mohawk", "topknot"], tops: ["tee", "kurta", "saree", "suit", "coat", "apron", "overalls", "space", "star", "hoodie", "uniform", "sports", "jacket", "sherwani", "dress"], hats: ["none", "turban", "cap", "chef", "straw", "crown", "hijab", "helmet", "band"], extras: [...Object.keys(EXTRAS), ...Object.keys(BODY)], ears: ["cat", "dog", "fox", "round", "long", "big", "crest", "tuft", "none"], tails: ["long", "bush", "short", "none"], shapes: ["round", "box", "tall", "drop", "star", "cloud"] };
+export const DESIGN = { ages: Object.keys(AGES), builds: Object.keys(BUILDS), hair: ["short", "spiky", "bun", "curly", "bald", "long", "pony", "braids", "afro", "wavy", "bob", "side", "mohawk", "topknot"], tops: ["tee", "kurta", "saree", "suit", "coat", "apron", "overalls", "space", "star", "hoodie", "uniform", "sports", "jacket", "sherwani", "dress"], hats: ["none", "turban", "cap", "chef", "straw", "crown", "hijab", "helmet", "band", "feather"], extras: [...Object.keys(EXTRAS), ...Object.keys(BODY)], ears: ["cat", "dog", "fox", "round", "long", "big", "crest", "tuft", "none", "leaf"], tails: ["long", "bush", "short", "none", "fan"], shapes: ["round", "box", "tall", "drop", "star", "cloud"] };
 const person = (o) => { const wide = BUILDS[o.build] || 1, big = o.head || AGES[o.age]?.head || 1; const q = { skin: "#d99a6c", hair: "#2d1c22", style: "short", top: "tee", colour: "#e8694a", two: "#3a5f9c", legs: "#33456e", shoe: "#c8413b", size: 1, iris: "#4a2c1a", ...AGES[o.age], ...o }; const skirt = q.top === "saree" || q.top === "dress" || q.top === "coat" || q.top === "kurta";
   return { height: 285 * q.size, size: q.size, kind: "person", design: q, tags: q.tags || [], draw: (c, p, k) => at(c, 0, 0, 0, q.size, q.size, () => {
     if (q.cape) solid(c, k, () => curve(c, [[-40, -136], [40, -136], [86 + Math.sin(p.time * 4) * 10, -14], [0, -26], [-86 + Math.sin(p.time * 4 + 1) * 10, -14]]), q.cape);
@@ -185,14 +186,17 @@ const person = (o) => { const wide = BUILDS[o.build] || 1, big = o.head || AGES[
 /** Animals: one plush body, many ears, tails and marks. */
 const EARS = { cat: [[-52, -40], [-58, -102], [-12, -70]], dog: null, fox: [[-56, -36], [-66, -112], [-8, -68]] };
 const animal = (o) => { const q = { belly: "#fff3e0", ear: "cat", inner: "#f5a6a6", tail: "long", size: 1, nose: "#3a2230", iris: "#4a2c1a", ...o };
-  return { height: 240 * q.size, size: q.size, kind: "animal", design: q, tags: ["animal", ...(q.tags || [])], draw: (c, p, k) => at(c, 0, 0, 0, q.size, q.size, () => {
+  return { height: (q.antlers ? 292 : 240) * q.size, size: q.size, kind: "animal", design: q, tags: ["animal", ...(q.tags || [])], draw: (c, p, k) => at(c, 0, 0, 0, q.size, q.size, () => {
     const wag = Math.sin(p.time * 5) * 0.18;
     if (q.tail === "long") { stroke(c, k, INK, 27, () => { c.moveTo(34, -34); c.quadraticCurveTo(112, -20 + wag * 50, 96 + wag * 60, -100); }); stroke(c, k, q.colour, 18, () => { c.moveTo(34, -34); c.quadraticCurveTo(112, -20 + wag * 50, 96 + wag * 60, -100); }); }
     if (q.tail === "bush") at(c, 44, -44, 0.5 + wag, 1, 1, () => { solid(c, k, () => curve(c, [[0, 10], [50, 4], [84, -52], [66, -104], [28, -70], [0, -20]]), q.colour); dot(c, k, 66, -82, 15, q.belly, 20); });
+    if (q.tail === "fan") for (const a of [0.5, 0.85, 1.2]) at(c, 34, -50, a + wag * 0.5, 1, 1, () => solid(c, k, () => curve(c, [[-9, 0], [-16, -58], [0, -84], [16, -58], [9, 0]]), mix(q.colour, INK, 0.2), { width: 4 }));
+    if (q.shell) solid(c, k, () => curve(c, [[-98, -28], [-104, -80], [-72, -128], [0, -146], [72, -128], [104, -80], [98, -28], [0, -12]]), q.shell, { detail: () => { for (const s of [-1, 1]) for (const [x, y] of [[78, -100], [84, -56]]) dot(c, k, s * x, y, 15, mix(q.shell, "#fff3dc", 0.35), 18); } });
     if (q.tail === "short") solid(c, k, () => oval(c, 52, -44, 19), q.colour);
     if (q.mane) for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + wag * 0.2; solid(c, k, () => oval(c, Math.cos(a) * 80, -152 + Math.sin(a) * 74, 31), q.mane, { width: 4 }); }
     for (const s of [-1, 1]) { const lift = p.step ? Math.max(0, Math.sin(p.step * TAU + (s > 0 ? PI : 0))) * 18 : 0; solid(c, k, () => oval(c, s * (29 + 14 * (p.sit || 0)), -12 - lift - (p.sit || 0) * 12, 27, 15), q.foot || q.colour); }
     solid(c, k, () => curve(c, [[-46, -98], [46, -98], [60, -46], [44, -10], [-44, -10], [-60, -46]]), q.colour); dot(c, k, 0, -48, 35, q.belly, 33);
+    if (q.spots) for (const [x, y] of [[-46, -72], [-50, -46], [-36, -28], [46, -72], [50, -46], [36, -28]]) dot(c, k, x, y, 5, q.spots);
     arms(c, k, p, { y: -88, x: 42, colour: q.colour, hand: q.foot || q.colour, reach: 88, width: 21 });
     at(c, 0, -150, p.turn, 1, 1, () => {
       for (const s of [-1, 1]) at(c, 0, 0, 0, s, 1, () => {
@@ -202,11 +206,14 @@ const animal = (o) => { const q = { belly: "#fff3e0", ear: "cat", inner: "#f5a6a
         if (q.ear === "long") at(c, 26, -58, 0.14 + wag * 0.3, 1, 1, () => { solid(c, k, () => oval(c, 0, -52, 18, 56), q.colour); dot(c, k, 0, -48, 9, q.inner, 40); });
         if (q.ear === "big") at(c, 58, -8, wag * 0.5, 1, 1, () => { solid(c, k, () => curve(c, [[-6, -44], [48, -62], [82, -10], [58, 48], [4, 38]]), q.colour); dot(c, k, 38, -6, 26, q.inner, 34); });
         if (q.ear === "crest" && s > 0) for (const [a, h] of [[-0.45, 44], [0, 58], [0.45, 44]]) at(c, 0, -62, a + wag * 0.3, 1, 1, () => solid(c, k, () => oval(c, 0, -h * 0.5, 12, h * 0.62), q.crest, { width: 4 }));
+        if (q.antlers) for (const [col, w] of [[INK, 17], [q.antlers, 9]]) stroke(c, k, col, w, () => { c.moveTo(24, -64); c.quadraticCurveTo(30, -104, 62, -138); c.moveTo(33, -100); c.quadraticCurveTo(22, -118, 26, -140); c.moveTo(46, -121); c.quadraticCurveTo(66, -118, 82, -112); });
+        if (q.ear === "leaf") at(c, 54, -46, 1.05 + wag * 0.3, 1, 1, () => { solid(c, k, () => curve(c, [[-10, 6], [-20, -30], [0, -68], [20, -30], [10, 6]]), q.colour); dot(c, k, 0, -28, 9, q.inner, 22); });
         if (q.ear === "tuft") solid(c, k, poly(c, [[26, -62], [68, -98], [58, -44]]), q.colour);
       });
       solid(c, k, () => curve(c, [[-66, -6], [-54, -60], [0, -76], [54, -60], [66, -6], [44, 42], [0, 54], [-44, 42]]), q.colour);
       if (q.patch && q.eyePatch) for (const s of [-1, 1]) at(c, s * 29, -6, s * 0.35, 1, 1, () => dot(c, k, 0, 0, 27, q.patch, 33));
       if (q.stripes) for (const s of [-1, 0, 1]) stroke(c, k, q.stripes, 8, () => { c.moveTo(s * 22, -70 + Math.abs(s) * 4); c.lineTo(s * 17, -48); });
+      if (q.spots) for (const [x, y] of [[-14, -58], [14, -58], [0, -46]]) dot(c, k, x, y, 5, q.spots);
       if (q.disc) for (const s of [-1, 1]) dot(c, k, s * 28, -4, 34, q.disc);
       if (q.ear !== "big" && !q.beak) dot(c, k, 0, 24, 33, q.belly, 24);
       face(c, k, p, { y: -8, size: 20, gap: 29, skin: q.colour, iris: q.iris, mouthY: q.beak ? 58 : 34, mouthW: q.beak ? 1 : 28, teeth: false, brows: !q.beak });
@@ -248,6 +255,7 @@ export const CAST = {
   king: person({ hat: "crown", beard: "#8a5a34", hair: "#8a5a34", colour: "#8a2f4a", cape: "#c23a4a", legs: "#5a2338", tags: ["fantasy"] }),
   queen: person({ hat: "crown", style: "long", top: "dress", colour: "#6a4ab0", cape: "#c9a2ff", legs: "#6a4ab0", lash: true, tags: ["fantasy"] }),
   student: person({ hat: "hijab", hatColour: "#4aa0a8", colour: "#e2c08f", top: "kurta", pack: "#7a5a9c", lash: true, tags: ["school"] }),
+  hunter: person({ hat: "feather", hatColour: "#5f7a45", top: "jacket", colour: "#7a6a48", two: "#d9c49a", legs: "#4f4636", shoe: "#4a3226", beard: "#5a3524", hair: "#5a3524", skin: "#c08a60", extras: ["bag"], extraColour: "#8a5a34", tags: ["job", "forest"] }),
   // animals
   cat: animal({ colour: "#f2a04a", stripes: "#c96f28", whisk: true }), dog: animal({ colour: "#e9c48c", ear: "dog", patch: "#9c6238" }), rabbit: animal({ colour: "#f3eef5", ear: "long", tail: "short" }),
   bear: animal({ colour: "#a8703f", ear: "round", tail: "short", belly: "#e8c79c", size: 1.08 }), panda: animal({ colour: "#fbfbf8", ear: "round", patch: "#2f2a3a", eyePatch: true, foot: "#2f2a3a", tail: "short", inner: "#2f2a3a" }),
@@ -255,6 +263,8 @@ export const CAST = {
   elephant: animal({ colour: "#8fa7c4", ear: "big", trunk: true, inner: "#e3b4c0", belly: "#a9bed6", tail: "short", size: 1.14 }), monkey: animal({ colour: "#8a5a3a", ear: "round", belly: "#f0cfa2", inner: "#f0cfa2" }),
   owl: animal({ colour: "#8a6a9c", ear: "tuft", beak: "#f2a93b", disc: "#d9c2e6", belly: "#d9c2e6", tail: "none", foot: "#f2a93b", iris: "#d9861f" }), penguin: animal({ colour: "#36456a", ear: "none", beak: "#ff9d3c", disc: "#f7f9ff", belly: "#f7f9ff", tail: "none", foot: "#ff9d3c", scarf: "#e0505a", size: 0.9 }),
   parrot: animal({ colour: "#3fb45f", ear: "crest", crest: "#ffcb3d", disc: "#f4fbe8", beak: "#e8483f", belly: "#b8e08a", tail: "short", foot: "#e88a5a", size: 0.82 }), mouse: animal({ colour: "#b9b4c6", ear: "round", whisk: true, size: 0.72 }),
+  deer: animal({ colour: "#c98a55", belly: "#f7e6cc", ear: "leaf", inner: "#f3c4a4", tail: "short", foot: "#5a3a2c", antlers: "#e8cfa4", spots: "#f9ecd6", size: 1.02, tags: ["forest"] }), crow: animal({ colour: "#3f3d57", belly: "#5d5a7c", ear: "none", disc: "#5d5a7c", beak: "#a99a86", tail: "fan", foot: "#8c7f72", iris: "#6a4a2a", size: 0.82 }),
+  tortoise: animal({ colour: "#9dbb62", belly: "#efe3b4", ear: "none", tail: "none", shell: "#8a6238", foot: "#7f9c4c", size: 0.84, tags: ["garden"] }),
   fish: swim({ colour: "#ff8a3c", fin: "#ffb347", band: "#fff3e0" }), bluefish: swim({ colour: "#4a8fe0", fin: "#ffd24a" }),
   bee: { height: 120, floats: true, tags: ["animal", "garden"], draw: (c, p, k) => at(c, 0, -80, 0.06, 1, 1, () => { for (const s of [-1, 1]) at(c, -6, -34, s * 0.5 + Math.sin(p.time * 60) * 0.25, 1, 1, () => { c.save(); c.globalAlpha *= 0.7; dot(c, k, 0, -34, 20, "#e6f7ff", 36); c.restore(); }); solid(c, k, () => oval(c, 0, 0, 62, 46), "#ffcb3d", { detail: () => { c.fillStyle = k("#3a2a2a"); c.fillRect(-46, -50, 17, 100); c.fillRect(-14, -50, 17, 100); } }); face(c, k, p, { x: 30, y: -6, size: 14, gap: 14, skin: "#ffcb3d", mouthY: 22, mouthW: 18, brows: false }); }) },
   // things

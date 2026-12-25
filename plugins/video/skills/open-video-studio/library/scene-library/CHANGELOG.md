@@ -6,6 +6,16 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.2.0
+
+Old recipes draw exactly the same pictures. **What changes for a host:** a sentence that names a deer, a crow, a tortoise, a hunter, a bell or a net now gets that part, where the simple staging used another animal or nothing before.
+
+- **New characters:** `deer`, `crow`, `tortoise` and `hunter`. **New props:** `bell`, `net`, `matka` (a clay water pot) and `pebbles`.
+- **New choices for your own characters:** the hat `feather`; for animals `antlers`, `shell` and `spots` (a colour each), the ears `leaf` and the tail `fan`.
+- A pack that already has a part with one of these names keeps its own. This is true for every part that comes after 2.1.0.
+- The test that compares the first picture with the later ones also runs with the graphics card on.
+- **15 new templates:** six true stories, six for children and families, and three fables that use the new parts.
+
 ## 2.1.0
 
 Old recipes draw exactly the same pictures. **What changes for a host:** a narrated script that is staged without a model now has people and things in it, so its plan and its `code` are different from 2.0.0. Plans that a host has saved do not change.

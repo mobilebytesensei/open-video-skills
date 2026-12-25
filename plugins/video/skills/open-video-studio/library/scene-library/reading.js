@@ -27,6 +27,7 @@ artist|artist painter singer musician dancer poet कलाकार pintor
 astronaut|astronaut अंतरिक्षयात्री astronauta
 hero|hero heroine soldier warrior knight नायक योद्धा héroe
 king|king emperor sultan राजा बादशाह rey
+hunter|hunter huntsman huntress शिकारी cazador
 queen|queen empress रानी reina
 student|student pupil छात्र विद्यार्थी estudiante
 cat|cat kitten बिल्ली gato
@@ -42,6 +43,9 @@ monkey|monkey ape बंदर mono!
 owl|owl उल्लू búho
 penguin|penguin पेंगुइन
 parrot|parrot तोता तोते loro
+crow|crow! raven कौआ कौवा कौए कौवे cuervo
+deer|deer stag fawn हिरण हिरन हिरनी ciervo
+tortoise|tortoise turtle कछुआ कछुए tortuga
 mouse|mouse mice चूहा चूहे ratón
 fish|fish! मछली
 bee|bee मधुमक्खी abeja
@@ -61,7 +65,7 @@ const word = (w) => { const hard = w.endsWith("!"), v = safe(hard ? w.slice(0, -
 let table; const people = () => (table ||= PEOPLE.map((p) => ({ id: p.id, test: edge(p.words.map(word).join("|")) })));
 // Things worth showing when a sentence names them. They need "a", "the" and so on, because many are also other words.
 const NOT_A_THING = new Set(["balance", "cards", "money", "light", "sign", "stand"]);
-let things; const props = () => (things ||= parts().props.filter((p) => /^[a-z]{3,}$/.test(p) && !NOT_A_THING.has(p)).map((id) => ({ id, test: edge(`${BEFORE}\\s+(?:[\\p{L}]+\\s+){0,2}?${id}s?`) })));
+let things; const props = () => (things ||= parts().props.filter((p) => /^[a-z]{3,}$/.test(p) && !NOT_A_THING.has(p)).map((id) => ({ id, test: edge(`${BEFORE}\\s+(?:[\\p{L}]+\\s+){0,2}?${id}s?${id === "net" ? "(?!\\s+(?:profit|worth|result|income|loss|gain|weight|salary|pay|zero))" : ""}`) })));
 /** What somebody does in a sentence: the first thing after their name, or else in the whole sentence. Gives { action, face }. */
 export const doing = (text) => { let best = null; for (const [action, test] of VERBS) { const at = String(text).search(test); if (at >= 0 && (!best || at < best.at)) best = { at, action }; } return best ? { action: best.action, face: FACE[best.action] || "normal" } : null; };
 /**
@@ -79,7 +83,7 @@ export const goesOn = (text) => /^(?:and\s+|but\s+|then\s+|so\s+)?(?:he|she|they
 
 // ---- The nearest part ----
 const NEAR = { character: [
-  ["rabbit monkey dog", /deer|fawn|gazelle|antelope|goat|sheep|lamb|squirrel|kangaroo|हिरण|हिरन|बकरी|भेड़|ciervo|oveja|cabra/iu], ["dog elephant bear", /horse|donkey|cow|bull|ox|buffalo|camel|zebra|giraffe|pony|mule|wolf|jackal|hyena|घोड़|गधा|गाय|बैल|भैंस|ऊँट|ऊंट|भेड़िया|सियार|caballo|vaca|burro|lobo/iu], ["bear elephant panda", /pig|boar|hippo|rhino|gorilla|सूअर|cerdo/iu], ["tiger lion cat", /leopard|cheetah|panther|jaguar|puma|चीता|तेंदुआ/iu], ["parrot owl penguin", /bird|crow|raven|sparrow|pigeon|dove|eagle|hawk|vulture|peacock|swan|duck|goose|hen|chicken|rooster|cock\b|कौआ|कौवा|चिड़िया|मोर|कबूतर|मुर्ग|बाज|हंस|pájaro|cuervo|gallina|águila/iu], ["mouse rabbit cat", /rat|hamster|mole|hedgehog|mongoose|lizard|snake|frog|toad|turtle|tortoise|crocodile|alligator|dinosaur|dragon|साँप|सांप|मेंढक|कछुआ|मगरमच्छ|नेवला|serpiente|rana|tortuga/iu], ["fish bluefish penguin", /shark|whale|dolphin|octopus|crab|seal|prawn|jellyfish|मगर|शार्क|केकड़|tiburón|ballena/iu], ["bee mouse parrot", /ant|fly|spider|butterfly|mosquito|insect|bug|beetle|worm|चींटी|मच्छर|मक्खी|मकड़ी|तितली|hormiga|mosca|araña|mariposa/iu],
+  ["deer rabbit monkey", /deer|fawn|gazelle|antelope|reindeer|moose|elk|हिरण|हिरन|ciervo/iu], ["rabbit monkey dog", /goat|sheep|lamb|squirrel|kangaroo|बकरी|भेड़|oveja|cabra/iu], ["dog elephant bear", /horse|donkey|cow|bull|ox|buffalo|camel|zebra|giraffe|pony|mule|wolf|jackal|hyena|घोड़|गधा|गाय|बैल|भैंस|ऊँट|ऊंट|भेड़िया|सियार|caballo|vaca|burro|lobo/iu], ["bear elephant panda", /pig|boar|hippo|rhino|gorilla|सूअर|cerdo/iu], ["tiger lion cat", /leopard|cheetah|panther|jaguar|puma|चीता|तेंदुआ/iu], ["crow parrot owl", /crow|raven|rook|jackdaw|कौआ|कौवा|cuervo/iu], ["parrot owl penguin", /bird|sparrow|pigeon|dove|eagle|hawk|vulture|peacock|swan|duck|goose|hen|chicken|rooster|cock\b|कौआ|कौवा|चिड़िया|मोर|कबूतर|मुर्ग|बाज|हंस|pájaro|gallina|águila/iu], ["tortoise mouse rabbit", /turtle|tortoise|terrapin|कछुआ|tortuga/iu], ["mouse rabbit cat", /rat|hamster|mole|hedgehog|mongoose|lizard|snake|frog|toad|crocodile|alligator|dinosaur|dragon|साँप|सांप|मेंढक|मगरमच्छ|नेवला|serpiente|rana/iu], ["fish bluefish penguin", /shark|whale|dolphin|octopus|crab|seal|prawn|jellyfish|मगर|शार्क|केकड़|tiburón|ballena/iu], ["bee mouse parrot", /ant|fly|spider|butterfly|mosquito|insect|bug|beetle|worm|चींटी|मच्छर|मक्खी|मकड़ी|तितली|hormiga|mosca|araña|mariposa/iu],
   ["robot laptop phone", /machine|computer|drone|droid|cyborg|alien/iu], ["ghost owl robot", /vampire|zombie|witch|demon|monster|djinn|genie|skeleton|राक्षस|जिन्न|bruja|monstruo/iu], ["leafling sprout meadow", /tree|plant|flower|leaf|seed|पेड़|पौधा|फूल|árbol|flor/iu], ["doctor teacher woman", /nurse|dentist|vet|scientist|नर्स/iu], ["hero courier man", /police(?:wo)?(?:man)?|inspector|cop|guard|soldier|fire ?(?:man|fighter)|detective|पुलिस|सिपाही|policía/iu], ["king queen businessman", /emperor|minister|president|noble|मंत्री/iu], ["grandpa grandma villager", /old|elder|priest|monk|saint|sage|wizard|पंडित|साधु|बाबा/iu], ["girl boy schoolgirl", /child|kid|girl|boy|twin|teen|बच्च/iu], ["mother woman businesswoman", /aunt|wife|mrs|miss|lady|didi|bhabhi|चाची|मौसी|दीदी|tía/iu], ["father man businessman", /uncle|husband|mr\b|bhai|चाचा|मामा|tío/iu]],
   world: [["riverbank beach island", /lake|pond|river|waterfall|canal|नदी|तालाब|झील/iu], ["mountainroad snow meadow", /hill|mountain|valley|cliff|पहाड़/iu], ["castle courtroom weddinghall", /palace|fort|throne|kingdom|महल|क़िला|किला/iu], ["livingroom bedroom kitchen", /home|house|flat|apartment|hut|घर|झोपड़ी|casa/iu], ["cafe restaurant teastall", /bar|pub|diner|canteen|dhaba|ढाबा/iu], ["market shop street", /mall|store|bazaar|supermarket|बाज़ार/iu], ["office bank newsroom", /desk|company|startup|दफ़्तर/iu], ["cave corridor haunted", /tunnel|basement|cellar|dungeon|sewer|mine|गुफ़ा/iu], ["haunted meadow forest", /graveyard|cemetery|grave|crypt|श्मशान/iu], ["traffic street mountainroad", /highway|motorway|bridge|parking|सड़क/iu], ["airport station busstop", /port|harbour|harbor|terminal|dock/iu], ["policestation corridor courtroom", /prison|jail|cell|जेल/iu], ["space clouds circuit", /planet|mars|galaxy|spaceship|spacecraft/iu], ["arena stage cricketground", /stadium|circus|concert|theatre|theater|ring/iu], ["wheatfield farm ploughedfield", /field|barn|orchard|garden|खेत|बाग/iu]],
   look: [["paper", /collage|cut-?out|origami|watercolou?r|storybook|folk|madhubani|warli/iu], ["comic", /anime|manga|pop ?art|graphic/iu], ["pixel", /8-?bit|16-?bit|retro|game|voxel/iu], ["doodle", /sketch|pencil|chalk|crayon|line|draw|whiteboard|ink/iu], ["clay", /plasticine|stop ?motion|claymation|3d|toy/iu], ["shadow", /silhouette|puppet|noir/iu]], prop: [] };
