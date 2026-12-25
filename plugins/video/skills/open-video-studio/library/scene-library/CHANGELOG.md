@@ -6,6 +6,10 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.15.1
+
+- **Fixed: a thin band across the map of the scene `journey`** (#95). It was one island of Fiji on the date line, drawn all the way around the world. Maps that reach about 17 degrees south lose that band, and nothing else in them changes. Of the templates, only `explain-journey-hi` and `explain-journey-en` look different. The owner agreed to this change to old pictures.
+
 ## 2.15.0
 
 Old recipes draw exactly the same pictures.
