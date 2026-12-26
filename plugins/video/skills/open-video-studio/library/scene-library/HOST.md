@@ -114,7 +114,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
-- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
+- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Animals, places and things are drawn new first, so this is only for the rest. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
 
 ## Change a film after a note
 
@@ -235,6 +235,21 @@ save(made.hooks);   // send this with episode 2
 - `checkHooks(hooks)` finds a question with no answer, a promise that is late, and too many open questions. `openHooks(hooks, 4)` sorts what episode 4 has to do, which is good for a screen.
 - **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
 - For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
+
+## Animals, places and things that the library does not have
+
+A story about a camel in a salt desert gets both, drawn by the engine. `create()`, `produce()` and `planSeries()` ask your model once, only when something is missing: a question of about 4,000 letters, with `effort: "low"` and `task: "parts"`. The answer is a few short lines for each part. `parts: false` in the input switches it off.
+
+```js
+const made = await create({ prompt: story, story: true, series }, { ask, films, kinds, skills });
+made.parts;      // { characters, places, things }: what is new in this film, or {}
+made.wanted;     // what is still missing, such as an action
+for (const k of ["characters", "places", "things"]) if (made.parts[k]) series[k] = { ...series[k], ...made.parts[k] };   // the next episode uses them again
+```
+
+- The new parts are plain data inside `made.film`, so a saved film always draws the same. Nothing is loaded from outside.
+- **By hand:** `places: { salt: { label: "Salt desert", sky: ["#6aa8d8", "#f6e2c8"], ground: "#f1ebe0", layers: [{ what: "dunes", colour: "#e6dccd", far: 60, size: 25, many: 50 }] } }` is used as `world: "salt"`. `things: { drum: { label: "Drum", parts: [{ shape: "box", x: 0, y: 40, w: 90, h: 80, colour: "#c62f3b" }] } }` is used in `props`, `holds` and `wears`. `recipe.schema.json` has all the fields. Anything unsafe is left out, with a note.
+- **Riding:** `on: "prop1"` in a cast member rides the first thing of the shot, and `on: "2"` the second one of the cast. `seat: [x, height]` in a thing of your own says where, and `inside: true` that its side hides the legs.
 
 ## Your own characters
 

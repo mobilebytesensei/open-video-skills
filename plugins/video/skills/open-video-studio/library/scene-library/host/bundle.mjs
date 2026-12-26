@@ -4,6 +4,7 @@ export { chooseTemplates, openings, spokenWords, takes, vary } from "../director
 export * from "../engine/draw.js";
 export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, openTemplate, writeQuestion, writesOf } from "../writer.js";
 export { characterFrom, designCharacter } from "../character.js";
+export { canMake, makeParts, makeSeriesParts, partsFrom, partsQuestion, placeParts } from "../make-parts.js";
 export { faultsOf, mend } from "../mend.js";
 export { MANNERS_OF, applyChanges, manner, revise, reviseQuestion } from "../revise.js";
 export { episodeInput, planSeries, seriesQuestion } from "../series.js";

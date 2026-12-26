@@ -41461,6 +41461,13 @@
     "preview": "previews/parts/effects/speedlines.webp"
    },
    {
+    "id": "fog",
+    "label": "Fog",
+    "tags": [],
+    "since": "2.36.0",
+    "preview": "previews/parts/effects/fog.webp"
+   },
+   {
     "id": "smoke",
     "label": "Smoke",
     "tags": [],
@@ -49875,6 +49882,7 @@
    "fireworks",
    "sunrays",
    "speedlines",
+   "fog",
    "smoke"
   ],
   "cameras": [
@@ -53226,6 +53234,39 @@
     "cup",
     "bottle",
     "leaf"
+   ],
+   "bodies": [
+    "upright",
+    "four",
+    "arms",
+    "bird",
+    "fish",
+    "snake",
+    "bug"
+   ],
+   "horns": [
+    "none",
+    "goat",
+    "cow",
+    "ram",
+    "one",
+    "knobs"
+   ],
+   "snouts": [
+    "short",
+    "long",
+    "pig",
+    "beak",
+    "trunk"
+   ],
+   "ends": [
+    "long",
+    "bush",
+    "short",
+    "none",
+    "fan",
+    "tuft",
+    "peacock"
    ]
   },
   "scenes": [

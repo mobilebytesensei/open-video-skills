@@ -1,7 +1,7 @@
 // One sentence in, a finished film out. The model chooses the type of video and a template, writes the words with the skill of that type, and every answer is checked before it is used.
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
 import { castVoices, checkTemplate, createFilm, fill, lint, normalise, parts, plain, repair, usable } from "./engine/draw.js";
-import { SPANS, spokenIn, writesOf } from "./engine/lengths.js"; import { FACTS, direct, factsOf, read, redoShot, replaced } from "./director.js"; import { PLOT, plotOf } from "./plot.js";
+import { SPANS, spokenIn, writesOf } from "./engine/lengths.js"; import { FACTS, direct, factsOf, read, redoShot, replaced } from "./director.js"; import { PLOT, plotOf } from "./plot.js"; import { makeParts } from "./make-parts.js";
 import { linesIn, mend } from "./mend.js";
 import { fromPaste, isStory, storyText, understand } from "./story.js";
 import { OPENING_WORDS, hookFaults, nextFaults } from "./hook-rules.js";
@@ -128,7 +128,10 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
       if (!best || problems.length <= best.problems.length) best = { ...made, problems }; if (!problems.some((v) => !v.small)) break;
     }
     const last = await mended(best.film, { notes: best.notes, keep, accept: guard(best.film) }); if (last.film !== best.film) { best.film = last.film; best.problems = [...best.problems.filter((v) => !v.small), ...drawn(last.film)]; } best.problems.push(...last.problems);
-    return { ...done, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, plot: best.plot, problems: [...untold, ...best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text })), ...replaced(best.wanted)], notes: best.notes, wanted: best.wanted, story: story?.plan || null, hooks: after, hook: opening(best.film, written.length ? written : best.film.openings), calls };
+    // What the library does not have is drawn new for this story, in place of what stood there.
+    const about = story ? (story.plan.characters || []).map((c) => `${c.name}: ${c.is}`).join(". ") : input.prompt || "", fresh = input.parts === false ? { film: best.film, wanted: best.wanted, parts: {} } : await makeParts(best.film, best.wanted, { ask: async (q) => { calls++; return ask(q); }, about });
+    if (fresh.film !== best.film) { best.film = normalise(repair(fresh.film).recipe).film; best.wanted = fresh.wanted; best.problems = [...best.problems.filter((v) => !v.small), ...drawn(best.film)]; }
+    return { ...done, parts: fresh.parts, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, plot: best.plot, problems: [...untold, ...best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text })), ...replaced(best.wanted)], notes: best.notes, wanted: best.wanted, story: story?.plan || null, hooks: after, hook: opening(best.film, written.length ? written : best.film.openings), calls };
   }
   const limits = limitsOf ? limitsOf(template) : Object.fromEntries((catalogue?.templates.find((t) => t.id === template.id)?.inputs || []).filter((i) => i.max).map((i) => [i.key, i.max])), other = language.slice(0, 2) !== template.language.slice(0, 2), question = writeQuestion({ ...input, language, open, ...(told && { story: told }) }, template, { skill, limits }); let best;
   for (let n = 0; n <= tries; n++) {
@@ -143,7 +146,7 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   const wordsOfFilm = (f) => { const out = { ...best.words }, after = linesIn(f); if (after.length !== before.length) return null; for (const [i, l] of after.entries()) if (l.say !== before[i].say) { const key = fieldOf(before[i].say); if (!key || l.by !== before[i].by) return null; out[key] = l.say; } if (f.open?.words !== first.film.open?.words) { const key = fieldOf(first.film.open?.words); if (!key) return null; out[key] = f.open.words; } return out; };
   const safe = guard(first.film), last = await mended(first.film, { notes, fixed: [...given, ...(fieldOf(first.film.open?.words) ? [] : ["open"])], keep, accept: async (f) => { const w = wordsOfFilm(f); return !!w && checkWords(template, w, { limits, language, given: input.words }).length <= best.problems.length && safe(f); } }); let film = first.film;
   if (last.film !== film) { best.words = wordsOfFilm(last.film); recipe = fill(template, best.words, change); recipe.title = last.film.title; film = normalise(recipe).film; } best.problems.push(...last.problems);
-  return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), plot: plotOf(best.answer.plot), problems: [...untold, ...best.problems], notes, wanted: [], story: story?.plan || null, hooks: after, hook: opening(film, written.length ? written : (best.answer.hooks || []).map(String)), calls };
+  return { ...done, parts: {}, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), plot: plotOf(best.answer.plot), problems: [...untold, ...best.problems], notes, wanted: [], story: story?.plan || null, hooks: after, hook: opening(film, written.length ? written : (best.answer.hooks || []).map(String)), calls };
 };
 
 // ---- A look at the pictures ----

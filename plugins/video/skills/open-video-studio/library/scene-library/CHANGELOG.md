@@ -2,6 +2,17 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.37.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Animals, places and things that the library does not have are drawn new for the story.** A camel, an octopus, a salt desert, a sunken train or a pocket watch: the model describes it in a few short lines, and the engine draws it, in every style and in 3D. `create()`, `produce()` and `planSeries()` do this by themselves. It is one small question (`effort: "low"`, `task: "parts"`), and only when something is missing. `parts: false` switches it off. `made.parts` has what is new. Put it into the series, and every episode uses it again.
+- New in a recipe: `places` and `things`, next to `characters`. An animal can have a `body`: `four`, `arms`, `bird`, `fish`, `snake` or `bug`, with a neck, a hump, horns, wings or a shell. `designCharacter()` knows them too, also without a model: "a brown camel", "एक सफ़ेद घोड़ा".
+- **Riding.** `on: "prop1"` puts somebody on a bicycle, a scooter or into a boat, and `on: "2"` on the back of the second one in the cast. They move together, and two can share one.
+- **Fog.** The effect `fog` hides what is far away, and drifts.
+- `repair()` widens a picture in which somebody looks at a thing that nobody can see.
+- New in `scene-host.js`: `makeParts`, `makeSeriesParts`, `canMake`, `partsQuestion`, `partsFrom` and `placeParts`.
+
 ## 2.36.0
 
 Old recipes draw exactly the same pictures, and every older name still works.

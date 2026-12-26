@@ -3,6 +3,7 @@
 import { castVoices, normalise, parts, plain } from "./engine/draw.js";
 import { WANTED, read, replaced, wantedOf } from "./director.js";
 import { nearest } from "./reading.js";
+import { makeSeriesParts } from "./make-parts.js";
 import { levelRules } from "./hook-engine.js";
 import { choices, codeFor } from "./writer.js";
 
@@ -68,12 +69,14 @@ export const planSeries = async (input, { ask, films = [], kinds, tries = 1 } = 
   while (episodes.length < count && thin <= tries) {
     const size = Math.min(BATCH, count - episodes.length), known = bible && { title: bible.title, about: bible.about, same: bible.same, new: bible.new, goesOn: bible.goesOn, people: bible.people, homes: bible.series.homes, tone: bible.series.tone, cast: bible.people?.length ? undefined : bible.series.cast }, q = seriesQuestion({ ...wanted, series: undefined, language: language || input.language }, { films, kinds, count: size, from: from + episodes.length, used, bible: known }); let a;
     try { calls++; a = read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema })); if (!Array.isArray(a?.episodes)) throw new Error("The answer had no episodes in it."); } catch (e) { if (e.status || ++thin > tries) { if (!episodes.length) throw e; problems.push({ key: "episodes", text: `The model stopped: ${e.message}` }); break; } continue; }
-    if (!bible) { language ||= codeFor(a.language) || "en"; bible = bibleOf(a, input, language); if (!bible.title) problems.push({ key: "title", text: "The series has no name." }); problems.push(...replaced(bible.wanted)); }
+    if (!bible) { language ||= codeFor(a.language) || "en"; bible = bibleOf(a, input, language); if (!bible.title) problems.push({ key: "title", text: "The series has no name." }); }
     const before = episodes.length; for (const e of a.episodes) { if (episodes.length >= count) break; const title = String(e?.title || "").trim().slice(0, 120), idea = String(e?.idea || "").trim().slice(0, 600); if (!title || wordsOf(idea).length < 4) continue; if (used.some((v) => same({ title, idea }, titled(v)))) { repeated++; continue; }
       const row = template ? null : choices(films, kinds || { templates: {} }, { kind }).find((t) => t.key === e.template), code = (language || "en").slice(0, 2), id = template || (row ? row.ids[code] || row.ids.en || Object.values(row.ids)[0] : ""), type = kind || (kinds?.kinds.some((k) => k.id === e.kind) ? e.kind : row?.kind || "story"), next = { number: from + episodes.length, title, idea, kind: type, template: id }; episodes.push(next); used.push(next); }
     if (episodes.length - before < Math.ceil(size / 3)) thin++;
   }
   if (episodes.length < count && !problems.some((v) => v.key === "episodes")) problems.push({ key: "episodes", text: `${episodes.length} of ${count} episodes are new.${repeated ? ` ${repeated} were left out, because they repeat an earlier one.` : ""} Widen the premise, or ask again.` });
+  // People and places that the library does not have are drawn new, once for the whole series.
+  if (!plan && bible.wanted?.length) { if (input.parts !== false) Object.assign(bible, await makeSeriesParts(bible.series, bible.wanted, { ask: async (q) => { calls++; return ask(q); }, about: `${bible.title}. ${bible.people.map((c) => `${c.who}: ${c.name}, ${c.is}`).join(". ")}` })); problems.push(...replaced(bible.wanted)); }
   if (!bible.series.language && language) bible.series.language = language; if (input.hooks) bible.series = { ...bible.series, hooks: input.hooks }; const { title, about, same: always, new: fresh, goesOn, people, series } = bible;
   return { premise, title, about, same: always, new: fresh, goesOn, people, series, fixed: { kind, template }, wanted: bible.wanted || [], episodes, problems, calls };
 };
