@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 46 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
+description: One studio for videos and stories, with 47 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -18,6 +18,7 @@ Talk to the user in their language. Keep every message short and use plain words
 ## Choose the way in
 
 - **An idea, or "make a video":** run the full studio below.
+- **Their own story,** in any words, short or messy: open `story-first` in `library/`. It understands the story, completes and repairs it, and designs the look, characters and places from it. The user can still choose a template or any part, and does not have to.
 - **One job only,** such as "write me a script" or "make a voiceover": go straight to that stage or skill.
 - **"Menu", or "what can I do here":** show the types of work from `references/menu.md`, then the skills, then the actions, one level at a time. Accept "back" and "menu" at any time.
 - **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
@@ -30,7 +31,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
 
-If there is no idea yet, ask for one in any words and any language.
+If there is no idea yet, ask for one in any words and any language. Then offer the two ways to begin: **choose a template** and change it, or **tell your story** and get a film designed for it.
 
 ## Start: understand the idea
 
@@ -43,6 +44,12 @@ If there is no idea yet, ask for one in any words and any language.
 3. Show the route: one line for each stage with the recommended skill and a short reason. Offer two choices: **use all recommendations**, or **choose at each stage**.
 
 If a whole-video style skill fits the idea better than separate stages, recommend it first and say what it replaces.
+
+## Names and order
+
+The user hears one name for each thing, here and on every website that uses the library: kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. `library/scene-library/NAMES.md` has them in English and Hindi. Say "style", not "look".
+
+There are two ways to start. **From a template:** the user picks a kind and a template, and changes what they like, in the order above. **From their own story:** take the story first, and choose for them whatever they leave open.
 
 ## Language
 
@@ -62,7 +69,7 @@ Show up to three options, best first:
 > Fit: Strong. Your idea is a mystery with a twist, which it plans clue by clue.
 > Good to know: more questions than the quick option. Free.
 
-- **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, look, and what the user can run and spend.
+- **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, style, and what the user can run and spend.
 - **Strong** means it is made for this. **Good** means it works with small changes. **Possible** means there is a clear gap, so name the gap.
 - Give the reason from the user's own idea. Never invent a score, percentage, benchmark or star rating.
 - For animation, compare the skills in the 2D and 3D animation section of `references/stages.md`, and describe the world you would build, not only the subject.
@@ -98,6 +105,7 @@ For each stage:
 
 Rules that never change:
 
+- **Every video earns its first three seconds.** Whichever skill writes the script, check the opening against `library/story-first/references/first-three-seconds.md` before the story is approved. Rewrite it until each answer is yes. When the first shot is planned, and again on the finished video, check that the picture, the line and the big words of the opening are still there.
 - **Approval first.** The story is approved before the voice, the voice before the shots, and the shots before anything is generated.
 - **Ask before spending.** Before any paid step, give the number of items and the cost or credits, and wait for a yes. "Use all recommendations" does not cover spending.
 - **Test small.** Make one or two clips and check them before making the rest.
@@ -114,13 +122,13 @@ my-video/
 ├── project.md      idea, choices, approved stages, next step
 ├── 1-story/        story, script, facts and sources
 ├── 2-voice/        voice.wav, captions.json
-├── 3-direction/    characters, shot list, look
+├── 3-direction/    characters, shot list, style
 ├── 4-footage/      prompts, pictures, clips
 ├── 5-final/        story.json, contact sheet, finished video
 └── 6-publish/      titles, captions, covers, rules check, results
 ```
 
-Record in `project.md`: the idea, language, audience, length, shape, look, budget, whether it will earn money, the skill used at each stage, what is approved, and what is next.
+Record in `project.md`: the idea, language, audience, length, shape, style, budget, whether it will earn money, the skill used at each stage, what is approved, and what is next.
 
 Without file access, such as in a phone chat, give the same information as a short summary after each stage so that the user can carry on elsewhere.
 
