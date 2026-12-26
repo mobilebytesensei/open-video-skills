@@ -6,6 +6,9 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
+- `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
+- The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
 - **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
 - **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
 - **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
