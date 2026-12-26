@@ -33,6 +33,39 @@
      "pattern": "^[0-9a-f]{64}$"
     }
    }
+  },
+  "text": {
+   "type": "object",
+   "description": "The words for a public page, in English and Hindi. Show them as they are. The source is texts.json of the library.",
+   "required": [
+    "about",
+    "long"
+   ],
+   "properties": {
+    "about": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "One sentence that a viewer understands."
+    },
+    "long": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "Two or three sentences: what it looks like and what it is good for."
+    },
+    "good_for": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "On a style: a few topics, each one also a tag of some template. Missing when there is none. For a template use its tags."
+    }
+   }
   }
  },
  "type": "object",
@@ -537,6 +570,9 @@
       "additionalProperties": {
        "type": "string"
       }
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }
@@ -561,7 +597,8 @@
       "$ref": "#/$defs/label"
      },
      "about": {
-      "type": "string"
+      "type": "string",
+      "description": "The same sentence as text.about.en. For Hindi, read text."
      },
      "tags": {
       "type": "array",
@@ -613,6 +650,9 @@
        "type": "string"
       },
       "description": "Top and bottom of the background, and two accents."
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }

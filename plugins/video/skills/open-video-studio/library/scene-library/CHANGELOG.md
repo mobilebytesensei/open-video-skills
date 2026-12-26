@@ -4,7 +4,9 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+- **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
+- `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
+- The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
 
 ## 2.32.0
 

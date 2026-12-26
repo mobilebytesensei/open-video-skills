@@ -18,6 +18,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
 | `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
+| `texts.json` | The words of each style and template for a public page, in English and Hindi. Every new style, and every new template without its language ending, needs a row, or the release stops |
 | `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |
 | `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `NAMES.md`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
 
