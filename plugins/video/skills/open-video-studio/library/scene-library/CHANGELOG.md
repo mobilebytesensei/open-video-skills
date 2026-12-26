@@ -11,6 +11,16 @@ Old recipes draw exactly the same pictures.
 - **Shapes and lengths of each template** (#134): `format`, `mode` and `lengths` in `catalogue.json`, and **`shapeFor(template, seconds)`**, which gives `{ format, mode, seconds }`. The rules are in one place, `engine/lengths.js`.
 - The gallery has a button on each studio template that opens the version for the browser.
 
+## 2.33.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Tell your own story.** `create({ prompt, story: true })` understands a rough story, completes and repairs it, and designs the film from it, with no template. The plan comes back as `story`, with what was added and what only the teller knows. A true story gets no made-up facts. A request of 40 words or more that tells a story gets this by itself, with one more question to the model; `story: false` switches it off. A finished script, also one from another AI, is read and repaired in the same way: good lines stay word for word, and `story.changed` lists the others. See "Somebody's own story" in `HOST.md`.
+- **A blueprint to copy.** `blueprint.json` in the release holds one short prompt, in English and Hindi, that a visitor gives to any AI. The answer comes back in a form that `create()` reads by itself. `readBlueprint()` checks a paste without a model, and gives the channel and its episodes. A story without the blueprint works as before.
+- **Every film says how it opens.** `create()` gives `hook`: the first line, what is plainly wrong with it, and other openings. A broken first line is sent back to the model once.
+- The rules for writing have a clearer method for the first line: enough for a guess, and one part held back.
+- New in `scene-host.js`: `understand`, `storyQuestion`, `checkStory`, `storyText`, `isStory` and `hookFaults`.
+
 ## 2.32.0
 
 Old recipes draw exactly the same pictures, and every older name still works.

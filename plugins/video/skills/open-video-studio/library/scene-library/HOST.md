@@ -122,6 +122,31 @@ if (ask.use === "create") {                                   // a story: your s
 - When a character who is already in the film takes another role, the two change places. The spoken words stay the same, so change a name in the words too.
 - When the language changes, the same template in that language is used, if there is one (`versions`).
 
+## Somebody's own story
+
+A person may tell a story instead of choosing a template. Send it whole, as it is, up to 12,000 letters. A longer one is refused with `code: "too-long"`, so that its end is never lost:
+
+```js
+const made = await create({ prompt: "ek ladka tha Ravi. uske papa ki purani laal cycle thi…", story: true }, { ask, films, kinds, skills, catalogue });
+made.story.heard;      // what was understood, to show to the person
+made.story.added;      // [{ what, type }]: everything that the person did not say
+made.story.questions;  // [{ ask, until_then }]: what only the person knows
+made.hook;             // { line, words, event, faults, others }: the opening, and five other ways to open
+```
+
+The library understands the story, completes and repairs it, writes six openings, and designs the style, characters, places and music from it. Then it writes the film. That is two questions to the model, and one more for each correction.
+
+- **A website that lets people paste a story always sends `story: true`.** Then every story is read and repaired, short or long, rough or finished. A script from another AI is no exception: lines that work stay word for word, and `made.story.changed` lists each line that was written again, with the reason.
+- **By itself:** without `story`, a request of 40 words or more gets this when its type tells stories. That is one more question than before. `story: false` switches it off.
+- **What the person picked wins:** `kind`, `template`, `language`, `change` and `format` work as before. With a `template`, the story is told in its shape.
+- **The blueprint:** `blueprint.json` holds one short prompt in `text.en` and `text.hi`, with a `label` and a `hint` for the page. A visitor copies it into any AI, and pastes the answer into the same field as any other story. Then `create()` builds the richer story on top.
+  - Fill in what the visitor has already said: `blueprint({ screen: "hi", idea, language: "Hindi", seconds: 45 })`.
+  - `readBlueprint(text)` reads a paste at once, with no model: `missing` names empty parts, and `channel` and `episodes` hold the plan for somebody who starts a channel. Keep those: the film is only made of `story`. It gives `null` for any other text, and that is fine. Send it all the same.
+  - If a visitor pastes the prompt before an AI has filled it in, their idea in it is used as the story. With no idea in it, the error has `code: "empty-blueprint"`.
+- **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
+- **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
+- **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+
 ## The shape and the length
 
 Do not write a rule of your own, such as "over 75 seconds is a wide film". Ask the library:
