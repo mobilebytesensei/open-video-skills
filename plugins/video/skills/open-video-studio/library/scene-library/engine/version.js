@@ -1,5 +1,5 @@
 // The release of the library, and what a recipe needs to move to it. build.mjs checks that package.json says the same.
-export const RELEASE = "2.37.0", RECIPE = 2;
+export const RELEASE = "2.38.0", RECIPE = 2;
 /** From this release on, the Sheru family has solid bodies in the 3D styles. A film that was made before it keeps the older ones. */
 export const SOLID_SHERU = "2.36.0";
 /** From this release on, a saved film in a 3D material is printed the fast way. A film that was made before it keeps the careful one. */
