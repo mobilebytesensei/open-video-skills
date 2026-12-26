@@ -264,6 +264,20 @@ Open: `library/cinematic-director/GUIDE.md`. A full director: beats, blocking, s
 | Write the picture and video prompts | Use modes E and F for the approved shot list |
 | Fix a shot that went wrong | Ask what went wrong, then use mode J |
 
+### Film Craft
+
+Open: `library/film-craft/GUIDE.md`. Decides story turns, acting, camera, light, place, sound and cuts for any kind of film.
+
+- **Best for:** Planning scenes and shots, and finding out why a film looks flat.
+- **Limits:** It plans and checks. Other skills draw, film or generate the pictures.
+- **Needs:** An idea, a script, a shot list, or frames of a finished film. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Direct my scene | Ask for the scene or script, then follow 'For every scene, in this order' and give one line for each shot |
+| Why does my film look flat? | Ask for one frame of each shot or the shot list, run the check, and name the weakest shot with one change, before and after |
+| Turn a feeling into a picture | Ask which moment and which feeling, then use the table in references/craft.md and offer two pictures, one that agrees with the feeling and one that works against it |
+
 ### Story and Shots
 
 Open: `library/story-and-shots/GUIDE.md`. Quick beats, shot list and storyboard with review points.

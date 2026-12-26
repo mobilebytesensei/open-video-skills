@@ -28,6 +28,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
 - **A finished video:** go to stage 6. Offer the words and the cover for posting, a check of the platform rules, another language, or a series.
 - **A hook, an opening, a cliffhanger, or a secret for a character, a series or a whole universe:** open `hook-engine`.
+- **Directing a scene, or "why does my film look flat":** open `film-craft`.
 - **Numbers of published videos,** or "why did this get no views": open `results-to-next-episode`.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
@@ -107,6 +108,7 @@ For each stage:
 Rules that never change:
 
 - **All hooks come from one place.** `library/hook-engine/` is the home of every hook: universe, channel, series, character, episode, scene and shot. Whichever skill does the work, read its `GUIDE.md` first and use the levels that the job needs, without asking the user. Skills of other makers may bring ideas, and what they write passes the same checks.
+- **So do the rules for story, acting, camera, light, place, sound and cuts.** `library/film-craft/` is their home. Read its `GUIDE.md` before shots are planned, in every style and with every tool, and run its check on the finished frames.
 - **Every video earns its first three seconds.** Check the opening against `library/hook-engine/references/first-three-seconds.md` before the story is approved. Rewrite it until each answer is yes. When the first shot is planned, and again on the finished video, check that the picture, the line and the big words of the opening are still there.
 - **Approval first.** The story is approved before the voice, the voice before the shots, and the shots before anything is generated.
 - **Ask before spending.** Before any paid step, give the number of items and the cost or credits, and wait for a yes. "Use all recommendations" does not cover spending.

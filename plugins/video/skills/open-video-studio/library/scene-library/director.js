@@ -1,5 +1,5 @@
 // Turns a request in any language into a film recipe. Works in a browser and on a server: you give it `ask`, which sends the text to Claude.
-import { keepWhole } from "./engine/openers.js"; import { WORDY, captionKey, codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair, styled } from "./engine/draw.js"; import { recast } from "./engine/choose.js"; import { shoot } from "./engine/coverage.js"; import { brief as short, ownOf, placeHost, placeLogo, placePictures } from "./engine/own.js";
+import { say } from "./film-craft.js"; import { keepWhole } from "./engine/openers.js"; import { WORDY, captionKey, codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair, styled } from "./engine/draw.js"; import { recast } from "./engine/choose.js"; import { shoot } from "./engine/coverage.js"; import { brief as short, ownOf, placeHost, placeLogo, placePictures } from "./engine/own.js";
 import { castById } from "./engine/people.js";
 import { doing, goesOn, nearest, reading } from "./reading.js";
 import { readScript, scenesOf } from "./engine/check.js";
@@ -109,22 +109,22 @@ HOW TO MAKE IT GOOD
 ${OPENING_FILM}
 - openings: 3 other ways to open this same film, each with its own say, words and event. The user can swap them in.
 ${playbookText(["retention", "ending"]).split("\n").filter((v) => v.startsWith("- ")).join("\n")}
-- STORY. Choose the shape that suits the idea, and use its beats, feelings, cameras and light as a guide. Join the beats with "but" and "therefore", never with "and then". Know the last line before you write the first. Open a second question before you close the first one. Something new must be seen, learned or lost in every shot. The last line changes what the first one meant, or leads straight back into it.
-- ONE THING TRAVELS. Choose one object, or the main character with one object, that is in the first shot and the last and in most between. It keeps its name in what${full ? ", or in holds," : ""} and its state changes with the story: lost, found, broken, full, given away. Use level where the object has one.
-- EACH SHOT LEADS TO THE NEXT. End a shot on something that the next one begins with: the same object, the same person arriving, a look towards it, or a word that the next line answers. If a shot could stand anywhere in the film, cut it or give it a cause.
-- QUIET BEFORE THE PEAK. In the shot before the strongest moment, use effect "none", no sounds, few people who hold still, and one short line, or a line that stops with "…". Then let the peak come. Do this once in a film. Do not give every shot the same length and the same number of lines.
-- A sound belongs to something that we see happen: a door, a step, a thing that falls. Never use one only because the shot changes.
+${say("story", "story")}
+${say("story", "thing", { full })}
+${say("story", "chain")}
+${say("story", "quiet")}
+${say("sound", "cause")}
 ${CAMERA_RULES}
 - For a storyteller: talk to one person, not to a crowd. Short sentence. Short sentence. Then a longer one that runs and pulls the listener along. Use smells, sounds and small objects. Slow down before the worst moment, and whisper it.
 - Never promise something that the film does not show.
-- Each character wants something and sounds different: one short and dry, one excited.
-- Do not only show the subject. Give it a place, a time of day, a goal, and someone or something to meet.
-- Change the world, light or camera between shots, and keep the main character the same in every shot.
-- Match the light and music to the feeling. Put in one funny or tender detail.
+${say("acting", "want")}
+${say("place", "goal")}
+${say("place", "change")}
+${say("light", "feeling")}
 - Write captions and bubbles in the language of the request, or in the language it names, in that language's own script. Write in it directly, with natural words.
 - If the request needs something that is not in the library, choose the nearest part and carry the meaning in the caption. Also list it in wanted: its kind, the simple name of what you looked for, what you used instead, and the shot. It is then drawn new for this film and takes the place of what you used, so do this for every animal, place and thing that the story needs to see. An animal that is not in CHARACTERS belongs there too, also when you designed it yourself. wanted is empty when nothing was missing. A picture never shows the opposite of the words: a pond that has dried up is not a riverbank, a drought has no green field, and a village has no town street with tall houses. Take a bare place, such as desert or ploughedfield, or a close view of a person, and list what you wanted.
 - look is the art style. Use "cartoon" unless the request asks for another one or one clearly suits it.
-- Show the place first, go close for feeling, and stay on the same side of two people who talk. Camera "scene" does this for you.
+${say("camera", "place")}
 ${full ? ACTING(p) : ""}
 RULES
 - Never present made-up facts, numbers, reviews or quotes as real. If you are not sure of a fact, leave it out.

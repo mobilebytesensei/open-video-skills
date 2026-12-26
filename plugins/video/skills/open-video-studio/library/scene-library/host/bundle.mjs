@@ -11,6 +11,7 @@ export { episodeInput, planSeries, remember, seriesQuestion } from "../series.js
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
 export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
+export { CRAFT, MOMENTS, craftRules } from "../film-craft.js";
 export { FITS, fold, lettersOf, meter, once, plainly, sizeOf } from "../questions.js";
 export { keyOf, keepAnswers, together } from "../answers.js";
 export { inLanguage, languageQuestion } from "../language.js";

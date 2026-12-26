@@ -9,6 +9,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
 - **Ask once, and pay less for what can wait** (#188). `keepAnswers(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
 - Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
+- **One home for the craft of a film** (#189). The rules for story, acting, camera, light, place, sound and cuts are in `film-craft.js`. The new skill `film-craft` and the questions to the model use the same ones, and `craftRules(["camera", "light"])` gives them for a question of your own. The questions of the library did not change.
+- **Every new film is filmed like a real one** (#186). `create()`, `direct()` and `directScript()` now cut each talk: closer on a strong line, and to the face that listens. One person alone gets one step closer. Shots with something to read, and shots with a framing of their own, stay as they are. `change.coverage` chooses `"cinema"`, `"reel"` or `"action"`, and `"none"` leaves the pictures as before. Saved films and templates do not change.
 
 ## 2.37.0
 

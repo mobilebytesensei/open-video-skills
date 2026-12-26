@@ -40,7 +40,7 @@ Read `../hook-engine/references/first-three-seconds.md`. Write 3 hooks with it, 
 9. Doing the reverse of the usual advice
 10. Then versus now
 
-A good hook creates a gap, a promise or a surprise, and hints at the conflict. Test: would a stranger who has never seen this creator stop for it? Choose the recommended one with the check on that page and the six viewers in `../hook-engine/references/viewers.md`.
+A good hook creates a gap, a promise or a surprise, and hints at the conflict. What has to change in each scene is in `../film-craft/GUIDE.md`. Test: would a stranger who has never seen this creator stop for it? Choose the recommended one with the check on that page and the six viewers in `../hook-engine/references/viewers.md`.
 
 ## Step 3: Write the five beats
 
