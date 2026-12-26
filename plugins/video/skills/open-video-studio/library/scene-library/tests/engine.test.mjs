@@ -115,3 +115,11 @@ test("an answer opens when the voice says the marked word", () => {
   assert.equal(line.stress.length, 1); assert.match(line.text.split(/\s+/)[line.stress[0]], /nine/);
   for (const v of templates) for (const s of E.fill(v).shots) if (["guess", "blank"].includes(s.scene?.options?.layout) || s.scene?.options?.when === "word") assert.match(s.caption, /\*[^*]+\*/, `${v.id}: mark the answer in "${s.caption}"`);
 });
+test("style is the word for the art style, and look still works", async () => {
+  const t = templates.find((q) => q.id === "lost-star"), script = { scenes: [{ narration: "A lion slept under a tree." }] }, same = (a, b) => assert.deepEqual(a, b);
+  same(E.fill(t, {}, { style: "clay", place: "beach" }), E.fill(t, {}, { place: "beach", look: "clay" })); assert.equal(E.fill(t, {}, { style: "clay" }).look, "clay"); assert.equal(E.fill(t, {}, { style: "clay" }).style, t.film.style); assert.equal(E.fill(t, {}, { style: "clay", look: "paper" }).look, "clay"); assert.equal(E.fill(t, {}, { style: "narrator" }).look, t.film.look);
+  for (const key of ["style", "look"]) { const p = await produce({ script, change: { [key]: "paper" } }), q = await produce({ script, series: { [key]: "clay" } }); assert.equal(p.recipe.look, "paper"); same(p.notes, []); assert.equal(q.recipe.look, "clay"); same(q.notes, []); }
+  const wrong = await produce({ script, change: { style: "manga" } }); assert.equal(wrong.recipe.look, "comic"); assert.equal(wrong.wanted[0].kind, "look");
+  let asked = ""; await produce({ script, change: { style: "paper" } }, { ask: async ({ prompt }) => { asked = prompt; return { look: "cartoon", shots: [] }; } }); assert.ok(/Look: paper/.test(asked));
+  const board = templates.find((q) => q.film.shots.every((s) => s.scene?.draw === "layout")), made = await produce({ template: board.id, change: { style: "old-atlas" } }, { templates }); assert.ok(made.recipe.shots.every((s) => s.scene.options.design === "old-atlas")); same(made.wanted, []);
+});

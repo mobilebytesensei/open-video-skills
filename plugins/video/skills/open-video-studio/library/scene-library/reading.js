@@ -1,6 +1,6 @@
 // Reads a sentence without a model: who is in it, what they do, and which things it names. Also finds the nearest part for a name that the library does not have.
 // The same words always give the same answer. Used by director.js for the simple staging.
-import { parts } from "./engine/draw.js";
+import { parts, styled } from "./engine/draw.js";
 import { castById } from "./engine/people.js";
 
 // who | words, in the languages that the library speaks best. A word with ! is also a common verb or another thing, so it needs "a", "the", "his" and so on before it.
@@ -104,8 +104,9 @@ export const nearest = (kind, name, taken = new Set()) => { const p = parts(), h
 /**
  * A package with only parts that the library has, and what was missing: { series, change, missing: [{ kind, name, usedInstead }] }. Every missing name gets the nearest part.
  */
-export const missingIn = ({ series, change } = {}) => {
+export const missingIn = ({ series, change, template, script, prompt } = {}) => {
+  series = styled(series); change = styled(change);
   const p = parts(), missing = [], have = { character: new Set([...p.characters.map((c) => c.id), ...Object.keys(series?.characters || {})]), world: new Set(p.worlds.map((w) => w.id)), look: new Set(p.looks.map((l) => l.id)) }, taken = new Set(Object.values(series?.cast || {})), fix = (kind, name) => { if (!name || typeof name !== "string" || have[kind].has(name) || (kind === "character" && castById(name))) return name; const old = missing.find((m) => m.kind === kind && m.name === name.toLowerCase()); if (old) return old.usedInstead; const usedInstead = nearest(kind, name, taken); if (kind === "character") taken.add(usedInstead); missing.push({ kind, name: name.toLowerCase().slice(0, 40), usedInstead }); return usedInstead; };
-  const good = series && { ...series, ...(series.cast && { cast: Object.fromEntries(Object.entries(series.cast).map(([n, w]) => [n, fix("character", w)])) }), ...(series.homes && { homes: series.homes.map((w) => fix("world", w)) }), ...(series.look && { look: fix("look", series.look) }) }, next = change && { ...change, ...(change.hero && { hero: fix("character", change.hero) }), ...(change.place && { place: fix("world", change.place) }), ...(change.look && { look: fix("look", change.look) }) };
+  const good = series && { ...series, ...(series.cast && { cast: Object.fromEntries(Object.entries(series.cast).map(([n, w]) => [n, fix("character", w)])) }), ...(series.homes && { homes: series.homes.map((w) => fix("world", w)) }), ...(series.look && { look: fix("look", series.look) }) }, next = change && { ...change, ...(change.hero && { hero: fix("character", change.hero) }), ...(change.place && { place: fix("world", change.place) }), ...(change.look && { look: template && !script && !prompt && p.designs.some((d) => d.id === change.look) ? change.look : fix("look", change.look) }) };
   return { series: good, change: next, missing };
 };
