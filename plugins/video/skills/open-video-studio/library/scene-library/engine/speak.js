@@ -2,6 +2,7 @@
 //   const speech = await speak(film.film, { mode: "all", onProgress });     film comes from createFilm(recipe)
 //   createFilm(recipe, { speech }) then waits for each line, and moves the mouths.
 import { lineKey } from "./spoken.js";
+export { lineKey, openSpoken } from "./spoken.js";
 import { castVoices, languageInfo, voiceInfo } from "./voices.js";
 let worker, count = 0, folder = new URL("../voice/", import.meta.url).href; const waiting = new Map(), made = new Map(), ready = {};
 /** Where the files from voicepack.mjs are, if not in "voice" beside the page. */
