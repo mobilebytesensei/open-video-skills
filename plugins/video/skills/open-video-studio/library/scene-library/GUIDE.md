@@ -212,6 +212,12 @@ Every kind has a skill in `type-skills/`: story, kids, explainer, documentary, t
 
 An app does the same with one call: see "One sentence in, a film out" in `HOST.md`.
 
+## Use the person's own characters and pictures
+
+When somebody wants to be in the film, or has a mascot, a shop photo or a logo, do not search the library for the nearest thing. Make their character with `characterFrom("a baker called Asha, curly brown hair, green apron")` in `character.js`, change what is not right yet, and look at it with `drawCast`. Put it in the recipe's `characters`, or in `change.own`. A photo is only a guide for hair, clothes and colours: ask first if the person in it agrees. Do not draw a known character or a public person.
+
+`fill(template, words, { own, host, pictures, logo })` puts them in: `host` is who presents, `pictures` go behind or beside the people, and `logo` sits in a corner of every shot. See "Your own characters" and the two parts after it in `HOST.md`.
+
 ## Use it on a website
 
 The website's server asks Claude for a recipe. The page plays it. Ask what the website is built with, then adapt `server.mjs` and the snippet below to it. For current API details, check the Claude API documentation, because models and limits change.
@@ -225,7 +231,7 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `blueprint.js`, `mend.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `blueprint.js`, `mend.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 

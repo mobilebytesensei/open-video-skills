@@ -35117,6 +35117,22 @@
    "key": "closed",
    "label": "Captions",
    "type": "closed"
+  },
+  {
+   "key": "host",
+   "label": "Presenter",
+   "type": "character"
+  },
+  {
+   "key": "pictures",
+   "label": "Your pictures",
+   "type": "picture",
+   "many": true
+  },
+  {
+   "key": "logo",
+   "label": "Logo",
+   "type": "picture"
   }
  ],
  "cast": {
