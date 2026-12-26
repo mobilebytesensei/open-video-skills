@@ -29,6 +29,10 @@ test("Real 3D draws solid, and a frame depends on the time alone", async () => {
   const recipe = { ...fill(templates.find((t) => t.id === "lost-star")), look: "real3d" }, list = [0.5, 4, 8.3, 14.1], flat = await solid(recipe, list, { flat: true }), a = await solid(recipe, list), b = await solid(recipe, [...list].reverse());
   assert.deepEqual(b.reverse(), a); a.forEach((v, i) => assert.notEqual(v, flat[i], `${list[i]} is solid`)); assert.equal(new Set(a).size, list.length);
 });
+test("a 3D material has a quick picture and a printed one, and both depend on the time alone", async () => {
+  const [quick, again, print, same] = await view.page.evaluate(async (recipe) => { const E = await import("/engine/index.js"), f = E.createFilm(recipe, { quality: 0.12 }), c = Object.assign(document.createElement("canvas"), { width: f.settings.width, height: f.settings.height }), g = c.getContext("2d"), at = (t) => { f.draw(g, t); return c.toDataURL(); }; await E.loadPictures(f.film); at(4); const out = [at(4)]; at(8); out.push(at(4)); E.printing.on = true; E.printing.quality = 2; out.push(at(4)); at(8); out.push(at(4)); E.printing.on = false; E.printing.quality = "good"; return out; }, { ...fill(templates.find((t) => t.id === "lost-star")), look: "felt-3d" });
+  assert.equal(again, quick); assert.equal(same, print); assert.notEqual(print, quick);
+});
 test("a pack can give its own 3D model", async () => {
   const made = await view.page.evaluate(async () => {
     const E = await import("/engine/index.js"), calls = []; E.register({ name: "model-test", props: { "test-cube": { label: "Cube", draw: (o) => { o.box(-20, -40, 40, 40, 4, "#ff0000"); }, solid: (kit) => { calls.push(typeof kit); return new kit.T.Group(); } } } });
