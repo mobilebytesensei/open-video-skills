@@ -40,5 +40,13 @@ jobs:
         with:
           node-version: "22"
       - run: pip install pyyaml && npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+      - name: Get the last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" -q .tag_name)"
+          gh release download "$last" --pattern "$last.zip" --dir "$RUNNER_TEMP/last"
+          unzip -q "$RUNNER_TEMP/last/$last.zip" -d "$RUNNER_TEMP/last/files"
+          echo "LAST_RELEASE=$RUNNER_TEMP/last/files" >> "$GITHUB_ENV"
       - run: node check.mjs
         working-directory: plugins/video/skills/open-video-studio/library/scene-library
