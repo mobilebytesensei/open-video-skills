@@ -12,7 +12,9 @@ Old recipes draw exactly the same pictures.
 
 - **Natural voices for any film in 17 Indian languages:** `--provider svara` for `render.mjs`, and `act/svara.py --serve` for a host. Hindi, Bengali, Marathi, Telugu, Kannada, Tamil, Gujarati, Malayalam, Punjabi and more, with feelings.
 - A `provider` for `speak()` may also give `mouth`, the shapes of the lips.
+- A `picture` input may be a whole picture as data (`data:image/…`), also on a board or a timeline. Before, a long one emptied the shot.
 - `act/hindi.py` is now `act/svara.py`.
+- Five true stories that only the Documentary Studio could make now also play in the browser, in English and in Hindi: the man who sold the Eiffel Tower, one vote under water, Einstein in your phone, the Earth in 24 hours, and the letter from Madras. Each names its sources. There are 331 templates.
 
 ## 2.27.0
 
