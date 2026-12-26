@@ -1,7 +1,8 @@
-// Is a new film too close to one that is already out? Compares words, openings, endings and shapes. No model is asked, and nothing is sent anywhere.
+// Is a new film too close to one that is already out? Compares words, openings, endings, plots and shapes. No model is asked, and nothing is sent anywhere.
 // A print of a film holds codes in place of its words, so a host can compare the films of different people without showing them to each other.
 import { createFilm, normalise } from "./engine/draw.js";
 import { fill } from "./engine/index.js";
+import { plotPrint, samePlot } from "./plot.js";
 
 /** Codes kept for one film. Long films keep the lowest ones, and two films are compared only as far as both lists reach. */
 const MOST = 400;
@@ -23,12 +24,16 @@ const picturesOf = (film) => code(JSON.stringify(film.shots.map((s) => [s.world,
 
 /**
  * The print of a finished film, as small plain data to save beside it. `id` and `channel` are the host's own, and come back in the answer of sameness().
+ * `plot` is made.plot of create(). With it, the same story is found in another language or in other words.
  */
-export const filmPrint = (recipe, { id = "", channel = "" } = {}) => {
-  const { film } = normalise(recipe), said = createFilm(film).lines.map((l) => l.text).filter(Boolean), lines = said.length ? said : readIn(film), groups = new Set();
+export const filmPrint = (recipe, { id = "", channel = "", plot = null } = {}) => {
+  const story = plotPrint(plot, code), { film } = normalise(recipe), said = createFilm(film).lines.map((l) => l.text).filter(Boolean), lines = said.length ? said : readIn(film), groups = new Set();
   for (const line of lines) { const w = wordsOf(line); for (let i = 0; i + 3 <= w.length; i++) groups.add(code(w.slice(i, i + 3).join(" "))); }
-  return { version: 1, id: String(id), channel: String(channel), template: film.made?.template || "", place: most(film.shots.map((s) => s.world)), music: film.music || "", pictures: picturesOf(film), first: lineCode(lines[0]), last: lineCode(lines[lines.length - 1]), words: [...groups].sort((a, b) => a - b).slice(0, MOST) };
+  return { version: 1, id: String(id), channel: String(channel), template: film.made?.template || "", place: most(film.shots.map((s) => s.world)), music: film.music || "", pictures: picturesOf(film), first: lineCode(lines[0]), last: lineCode(lines[lines.length - 1]), words: [...groups].sort((a, b) => a - b).slice(0, MOST), ...(story && { plot: story }) };
 };
+
+/** What a channel can repeat. The story is its goal, what is against it, its turn and its end. */
+const habitOf = (print, what) => (what !== "story" ? print[what] : print.plot?.shape?.every(Boolean) ? print.plot.shape.join(", ") : "");
 
 /** How much of the shorter film is also in the other one, from 0 to 1. null: too few words to say. */
 const shared = (a, b) => {
@@ -39,18 +44,18 @@ const shared = (a, b) => {
 /**
  * Compare a film with others. `film` is a recipe or a print. `others` are prints: the films of this channel with the newest first, those of other channels, and samplePrints().
  * Gives { level, nearest, habits, tips }. level is "fine", "close" (change it first) or "same" (do not publish it).
- * nearest: the films that are too close, [{ id, channel, level, words, why }]. habits: what comes back too often in the last films of this channel, [{ what, name, films, of }]. A habit does not change the level.
+ * nearest: the films that are too close, [{ id, channel, level, words, plot, why }]. habits: what comes back too often in the last films of this channel, [{ what, name, films, of }]. A habit does not change the level.
  */
 export const sameness = (film, others = [], { channel = film?.channel || "", latest = 10 } = {}) => {
   const own = isPrint(film) ? film : filmPrint(film, { channel }), rest = others.filter((o) => isPrint(o) && !(own.id && o.id === own.id && o.channel === own.channel)), rank = { fine: 0, close: 1, same: 2 };
   const nearest = rest.map((o) => {
-    const part = shared(own.words, o.words), words = part ?? 0, first = own.first && own.first === o.first, last = own.last && own.last === o.last, mute = !own.words.length && !o.words.length && own.pictures === o.pictures;
+    const part = shared(own.words, o.words), words = part ?? 0, first = own.first && own.first === o.first, last = own.last && own.last === o.last, mute = !own.words.length && !o.words.length && own.pictures === o.pictures, story = samePlot(own.plot, o.plot);
     // The same goodbye in every episode is normal, so a last line alone is no fault.
-    const why = [words >= CLOSE && "words", first && "first line", (words >= CLOSE || first) && last && "last line", mute && "pictures"].filter(Boolean);
-    return { id: o.id, channel: o.channel, level: words >= SAME || (part === null && first && last) || mute ? "same" : why.length ? "close" : "fine", words: Math.round(words * 100) / 100, why };
-  }).filter((v) => v.level !== "fine").sort((a, b) => rank[b.level] - rank[a.level] || b.words - a.words).slice(0, 5);
-  const past = channel ? rest.filter((o) => o.channel === channel).slice(0, latest - 1) : [], habits = past.length < 4 ? [] : ["template", "place", "music"].map((what) => ({ what, name: own[what], films: 1 + past.filter((o) => o[what] === own[what]).length, of: past.length + 1 })).filter((h) => h.name && h.films / h.of > 0.5);
-  const level = nearest[0]?.level || "fine", why = new Set(nearest.flatMap((v) => v.why)), tips = [level === "same" && "This film is already out. Write a new story, and do not only change its colours, music or voice.", level === "close" && why.has("words") && "Many of its words are in another film. Tell another case, with other facts and another turn.", level === "close" && why.has("first line") && "Another film opens with the same line. Write a new opening.", habits.some((h) => h.what === "template") && "Most of the last films have the same shape. Choose another template, or let the story turn and end in another way."].filter(Boolean);
+    const why = [words >= CLOSE && "words", first && "first line", (words >= CLOSE || first) && last && "last line", mute && "pictures", story.level !== "fine" && "plot"].filter(Boolean);
+    return { id: o.id, channel: o.channel, level: words >= SAME || (part === null && first && last) || mute || story.level === "same" ? "same" : why.length ? "close" : "fine", words: Math.round(words * 100) / 100, plot: Math.round(story.words * 100) / 100, why };
+  }).filter((v) => v.level !== "fine").sort((a, b) => rank[b.level] - rank[a.level] || Math.max(b.words, b.plot) - Math.max(a.words, a.plot)).slice(0, 5);
+  const past = channel ? rest.filter((o) => o.channel === channel).slice(0, latest - 1) : [], habits = past.length < 4 ? [] : ["template", "place", "music", "story"].map((what) => ({ what, name: habitOf(own, what), films: 1 + past.filter((o) => habitOf(o, what) === habitOf(own, what)).length, of: past.length + 1 })).filter((h) => h.name && h.films / h.of > 0.5);
+  const level = nearest[0]?.level || "fine", why = new Set(nearest.flatMap((v) => v.why)), tips = [level === "same" && "This film is already out. Write a new story, and do not only change its colours, music or voice.", level === "close" && why.has("words") && "Many of its words are in another film. Tell another case, with other facts and another turn.", level !== "fine" && why.has("plot") && "The same story is already told, in another language or in other words. Change who it is about, what happens and how it ends, and not only the words.", level === "close" && why.has("first line") && "Another film opens with the same line. Write a new opening.", habits.some((h) => h.what === "template") && "Most of the last films have the same shape. Choose another template, or let the story turn and end in another way.", habits.some((h) => h.what === "story") && "Most of the last films tell the same kind of story, with the same turn and the same end. Let the next one go wrong, or end in another way."].filter(Boolean);
   return { level, nearest, habits, tips };
 };
 
