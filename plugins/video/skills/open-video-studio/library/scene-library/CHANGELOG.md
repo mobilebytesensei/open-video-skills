@@ -18,6 +18,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
+- **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
 - **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
 - **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
 - **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
@@ -25,6 +26,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
 - `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
 - **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
+- **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
+- **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
+- New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
 
 ## 2.33.0
 
