@@ -38186,7 +38186,7 @@
      "type": "longtext",
      "key": "l1",
      "label": "First line, spoken",
-     "value": "He was handed a whole kingdom… and walked into the forest to give it *back*."
+     "value": "They handed Bharata a whole kingdom… and he walked away to give it *back*."
     },
     {
      "type": "longtext",
@@ -38320,7 +38320,7 @@
      "type": "longtext",
      "key": "l1",
      "label": "First line, spoken",
-     "value": "उसे पूरा राज्य मिला था… और वह उसे *लौटाने* जंगल चला आया।"
+     "value": "भरत को पूरा राज्य मिला था… और वे उसे *लौटाने* जंगल चले आए।"
     },
     {
      "type": "longtext",
@@ -38398,7 +38398,7 @@
    "format": "vertical",
    "style": "story",
    "told": "story",
-   "seconds": 59,
+   "seconds": 60,
    "speaks": true,
    "length": "long",
    "shots": 12,
@@ -38453,7 +38453,7 @@
      "type": "longtext",
      "key": "l1",
      "label": "First line, spoken",
-     "value": "A whole ocean to cross. And the strongest of them all… says *nothing*."
+     "value": "A hundred leagues of ocean. And Hanuman, the strongest… says *nothing*."
     },
     {
      "type": "longtext",
@@ -38537,7 +38537,7 @@
    "format": "vertical",
    "style": "story",
    "told": "story",
-   "seconds": 57,
+   "seconds": 58,
    "speaks": true,
    "length": "long",
    "shots": 9,
@@ -38556,7 +38556,7 @@
      "hanuman",
      "hanuman-giant"
     ],
-    "hook": "giant",
+    "hook": "zoom",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -38597,7 +38597,7 @@
      "type": "longtext",
      "key": "l1",
      "label": "First line, spoken",
-     "value": "सामने सौ योजन समुद्र। और सबसे बलवान वानर… *चुप* बैठा है।"
+     "value": "सामने सौ योजन समुद्र। और सबसे बलवान हनुमान… *चुप* बैठे हैं।"
     },
     {
      "type": "longtext",
@@ -38700,7 +38700,7 @@
      "hanuman",
      "hanuman-giant"
     ],
-    "hook": "giant",
+    "hook": "zoom",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -46107,12 +46107,11 @@
    },
    {
     "id": "kaikeyi-chamber",
-    "label": "Kaikeyi's chamber at night",
+    "label": "Kaikeyi's chamber",
     "tags": [
      "epic",
      "ramayana",
      "palace",
-     "night",
      "story"
     ],
     "since": "2.36.0",
@@ -56885,12 +56884,11 @@
    },
    {
     "id": "kaikeyi-chamber",
-    "label": "Kaikeyi's chamber at night",
+    "label": "Kaikeyi's chamber",
     "tags": [
      "epic",
      "ramayana",
      "palace",
-     "night",
      "story"
     ]
    },
