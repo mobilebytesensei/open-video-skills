@@ -43,7 +43,7 @@ node render.mjs --template brave-mouse --style felt-3d --sheet          # a quic
 node render.mjs --template brave-mouse --style felt-3d --workers 4 --voices
 ```
 
-A saved film is drawn with real light, and that takes time: about 25 minutes for 20 seconds with `--workers 4` on four processor cores. Tell the user first. `--print fast` takes about 12 minutes, but faces that are close to the camera can get rough edges. `--print off` saves the quick picture.
+A saved film is drawn with real light, and that takes time: about 25 minutes for 20 seconds with `--workers 4` on four processor cores. Tell the user first. `--print fast` takes about 12 minutes, but faces that are close to the camera can get rough edges. `--print off` saves the quick picture. A film of several minutes takes hours on one computer, so share it between several: see "A long film on several computers" in the Scene Library's `GUIDE.md`.
 
 If no style fits but the user makes many films, a new style is one entry in `engine/finishes.js`. See "Add a 3D style" in the Scene Library's `CONTRIBUTING.md`.
 

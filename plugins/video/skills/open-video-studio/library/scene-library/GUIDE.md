@@ -127,6 +127,8 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 
 **Before you show it,** run `node render.mjs film.json --lint`. It finds people who overlap or are cut off, words that are too fast or too long, missing speakers and more, and says how to fix each. `repair(recipe)` fixes the simple ones without changing a word. Still look at the sheet.
 
+**A long film on several computers:** `node render.mjs --template NAME --voices --prepare film/` makes the voices and the sound once. Copy the folder to each computer, draw a part there with `node render.mjs film/ --part 1/4 --workers 4`, copy every `film/frames` together, and join them with `node render.mjs film/ --join film/frames`. The picture is the same as from one computer, and slow shots are shared evenly. For films of this collection, a maintainer can start the workflow "Save a film" on GitHub.
+
 **Quicker work:** `--preview` is small and fast, `--shot 3` makes one shot, `--workers 2` uses more of the computer, `--fast` lets the browser compress the film itself, `--poster` makes a cover, and `--tracks folder` saves voice, music and effects apart. On two processor cores without a graphics card, one second of film takes about 2.8 seconds to draw in vertical, 2.6 in wide and 1.5 in square, with one worker. Two workers need about 40% less.
 
 **Not in the library?** Use the nearest part, tell the user, and keep a list. `register()` and `--pack folder` add parts from outside: copy `packs/sample`.

@@ -370,6 +370,9 @@ node render.mjs film.json --speech lines.json --music-only --tracks sound/   # t
 node render.mjs film.json --speech lines.json --shot 3                       # one shot, for review
 node render.mjs film.json --speech lines.json --frames f --from 0 --to 449   # part of the frames, on any machine
 node render.mjs film.json --speech lines.json --join f                       # put them together
+node render.mjs film.json --speech lines.json --prepare film/                # a long film: the recipe, the lines and the finished sound in one folder
+node render.mjs film/ --part 3/8 --workers 4                                 # each of eight computers draws its part into film/frames
+node render.mjs film/ --join film/frames                                     # put them together, with the sound of --prepare
 node render.mjs film.json --fonts fonts/                                     # fill the font folder once, then work without a network
 ```
 
