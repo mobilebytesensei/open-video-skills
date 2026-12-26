@@ -39,7 +39,7 @@ export const shotsText = (ids) => shotLines(SHOTS.filter((s) => ids.includes(s.i
 
 /** The scenes and the people, for the question that completes a story. */
 export const SCENE_RULES = `The first line opens one question. Every scene has to hand the viewer to the next one.
-- asks: at the end of each beat, the exact question in the viewer's head, in the viewer's words. "Who has the key?" is a question. "What happens next?" is not. Each beat answers the question before it, and opens a bigger or a different one. The last beat answers the first line, and leaves asks empty when nothing goes on after this film.
+- asks: at the end of each beat, the exact question in the viewer's head, in the viewer's words. "Who has the key?" is a question. "What happens next?" is not. Each beat answers the question before it, and opens a bigger or a different one. The beat that answers the first line leaves asks empty. After it comes at most one short beat, only when something stays open for a next film.
 - shot: how the picture keeps the question open, from WAYS TO SHOOT. Choose what suits the moment, and not the same one twice in a row. An answer or a tender moment is plain.
 - hides: what each person keeps back from the others, or from themselves. shows: the small thing that they do and that gives it away. Nobody explains their own secret. In a true story take both only from what was told, and leave them empty when you do not know.
 - opens: questions that stay open after this film, only when it is part of a series or the teller wants more films. Each has its answer now, before anybody films it. The question of the first line is never one of them.
