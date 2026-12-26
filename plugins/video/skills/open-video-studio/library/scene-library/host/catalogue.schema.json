@@ -577,6 +577,14 @@
        "place": {
         "type": "string",
         "description": "The main place, which change.place replaces."
+       },
+       "host": {
+        "type": "string",
+        "description": "Who presents it. Only there when somebody does. Then change.host takes any character."
+       },
+       "pictures": {
+        "type": "integer",
+        "description": "How many pictures of a person's own find a place in it."
        }
       }
      },
@@ -1654,7 +1662,9 @@
        "roles",
        "fields",
        "text",
-       "colour"
+       "colour",
+       "picture",
+       "pictures"
       ],
       "description": "How to show the choice. More may be added."
      }

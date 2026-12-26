@@ -6,6 +6,12 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Make your own character.** `designCharacter({ description, photo, voice }, { ask })` gives a character that acts, talks and shows every feeling, like those of the library. Words alone need no model. Use it in `series.characters`, or in `change.own`. A photo only guides the hair, the clothes and the colours, and nobody is recognised in it. See "Your own characters" in `HOST.md`.
+- **Anybody can present.** `change.host` gives a film with a presenter to any character, also one of the big cast or your own.
+- **Your own pictures and logo.** `change.pictures` puts photos behind the people, beside them or under the words, in the shots where they fit. `change.logo` puts a mark into a safe corner of every shot. In a recipe, `set.picture` is new.
+- **Your users' own templates.** `checkTemplate()` says whether a saved one is still good, and brings it up to date. `create()` takes `extra`, and `withTemplates()` puts them beside the catalogue for `steps()` and `requestFrom()`. `proposeTemplate()` cleans one, to offer it to everybody.
+- `change.captions` takes a style from `captions` or a box from `captionBoxes`.
+- New choices in `names.json`: presenter, pictures and logo. Their controls `control:picture` and `control:pictures` are in `needs`, so a website shows them when it can take uploads.
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.

@@ -111,7 +111,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
 `names.json` is the one place for the names of things and for the order in which a person chooses them. [NAMES.md](NAMES.md) shows it as a page. A release has it in `catalogue.json` as `names` and `ways`. Take every word of a screen from there, in English or Hindi, and write no list or order of your own.
 
-There are two ways to a film. **From a template:** kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
+There are two ways to a film. **From a template:** kind, language, template, words, characters, presenter, place, style, pictures, voices, music, captions, colour, logo, shape. ([NAMES.md](NAMES.md) has the exact order.) **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
 
 ```js
 let picked = { template: "lost-star" };                       // or { story: "A shy umbrella is afraid of rain …" }
@@ -158,6 +158,50 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+
+## Your own characters
+
+The library has one cast: `characters` in `catalogue.json`, and 2,400 more people in `cast`. A person can add somebody of their own, and that character does everything the others do.
+
+```js
+const { id, design, notes } = await designCharacter({ description: "a baker called Asha, curly brown hair, green apron", photo, voice: "af_bella" }, { ask });
+const own = { [id]: design };                                  // save this with the user
+fill(template, words, { own, characters: { star: id } });      // Asha plays a role
+fill(template, words, { own, host: id });                      // Asha presents
+produce({ script, series: { characters: own } });              // in every episode of a series
+```
+
+- `designCharacter` is in `scene-host.js`. `ask` is the same as in `create()`. Without `ask` it reads the description by simple rules, in English and Hindi, so it always gives somebody. A photo needs `ask`: a JPEG, PNG or WebP as `data:image/…` or `{ type, data }`.
+- **Photos:** ask for the permission of the person in the picture, or of a parent for a child. The photo is only a guide for hair, clothes and colours. The question tells the model not to say who it is, and to draw somebody new when a character belongs to someone else. The library keeps no photo. Delete yours when the design is there.
+- `notes` says what could not be used, for example a voice that is not in the library. Your own recorded voice comes in as `speech`.
+- **Presenter:** `defaults.host` in `catalogue.json` is there when somebody presents the template. Then `change.host` takes any id from `characters`, `cast` or `own`. The words stay the same.
+- In `steps()`, put them into `picked.own`. Their ids are then among the options of `character` and `presenter`.
+
+## Your own pictures, logo and captions
+
+```js
+fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3 }], logo: { src: mark, corner: "top-left" }, captions: "karaoke" });
+```
+
+- **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
+- **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
+
+## Your users' own templates
+
+`toTemplate(recipe, …)` makes a template from any film. Keep its JSON with the user, and check it when you load it:
+
+```js
+const { ok, template, problems, moved, needs } = SceneLibrary.checkTemplate(saved);   // save template again when moved is true
+const mine = SceneLibrary.withTemplates(catalogue, [template]);                       // give this to steps() and requestFrom()
+await create(input, { ask, films, kinds, skills, catalogue, extra: [template] });     // the model can choose it, or input.template can name it
+```
+
+- `ok` is false when something is broken or missing, and `problems` says in which shot. An older template is brought up to this release, and draws the same pictures.
+- In `withTemplates()`, `left` names templates that could not be used, such as one with the id of another. Rows of your users have `own: true`, and no `preview`: draw one with `open()`. To use `offered()` as well, call it on the result of `withTemplates()`. `shapeFor()` works for their rows too.
+- `requestFrom()` gives the template itself in `ask.template` when it is one of theirs, so `open()` can take it as it is.
+- **To offer one to everybody,** ask the user first, then call `proposeTemplate(template, { title, idea, kind, purpose, mood })`. It takes personal things out and says what a person still has to read. See "Propose a user's template" in `CONTRIBUTING.md`.
 
 ## The shape and the length
 
@@ -298,6 +342,8 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
   if (s.control === "fields") for (const f of s.fields) field(f, (text) => (picked[s.key] = { ...picked[s.key], [f.key]: text }));
   if (s.control === "text") textArea(s, (text) => (picked[s.key] = text));
   if (s.control === "colour") colour(s, (hex) => (picked[s.key] = hex));
+  if (s.control === "picture") upload(s, (address) => (picked[s.key] = address));                 // one picture, such as a logo
+  if (s.control === "pictures") uploads(s, s.most, (list) => (picked[s.key] = list));             // up to s.most
 }
 ```
 
@@ -308,7 +354,7 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
  "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
 ```
 
-Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
 
 **3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
 
