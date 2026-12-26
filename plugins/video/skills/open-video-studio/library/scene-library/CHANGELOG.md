@@ -41,6 +41,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A film is asked for with a schema about eight times smaller** (#205). The schema of a full film had 179 fields and 70 lists of names, and Claude refused it as too complex, so a story that somebody pasted could fail. It now has 63 fields and 10 lists, and 3,600 letters instead of 29,900. Small details come back as short lines, which the library reads. The questions for one shot and for a finished script are smaller in the same way. An `ask` that gives the answer back unchanged needs no change, and an answer in the old form is still read.
 - New in `scene-host.js` for a host whose model refuses a schema: `plainly(question)` puts the schema in the text, `sizeOf(schema)` measures one, and `FITS` is the largest that the library sends. `HOST.md` says what to do.
 - **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` writes a list of names that is used in several places only once, for a host whose model knows `$ref`.
+- **One film can be drawn on several computers at once.** `render.mjs --prepare film/` makes the voices and the sound once, `film/ --part 3/8` draws an even share, and `film/ --join film/frames` puts the film together. The picture is the same as from one computer.
 
 ## 2.36.0
 
