@@ -7,7 +7,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 Old recipes draw exactly the same pictures, and every older name still works.
 
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
-- **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` now stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
+- **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` are now a little smaller and stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
 - **Own pictures stay off faces** in shots that two people fill. The picture goes between them or beside them, and when there is no good place in front, it goes behind them. A film that was saved before keeps its pictures as they are.
 
 ## 2.35.0
