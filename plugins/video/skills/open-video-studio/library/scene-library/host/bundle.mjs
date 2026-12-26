@@ -5,5 +5,6 @@ export * from "../engine/draw.js";
 export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, openTemplate, writeQuestion, writesOf } from "../writer.js";
 export { faultsOf, mend } from "../mend.js";
 export { MANNERS_OF, applyChanges, manner, revise, reviseQuestion } from "../revise.js";
+export { episodeInput, planSeries, seriesQuestion } from "../series.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
 export { STORY_LETTERS, checkStory, hookFaults, isStory, storyQuestion, storyText, understand } from "../story.js";
