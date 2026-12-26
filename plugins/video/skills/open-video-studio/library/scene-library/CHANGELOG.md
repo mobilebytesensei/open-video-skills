@@ -11,6 +11,10 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A new thing gets its place.** When nothing stood for it, or only an emoji, the model says who holds it or where it stands, and the emoji goes away. An action or a place can bring a thing of its own, such as the rope to climb.
 - **Night is dark in a place of the film's own.** A place with a pale sky by day looked like fog at night. A film that was made with 2.37.0 keeps its picture.
 - **A tall animal keeps its head.** In a close shot of somebody beside a camel or a giraffe, the picture gets wider until both faces are in it.
+- **Films in a 3D material are printed the careful way again.** In 2.37.0 new films got the fast way by themselves, and faces that are close to the camera got rough edges. `printing.quality = "auto"` now means `good`. `--print fast` is still there for a quick version.
+- **Ten more kinds of story,** each in English and Hindi. `the-long-goodbye-live` is live sports commentary on a small moment at home, `the-coin-that-came-back` follows one thing from hand to hand, `you-will-miss-one` is a game with two pictures, `auction-of-five-minutes` sells what money cannot buy, `museum-of-the-year-2126` explains today's things in a hundred years, `storm-in-the-kitchen` is a weather report about one family, `a-call-from-yourself` is a call from many years later, `recipe-for-a-friend` is a cooking recipe for a feeling, `meeting-at-two-am` is an office meeting inside a body that cannot sleep, and `one-too-many-in-the-dark` is a power cut.
+- **Only eyes in the dark.** The new scene `dark` shows pairs of eyes on a black picture, and the light can go on at the end.
+- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
 
 ## 2.37.0
 

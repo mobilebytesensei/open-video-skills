@@ -383,7 +383,7 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **3D scenes.** The style `real3d` and the scene `sheru-3d` are drawn with WebGL. `loadPictures` fetches the 3D part for them, about 0.7 MB more to read in a page that has the engine as files, so do not skip it. Without WebGL, `real3d` draws the same film flat. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
 
-**3D styles in a material**, such as `felt-3d` and `candy-glass`, have two ways to draw. A player gets a quick picture from WebGL. For a saved film, draw with real light: `import { printing } from "./scene-library.js"; printing.on = true;`. Set it after `loadPictures` and `settle`, and only in a program that saves frame by frame, because one full-size picture takes 3 to 10 seconds on one processor core. `printing.quality` is `auto` until you change it: the fast way for new films, and the careful one for films made before 2.37.0, so that they draw the same pictures as ever. You can set it to `fast`, `good`, `draft` or `best`. `good` looks nearly the same as `fast` and takes more than twice the time, so if your code sets it, leave that out. It needs no graphics card, and the same time always gives the same picture. A person who saves a film in their browser while it plays gets the quick picture. `render.mjs` does all this by itself. These styles are ordinary values of `look`, so a list that you fill from `parts().looks` shows new ones without a change in your code.
+**3D styles in a material**, such as `felt-3d` and `candy-glass`, have two ways to draw. A player gets a quick picture from WebGL. For a saved film, draw with real light: `import { printing } from "./scene-library.js"; printing.on = true;`. Set it after `loadPictures` and `settle`, and only in a program that saves frame by frame, because one full-size picture takes 10 to 25 seconds on one processor core. `printing.quality` is `auto` until you change it, which is the careful way, `good`. You can set it to `fast`, `good`, `draft` or `best`. `fast` takes less than half the time, but faces that are close to the camera can get rough edges. It needs no graphics card, and the same time always gives the same picture. A person who saves a film in their browser while it plays gets the quick picture. `render.mjs` does all this by itself. These styles are ordinary values of `look`, so a list that you fill from `parts().looks` shows new ones without a change in your code.
 
 ## Record it yourself
 
@@ -530,6 +530,14 @@ plan = remember(plan, 1, made);                               // when the person
 - Every person of the plan is drawn as the story says, in `series.characters`. `plan.teller` is whoever tells it as "I", and `series.narrator` is the voice for that. To let your user change a look, change the fields of that character before the first film.
 - `remember()` keeps up to 12 people, with look and voice. It also keeps the storyteller's voice, the font and the frame of the words. It also keeps how each film turned and ended, so that a new episode does it in another way.
 - `create()` completes and checks a part as it does with any story, so it also asks the model to plan it.
+
+**A series in a template.** Send `series` with a `template` and `words`, to `produce()` or `create()`, and you need no code of your own for the roles:
+
+- The first person of `series.cast` takes the main role. The others take the roles that speak, and then whoever is in two shots or more. A man, a woman or a child of the series comes first for a role of that kind, and an animal comes last for the role of a person. A thing that never speaks, such as a seed or a clock, stays.
+- The first of `series.homes` takes the main place, and the others take the other places. Without `homes` the template keeps its places. Style, captions, font, music and voices follow the series too.
+- What a person chose wins: `change.hero`, `change.characters`, `change.place`, and a character in `words` that is not the one of the sample.
+- `create()` tells the model who plays which role, so the words fit them. `made.source` already has the people in it: `fill(made.source, made.words, made.change)` makes the same film again.
+- A template that only shows drawings and text has no roles. Without `series` nothing changes.
 
 ## Pickers, labels and results
 
