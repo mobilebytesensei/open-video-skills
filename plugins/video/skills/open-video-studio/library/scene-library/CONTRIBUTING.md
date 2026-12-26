@@ -25,11 +25,12 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
+| `sameness.js` | Finds a film that is too close to another one, and asks for a channel's own episodes of a starter |
 | `panel.js` | Six imagined viewers who test the first three seconds of a story |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
-| `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
+| `starters.json` | The ten series for new channels, with ten sample episodes in English and Hindi. They are for a preview, and not for publishing |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
 | `texts.json` | The words of each style and template for a public page, in English and Hindi. Every new style, and every new template without its language ending, needs a row, or the release stops |
 | `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |

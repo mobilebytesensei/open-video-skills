@@ -29,6 +29,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
 - **Four Hindi love stories:** `sheru-bina-naam-ki-chitthi`, `sheru-maa-ko-sab-pata-hai`, `golu-chalis-dibbe-laddoo` and `shamsher-sau-rupaye`.
 - `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
+- **Starter episodes are samples now.** Everybody who picks a series gets the same ten, so preview them and do not publish them. `starterRequest()` gives `create()` what it needs to write a channel's own episodes from the first one on. It needs the `angle` of the person. The ten samples are still in `starters.json`, unchanged.
+- **Is this film too close to another one?** `filmPrint()` makes a small print of a film, with numbers in place of its words. `sameness()` compares it with the films of the channel, of other channels and of the library (`samplePrints()`), and says what to change. See "Before you publish" in `HOST.md`.
 
 ## 2.34.0
 

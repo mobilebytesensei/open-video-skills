@@ -67,7 +67,7 @@ Made by `build.mjs` from `names.json`. Do not edit this page. A host reads the s
 | Name | Hindi | What it is | List in `catalogue.json` | Key in `change` | Older words, never on a screen |
 | --- | --- | --- | --- | --- | --- |
 | **Big cast** | बड़ी टीम | 2,400 more people who can play any role | `cast` |  |  |
-| **Series starter** | सीरीज़ की शुरुआत | A ready series for a new channel, with ten written episodes | `starters` |  |  |
+| **Series starter** | सीरीज़ की शुरुआत | A ready series for a new channel, with ten sample episodes | `starters` |  |  |
 | **Mood** | मूड | How the film feels | `moods` |  |  |
 | **Audience** | दर्शक | Who the film is for | `audiences` |  |  |
 | **Length** | लंबाई | How long the film is | `lengths` |  |  |
