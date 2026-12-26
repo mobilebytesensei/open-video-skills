@@ -6011,5 +6011,41 @@
     {"seconds": 6, "world": "sheru-adda", "light": "morning", "camera": "push-in", "cast": [{"who": "kesari", "x": 28, "to": 28, "action": "point", "face": "angry"}, {"who": "sheru", "x": 74, "to": 74, "action": "sad", "face": "sad"}], "talk": [{"by": 1, "say": "{{line16}}", "feel": "angry", "power": 90}], "framing": "two", "focus": "1", "cuts": [{"at": 3, "framing": "close", "focus": "2"}]},
     {"seconds": 5, "world": "sheru-adda", "light": "morning", "camera": "push-in", "cast": [{"who": "hirani", "x": 50, "to": 50, "action": "surprised", "face": "shocked"}], "talk": [{"by": 1, "say": "{{line17}}", "feel": "shocked", "power": 95}], "framing": "close", "focus": "1"},
     {"seconds": 6, "world": "kaala-pahad", "light": "night", "camera": "push-in", "cast": [{"who": "shera", "x": 50, "to": 50, "action": "hold", "face": "smug", "holds": "woodenpaw"}], "talk": [{"by": 1, "say": "{{line18}}", "feel": "sly", "power": 92}], "framing": "medium", "focus": "1", "elements": [{"kind": "title", "text": "{{text20}}", "at": 2.8}]}
+  ] } },
+{ "id": "shadow-taller-than-trees",
+  "visual": "three-d",
+  "title": "The Shadow Taller Than the Trees",
+  "purpose": "story",
+  "mood": "funny",
+  "language": "en",
+  "tags": ["kids", "3d", "shadow", "twist"],
+  "idea": "A giant shadow frightens everyone, the smallest hero goes to look, and the one who made it is just as frightened of the hero's own shadow",
+  "prompt": "Write a funny night story for children. Something with a huge shadow frightens a group. The big one hides and the small one goes. The monster turns out to be tiny, and it is afraid of a monster too: the hero's own shadow. Nobody is hurt.",
+  "inputs": [{"key": "food", "label": "The hero's favourite food", "type": "text", "value": "carrots"}, {"key": "small", "label": "Who made the shadow", "type": "character", "value": "mouse"}],
+  "film": { "title": "The Shadow Taller Than the Trees", "format": "vertical", "style": "characters", "captions": "none", "closed": "names", "music": "playful", "look": "real3d", "accent": "#ffb45a", "characters": {"hare": {"builder": "copy", "of": "rabbit", "label": "Hare", "sounds": "girl"}, "big": {"builder": "copy", "of": "bear", "label": "Bear", "sounds": "man"}}, "open": {"event": "shadow", "words": "WHO IS THAT?"}, "shots": [
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "push-in", "cast": [{"who": "hare", "x": 34, "to": 34, "action": "point", "face": "scared"}, {"who": "big", "x": 76, "to": 76, "action": "shiver", "face": "scared"}], "props": [{"what": "lantern", "x": 55, "place": "back"}], "sounds": ["impact"], "talk": [{"by": 1, "say": "Do not turn around. That shadow is *taller* than the trees!", "feel": "scared", "power": 90}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "speaker", "framing": "medium", "cast": [{"who": "big", "x": 56, "to": 56, "action": "hide", "face": "worried"}, {"who": "hare", "x": 22, "to": 22, "action": "idle", "face": "angry"}], "talk": [{"by": 1, "say": "I am not scared. I just like it back here.", "feel": "sly", "power": 70}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "follow", "cast": [{"who": "hare", "x": 18, "to": 66, "action": "sneak", "face": "worried", "holds": "lantern"}], "talk": [{"by": 1, "say": "If I do not come back, you can have my {{food}}.", "feel": "secret", "power": 80}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "push-in", "framing": "medium", "cast": [{"who": "{{small}}", "x": 50, "to": 50, "action": "plead", "face": "scared"}], "props": [{"what": "campfire", "x": 76, "size": "small"}], "talk": [{"by": 1, "say": "Please! Is the monster gone?", "feel": "scared", "power": 90}]},
+    {"seconds": 4, "world": "forest", "light": "night", "camera": "scene", "cast": [{"who": "hare", "x": 30, "to": 30, "action": "think", "face": "normal"}, {"who": "{{small}}", "x": 72, "to": 72, "action": "point", "face": "scared"}], "props": [{"what": "campfire", "x": 52, "size": "small"}], "talk": [{"by": 1, "say": "What monster?", "feel": "curious", "power": 70}, {"by": 2, "say": "The one with two *long* horns!", "feel": "scared", "power": 90}]},
+    {"seconds": 4, "world": "forest", "light": "night", "effect": "fireflies", "camera": "pull-back", "cast": [{"who": "hare", "x": 22, "to": 22, "action": "laugh", "face": "happy"}, {"who": "{{small}}", "x": 50, "to": 50, "action": "facepalm", "face": "shocked"}, {"who": "big", "x": 80, "to": 80, "action": "wave", "face": "worried"}], "talk": [{"by": 1, "say": "Those are not horns. Those are my *ears*!", "feel": "laughing", "power": 90}, {"by": 3, "say": "So... can I come out now?", "feel": "sly", "power": 70}]}
+  ] } },
+{ "id": "shadow-taller-than-trees-hi",
+  "visual": "three-d",
+  "title": "पेड़ों से ऊँची परछाईं",
+  "purpose": "story",
+  "mood": "funny",
+  "language": "hi",
+  "tags": ["kids", "3d", "shadow", "twist", "hindi"],
+  "idea": "एक बड़ी परछाईं सबको डराती है, सबसे छोटा देखने जाता है, और परछाईं वाला ख़ुद उसी की परछाईं से डरा हुआ मिलता है",
+  "prompt": "बच्चों के लिए रात की एक मज़ेदार कहानी लिखिए। एक बहुत बड़ी परछाईं सबको डराती है। बड़ा वाला छिप जाता है और छोटा वाला देखने जाता है। राक्षस बहुत छोटा निकलता है, और वह भी एक राक्षस से डरा है: हीरो की अपनी परछाईं से। किसी को चोट नहीं लगती।",
+  "inputs": [{"key": "food", "label": "हीरो का पसंदीदा खाना", "type": "text", "value": "गाजर"}, {"key": "small", "label": "परछाईं किसकी थी", "type": "character", "value": "mouse"}],
+  "film": { "title": "पेड़ों से ऊँची परछाईं", "format": "vertical", "style": "characters", "captions": "none", "closed": "names", "music": "playful", "look": "real3d", "accent": "#ffb45a", "language": "hi", "characters": {"hare": {"builder": "copy", "of": "rabbit", "label": "ख़रगोश", "sounds": "girl"}, "big": {"builder": "copy", "of": "bear", "label": "भालू", "sounds": "man"}}, "open": {"event": "shadow", "words": "वहाँ कौन है?"}, "shots": [
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "push-in", "cast": [{"who": "hare", "x": 34, "to": 34, "action": "point", "face": "scared"}, {"who": "big", "x": 76, "to": 76, "action": "shiver", "face": "scared"}], "props": [{"what": "lantern", "x": 55, "place": "back"}], "sounds": ["impact"], "talk": [{"by": 1, "say": "पीछे मत देखना। वह परछाईं पेड़ों से भी *ऊँची* है!", "feel": "scared", "power": 90}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "speaker", "framing": "medium", "cast": [{"who": "big", "x": 56, "to": 56, "action": "hide", "face": "worried"}, {"who": "hare", "x": 22, "to": 22, "action": "idle", "face": "angry"}], "talk": [{"by": 1, "say": "मैं डरा नहीं हूँ। मुझे बस यहाँ पीछे अच्छा लगता है।", "feel": "sly", "power": 70}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "follow", "cast": [{"who": "hare", "x": 18, "to": 66, "action": "sneak", "face": "worried", "holds": "lantern"}], "talk": [{"by": 1, "say": "मैं न लौटूँ, तो मेरी {{food}} तुम खा लेना।", "feel": "secret", "power": 80}]},
+    {"seconds": 3, "world": "forest", "light": "night", "camera": "push-in", "framing": "medium", "cast": [{"who": "{{small}}", "x": 50, "to": 50, "action": "plead", "face": "scared"}], "props": [{"what": "campfire", "x": 76, "size": "small"}], "talk": [{"by": 1, "say": "बचाओ! वह राक्षस चला गया क्या?", "feel": "scared", "power": 90}]},
+    {"seconds": 4, "world": "forest", "light": "night", "camera": "scene", "cast": [{"who": "hare", "x": 30, "to": 30, "action": "think", "face": "normal"}, {"who": "{{small}}", "x": 72, "to": 72, "action": "point", "face": "scared"}], "props": [{"what": "campfire", "x": 52, "size": "small"}], "talk": [{"by": 1, "say": "कौन सा राक्षस?", "feel": "curious", "power": 70}, {"by": 2, "say": "वही, जिसके दो *लंबे* सींग हैं!", "feel": "scared", "power": 90}]},
+    {"seconds": 4, "world": "forest", "light": "night", "effect": "fireflies", "camera": "pull-back", "cast": [{"who": "hare", "x": 22, "to": 22, "action": "laugh", "face": "happy"}, {"who": "{{small}}", "x": 50, "to": 50, "action": "facepalm", "face": "shocked"}, {"who": "big", "x": 80, "to": 80, "action": "wave", "face": "worried"}], "talk": [{"by": 1, "say": "वे सींग नहीं, मेरे *कान* हैं!", "feel": "laughing", "power": 90}, {"by": 3, "say": "तो... अब मैं बाहर आ जाऊँ?", "feel": "sly", "power": 70}]}
   ] } }
 ]

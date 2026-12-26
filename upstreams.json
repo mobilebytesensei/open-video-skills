@@ -407,6 +407,26 @@
         "skills/code-to-video-cpp/library/recipes"
       ],
       "commit": "21d98c164488e72c8a36d21b4824247d39ea9118"
+    },
+    {
+      "skill": "three-studio",
+      "repo": "cloudai-x/threejs-skills",
+      "branch": "main",
+      "paths": [
+        "LICENSE",
+        "skills/threejs-animation/SKILL.md",
+        "skills/threejs-asset-pipeline/SKILL.md",
+        "skills/threejs-fundamentals/SKILL.md",
+        "skills/threejs-geometry/SKILL.md",
+        "skills/threejs-lighting/SKILL.md",
+        "skills/threejs-loaders/SKILL.md",
+        "skills/threejs-materials/SKILL.md",
+        "skills/threejs-performance/SKILL.md",
+        "skills/threejs-postprocessing/SKILL.md",
+        "skills/threejs-shaders/SKILL.md",
+        "skills/threejs-textures/SKILL.md"
+      ],
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6"
     }
   ]
 }

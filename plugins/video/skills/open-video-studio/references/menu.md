@@ -594,6 +594,21 @@ Open: `library/story-animator/GUIDE.md`. Narrated 2D stories for children, fable
 | --- | --- |
 | Animate my story | State the voice cost and wait for a yes, then follow the skill |
 
+### Three.js Studio
+
+Open: `library/three-studio/GUIDE.md`. Real 3D films in the browser, with light, shadow and your own 3D models in code.
+
+- **Best for:** Any story or template in 3D without Blender, and a product, a toy or a hero of your own as a 3D model.
+- **Limits:** Toy-like shapes, not real people. Slower to save without a graphics card.
+- **Needs:** Node, Playwright and ffmpeg for a video file. A browser is enough to watch. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a film in Real 3D | Follow Make a film in Real 3D: pick a template or write a recipe with look real3d |
+| Turn my old film into 3D | Change look to real3d in the film's recipe, draw a sheet and compare every shot |
+| Build my own 3D model | Follow Bring your own model, and start from the folder example |
+| Help me with Three.js | Follow Which guide to read, and open only the guides that the question needs |
+
 ## 8. Whole video in a ready style
 
 One skill that makes the complete video in its own look

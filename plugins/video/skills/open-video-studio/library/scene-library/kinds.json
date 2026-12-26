@@ -155,6 +155,8 @@
   "robot-learns-a-hug": {"kind": "kids", "also": ["story"], "title": {"hi": "जिस रोबोट ने पूछा, गले लगना क्या है"}},
   "tiny-chef-giant-order": {"kind": "kids", "also": ["comedy"], "title": {"hi": "दानव के लिए एक पैनकेक"}},
   "race-around-the-sun": {"kind": "kids", "also": ["explainer"], "title": {"hi": "अंतरिक्ष का सबसे धीमा जन्मदिन"}},
+  "shadow-taller-than-trees": {"kind": "kids", "also": ["story", "comedy"], "title": {"hi": "पेड़ों से ऊँची परछाईं"}},
+  "shadow-taller-than-trees-hi": {"kind": "kids", "also": ["story", "comedy"], "title": {"en": "The Shadow Taller Than the Trees"}},
   "khilaunon-ki-raat": {"kind": "kids", "also": ["story"], "title": {"en": "The Night of the Toys"}},
   "party-in-a-box": {"kind": "greeting", "title": {"hi": "डिब्बे में पार्टी"}},
   "talk-to-camera": {"kind": "motivation", "title": {"hi": "मैंने अपने पुराने संदेश पढ़े"}},
