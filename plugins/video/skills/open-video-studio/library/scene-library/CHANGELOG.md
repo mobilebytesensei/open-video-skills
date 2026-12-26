@@ -2,6 +2,14 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.36.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
+- Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
+- **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
+
 ## 2.35.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
