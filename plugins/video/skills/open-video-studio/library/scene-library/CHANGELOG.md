@@ -6,6 +6,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.30.0
+
+- **All nine upright members of the Sheru family are in real 3D now**: Hirani, Bunty, Rani Maa, Shera and Kaalu join `sheru-3d`.
+- **Three new characters:** `chinki` (a squirrel who reports the news), `dadi` (an old tortoise with riddles) and `barasingha` (a wise stag), each with a voice of their own.
+- **Six new Hindi films:** Sheru meets Hirani in 3D, Kaalu's threat in 3D, Jungle News, a riddle, a lesson from Baba, and episode 1 of the series, about a minute long.
+- `HOST.md` says how long 3D takes to draw without a graphics card.
+
 ## 2.29.2
 
 - The pictures of the 29 looks are 600 x 900 instead of 200 x 300, at the same path, so that they are sharp on a gallery card (#116).
