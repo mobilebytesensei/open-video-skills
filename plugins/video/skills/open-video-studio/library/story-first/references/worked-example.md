@@ -51,7 +51,7 @@ Nobody says "you sold it for me". Both know.
 - **Places:** the same courtyard three times: with the bicycle, without it, and with it again.
 - **Light:** a warm morning, rain for four years, then a sunset.
 - **Music:** quiet and sad. A bicycle bell at the start and at the end.
-- **Shape:** vertical, eight shots, just under a minute.
+- **Shape:** vertical, eight shots, about a minute.
 
 ## 6. Shown to the user
 

@@ -32,7 +32,7 @@ Be careful with this. The brain studies are small, with 19 people each in [2] an
    | You will not believe what my father did. | Papa said the bicycle was stolen. Four years later I found the thief. | My father sold his bicycle to pay my fees. |
    | This changed everything about sleep. | Your brain takes out the rubbish at night. Skip one night, and look what stays. | Sleep helps the brain to remove waste. |
 
-5. **Say it aloud.** At most 14 words, about three seconds. The strongest word comes last. In Hindi, it sounds like a friend who cannot wait to tell you.
+5. **Say it aloud.** At most 14 words, and the part that makes people wonder is heard within three seconds: people say two or three words in a second. If the line has two sentences, the first one is already strange, and the big words carry the rest. The strongest word comes last. In Hindi, it sounds like a friend who cannot wait to tell you.
 
 ## Build the three seconds
 

@@ -22,7 +22,7 @@ const SCORED = ["en", "hi", "es", "fr"];
 export const hookFaults = (line, { words = "", language = "en", kind = "" } = {}) => {
   if (QUIET.includes(kind)) return []; const n = wordsOf(line).length, out = []; if (!n) return ["There is no first line."];
   const { score, checks } = scoreLine(line), said = new Set(wordsOf(line).filter((w) => w.length > 2)), big = wordsOf(words).filter((w) => w.length > 2);
-  if (n > 20) out.push(`The first line has ${n} words. Say it in 14 or fewer, so that it is over in about three seconds.`);
+  if (n > 20) out.push(`The first line has ${n} words. Say it in 14 or fewer, with the strange part in the first three seconds.`);
   if (!checks[1].ok) out.push("The first line is a greeting or a warm-up. Start where something is already wrong.");
   if (SCORED.includes(String(language).slice(0, 2).toLowerCase()) && score <= 20) out.push("Nothing in the first line is at risk, exact or unexplained, so a stranger has no reason to stay. Name one exact thing, and leave one thing open.");
   if (big.length && big.every((w) => said.has(w))) out.push("The big words repeat the first line. Show what the voice does not say.");
@@ -51,7 +51,7 @@ A story needs a person who wants one thing, something in the way, a price if it 
 4. THE FIRST THREE SECONDS
 People stay for an answer that they can almost guess. So a first line gives enough to form a guess, and holds back one thing. Too little is fog: "You will not believe what happened". Too much is a summary: "How my father sold his watch for my fees".
 - Look for the opening in the strangest true second of the story, which is seldom its beginning.
-- Write six first lines, each from another side: an impossible fact, a loss, a wrong belief, a secret, a clock, a line that somebody says in the middle of it. At most 14 words. The person, thing or place is named, so that a stranger knows at once what it is about.
+- Write six first lines, each from another side: an impossible fact, a loss, a wrong belief, a secret, a clock, a line that somebody says in the middle of it. At most 14 words, and people say two or three words in a second, so the strange part comes in the first eight. The person, thing or place is named, so that a stranger knows at once what it is about.
 - For each, write the question that it puts into the viewer's head, in the viewer's words. If you cannot, or if the question is only "what is this about?", the line fails. Write another.
 - big: two to four words for people without sound. They add to the line and share no word with it.
 - event: what happens on the screen before a word is understood.
