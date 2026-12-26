@@ -529,6 +529,7 @@ code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" -
 | `adopt.mjs` | Says whether your application may switch to this release by itself |
 | `NAMES.md` | The names and the order of the choices, to read |
 | `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
-| `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
+| `scene-library.d.ts` | The types of `scene-library.js` and `scene-host.js`. Its first lines say which functions are not in `scene-library.js` |
+| `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Schemas and data |
 
 Use one of the first four in a page, not two: each holds its own copy of the library, so a pack that you register in one is unknown to the other. None of them has voice code. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.
