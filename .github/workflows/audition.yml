@@ -8,7 +8,7 @@ jobs:
   listen:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { set: [ta, gu, te, bn, mr, kn, ml, pa] } }
+    strategy: { fail-fast: false, matrix: { set: [adda] } }
     env: { GH_TOKEN: "${{ github.token }}" }
     defaults: { run: { working-directory: plugins/video/skills/open-video-studio/library/scene-library } }
     steps:
@@ -20,9 +20,9 @@ jobs:
       - if: matrix.set != 'film'
         run: |
           python act/svara.py ../../../../../../audition/${{ matrix.set }}.json --out made
-          cd made && for f in *.mp3; do echo "file '$f'"; done > list.txt && ffmpeg -loglevel error -f concat -i list.txt -b:a 128k ../${{ matrix.set }}.mp3
+          cd made && zip -q ../${{ matrix.set }}.zip * && for f in *.mp3; do echo "file '$f'"; done > list.txt && ffmpeg -loglevel error -f concat -i list.txt -b:a 128k ../${{ matrix.set }}.mp3
       - if: matrix.set == 'film'
         run: |
           npm install --global playwright@1.56.1 && playwright install --with-deps chromium
           node render.mjs --template retold-for-children-hi --provider svara --out film.mp4
-      - run: gh release upload audition ${{ matrix.set }}.mp* --clobber
+      - run: gh release upload audition ${{ matrix.set }}.mp3 ${{ matrix.set }}.zip --clobber
