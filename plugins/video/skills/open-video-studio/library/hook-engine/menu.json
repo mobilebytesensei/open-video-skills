@@ -1,0 +1,18 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "Hook Engine",
+  "summary": "Finds the question that holds viewers, from a whole universe down to one shot, and remembers it",
+  "best_for": "Any opening, and channels, series and universes where every film, person and scene should pull the viewer on",
+  "limits": "It cannot promise views, and its six viewers are imagined. The list of questions is kept only where files can be saved",
+  "needs": "An idea, a story, a script or a series, in any language",
+  "cost": "Free",
+  "actions": [
+    { "label": "Find the hooks of my series or channel", "do": "Ask for the idea and the number of episodes, then work through the levels from the top, save hooks.json and show the map" },
+    { "label": "Give my video a strong opening", "do": "Ask for the script or the idea, follow references/first-three-seconds.md, test the best three on the six viewers, and give the best with two others" },
+    { "label": "Why do people leave my video?", "do": "Ask for the first lines, the first picture and the script. Follow references/viewers.md and give at most three changes, each with before and after" },
+    { "label": "Give my characters secrets", "do": "Ask who is in the story. For each, find what they hide, what gives it away and when it comes out, with the character level of references/levels.md" },
+    { "label": "What must my next episode answer?", "do": "Ask for hooks.json or the earlier episodes, then say what the next one answers, opens and keeps open" },
+    { "label": "Learn from videos that worked", "do": "Ask for three to five examples and one that failed, then fill references/pattern-sheet.md and write new openings from the pattern" }
+  ]
+}

@@ -2,10 +2,16 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## Next
+## 2.35.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
+- **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
+- **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
+- **The second line is checked too:** `made.hook.next`. A greeting or an explanation straight after the first line is sent back once.
+- New in `scene-host.js`: `nextFaults`, `buildHooks`, `hooksQuestion`, `checkHooks`, `openHooks`, `carried`, `addFilm`, `levelRules`, `LEVELS`, `SHOTS`, `VIEWERS`, `panelQuestion`, `countPanel` and `testOpenings`.
+- **A line that is written again cannot spoil the opening.** The first line that the six viewers chose stays, also when other lines are repaired, unless it breaks a rule itself. A new first line has to pass the hook rules too.
 - **22 more 3D styles**, for any recipe and any template: `real-light`, `clay-3d`, `felt-3d`, `porcelain`, `brass-toys`, `wooden-toys`, `liquid-chrome`, `candy-glass`, `paper-3d`, `low-poly`, `marble`, `plush-velvet`, `knitted`, `neon-rain`, `film-noir`, `moon-mist`, `ink-cel`, `engraving`, `laser-scan`, `two-inks`, `sugar-icing` and `first-frost`. A player shows a quick picture. A saved film is drawn by our own small program with real reflections, soft shadows and fibres. It needs no graphics card and nothing to install.
 - `render.mjs --print draft|good|best|off` says how carefully these styles are drawn. In your own renderer, set `printing.on = true` before you save. See "3D scenes" in `HOST.md`.
 - The new skill C++ 3D Films searches the 630 looks of the open project C++ 3D Styles.

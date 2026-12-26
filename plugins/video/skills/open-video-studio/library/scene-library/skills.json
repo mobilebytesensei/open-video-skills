@@ -364,6 +364,25 @@
    ]
   },
   {
+   "name": "hook-engine",
+   "category": "story",
+   "label": "Hook Engine",
+   "summary": "Finds the question that holds viewers, from a whole universe down to one shot, and remembers it",
+   "best_for": "Any opening, and channels, series and universes where every film, person and scene should pull the viewer on",
+   "limits": "It cannot promise views, and its six viewers are imagined. The list of questions is kept only where files can be saved",
+   "needs": "An idea, a story, a script or a series, in any language",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Find the hooks of my series or channel",
+    "Give my video a strong opening",
+    "Why do people leave my video?",
+    "Give my characters secrets",
+    "What must my next episode answer?",
+    "Learn from videos that worked"
+   ]
+  },
+  {
    "name": "hook-master",
    "category": "story",
    "label": "Hook Master",

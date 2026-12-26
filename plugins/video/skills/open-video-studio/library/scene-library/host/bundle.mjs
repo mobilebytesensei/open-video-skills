@@ -6,4 +6,7 @@ export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, o
 export { characterFrom, designCharacter } from "../character.js";
 export { faultsOf, mend } from "../mend.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
-export { STORY_LETTERS, checkStory, hookFaults, isStory, storyQuestion, storyText, understand } from "../story.js";
+export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
+export { VIEWERS, countPanel, panelQuestion } from "../panel.js";
+export { LEVELS, SHOTS, hookFaults, nextFaults } from "../hook-rules.js";
+export { addFilm, buildHooks, carried, checkHooks, hooksQuestion, levelRules, openHooks } from "../hook-engine.js";
