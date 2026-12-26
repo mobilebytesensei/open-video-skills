@@ -61,6 +61,7 @@ const made = await create({ prompt: "भारत की नदियों प�
 made.film;       // a recipe: play it, draw it, or give it to plan()
 made.problems;   // empty when every check passed
 made.facts;      // [{ claim, sure: "given" | "sure" | "check" }]: check these before you publish
+made.plot;       // what happens, in English, whatever the language of the film: give it to filmPrint()
 ```
 
 **Always look at `made.problems` before you show a film.** When the model gives no words at all, `create()` throws an error with `code: "no-words"`, so a sample is never published by mistake.
@@ -259,7 +260,7 @@ fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3
 ```
 
 - **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
-- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers, and big opening words stay below it. A square PNG with a clear background looks best.
 - An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
 - **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
 
@@ -408,20 +409,24 @@ Video platforms can stop the income of a channel, or close it, when its films lo
 ```js
 import { filmPrint, sameness, samplePrints } from "./scene-host.js";
 const samples = samplePrints({ films, starters });                    // once: the sample words of this library
-const print = filmPrint(made.film, { id: filmId, channel: channelId });
+const print = filmPrint(made.film, { id: filmId, channel: channelId, plot: made.plot });
 const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel, ...printsOfOtherChannels, ...samples]); // newest first
 ```
 
 | Answer | What to do |
 | --- | --- |
 | `level: "same"` | Do not publish it, also not on another channel of the same person |
-| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line or, in a film without words, the pictures |
+| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line, the plot or, in a film without words, the pictures |
 | `level: "fine"` | No film in your list is close |
-| `habits` | A template, place or music that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
+| `habits` | A template, place, music or kind of story (the same goal, trouble, turn and end) that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
 
-- Save the print beside the film. It holds numbers and no words, so people never see each other's scripts. It is no secret code, so keep it on your server.
+- Save the print beside the film. It holds numbers in place of the words, so people never see each other's scripts. It is no secret code, and single words of a plot can be guessed from it, so keep it on your server.
 - The same goodbye in every episode is fine, so a last line alone is no fault.
-- It compares words. It does not find a translation, or the same plot told in other words, and `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- With `plot` it also finds a translation, and the same story in other words. `create()` gets the plot in the answer that writes the film, so it costs no extra call, and comparing asks no model.
+- In our tests it found all 38 translations from English to Hindi and 12 of 16 stories told again in other words. It stopped none of 16 new stories on the same subjects. `tests/plots.json` has them.
+- A story that was changed a lot can still pass, and so can a translation of a film without a plot: an older film, a sample of this library, or your own finished script. `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- After `revise()` or a rewrite by hand the plot stays as it was. When the story itself has changed, make the film again with `create()`.
+- For one film in several languages, add the other voices as sound tracks of the same video where the platform allows it. Do not fill a second channel with translations.
 - A new colour, voice or song does not make a new film. A new story does.
 
 ## Plan a series from a premise
@@ -524,6 +529,7 @@ code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" -
 | `adopt.mjs` | Says whether your application may switch to this release by itself |
 | `NAMES.md` | The names and the order of the choices, to read |
 | `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
-| `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
+| `scene-library.d.ts` | The types of `scene-library.js` and `scene-host.js`. Its first lines say which functions are not in `scene-library.js` |
+| `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Schemas and data |
 
 Use one of the first four in a page, not two: each holds its own copy of the library, so a pack that you register in one is unknown to the other. None of them has voice code. The voice engine is separate in `voices/`, because one of its downloads, eSpeak NG, is under GPL-3.0.
