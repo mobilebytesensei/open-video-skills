@@ -1,0 +1,18 @@
+{
+  "category": "style",
+  "website": "text",
+  "label": "Product Launch",
+  "summary": "Launch videos for something new: teaser, film of the day, demo and follow-ups, with a voice",
+  "best_for": "Apps, objects, drinks, books, courses, shops, podcasts, open projects and new versions, by a small team or one person",
+  "limits": "It draws and animates. For a filmed look, bring your own photos, screenshots or clips. It cannot promise sales or views",
+  "needs": "The true facts about the product. Photos and a logo help. Films need Node and Chromium",
+  "cost": "Free",
+  "actions": [
+    { "label": "Make my launch video", "do": "Follow the workflow of GUIDE.md from the brief to the finished film with a voice" },
+    { "label": "Plan my whole launch", "do": "Fill the brief, then follow references/launch-week.md: which film goes out on which day, and what each one must do" },
+    { "label": "Tease it before the day", "do": "Ask for the date and three true hints, then choose a teaser from references/formats.md and make it" },
+    { "label": "Show my app or website", "do": "Ask for three screenshots or the three taps that matter, then make a demo as references/formats.md describes" },
+    { "label": "Announce a new version", "do": "Ask for the list of changes, choose the one that people waited for, and use a template for new versions" },
+    { "label": "Check my launch script", "do": "Go through the checks of GUIDE.md and give at most five changes, each with before and after" }
+  ]
+}

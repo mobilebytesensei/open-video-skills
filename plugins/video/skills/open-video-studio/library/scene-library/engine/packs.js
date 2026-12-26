@@ -4,10 +4,10 @@ import { LOOKS } from "./look.js";
 import { EFFECTS, WORLDS, addProp } from "./world.js";
 import { MANNERS } from "./voices.js";
 import { LATER } from "./later.js";
-import { EXPLAINERS } from "./explain.js"; import { WORDS } from "./layouts.js"; import { SCENERY } from "./scenes.js"; import { PHONE } from "./phone.js"; import { SCREENS } from "./screens.js"; import { DIARY } from "./diary.js";
+import { EXPLAINERS } from "./explain.js"; import { WORDS } from "./layouts.js"; import { SCENERY } from "./scenes.js"; import { PHONE } from "./phone.js"; import { SCREENS } from "./screens.js"; import { DIARY } from "./diary.js"; import { LAUNCH } from "./launch.js";
 import family from "./sheru-family.js"; import tall from "./sheru-tall.js"; import * as stage from "./stage.js"; import * as look from "./look.js"; import { readyFor } from "./info.js";
 /** Scenes that a pack or a host draws itself: { id: { label, about, seconds, draw(c, { t, seconds, W, H, G, accent, options, colour }) } }. */
-export const SCENES = { ...SCENERY, ...EXPLAINERS, ...WORDS, ...PHONE, ...SCREENS, ...DIARY };
+export const SCENES = { ...SCENERY, ...EXPLAINERS, ...WORDS, ...PHONE, ...SCREENS, ...DIARY, ...LAUNCH };
 // The family of Sheru Bhai: grown-up animals, their jungle, and their world in 3D.
 { const f = family({ stage, look }); Object.assign(CAST, f.characters); Object.assign(WORLDS, f.worlds); Object.assign(MANNERS, f.voices); Object.assign(SCENES, f.scenes); for (const [name, v] of Object.entries(f.scenes)) readyFor.set(name, v.load);
   const t = tall({ stage, look }, f); Object.assign(CAST, t.characters); Object.assign(WORLDS, t.worlds); Object.assign(MANNERS, t.voices); }
