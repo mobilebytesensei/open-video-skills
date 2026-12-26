@@ -232,8 +232,8 @@ test("a release that takes something away is not taken", () => {
   const moved = later((c) => { c.styles.find((v) => v.id === "clay").id = "soft-clay"; c.retired.looks = { clay: "soft-clay" }; }); assert.deepEqual(E.adopt(cat, moved, CAN).reasons, []); assert.equal(E.adopt(cat, cat, CAN).ok, false);
 });
 test("an own picture finds a place off the faces, and a saved film of 2.34.0 keeps its own", () => {
-  const s = { x: 75, y: 50, w: 1350, h: 709, right: 1425, bottom: 759 }, two = (gap) => [{ x: 80, y: 60, right: 750 - gap / 2, bottom: 700 }, { x: 750 + gap / 2, y: 60, right: 1420, bottom: 700 }];
-  const p = ownSpot(two(300), 700, 540, s, false); assert.equal(p.covers, 0); assert.ok(Math.abs(p.x - 750) < 5, "between the two"); const old = ownSpot(two(300), 700, 540, s, false, 0, false); assert.ok(old.covers > 0);
+  const s = { x: 75, y: 50, w: 1350, h: 709, right: 1425, bottom: 759 }, two = [{ x: 80, y: 60, right: 300, bottom: 700 }, { x: 620, y: 60, right: 1420, bottom: 700 }];
+  const p = ownSpot(two, 700, 540, s, false); assert.equal(p.covers, 0); assert.ok(Math.abs(p.x - 460) < 5, "between the two"); const old = ownSpot(two, 700, 540, s, false, 0, false); assert.ok(old.covers > 0);
   const all = { x: 60, y: 40, right: 900, bottom: 800 }, e2 = { W: 960, H: 960 }; assert.equal(ownBehind({ src: "" }, [all], e2, "square"), true); assert.equal(ownBehind({ src: "" }, [], e2, "square"), false);
   const e = { W: 1080, H: 1920 }; assert.equal(logoRoom(e, { corner: "top-right", logo: "x" }, "vertical"), null); assert.equal(logoRoom(e, { corner: "bottom-left", clear: true }, "vertical"), null); assert.ok(logoRoom(e, { corner: "top-right", clear: true }, "vertical").side > 200);
 });
