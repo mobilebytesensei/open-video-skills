@@ -14,7 +14,7 @@ export const CUTS = {
   /** A short blouse: low to the ribs, an open neck, and sleeves to the middle of the upper arm. */
   blouse: (m, { sleeve = 0.17, low = 0.17, neck = 0.1 } = {}) => (x, y, z) => { const t = m.sleeve(x, y, z), body = Math.min(m.neck.y + 0.035 * m.k - y, y - (m.chest.y - low * m.k), Math.hypot(x * 0.85, y - m.neck.y - 0.02, (z - m.neck.z) * 0.55) - neck * m.k); return t > 0 && Math.abs(x) > m.shoulder * 0.9 ? Math.min(sleeve * m.k - t, body + 0.2) : body; },
   /** A breastplate that ends at the waist, without arms. */
-  plate: (m) => (x, y, z) => { const t = m.sleeve(x, y, z); return Math.min(m.neck.y + 0.03 * m.k - y, y - (m.hips.y + 0.08 * m.k), Math.hypot(x, y - m.neck.y - 0.02, (z - m.neck.z) * 0.6) - 0.095 * m.k, Math.abs(x) > m.shoulder * 0.55 ? 0.012 - (t + 0.05) : 1); },
+  plate: (m) => (x, y, z) => { const t = m.sleeve(x, y, z); return Math.min(m.neck.y + 0.03 * m.k - y, y - (m.hips.y + 0.08 * m.k), Math.hypot(x, y - m.neck.y - 0.02, (z - m.neck.z) * 0.6) - 0.095 * m.k, Math.max(mix(0.1, -0.038 - t, smooth(0.45, 0.62, Math.abs(x) / m.shoulder)), Math.min(m.arm.L.y - 0.07 * m.k - y - 0.6 * Math.max(0, Math.abs(x) - m.shoulder * 0.62), m.shoulder * 1.02 - Math.abs(x)))); },
   belt: (m, { from = 0.035, to = 0.105 } = {}) => (x, y) => (Math.abs(x) > m.shoulder * 1.25 ? -1 : Math.min(y - (m.hips.y + from * m.k), m.hips.y + to * m.k - y)),
   /** What always stays covered, whatever the costume is. */
   modest: (m, woman) => (x, y) => (Math.abs(x) > m.shoulder * 1.4 ? -1 : woman ? Math.min(y - (m.hips.y - 0.28 * m.k), m.chest.y + 0.16 * m.k - y) : Math.min(y - (m.hips.y - 0.3 * m.k), m.hips.y + 0.06 * m.k - y)),
