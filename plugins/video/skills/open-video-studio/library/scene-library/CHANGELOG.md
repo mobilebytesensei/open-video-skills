@@ -4,7 +4,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.32.0
 
@@ -20,7 +20,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Two new kinds of films**, each in English and Hindi, with no change to the engine:
   - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
   - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
-- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.31.0
 
