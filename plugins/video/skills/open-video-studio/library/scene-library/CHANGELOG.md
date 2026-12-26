@@ -24,6 +24,12 @@ Old recipes draw exactly the same pictures.
 
 - **A template that was made in a 3D style is left out without `webgl`** (#219). `offered()` hid the style, but still offered the template and drew it flat. Films that people already have still play.
 - Fixed: `adopt.mjs` took an application's own files beside the older release, such as `package.json`, for files that the new release dropped (#219).
+- **Animals, places and things that the library does not have are drawn new for the story.** A camel, an octopus, a salt desert, a sunken train or a pocket watch: the model describes it in a few short lines, and the engine draws it, in every style and in 3D. `create()`, `produce()` and `planSeries()` do this by themselves. It is one small question (`effort: "low"`, `task: "parts"`), and only when something is missing. `parts: false` switches it off. `made.parts` has what is new. Put it into the series, and every episode uses it again.
+- New in a recipe: `places` and `things`, next to `characters`. An animal can have a `body`: `four`, `arms`, `bird`, `fish`, `snake` or `bug`, with a neck, a hump, horns, wings or a shell. `designCharacter()` knows them too, also without a model: "a brown camel", "एक सफ़ेद घोड़ा".
+- **Riding.** `on: "prop1"` puts somebody on a bicycle, a scooter or into a boat, and `on: "2"` on the back of the second one in the cast. They move together, and two can share one.
+- **Fog.** The effect `fog` hides what is far away, and drifts.
+- `repair()` widens a picture in which somebody looks at a thing that nobody can see.
+- New in `scene-host.js`: `makeParts`, `makeSeriesParts`, `canMake`, `partsQuestion`, `partsFrom` and `placeParts`.
 
 ## 2.36.0
 
