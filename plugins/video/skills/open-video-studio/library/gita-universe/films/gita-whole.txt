@@ -1,0 +1,616 @@
+title: The whole Gita
+language: en
+music: raga-war
+accent: #f2b63c
+closed: clean
+
+// The Bhagavad Gita from the first verse to the last, all 18 chapters, as one film. The numbers are the verses that a line follows, in our own words, from the Sanskrit.
+// Lines without a number, thoughts and the narrator are ours. Scenes that are not in the Gita name the book they come from.
+
+== kurukshetra | sunset
+@ arjuna 50 drop-bow despair
+[close arjuna push-in]
+~ The greatest archer in the world has just *dropped* his bow. And the war has not even begun.
+
+== sage-cave | night
+@ vyasa 30 teach, ganesha 72 write
+VYASA (calm): Write this down as it was. *Every* word of it.
+// By a later tradition, Ganesha was the writer of Vyasa
+~ Vyasa told it. Ganesha wrote it. Two friends spoke, on the last quiet morning before a war.
+
+# 1. The sorrow of Arjuna | raga-court
+== royal-chamber | night
+@ dhritarashtra 34, sanjaya 68 listen
+// 1.1
+DHRITARASHTRA (worried): Sanjaya… on that holy field, what did my sons *do*? And the sons of Pandu?
+SANJAYA (calm): Two armies stand face to face, my king.
+DHRITARASHTRA (thinks, sad): I could have stopped it. I had thirteen *years*.
+
+// Mahabharata, Sabha Parva
+== dice-hall | night
+@ shakuni 22 throw-dice, duryodhana 40 laugh, yudhishthira 72 despair
++ dice-board 50 front
+~ Once, the king's sons had won a kingdom with *false* dice.
+DURYODHANA (laughing): You have lost your land. Your brothers. *Yourself*!
+@ -shakuni, -duryodhana, -yudhishthira, draupadi 50, bhishma 80 despair
++ none
+DRAUPADI (angry): Answer me, all of you! Whom did he lose first… himself, or *me*?
+[close bhishma push-in]
+~ The old men looked at the floor. And that silence became a *war*.
+
+// Mahabharata, Udyoga Parva
+== hastinapura-court | sunset
+@ krishna 28, duryodhana 72 proud
+~ Krishna came to ask for peace.
+KRISHNA (calm): Give them five villages. Only *five*.
+DURYODHANA (proud): Not as much land as the *point* of a needle!
+KRISHNA (thinks, sad, wait 1): Then it has begun.
+
+== kurukshetra | morning
+@ drona 68 listen, duryodhana 32
+! war-drum
+// 1.3, 1.10, 1.11
+DURYODHANA (proud, point): Teacher! Look at the great army of the Pandavas. Your *own* student has drawn it up.
+DURYODHANA (thinks, worried): Bhishma is with me. Drona is with me. So why am I *afraid*?
+// 1.12
+@ -duryodhana, -drona, bhishma 50
+[medium bhishma push-in]
+> bhishma blow-conch | 3.6
+// 1.14 to 1.19
+! conch
+* conch-call | 8 | {"caption": "And from a chariot with white horses came the answer. It tore the hearts of the sons of the king.", "people": [{"who": "krishna", "name": "Panchajanya"}, {"who": "arjuna", "name": "Devadatta"}, {"who": "bhima", "name": "Paundra"}, {"who": "yudhishthira", "name": "Anantavijaya"}, {"who": "nakula", "name": "Sughosha"}, {"who": "sahadeva", "name": "Manipushpaka"}]}
+
+== gita-chariot-deck | morning | none
+@ krishna 33 reins, arjuna 66 hold-bow
+! horses
+// 1.21, 1.22, 1.25
+ARJUNA (proud): Krishna, take my chariot *between* the two armies.
+ARJUNA (proud): Let me see whom I must fight.
+KRISHNA (calm, look-far): Look, Arjuna. They are *all* here.
+
+# My own people | raga-grief
+== kurukshetra | morning
+@ bhishma 28 hold-bow, drona 50 hold-bow, kripa 72 hold-bow
+[wide pan-right]
+> bhishma hold-bow | 3
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 hold-bow
+ARJUNA (thinks, sad): Grandfather. I played on his *knees*.
+
+// Mahabharata, Adi Parva
+== training-ground | morning
+@ drona 30 teach, arjuna 68 draw-bow
+DRONA (calm): There is a bird in the tree. What do you *see*?
+ARJUNA (calm): Only its *eye*, teacher.
+DRONA (proud): Nobody will ever shoot like you.
+
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 despair
+ARJUNA (thinks, crying): And now that eye… is *yours*, teacher.
+// 1.28 to 1.30
+ARJUNA (sad, wait 1): Krishna, my legs give way. My mouth is dry. The bow is *slipping* from my hand.
+// 1.32, 1.33
+ARJUNA (desperate): What would I do with a kingdom? Those I wanted it *for* are standing there, ready to die.
+// 1.35
+ARJUNA (sad): I would not kill them for all three worlds. Shall I do it for a piece of *earth*?
+KRISHNA (thinks, tender): Let him speak. The weight must come out first.
+// 1.46
+ARJUNA (crying): Let them come. I will not lift a *hand*.
+// 1.47
+[full arjuna push-in]
+> arjuna drop-bow, krishna listen | 4
+~ And he sat down in his chariot, in the middle of two armies, and *wept*.
+
+# 2. What never dies | raga-peace
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 despair
+// 2.2, 2.3
+KRISHNA (calm): Where does this weakness come from, Arjuna? *Now*, of all hours?
+KRISHNA (proud): It does not suit you. *Stand up*.
+// 2.4, 2.5
+ARJUNA (angry): How can I shoot at men I should *worship*? I would rather beg for my bread!
+// 2.7
+ARJUNA (sad, wait 1): I no longer know what is right. I am your student. *Teach* me.
+// 2.9
+ARJUNA (sad): I will not fight.
+// 2.10
+[close krishna push-in]
+~ And Krishna, between the two armies… almost *smiled*.
+// 2.11, 2.12
+KRISHNA (tender, bless): You speak wise words, and you grieve for those who need no grief.
+KRISHNA (calm, teach): There was never a time when I was not. Nor you. Nor these *kings*. And we will never stop being.
+// 2.13
+* soul-journey | 13 | {"by": "krishna", "caption": "Child, then young, then old, in one body. And after that, another body. As a man takes off worn clothes, and puts on *new* ones.", "people": ["epic-child", "arjuna", "epic-villager", "disciple"]}
+// 2.19, 2.20, 2.23
+@ krishna 33 teach, arjuna 66 despair
+KRISHNA (calm, teach): Weapons do not cut it. Fire does not burn it. Water does not wet it. The wind does not *dry* it.
+KRISHNA (tender): It was not born. It does not die when the body is *killed*.
+ARJUNA (thinks, hopeful): Then Grandfather… can never truly be *lost*?
+// 2.14
+KRISHNA (calm): Cold and heat, joy and pain: they come, and they go. Learn to *bear* them, Arjuna.
+// 2.38
+KRISHNA (calm): Joy or sorrow, gain or loss, victory or defeat. Hold them *equal*, and then act.
+ARJUNA (curious): But what of the *result*?
+// 2.47
+* palm-leaf-verse | 11 | {"by": "krishna", "caption": "You have a right to the *work*. Never to its fruit. And never let that be a reason to do nothing.", "place": "Bhagavad Gita 2.47", "lines": ["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।", "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"]}
+@ krishna 33 listen, arjuna 66 think
+// 2.54
+ARJUNA (curious): A person whose mind is steady… how do they *speak*? How do they sit? How do they walk?
+// 2.55, 2.58, 2.70
+KRISHNA (calm, teach): As a tortoise draws in its legs, they draw their senses home.
+== dwarka | sunset
+@ rukmini 50 look-far
+[wide pull-back]
+KRISHNA (voice, calm): Rivers pour into the sea, and the sea stays *full*, and still. So desires pour into them. And they stay still.
+// 2.62, 2.63
+== hastinapura-court | night
+@ duryodhana 50 think
+KRISHNA (voice, sad): You think of a thing. You want it. You can't have it, and anger comes. Anger blinds, and the blind mind *falls*.
+[close duryodhana push-in]
+> duryodhana angry | 2.6
+
+# 3. Why act at all? | raga-court
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 plead
+// 3.1, 3.2
+ARJUNA (confused): If understanding is better than action, why do you push me into this *terrible* act?
+ARJUNA (worried): Your words confuse me. Tell me *one* thing. The one that is good for me.
+// 3.5, 3.8
+KRISHNA (calm, teach): Nobody can stop acting. Not for one *moment*. Even your body cannot live without work.
+// 3.6
+== forest-ashram | morning
+@ disciple 36 meditate, brahmin 66 meditate
+~ Two men sit with folded hands and closed eyes.
+KRISHNA (voice, calm): One sits still, and dreams of sweets and gold. That is not *peace*. That is pretending.
+> disciple meditate, brahmin sly | 2.4
+// 3.20
+== hastinapura-court | morning
+@ janaka 50 bless, minister 76 bow
+~ King Janaka ruled a kingdom, and was *free* inside it.
+// 3.21
+KRISHNA (voice, calm): What a great man does, the others do. The world walks in his *footsteps*.
+== gita-chariot-deck | morning
+@ krishna 33 teach, arjuna 66 listen
+// 3.22, 3.23
+KRISHNA (calm): I need nothing in the three worlds. There is nothing I don't have. And *still* I work.
+// 3.35
+KRISHNA (tender): Your own path, walked badly, is better than another's walked well.
+// 3.36
+ARJUNA (worried): Then what is it that drives a man to do wrong? Even when he doesn't *want* to. As if by force!
+// 3.37, 3.38
+KRISHNA (suspense, wait 1): Desire. And its brother, *anger*. As smoke hides a fire, they hide what you know.
+ARJUNA (thinks, sad): Desire for a throne. Anger for an insult. That is our *whole* war.
+// 3.43
+KRISHNA (proud): There is your *true* enemy. Fight that one first.
+
+# 4. An old, old teaching | raga-wonder
+// 4.1
+== indra-heaven | morning
+@ krishna 30 teach, surya 70 listen
+KRISHNA (calm): I taught this once to the *Sun*.
+@ -krishna, -surya, manu 34 listen, ikshvaku 68 namaste
+~ The Sun told Manu. Manu told his son, the first king. And then, over a long time… it was *lost*.
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 listen confused
+// 4.4
+ARJUNA (confused): But the Sun is older than the hills! You were born after him. How could you have *taught* him?
+// 4.5
+KRISHNA (calm, wait 1): Many births lie behind me, Arjuna. And behind *you*.
+KRISHNA (tender): I know them all. You do not.
+> arjuna surprised, krishna bless | 2.6
+// 4.7, 4.8
+* palm-leaf-verse | 12 | {"by": "krishna", "caption": "Whenever what is right grows weak, and wrong stands tall, I *come*. To protect the good, age after age.", "place": "Bhagavad Gita 4.7", "lines": ["यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।", "अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥"]}
+// Bhagavata Purana 10.3
+== mathura-prison | night | rain
+@ devaki 34 pray, vasudeva 66 carry
+~ He had come once before, on a night of rain, in a *prison*. The chains fell open, and the guards slept.
+> vasudeva carry, devaki namaste | 3
+== gita-chariot-deck | morning
+@ krishna 33 teach, arjuna 66 namaste
+// 4.11
+KRISHNA (tender): However people come to me, I *receive* them. Every path they walk is mine.
+// 4.18
+KRISHNA (sly): Now find this one. Who sees rest in the middle of work, and work in the middle of rest, has *understood*.
+// 4.34
+KRISHNA (calm): Go to those who know. Bow. Ask. *Serve*. They will show you.
+// 4.42
+KRISHNA (proud, wait 1): So cut this doubt in your heart, with the sword of knowing. *Rise*, Arjuna.
+
+# 5. The lotus leaf | raga-dawn
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 think
+// 5.1
+ARJUNA (confused): Give up action, you say. Then you say, act! Which *one* is it?
+// 5.2, 5.4
+KRISHNA (laughing): Children call them two. They lead to the *same* place.
+// 5.10
+== vrindavan | morning
+@ gopal 40 play-flute
++ lotus-flower 72 front
+KRISHNA (voice, calm): Be like the lotus leaf. It lives in the water. And the water does not *wet* it.
+> gopal play-flute | 3
+// 5.18
+== forest-ashram | day
+@ brahmin 20 listen, epic-villager 80
++ sacred-cow 42, royal-elephant 64 back
+KRISHNA (voice, tender): A learned man, a cow, an elephant, and one whom others won't touch. The wise see the *same* light in all of them.
+== gita-chariot-deck | morning
+@ krishna 33 bless, arjuna 66 listen
+// 5.22
+KRISHNA (calm): Pleasures that come from touch have a beginning. And an *end*. Pain sleeps inside them.
+// 5.29
+KRISHNA (tender): Know me as the friend of *every* living being. Then you have peace.
+ARJUNA (thinks, tender): The friend of every being. And today… he drives my *horses*.
+
+# 6. The mind is like the wind | raga-peace
+== forest-ashram | morning
+@ disciple 50 meditate
+// 6.11 to 6.13
+~ A quiet place. A low seat. The back straight, the breath *slow*.
+// 6.19
+KRISHNA (voice, calm): Like a lamp where no wind blows. It does not *flicker*.
+== gita-chariot-deck | morning
+@ krishna 33 teach, arjuna 66 listen
+// 6.5
+KRISHNA (calm): Lift yourself up by yourself. You are your own best friend. Or your own *worst* enemy.
+// 6.33, 6.34
+ARJUNA (desperate): But this mind, Krishna! It is restless. It is *strong*. I could as well tie down the wind!
+// 6.35
+KRISHNA (laughing): You are right! It is *hard*.
+KRISHNA (tender): But it can be held. By practice. And by letting *go*.
+// 6.26
+KRISHNA (calm): Wherever it runs, bring it *home*. Again. And again.
+// 6.37, 6.38
+ARJUNA (worried): And someone who tries, and fails? Is he lost, like a torn *cloud*?
+// 6.40
+KRISHNA (tender, wait 1, bless): No, my friend. Nobody who does good ever comes to a *bad* end.
+> arjuna cry, krishna bless | 3
+~ It was the first time that day that Arjuna *breathed*.
+
+# 7. The thread in the pearls | raga-wonder
+== gita-cosmos | night
+@ krishna 50 bless
+// 7.4, 7.7
+KRISHNA (calm): Earth, water, fire, air and space. Mind, reason, and the sense of "I". That is my *outer* nature.
+KRISHNA (calm): All this hangs on me, like pearls on a *thread*.
+// 7.8, 7.9
+== ganga-ghat | sunset
+@ ganga 50 bless
+KRISHNA (voice, tender): I am the taste in the water. The light in the moon. The clean smell of *earth*. The life in all that lives.
+== gita-chariot-deck | day
+@ krishna 33 teach, arjuna 66 listen
+// 7.16
+KRISHNA (calm): Four kinds of people come to me. One is in *pain*. One wants to know. One wants something.
+KRISHNA (tender): And one simply *loves*. They are all good. But that one is myself.
+// 7.3
+KRISHNA (sad): Among thousands, one tries. And among those who try… hardly *one* knows me.
+ARJUNA (thinks, worried): And I? I have called him "hey, friend"… for *years*.
+
+# 8. The last thought | raga-grief
+== gita-chariot-deck | sunset
+@ krishna 33 listen, arjuna 66 look-far
+// 8.1, 8.2
+ARJUNA (worried): Many men will die here today. In that last moment… how can they *find* you?
+// 8.5, 8.6
+KRISHNA (calm, wait 1): What a man remembers at the end, there he *goes*. And at the end he remembers what filled his life.
+// 8.7
+KRISHNA (proud): So think of me at *all* times. And fight.
+// 8.17, 8.18
+== milk-ocean | night
+@ vishnu 50 meditate
+~ A thousand ages are one day of Brahma. A thousand more are his night. When he wakes, the worlds stream out. When he sleeps, they *fold* back in.
+== gita-chariot-deck | sunset
+@ krishna 33 teach, arjuna 66 listen
+// 8.20, 8.21
+KRISHNA (tender): But behind all that comes and goes, there is one that never *goes*. That is my home. From there, nobody has to return.
+
+# 9. A leaf, a flower | raga-dawn
+== gita-chariot-deck | morning
+@ krishna 33 speak-low, arjuna 66 listen
+// 9.1, 9.2
+KRISHNA (secret): Now I tell you the royal secret. You do not mock. So *you* may hear it.
+// 9.26
+* palm-leaf-verse | 11 | {"by": "krishna", "caption": "A leaf, a flower, a fruit, a little water. Who gives it to me with *love*, from them I take it.", "place": "Bhagavad Gita 9.26", "lines": ["पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति।", "तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः॥"]}
+// Bhagavata Purana 10.80 and 10.81
+== dwarka | morning
+@ krishna 34 love, sudama 70 shy
+~ Once a poor man came to the golden city, with a handful of flattened *rice*, and hid it behind his back.
+KRISHNA (happy): Sudama! What have you *brought* me?
+SUDAMA (shy): Nothing, my lord. It is… it is only *rice*.
+KRISHNA (laughing): Only rice? Nothing in this palace tastes as *good*!
+> krishna love, sudama cry | 3
+== gita-chariot-deck | morning
+@ krishna 33 teach, arjuna 66 namaste
+// 9.27
+KRISHNA (calm): Whatever you do, whatever you eat, whatever you give: do it as a *gift* to me.
+// 9.29 to 9.32
+KRISHNA (tender): I hate no one, and I have no favourites. The worst man who turns to me has already turned *right*.
+// 9.31
+KRISHNA (proud, loud 90): And tell this to everyone, Arjuna. Who loves me is *never* lost.
+> arjuna namaste, krishna bless | 2.6
+
+# 10. Where do I look for you? | raga-wonder
+== gita-chariot-deck | sunset
+@ krishna 33 listen, arjuna 66 plead
+// 10.12, 10.17, 10.18
+ARJUNA (tender): I believe every word. But where do I *look* for you? Tell me more. I can't hear enough.
+// 10.19, 10.20
+KRISHNA (laughing): There is no end to it! I will name only a *few*.
+== gita-cosmos | night
+@ surya 50 bless
+KRISHNA (voice, calm): Of all lights, I am the *sun*.
+// 10.23
+== kailash | morning | snow
+@ shiva 50 meditate
+KRISHNA (voice, calm): Of the storm gods, I am *Shiva*.
+// 10.25
+== kailash | day
+@ -shiva
+[wide pan-right]
+KRISHNA (voice, calm): Of what never moves… the *Himalaya*.
+// 10.26
+== forest-ashram | sunset
+@ narada 34 play-flute, kapila 68 meditate
+KRISHNA (voice, calm): Of the divine sages, Narada. Of the perfect ones, *Kapila*.
+// 10.27
+== indra-heaven | morning
+@ indra 30 proud
++ white-elephant 68
+KRISHNA (voice, calm): Of elephants, the white one of *Indra*.
+// 10.30
+== mathura-prison | night
+@ prahlada 50 pray
+KRISHNA (voice, tender): Among demons, I am the child who still *prayed*.
+// 10.31
+== ganga-ghat | morning
+@ ganga 50 bless
+KRISHNA (voice, calm): Of rivers, the *Ganga*.
+// 10.34
+== kurukshetra | night
+@ gandhari 50 look-far
+KRISHNA (voice, calm): I am death, which takes all. And in women… memory, courage, *patience*.
+// 10.37
+== gita-chariot-deck | sunset
+@ krishna 33 bless, arjuna 66 surprised
+KRISHNA (sly, wait 1): And of the Pandavas… I am *you*.
+[close arjuna push-in]
+> arjuna surprised | 2.8
+// 10.41, 10.42
+KRISHNA (calm): Wherever you see beauty, or strength, or light, it is one *spark* of mine. With one small part of me, I carry it all.
+
+# 11. The Universal Form | raga-wonder
+== gita-chariot-deck | sunset
+@ krishna 33 listen, arjuna 66 namaste
+// 11.3, 11.4
+ARJUNA (hopeful, wait 1): If you think that I can bear it… show me. Show me *all* of you.
+// 11.8
+KRISHNA (calm, bless): Not with these eyes. I give you *other* ones.
+[extreme arjuna push-in]
+> arjuna look-far surprised | 2.6
+// 11.9 to 11.12
+! shimmer
+* universal-form | 14 | {"stage": "rise", "by": "sanjaya", "caption": "If a thousand suns rose in the sky at *once*… that light might be like the light of that great one."}
+== royal-chamber | night
+@ dhritarashtra 34 listen, sanjaya 68 look-far
+DHRITARASHTRA (worried): Sanjaya? Why do you *shake*?
+SANJAYA (shocked): The whole world, my king. In *one* body.
+== gita-cosmos | night
+@ arjuna 50 surprised
+// 11.15, 11.16
+ARJUNA (surprised): I see all the gods in you. Arms, faces, eyes on every side. No end. No middle. No *beginning*!
+* universal-form | 9 | {"stage": "full", "by": "arjuna", "caption": "You touch the sky. You burn the worlds with your own *light*!"}
+// 11.26 to 11.30
+@ arjuna 50 scared
+ARJUNA (scared): Bhishma… Drona… Karna… they rush into your burning mouths. Like moths into a *flame*!
+// 11.31
+ARJUNA (scared, loud 95): Who *are* you?
+// 11.32, 11.33
+* universal-form | 14 | {"stage": "time", "by": "krishna", "caption": "I am *Time*. I have come to take the worlds. Even without you, these warriors will not live. So stand up. Be only the hand."}
+[close arjuna push-in]
+> arjuna despair scared | 3
+// 11.36, 11.39, 11.40
+@ arjuna 50 namaste
+ARJUNA (crying): I bow to you. From the front. From behind. From *everywhere*. A thousand times.
+// 11.41, 11.42
+ARJUNA (sad, wait 1): I called you "hey, Krishna. Hey, friend." At play, at table, for a joke. I did not *know*. Forgive me.
+// 11.44
+ARJUNA (tender): As a father forgives his son. As a friend, his *friend*.
+// 11.45, 11.46
+ARJUNA (desperate): I have seen what nobody has seen. And I am afraid. Please. Show me the face I *know*.
+// 11.50
+* universal-form | 8 | {"stage": "gentle", "by": "sanjaya", "caption": "And the great one became *gentle* again, and comforted the frightened man."}
+== gita-chariot-deck | sunset
+@ krishna 36 bless, arjuna 64 cry
+// 11.51
+ARJUNA (tender, wait 1): There you are. Now I can *breathe*.
+// 11.54
+KRISHNA (tender): No books, no gifts, no hard penance can show you that. Only *love* can.
+> krishna bless, arjuna touch-feet | 4
+
+# 12. The ones I love | raga-peace
+== gita-chariot-deck | sunset
+@ krishna 33 listen, arjuna 66 think
+// 12.1
+ARJUNA (curious): Some love you with a face. Some seek what has no form. Who is *closer* to you?
+// 12.2, 12.5
+KRISHNA (calm): Both reach me. But for people with a body, the way without a form is *steep*.
+// 12.8 to 12.11
+KRISHNA (tender, teach): Rest your mind in me. Can't you? Then *practise*. Can't you? Then work for me.
+KRISHNA (laughing): And if you can't do even that… let go of the *fruit*. That is enough.
+// 12.13 to 12.15
+== gokul-home | morning
+@ epic-mother 40 give, epic-child 64 happy
+KRISHNA (voice, tender): Who hates no one. Who is a friend, and kind. Who does not say "mine". Of whom the world is not *afraid*.
+== gita-chariot-deck | sunset
+@ krishna 33 tender, arjuna 66 listen
+// 12.18, 12.19
+KRISHNA (tender): The same to friend and enemy. The same in honour and in shame. That one is *dear* to me.
+ARJUNA (thinks, sad): The same… to friend and *enemy*.
+
+# 13. The field, and who knows it | raga-court
+== kurukshetra | morning
+@ krishna 36 point, arjuna 64 look-far
+// 13.1
+KRISHNA (calm, point): Look at this field. Now look at yourself. This *body* is a field too.
+// 13.1, 13.2
+KRISHNA (calm, teach): What you plant there, grows there. And someone inside *watches* it grow. That one is the knower of the field.
+ARJUNA (curious): And in that man there? And in that *horse*?
+KRISHNA (tender): The *same* one. In every field, I am the one who knows.
+// 13.7, 13.8
+KRISHNA (calm): What is wisdom? Not to be proud. Not to pretend. To hurt nobody. To be patient. To be *straight*.
+// 13.33
+== gita-cosmos | morning
+@ surya 50 bless
+KRISHNA (voice, calm): One sun lights the whole world. One knower lights the whole *field*.
+// 13.27
+== kurukshetra | sunset
+@ kaurava-soldier 30 sad, pandava-soldier 70 sad
+~ On both sides, men looked at the sun. They all thought of *home*.
+KRISHNA (voice, tender): Who sees the same one, living in all that dies… *sees*.
+
+# 14. Three ropes | raga-court
+== gita-chariot-deck | morning
+@ krishna 33 teach, arjuna 66 listen
+// 14.5
+KRISHNA (calm, teach): Three ropes tie you to this world, Arjuna. All three are *inside* you.
+// 14.6
+== forest-ashram | morning
+@ shaunaka 50 read
+KRISHNA (voice, calm): The first is light. It ties you with *happiness*, and with knowing.
+// 14.7
+== indraprastha | day
+@ duryodhana 50 walk, minister 78 bow
+KRISHNA (voice, calm): The second is fire. It ties you with *wanting*. More, and more, and more.
+// 14.8
+== royal-chamber | night
+@ palace-guard 50 sleep
+KRISHNA (voice, calm): The third is darkness. It ties you with sleep. And with "*tomorrow*".
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 think
+// 14.21
+ARJUNA (curious): And the one who has got *free* of all three? How will I know them?
+// 14.23 to 14.25
+KRISHNA (calm): They sit like a guest in the storm. Gold, a stone, a lump of earth: the *same* to them. Praise and blame: the same.
+KRISHNA (sly): They say, "Only the ropes are *pulling* each other." And they smile.
+
+# 15. The tree upside down | raga-wonder
+== vrindavan | sunset
+@ krishna 36 point, arjuna 66 look-far
+// 15.1, 15.2
+KRISHNA (secret): Think of a great fig tree. Its roots are *above*. Its branches grow down.
+KRISHNA (calm): Its buds are the things that you want. Nobody here can see where it begins, or where it *ends*.
+// 15.3, 15.4
+KRISHNA (proud): Take the strong axe of letting go. Cut it. And look for the place from which nobody *returns*.
+// 15.6
+KRISHNA (tender): No sun shines there. No moon, no fire. It needs *none*.
+// 15.7, 15.8
+KRISHNA (tender, wait 1): Every living being is a small *piece* of me. When it leaves a body, it takes the mind along, as the wind takes the scent of a flower.
+> krishna play-flute, arjuna listen | 3.4
+// 15.15
+KRISHNA (tender): I sit in the *heart* of everyone. Memory comes from me. And knowing. And forgetting.
+
+# 16. Two kinds of people | raga-war
+== gita-chariot-deck | storm
+@ krishna 33 teach, arjuna 66 listen
+// 16.1 to 16.3
+KRISHNA (calm): Fearless. Honest. Gentle to all that lives. Such people are born to be *free*.
+KRISHNA (sad): And there are the others.
+// 16.13 to 16.15: the Gita gives these words to the proud man. Here Duryodhana thinks them.
+== indraprastha | night
+@ duryodhana 50 proud
+DURYODHANA (thinks, proud): This I have won today. That I will have *tomorrow*.
+DURYODHANA (thinks, angry): That enemy I have destroyed. And the others, I will destroy *too*.
+DURYODHANA (laughing, loud 90): I am rich! I am strong! I am happy! Who else is like *me*?
+[wide pull-back]
+> duryodhana proud | 2.8
+~ And in the whole great palace, nobody *answered*.
+== gita-chariot-deck | storm
+@ krishna 33 teach, arjuna 66 listen
+// 16.21
+KRISHNA (suspense): There are three gates to hell. Desire. Anger. *Greed*. Walk past them.
+// 16.5
+ARJUNA (worried): And I, Krishna? Which kind… am *I*?
+KRISHNA (tender, wait 1, bless): Do not grieve. You were born for the *light*.
+
+# 17. What you believe, you are | raga-dawn
+== gita-chariot-deck | day
+@ krishna 33 listen, arjuna 66 think
+// 17.1
+ARJUNA (curious): And those who never read a holy book, but pray with a full *heart*?
+// 17.3
+KRISHNA (calm): A person is made of their faith. What they believe, that they *are*.
+// 17.20 to 17.22
+== hastinapura-court | day
+@ karna 32 give, brahmin 68 namaste
+~ And there are three kinds of *gifts*.
+KRISHNA (voice, calm): One gives because it is right, to someone who can give nothing *back*.
+== indraprastha | day
+@ duryodhana 34 give, minister 68 bow
+KRISHNA (voice, calm): One gives, and *counts*.
+KRISHNA (voice, sad): And one gives with an insult. That is not a gift at *all*.
+// 17.15
+== gita-chariot-deck | day
+@ krishna 33 teach, arjuna 66 listen
+KRISHNA (tender): And let your words hurt nobody. Let them be true. And *kind*. And useful. That is a prayer too.
+// 17.23
+KRISHNA (calm, wait 1): Om. *Tat*. *Sat*. Begin with that, whatever you begin.
+
+# 18. Freedom | raga-peace
+== gita-chariot-deck | sunset
+@ krishna 33 listen, arjuna 66 listen
+// 18.1
+ARJUNA (curious): One last thing. To give up the world… or to give up the *fruit*. What is the difference?
+// 18.5, 18.6, 18.9
+KRISHNA (calm, teach): Do not give up your duty. Do it because it is *yours* to do. And want nothing for it. That is giving up.
+// 18.37, 18.38
+KRISHNA (sly): There is a joy that is poison first, and nectar at the end. And there is one that is nectar *first*.
+// 18.47
+KRISHNA (tender): Your own work, with its faults, is better than another's done well. There is no fire without *smoke*.
+// 18.61
+KRISHNA (calm): God lives in the heart of every being, Arjuna. He turns them all, as if on a great *wheel*.
+// 18.63
+KRISHNA (calm, wait 1): So. I have told you everything. Think it over, *all* of it. And then do… what you wish.
+[extreme arjuna push-in]
+> arjuna surprised | 3
+~ He did not order. He did not threaten. He left it to *him*.
+// 18.64, 18.65
+KRISHNA (tender, wait 1): One more word. The most secret of all. I say it because I *love* you.
+// 18.66
+* palm-leaf-verse | 13 | {"by": "krishna", "caption": "Let go of everything, and come to me *alone*. I will set you free from every wrong. Do not grieve.", "place": "Bhagavad Gita 18.66", "lines": ["सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।", "अहं त्वा सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥"]}
+@ krishna 33 listen, arjuna 66 namaste
+> arjuna cry, krishna bless | 3.6
+// 18.72
+KRISHNA (tender): Did you hear me, Arjuna? Is the darkness *gone*?
+[close arjuna push-in]
+> arjuna listen | 2.6
+// 18.73
+ARJUNA (calm, wait 1): It is gone. I *remember* who I am. I stand firm.
+ARJUNA (proud): I will do as you say.
+! bowstring
+[full arjuna push-in]
+> arjuna hold-bow, krishna reins | 4
+
+# The last verse | raga-court
+== royal-chamber | night
+@ dhritarashtra 34 despair, sanjaya 68 look-far
+// 18.74 to 18.77
+SANJAYA (tender): I heard it, my king. Every word. My hair still stands on end. I remember it, and I am happy, again and *again*.
+DHRITARASHTRA (worried, wait 1): Then tell me, Sanjaya. Who will *win*?
+// 18.78
+* palm-leaf-verse | 13 | {"by": "sanjaya", "caption": "Where Krishna is, and where Arjuna lifts his *bow*, there is fortune. There is victory. There is what is right. That is what I know.", "place": "Bhagavad Gita 18.78", "lines": ["यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः।", "तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम॥"]}
+== royal-chamber | night
+@ dhritarashtra 34 despair, sanjaya 68 listen
+[close dhritarashtra push-in]
+> dhritarashtra despair sad | 3.4
+~ The blind king said *nothing*. He had known the answer for thirteen years.
+
+== kurukshetra | sunset
+@ krishna 40 blow-conch, arjuna 62 draw-bow
+! conch
+[wide pull-back]
+> krishna blow-conch, arjuna draw-bow | 5
+~ The war lasted eighteen days. This talk has lasted for more than two thousand *years*.
+[two krishna push-in]
+~ Because every one of us stands, some morning, between two armies. And drops the *bow*.
+[close krishna push-in]
+> krishna bless | 4
