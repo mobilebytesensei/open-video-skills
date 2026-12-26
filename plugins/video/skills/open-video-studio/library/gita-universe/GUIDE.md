@@ -35,6 +35,7 @@ node screenplay.mjs --names karna                                               
 | Length | `coverage` and `format` | Shape | Start from |
 | --- | --- | --- | --- |
 | 30 to 50 seconds | `reel`, `vertical` | One person, one doubt, one answer | `gita-restless-mind`, `krishna-butter` |
+| 40 seconds, real-looking | `vertical` | One moment on the chariot | `gita-the-bow-falls-hi` |
 | 40 to 90 seconds | `reel` or `action`, `vertical` | One meeting, or one brave act | `mahabharata-karna`, `mahabharata-abhimanyu` |
 | 2 to 3 minutes | `cinema`, `wide` or `vertical` | One scene of the book, with silence in it | `gita-first-question` |
 | 15 to 30 minutes | `cinema`, `wide` | Chapters, each with its own place, light and music | `gita-whole`: all 18 chapters, in English. `gita-arjuna-despair-hi`: the question and the way, 12 minutes in Hindi |
@@ -50,6 +51,22 @@ The same screenplay plays in every style. Add a line `look: name` at the top.
 - **Other drawn styles:** `watercolour` for tender films and memories, `ink` for grief and war. `../scene-library/GUIDE.md` lists all. Look at a sheet first, because fine jewels get lost in rough styles.
 - **Solid figures with light and shadow**: `real3d`, and the materials of 3D styles. They take longer to save.
 - **Drawn scenes** inside any film: the Universal Form, the wheel of soldiers, the call of the conches, a verse on a palm leaf, the journey of the soul, a family tree, two sides, the sight of Sanjaya.
+
+## Film it with real-looking people
+
+`../cinema-studio` films the same screenplays with 3D people, real light and a real lens. Read its `GUIDE.md` first: it explains the setup, the camera and the sound.
+
+```bash
+node ../cinema-studio/render.mjs sheet films/gita-the-bow-falls-hi.txt --out sheet.jpg   # one picture of every shot
+node check.mjs                                                                          # every person, place and screenplay, without drawing
+```
+
+- **Slow, but like a film set:** about 100 seconds of work for each second of film on a small computer. Take it for a reel or one strong scene, and the drawn look for a half-hour film. Say the time before you start.
+- **Everybody is in `references/characters.json`:** body, skin, clothes, armour and crown. `cast.js` turns it into figures. A person keeps one face in every film. To change a face, add numbers to `OWN` there.
+- **Every place is in `places.js`.** On `gita-chariot-deck` people stand on the chariot, between the two armies, with four white horses in front and Hanuman on the flag.
+- **A bow falls by itself** when the one who holds it sinks to the knees, and on the chariot the camera sees it fall.
+- **Drawn cards** (a verse, a family tree) become spoken lines, because a real set has no cards.
+- Everybody is dressed, in every scene and every test.
 
 ## The voices
 

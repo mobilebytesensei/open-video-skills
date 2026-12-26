@@ -1,0 +1,30 @@
+title: धनुष छूट गया
+language: hi
+music: raga-grief
+accent: #f2b63c
+closed: clean
+pace: krishna = 0.88
+pace: arjuna = 0.94
+
+// Bhagavad Gita 1.21 to 2.11 in less than a minute. The numbers are the verses that a line follows, in our own words. Thoughts and the narrator are ours.
+// ACTING: Arjuna is the strongest man on the field. His voice does not break before the word "दादा". Krishna never orders. He listens, and then he asks.
+
+== kurukshetra | morning
+@ bhishma 50 hold-bow sad
+[close bhishma push-in]
+~ जिनकी गोद में वह खेला था… आज वही *सामने* खड़े थे।
+
+== gita-chariot-deck | morning
+@ krishna 30 reins, arjuna 70 hold-bow worried
+! wind
+// 1.28 to 1.30
+ARJUNA (sad): कृष्ण… वे मेरे *दादा* हैं।
+ARJUNA (desperate): मेरे हाथ काँप रहे हैं। मैं यह *नहीं* कर सकता।
+KRISHNA (thinks, tender): बोलने दो। मन का बोझ पहले *बाहर* आए।
+// 1.47
+> arjuna despair, krishna tender | 3
+~ और धनुष… हाथ से *छूट* गया।
+// 2.7
+ARJUNA (sad): मुझे नहीं पता क्या सही है। मुझे *रास्ता* दिखाइए।
+// 2.11
+KRISHNA (tender, wait 1, heart): रास्ता है, पार्थ। पर पहले बताओ… तुम *किसके* लिए रो रहे हो?

@@ -700,6 +700,7 @@ Open: `library/gita-universe/GUIDE.md`. Directed films of the Gita and the Mahab
 | Action | What to do |
 | --- | --- |
 | Make a Gita reel | Ask which worry or which verse, find it in references/chapters.md, then write a 30 to 60 second screenplay from the nearest film in films/ and show it with its sheet |
+| Film a scene with real-looking 3D people | Follow Film it with real-looking people in GUIDE.md, and say first how long the drawing takes |
 | Make a long film | Ask for the chapter or the story and the length, start from films/gita-first-question.txt or films/gita-whole.txt, and show the screenplay before saving |
 | Plan my Gita channel | Follow references/channel-plan.md, with the hooks from the hook-engine skill, and give the first ten episodes |
 | Tell a story of the Mahabharata | Ask for the person or the moment, check it in a source of references/sources.md, then write the screenplay |
