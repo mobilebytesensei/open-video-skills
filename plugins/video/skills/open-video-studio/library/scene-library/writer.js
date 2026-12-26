@@ -2,7 +2,7 @@
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
 import { castVoices, checkTemplate, createFilm, fill, lint, normalise, parts, plain, repair, usable } from "./engine/draw.js";
 import { SPANS, spokenIn, writesOf } from "./engine/lengths.js"; import { FACTS, direct, factsOf, read, redoShot } from "./director.js"; import { PLOT, plotOf } from "./plot.js";
-import { linesIn, mend } from "./mend.js";
+import { linesIn, mend } from "./mend.js"; import { keepWhole } from "./engine/openers.js";
 import { fromPaste, isStory, storyText, understand } from "./story.js";
 import { OPENING_WORDS, hookFaults, nextFaults } from "./hook-rules.js";
 import { addFilm, carried } from "./hook-engine.js";
@@ -22,7 +22,7 @@ export const openTemplate = (template) => {
   const t = structuredClone(template), more = [], fixed = (v) => typeof v === "string" && !v.includes("{{") && /\p{L}{2,}/u.test(v), KEEP = new Set(["layout", "design", "tone", "when", "icon", "leftIcon", "rightIcon", "picture", "face", "device", "win", "surface", "kind", "end", "src", "photo", "unit", "language", "warning", "style", "id"]), same = new Map();
   const field = (v, label, type = "text") => { const key = same.get(v) || `fixed${more.length + 1}`; if (!same.has(v)) { same.set(v, key); more.push({ key, label, type, value: v }); } return `{{${key}}}`; }, walk = (v, label, key) => (fixed(v) && !KEEP.has(key) ? field(v, label) : Array.isArray(v) ? v.map((q) => walk(q, label, key)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, KEEP.has(k) ? q : walk(q, label, k)])) : v);
   t.film.shots.forEach((s, i) => { const at = `Shot ${i + 1}`; if (fixed(s.caption)) s.caption = field(s.caption, `${at}, spoken`, "longtext"); for (const l of [...(s.talk || []), ...(s.cast || [])]) if (fixed(l.say)) l.say = field(l.say, `${at}, spoken by ${l.by ? s.cast?.[l.by - 1]?.who || "a character" : l.who || "a character"}`, "longtext"); if (s.scene?.options) s.scene.options = walk(s.scene.options, `${at}, on the screen`); for (const e of s.elements || []) for (const k of ["text", "note", "items", "right", "before", "after"]) if (e[k]) e[k] = walk(e[k], `${at}, on the screen`, k); if (fixed(s.set?.sign)) s.set.sign = field(s.set.sign, `${at}, the sign`); });
-  if (fixed(t.film.open?.words)) t.film.open.words = field(t.film.open.words, "Two to five big words at the start"); if (fixed(t.film.brand?.end)) t.film.brand.end = field(t.film.brand.end, "The end card"); return { ...t, inputs: [...(t.inputs || []), ...more] };
+  if (fixed(t.film.open?.words)) t.film.open.words = field(t.film.open.words, "Two to five big words at the start"); if (fixed(t.film.brand?.end)) t.film.brand.end = field(t.film.brand.end, "The end card"); keepWhole(t.film); return { ...t, inputs: [...(t.inputs || []), ...more] };
 };
 /** A template and its version in the other language are one choice. */
 export const familyOf = (id) => id.replace(/-(hi|en)$/, "");
