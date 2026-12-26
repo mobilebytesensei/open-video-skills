@@ -4,8 +4,8 @@
 //   node record.mjs --out spoken --only battery-phone-fight,diwali-wish
 //   node record.mjs --out spoken --part 3/10 --workers 4      the third of ten equal parts, with four at a time
 //   node record.mjs --out spoken --have old            films whose lines are the same are copied from the folder old
-//   node record.mjs --out spoken --acted acted        lines that act/hindi.py recorded are used, and the free voices say the others
-//   node record.mjs --list lines.json --language hi   only writes every line of a language to a file, for act/hindi.py
+//   node record.mjs --out spoken --acted acted        lines that act/svara.py recorded are used, and the free voices say the others
+//   node record.mjs --list lines.json --language hi   only writes every line of a language to a file, for act/svara.py
 // For each film: <id>.mp3 with all lines one after the other, and <id>.json with the key, start, length, loudness, mouth and words of each line. index.json lists the films.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs"; import { join, resolve } from "node:path"; import { spawnSync } from "node:child_process";
 import { castVoices, fill, normalise } from "./engine/draw.js"; import { lineKey } from "./engine/spoken.js"; import { open, root, stop } from "./browser.mjs"; import { PACK, install } from "./voicepack.mjs";

@@ -138,7 +138,7 @@ If your application records a page frame by frame, use `open()`. It works the sa
 - `speech` sets the timing: an entry is a length in seconds, or `{ seconds, words, levels }` as in `recipe.schema.json`. Give one for each entry of `linesOf()`, in that order. Without `speech` the lengths are guessed, and a film with only written captions has no `lines`.
 - `film.lines` has `start` and `end` in seconds of the film. `film.cues` has `at`, `sound`, `volume` and `sample`, a path in the release. A cue with `loop` is a quiet background for the whole film: repeat it.
 - Fonts come from `assets`, and nothing is loaded from any other address. There is no font file for Korean, Japanese or Chinese letters, so `ready` rejects there. Emoji come from the computer that draws.
-- A template with a `picture` input needs a real address for it.
+- A template with a `picture` input needs a real address for it: `https://…`, with CORS allowed for your page, or the picture itself as `data:image/…`.
 - To put everything into one page, pass the template itself as above, and put the engine inside a `<script>`.
 
 ## A script, laid out scene by scene
@@ -172,6 +172,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. First `kinds`, then `templates` with that `kind` or with it in `also`, then `defaults` and `changes`. Offer only the styles in the template's `styles`. Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
 
+- **Natural Indian voices in your own renderer.** `act/svara.py --serve` stays open and answers one line of JSON with one line of JSON: `{ id, text, language, sex, feel, power, pitch, pace }` in, `{ id, audio, words, mouth }` out, where `audio` is an mp3 as base64. `host/svara.mjs` is the same as a `provider` for `speak()`. It needs a processor with patience, about a minute for each line, or a graphics card. The model is Svara-TTS v1 by Kenpath, Apache-2.0.
 - **Several speakers.** `defaults.speakers` lists everybody who speaks in a template, in the order they start: `id`, `label`, a library `voice` that suits them, `sex`, `age`, `pitch`, `pace` and `lines`. With your own voices, choose one for each `id` by `sex` and `age`, and give each line of `linesOf()` the voice of its `by`. With the voices of the library, use `change: { voices: { narrator: "am_adam", owl: "bm_george" } }`, and name every speaker: the voices of the others are chosen again around it. A language with few voices repeats one with another `pitch`, so use the pitch too. After a change of the `hero` or the words, read the speakers from `linesOf()`.
 - An older way that still works: build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
 - Serve the pictures from your own address. Each `preview`, `sample` and `clip` is a path from the top of the release, so put your address in front of it and not `base` or `media`, which only work while the library's repository is public. After a download, run `sha256sum -c SHA256SUMS`: it lists every file.
