@@ -39,3 +39,9 @@ test("a pack can give its own 3D model", async () => {
     const f = E.createFilm({ look: "real3d", shots: [{ seconds: 2, world: "park", props: [{ what: "test-cube", x: 50 }] }] }, { quality: 0.2 }); await E.loadPictures(f.film); f.draw(new OffscreenCanvas(f.settings.width, f.settings.height).getContext("2d"), 1); return calls;
   }); assert.deepEqual(made, ["object"]);
 });
+test("Real 3D stands on a person's own picture", async () => {
+  const [r, g, b] = await view.page.evaluate(async () => {
+    const E = await import("/engine/index.js"), red = Object.assign(document.createElement("canvas"), { width: 90, height: 160 }), p = red.getContext("2d"); p.fillStyle = "#ff0000"; p.fillRect(0, 0, 90, 160);
+    const f = E.createFilm({ look: "real3d", hook: "none", open: { event: "none" }, shots: [{ seconds: 2, world: "park", set: { picture: red.toDataURL() }, cast: [{ who: "dog", x: 50 }] }] }, { quality: 0.2 }), c = new OffscreenCanvas(f.settings.width, f.settings.height).getContext("2d"); await E.loadPictures(f.film); f.draw(c, 1); return [...c.getImageData(12, Math.round(f.settings.height * 0.3), 1, 1).data];
+  }); assert.ok(r > 180 && g < 60 && b < 60, `${r},${g},${b}`);
+});
