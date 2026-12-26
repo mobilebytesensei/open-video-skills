@@ -36,7 +36,7 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 
 **The package:** `script` (scenes with narration and lines), or a `prompt`, or a `template` with `words`. Add `series`, `format`, `language`, `seconds`, `take`, `speech` and `meta` when you have them.
 
-- `change` is what a viewer picked: `hero`, `place`, `style`, `music`, `accent` and so on (see `changes` in `registry.json`; leave out a row with `deprecated`). It works for a script, a prompt and a template, and the words stay the same. `place` is used where the script names no place. A change that cannot be used is in `plan.notes`.
+- `change` is what a viewer picked: `hero`, `characters`, `place`, `style`, `music`, `accent` and so on (see `changes` in `registry.json`; leave out a row with `deprecated`). It works for a script, a prompt and a template, and the words stay the same. `place` is used where the script names no place. A change that cannot be used is in `plan.notes`.
 - **`style` is the one word for the art style**: in `change`, in `series`, in `open()`, in `catalogue.json` and in `previews/parts/styles/`. Until 2.30.0 some of these said `look`. `change.look`, `series.look` and `previews/parts/looks/` still work, but use `style` in new code. Two places inside the library keep the older name, because `style` already means something else there, how the story is told (`story`, `narrator`, `host`…): the field `look` of a finished recipe, and the list `looks` in `registry.json`. If you build your screens from `catalogue.json`, you never meet them.
 - `mode` is `short` or `long`. Leave it out: the library takes `long` when the script has more than 20 shots or a line over 200 letters. One line holds up to 600 letters, and `plan.notes` says so if a longer one is cut.
 - `title` is the film's title. Left out, it is the start of the first line.
@@ -94,6 +94,33 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 - **The skills** are plain text in `type-skills/<kind>.md`, and together in `type-skills.json`. Put one in your own system prompt when you write scripts yourself. `chooseQuestion()`, `writeQuestion()` and `checkWords()` are the steps of `create()`, for a host that wants its own order.
 - The system prompt is the same for all requests of one type, so prompt caching works.
 - A film with `problems` still plays. Show it with the list, or call `create()` again.
+
+## Choose, in one order
+
+`names.json` is the one place for the names of things and for the order in which a person chooses them. [NAMES.md](NAMES.md) shows it as a page. A release has it in `catalogue.json` as `names` and `ways`. Take every word of a screen from there, in English or Hindi, and write no list or order of your own.
+
+There are two ways to a film. **From a template:** kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
+
+```js
+let picked = { template: "lost-star" };                       // or { story: "A shy umbrella is afraid of rain …" }
+const { steps, next, problems } = SceneLibrary.steps(catalogue, picked);
+for (const s of steps) show(s.label.hi, s.options, s.value);  // each choice, already filled in from the template
+
+picked = { ...picked, characters: { girl: "panda" }, style: "clay", shape: "wide" };
+const ask = SceneLibrary.requestFrom(catalogue, picked);
+if (ask.use === "open") film = await SceneLibrary.open(ask.template, { words: ask.words, change: ask.change, assets });
+if (ask.use === "create") {                                   // a story: your server calls create()
+  const made = await create(ask.input, { ask: model, films, kinds, skills, catalogue });
+  picked = { ...picked, characters: {}, made };               // now steps() has the choices of the film that was written
+}
+```
+
+- **A step** has `options` (ids of the list named in `list`) and a `value`. `character` and `voice` have one value for each of their `roles`, and `words` has one for each of its `fields`. `from` is `you`, `template`, or empty when it is still open. Show `none` as one more option where a step has it.
+- **Only what fits is offered.** A template made of charts has no place, and a 3D template has one style, so those steps are not there. Call `steps()` again after each choice.
+- `picked` uses the names of `names.json`. `requestFrom()` translates them to the older keys of `change`, such as `closed` for captions and `accent` for colour, so your code never needs those.
+- **`next`** is the step that is still needed. Only a template or a story ever is. **`problems`** names the picks that do not fit any more, for example after another template was chosen. They are left out.
+- When a character who is already in the film takes another role, the two change places. The spoken words stay the same, so change a name in the words too.
+- When the language changes, the same template in that language is used, if there is one (`versions`).
 
 ## Your own voices
 
@@ -173,7 +200,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 
 ## Pickers, labels and results
 
-- **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. First `kinds`, then `templates` with that `kind` or with it in `also`, then `defaults` and `changes`. Offer only the styles in the template's `styles`. Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
+- **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. Let `steps()` choose what to show: see "Choose, in one order". Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
 
 - **Natural Indian voices in your own renderer.** `act/svara.py --serve` stays open and answers one line of JSON with one line of JSON: `{ id, text, language, sex, feel, power, pitch, pace }` in, `{ id, audio, words, mouth }` out, where `audio` is an mp3 as base64. `host/svara.mjs` is the same as a `provider` for `speak()`. It needs a processor with patience, about a minute for each line, or a graphics card. The model is Svara-TTS v1 by Kenpath, Apache-2.0.
 - **Several speakers.** `defaults.speakers` lists everybody who speaks in a template, in the order they start: `id`, `label`, a library `voice` that suits them, `sex`, `age`, `pitch`, `pace` and `lines`. With your own voices, choose one for each `id` by `sex` and `age`, and give each line of `linesOf()` the voice of its `by`. With the voices of the library, use `change: { voices: { narrator: "am_adam", owl: "bm_george" } }`, and name every speaker: the voices of the others are chosen again around it. A language with few voices repeats one with another `pitch`, so use the pitch too. After a change of the `hero` or the words, read the speakers from `linesOf()`.
@@ -197,6 +224,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 | `scene-library.global.js` | The same, as a classic script that defines `SceneLibrary`. For a page that you build as text, with the engine inside a `<script>` |
 | `scene-director.js` | Only the instructions and schemas for the model |
 | `catalogue.json`, `catalogue.schema.json` | Everything the screens show, in one file |
+| `NAMES.md` | The names and the order of the choices, to read |
 | `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
 | `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
 
