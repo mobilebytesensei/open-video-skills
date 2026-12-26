@@ -100,6 +100,7 @@ ARJUNA (crying): Let them come. I will not lift a *hand*.
 [full arjuna push-in]
 > arjuna drop-bow, krishna listen | 4
 ~ And he sat down in his chariot, in the middle of two armies, and *wept*.
+ARJUNA (thinks, crying): Krishna… what do I do *now*?
 
 # 2. What never dies | raga-peace
 == gita-chariot-deck | morning
@@ -426,6 +427,7 @@ ARJUNA (tender, wait 1): There you are. Now I can *breathe*.
 // 11.54
 KRISHNA (tender): No books, no gifts, no hard penance can show you that. Only *love* can.
 > krishna bless, arjuna touch-feet | 4
+ARJUNA (thinks, curious): And those who love him, and have never *seen* him?
 
 # 12. The ones I love | raga-peace
 == gita-chariot-deck | sunset
@@ -492,6 +494,7 @@ ARJUNA (curious): And the one who has got *free* of all three? How will I know t
 // 14.23 to 14.25
 KRISHNA (calm): They sit like a guest in the storm. Gold, a stone, a lump of earth: the *same* to them. Praise and blame: the same.
 KRISHNA (sly): They say, "Only the ropes are *pulling* each other." And they smile.
+ARJUNA (thinks, curious): Ropes. But what are they tied *to*?
 
 # 15. The tree upside down | raga-wonder
 == vrindavan | sunset
@@ -501,6 +504,7 @@ KRISHNA (secret): Think of a great fig tree. Its roots are *above*. Its branches
 KRISHNA (calm): Its buds are the things that you want. Nobody here can see where it begins, or where it *ends*.
 // 15.3, 15.4
 KRISHNA (proud): Take the strong axe of letting go. Cut it. And look for the place from which nobody *returns*.
+ARJUNA (curious): What is it like… *there*?
 // 15.6
 KRISHNA (tender): No sun shines there. No moon, no fire. It needs *none*.
 // 15.7, 15.8
@@ -508,10 +512,12 @@ KRISHNA (tender, wait 1): Every living being is a small *piece* of me. When it l
 > krishna play-flute, arjuna listen | 3.4
 // 15.15
 KRISHNA (tender): I sit in the *heart* of everyone. Memory comes from me. And knowing. And forgetting.
+ARJUNA (worried): In everyone? Then why do so many not *hear* you?
 
 # 16. Two kinds of people | raga-war
 == gita-chariot-deck | storm
 @ krishna 33 teach, arjuna 66 listen
+KRISHNA (suspense): Why does one man open his hand, and another make a *fist*?
 // 16.1 to 16.3
 KRISHNA (calm): Fearless. Honest. Gentle to all that lives. Such people are born to be *free*.
 KRISHNA (sad): And there are the others.
