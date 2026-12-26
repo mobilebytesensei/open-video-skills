@@ -6,6 +6,11 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **A film is asked for with a schema about eight times smaller** (#205). The schema of a full film had 179 fields and 70 lists of names, and Claude refused it as too complex, so a story that somebody pasted could fail. It now has 63 fields and 10 lists, and 3,600 letters instead of 29,900. Small details come back as short lines, which the library reads. The questions for one shot and for a finished script are smaller in the same way. An `ask` that gives the answer back unchanged needs no change, and an answer in the old form is still read.
+- New in `scene-host.js` for a host whose model refuses a schema: `plainly(question)` puts the schema in the text, `sizeOf(schema)` measures one, and `FITS` is the largest that the library sends. `HOST.md` says what to do.
+- **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` writes a list of names that is used in several places only once, for a host whose model knows `$ref`.
+- **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
+
 ## 2.36.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
@@ -15,8 +20,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **`watchCheck(film)`** reads any film and finds chapters without a question, and stretches where nothing new happens. `made.watch` has the result for each new film.
 - New in `scene-host.js`: `KIND_HOOKS`, `kindRules`, `kindLineFaults`, `kindFaults`, `chapterPlan`, `chapterText` and `watchCheck`. `LEVELS` has one more level, `chapter`.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
-- **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` makes a whole film about a tenth smaller too, for a host whose model knows `$ref`.
-- **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` are now a little smaller and stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
 - **Own pictures stay off faces** in shots that two people fill. The picture goes between them or beside them, and when there is no good place in front, it goes behind them. A film that was saved before keeps its pictures as they are.

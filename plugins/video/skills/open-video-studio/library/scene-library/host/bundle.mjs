@@ -10,7 +10,7 @@ export { episodeInput, planSeries, seriesQuestion } from "../series.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
 export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
-export { lettersOf, meter, once } from "../questions.js";
+export { FITS, fold, lettersOf, meter, once, plainly, sizeOf } from "../questions.js";
 export { VIEWERS, countPanel, panelQuestion } from "../panel.js";
 export { LEVELS, KIND_HOOKS, SHOTS, hookFaults, kindLineFaults, kindRules, nextFaults } from "../hook-rules.js";
 export { chapterPlan, chapterText, kindFaults, watchCheck } from "../watch.js";
