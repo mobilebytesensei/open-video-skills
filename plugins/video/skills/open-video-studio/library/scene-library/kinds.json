@@ -332,6 +332,12 @@
   "series-third-flatmate": {"kind": "story", "also": ["comedy"], "title": {"hi": "तीसरा साथी"}},
   "series-third-flatmate-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "The Third Flatmate"}},
   "series-first-day": {"kind": "story", "also": ["comedy"], "title": {"hi": "लाइन किसे कहते हैं?"}},
-  "series-first-day-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "What Is a Line?"}}
+  "series-first-day-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "What Is a Line?"}},
+  "long-lantern-keeper": {"kind": "story", "also": ["kids"], "title": {"hi": "लालटेन की रखवाली"}},
+  "long-money-grows": {"kind": "explainer", "also": ["documentary"], "title": {"hi": "इंतज़ार करते हुए पैसा कैसे बढ़ता है"}},
+  "long-seven-habits-countdown": {"kind": "how-to", "also": ["motivation"], "title": {"hi": "सुबह के लिए सात छोटे उपाय"}},
+  "long-series-episode": {"kind": "story", "also": ["kids"], "title": {"hi": "टिफ़िन जासूस: ग़ायब ट्रॉफ़ी"}},
+  "long-documentary-voyager": {"kind": "documentary", "also": ["true-story", "explainer"], "title": {"hi": "एक दिन दूर"}},
+  "long-kids-little-cloud": {"kind": "kids", "also": ["story"], "title": {"hi": "बादल, जो बरसने से डरता था"}}
  }
 }

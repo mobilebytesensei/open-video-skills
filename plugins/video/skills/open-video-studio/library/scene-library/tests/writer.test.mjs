@@ -74,3 +74,4 @@ test("the page draws the pictures of a new story and sends them", async () => {
     if (process.env.KEEP) (await import("node:fs")).writeFileSync(process.env.KEEP, Buffer.from(shown[1].source.data, "base64"));
   } finally { await browser.close(); child.kill(); api.close(); }
 });
+test("a long template is offered only for a long film", () => { const long = new Set(films.filter((t) => t.film.mode === "long").map((t) => familyOf(t.id))); assert.ok(long.size >= 6); const list = (seconds) => chooseQuestion({ prompt: "a story", seconds }, { films, kinds, skills }).list.map((v) => v.key); assert.ok(!list().some((k) => long.has(k))); assert.ok(list(300).length === long.size && list(300).every((k) => long.has(k))); });
