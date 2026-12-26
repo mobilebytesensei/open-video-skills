@@ -61,6 +61,7 @@ const made = await create({ prompt: "भारत की नदियों प�
 made.film;       // a recipe: play it, draw it, or give it to plan()
 made.problems;   // empty when every check passed
 made.facts;      // [{ claim, sure: "given" | "sure" | "check" }]: check these before you publish
+made.plot;       // what happens, in English, whatever the language of the film: give it to filmPrint()
 ```
 
 **Always look at `made.problems` before you show a film.** When the model gives no words at all, `create()` throws an error with `code: "no-words"`, so a sample is never published by mistake.
@@ -428,20 +429,24 @@ Video platforms can stop the income of a channel, or close it, when its films lo
 ```js
 import { filmPrint, sameness, samplePrints } from "./scene-host.js";
 const samples = samplePrints({ films, starters });                    // once: the sample words of this library
-const print = filmPrint(made.film, { id: filmId, channel: channelId });
+const print = filmPrint(made.film, { id: filmId, channel: channelId, plot: made.plot });
 const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel, ...printsOfOtherChannels, ...samples]); // newest first
 ```
 
 | Answer | What to do |
 | --- | --- |
 | `level: "same"` | Do not publish it, also not on another channel of the same person |
-| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line or, in a film without words, the pictures |
+| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line, the plot or, in a film without words, the pictures |
 | `level: "fine"` | No film in your list is close |
-| `habits` | A template, place or music that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
+| `habits` | A template, place, music or kind of story (the same goal, trouble, turn and end) that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
 
-- Save the print beside the film. It holds numbers and no words, so people never see each other's scripts. It is no secret code, so keep it on your server.
+- Save the print beside the film. It holds numbers in place of the words, so people never see each other's scripts. It is no secret code, and single words of a plot can be guessed from it, so keep it on your server.
 - The same goodbye in every episode is fine, so a last line alone is no fault.
-- It compares words. It does not find a translation, or the same plot told in other words, and `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- With `plot` it also finds a translation, and the same story in other words. `create()` gets the plot in the answer that writes the film, so it costs no extra call, and comparing asks no model.
+- In our tests it found all 38 translations from English to Hindi and 12 of 16 stories told again in other words. It stopped none of 16 new stories on the same subjects. `tests/plots.json` has them.
+- A story that was changed a lot can still pass, and so can a translation of a film without a plot: an older film, a sample of this library, or your own finished script. `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- After `revise()` or a rewrite by hand the plot stays as it was. When the story itself has changed, make the film again with `create()`.
+- For one film in several languages, add the other voices as sound tracks of the same video where the platform allows it. Do not fill a second channel with translations.
 - A new colour, voice or song does not make a new film. A new story does.
 
 ## Plan a series from a premise

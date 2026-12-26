@@ -23,6 +23,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
 - Fixed: `printing` can be imported from `scene-library.js`, as `HOST.md` says. In 2.35.0 it was missing, so a host could save the 3D styles in a material only as the quick picture.
 - **The types say where each function is.** The first lines of `scene-library.d.ts` name the functions that are not in `scene-library.js`, and a test compares the types with the files of a release. `lineKey` and `openSpoken` were promised but in no file: they are in `voices/scene-voices.js` now.
+- **A translated or retold film is found** (#159). `create()` gives `made.plot`: who, what, the steps, and how it ends, always in English. It comes in the answer that writes the film, so there is no extra call. `filmPrint(film, { plot: made.plot })` keeps it as numbers, and `sameness()` compares it without a model. A new story on the same subject is not stopped. Without `plot` everything works as before.
+- `habits` can name `story`: most of the last films had the same goal, trouble, turn and end.
 
 ## 2.35.0
 
