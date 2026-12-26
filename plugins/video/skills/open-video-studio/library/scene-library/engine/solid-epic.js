@@ -173,7 +173,7 @@ const mailOf = (q, m) => (c) => {
 };
 
 // ---- The whole person ----
-export const epicFigure = (def) => {
+const personOf = (def) => {
   const { q } = def.model, woman = q.sex === "f", child = q.age === "child", T = q.tall * 4, SW = q.sw * T, WW = q.ww * T, HW = q.hw * T, A = q.arm * T, L = q.leg * T, h = q.head, robe = q.top === "robe", dhoti = q.low === "dhoti";
   const headY = -T + 82 * h, S = headY + 72 * h + q.neck, hip = -T * q.legs, B = hip - S, chestY = S + B * 0.36, waistY = S + B * 0.76, NW = (woman ? 0.032 : child ? 0.05 : 0.044) * T * (q.neckWide || 1), size = { SW, WW, HW, S, B, hip, chestY, waistY, NW, T };
   const root = group(), body = group(), trunk = group(), moves = [], skin = mat(q.skin, "skin"), metal = gold(q.metal), colour = q.colour; root.add(body); body.scale.setScalar(SCALE); body.add(trunk);
@@ -275,3 +275,5 @@ export const epicFigure = (def) => {
     void all; void long;
   } };
 };
+/** The solid body of a person of the epics. Parts at the same distance are always drawn in the same order, so a frame never depends on the frames before it. */
+export const epicFigure = (def) => { const f = personOf(def); let n = 0; f.root.traverse((o) => { if (o.isMesh && !o.material.transparent) o.renderOrder = ++n * 1e-6; }); return f; };
