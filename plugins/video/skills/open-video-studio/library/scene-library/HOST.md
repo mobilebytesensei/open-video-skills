@@ -27,6 +27,22 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 
 `ask` is the host's own model access: `async ({ system, prompt, schema, effort }) => text or object`. `effort` is `"low"` when the question is only a choice: pass it on as `output_config.effort`. Current Claude models think before they answer, and that thinking counts towards `max_tokens`, so allow at least 48,000 for a whole film and stream the answer. A film in Hindi needs more than one in English. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
 
+**Spend fewer tokens.** Each question also has three fields that `ask` may use. A host that ignores them loses nothing.
+
+| Field | What to do with it |
+| --- | --- |
+| `task` | Write it in your log, next to the `usage` of the answer. Then you see what each kind of question costs: `choose`, `words`, `film`, `shot`, `script`, `story`, `viewers`, `openings`, `mend`, `change`, `look`, `series`, `hooks`, `character`, `templates` |
+| `shared` | `system` begins with exactly this text in every question of the task. Send `system` as two blocks, `shared` and the rest, each with `cache_control: { type: "ephemeral" }`. The long manual of a film is then remembered for all types of film together. It helps only when questions follow each other within minutes |
+| `size` | `"small"` marks a simple choice. A small model may answer it. Compare its answers with those of your usual model first, in every language that you offer |
+
+**A schema that a model refuses.** Claude, and other models that promise to follow a schema, turn it into a grammar first, and refuse one that is too large: `Schema is too complex`. The library keeps every schema small. Details of a film, such as beats, cuts and elements, come back as lines of text (`at 1.5 | action wave | face happy`), and `create()`, `direct()`, `directScript()` and `redoShot()` read them. So pass the answer on as it is, and take a film only from what they return, never from the answer of the model. `sizeOf(question.schema)` says how large a schema is, and no question goes above `FITS`.
+
+If a model still refuses a schema, send the same question again without one: `ask(q)` first, then `ask(plainly(q))`, which puts the schema in the text. This is safe, because the library checks every answer again. Do the same when Claude stops with `schema_enforcement_failed`: throw that answer away first. `server.mjs` does both. `schema({ full: true })` is the whole form of a recipe. It is for reading and checking, and too large to send to a model.
+
+**Shorter schemas.** `once(schema)` writes each long list of names one time, in `$defs`, and points to it with `$ref`. Exactly the same answers fit. The library does not do this by itself, because another model, or a schema converter on the way, may not know `$ref`. Test yours first. Only the question `words` has always used it, for a template in which the user picks a prop or a character.
+
+`meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
+
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 
 - `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
@@ -114,7 +130,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
-- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
+- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Animals, places and things are drawn new first, so this is only for the rest. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
 
 ## Change a film after a note
 
@@ -216,6 +232,7 @@ The library understands the story, completes and repairs it, writes six openings
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
 - **Launch films, adverts and sacred stories** get rules of their own by their `kind`. Send the real prices, dates and claims in `prompt` or `facts`: in a film of the kind `product`, one that is not there is written again. Your own check: `kindFaults(film, { kind, given })`.
 - **Long films:** `made.watch` has `news` (when something new happens), `still` (the longest stretch without it), `chapters` and `faults`. `chapterPlan(seconds)` is the outline for up to an hour, also for a film that you write without `create()`. `watchCheck(film)` reads any recipe. None of these asks a model. They help an editor, and are no forecast.
+- **Verses of the Bhagavad Gita** are never left to the memory of a model. When the request names one, such as "Gita 2.47", `create()` puts the true Sanskrit into the question. Every quote in the finished film is compared with the text. A wrong word or a wrong number is put right in code, and `made.notes` says so. A quote that the person gave stays as it is, and `made.problems` says what is wrong with it. Your own check of any recipe: `await verseFaults(film)`, and `await mendVerses(film)` to repair it. `verse("2.47")` and `findVerse(words)` look things up. Chapter 13 may be counted in both usual ways. A translation cannot be checked in this way.
 - **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
 - **`made.hook.next`** is the second line. It has to pay something back at once.
 
@@ -237,6 +254,21 @@ save(made.hooks);   // send this with episode 2
 - `checkHooks(hooks)` finds a question with no answer, a promise that is late, and too many open questions. `openHooks(hooks, 4)` sorts what episode 4 has to do, which is good for a screen.
 - **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
 - For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
+
+## Animals, places and things that the library does not have
+
+A story about a camel in a salt desert gets both, drawn by the engine. `create()`, `produce()` and `planSeries()` ask your model once, only when something is missing: a question of about 4,000 letters, with `effort: "low"` and `task: "parts"`. The answer is a few short lines for each part. `parts: false` in the input switches it off.
+
+```js
+const made = await create({ prompt: story, story: true, series }, { ask, films, kinds, skills });
+made.parts;      // { characters, places, things }: what is new in this film, or {}
+made.wanted;     // what is still missing, such as an action
+for (const k of ["characters", "places", "things"]) if (made.parts[k]) series[k] = { ...series[k], ...made.parts[k] };   // the next episode uses them again
+```
+
+- The new parts are plain data inside `made.film`, so a saved film always draws the same. Nothing is loaded from outside.
+- **By hand:** `places: { salt: { label: "Salt desert", sky: ["#6aa8d8", "#f6e2c8"], ground: "#f1ebe0", layers: [{ what: "dunes", colour: "#e6dccd", far: 60, size: 25, many: 50 }] } }` is used as `world: "salt"`. `things: { drum: { label: "Drum", parts: [{ shape: "box", x: 0, y: 40, w: 90, h: 80, colour: "#c62f3b" }] } }` is used in `props`, `holds` and `wears`. `recipe.schema.json` has all the fields. Anything unsafe is left out, with a note.
+- **Riding:** `on: "prop1"` in a cast member rides the first thing of the shot, and `on: "2"` the second one of the cast. `seat: [x, height]` in a thing of your own says where, and `inside: true` that its side hides the legs.
 
 ## Your own characters
 
@@ -294,7 +326,7 @@ SceneLibrary.shapeFor(row, 300);   // { format: "vertical", mode: "long", second
 ```
 
 - **The shape does not depend on the length.** `format` is the shape that the template is made for, and `formats` has every shape that it can be made in. If a person picks another one from `formats`, use that.
-- **`lengths`** has whole seconds for each mode that fits: `{ short: { least, usual, most }, long: { … } }`. A wanted length that does not fit becomes the nearest one that does. A short film has at most 90 seconds. A film that is written new can also be a long one, from 151 to 600 seconds.
+- **`lengths`** has whole seconds for each mode that fits: `{ short: { least, usual, most }, long: { … } }`. A wanted length that does not fit becomes the nearest one that does. A short film has at most 90 seconds. A film that is written new can also be a long one, from 151 to 600 seconds. A long template with `coverage` can have up to 1,800.
 - **The words make the length.** `open()` never stretches a film: a shot lasts until its last line is over. With `writes: "words"`, the pictures stay, so the range is small, and `seconds` tells you how much to say. With `writes: "whole"`, give `seconds` to `create()`, and the film is written for that length.
 
 ## A template without a voice
@@ -319,7 +351,7 @@ To make the studio's own picture, run it as a job on a computer of yours. It doe
 | Needs | Python with `skia-python`, `numpy` and `pillow`, Node, Playwright, ffmpeg | Python with `bpy`, or Blender 4.4 or newer, Node, Playwright, ffmpeg |
 | Network | The first film downloads the voices, fonts and coastlines | The first film downloads the voices and a font |
 
-**Licences.** The code of both skills is under MIT. The fonts are under open font licences, and the coastlines are public domain. Blender and `bpy` are under the GPL, which covers the program and not the films that you make with it. The voices are Kokoro (Apache-2.0) with eSpeak NG (GPL-3.0): this matters if you ship them with a product, not for the film. If the command ends with an error, there is no film, and the last lines say why.
+**Licences.** The code of both skills is under MIT. The fonts are under open font licences, and the coastlines are public domain. The Sanskrit of the Gita is ancient and free, and the copy of it comes from the Vedic Scriptures API (MIT). Blender and `bpy` are under the GPL, which covers the program and not the films that you make with it. The voices are Kokoro (Apache-2.0) with eSpeak NG (GPL-3.0): this matters if you ship them with a product, not for the film. If the command ends with an error, there is no film, and the last lines say why.
 
 ## Your own voices
 
@@ -347,7 +379,7 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **3D scenes.** The style `real3d` and the scene `sheru-3d` are drawn with WebGL. `loadPictures` fetches the 3D part for them, about 0.7 MB more to read in a page that has the engine as files, so do not skip it. Without WebGL, `real3d` draws the same film flat. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
 
-**3D styles in a material**, such as `felt-3d` and `candy-glass`, have two ways to draw. A player gets a quick picture from WebGL. For a saved film, draw with real light: `import { printing } from "./scene-library.js"; printing.on = true; printing.quality = "good";`. Set it after `loadPictures` and `settle`, and only in a program that saves frame by frame, because one full-size picture takes 10 to 25 seconds on one processor core. `quality` is `draft`, `good` or `best`. It needs no graphics card, and the same time always gives the same picture. A person who saves a film in their browser while it plays gets the quick picture. `render.mjs` does all this by itself. These styles are ordinary values of `look`, so a list that you fill from `parts().looks` shows new ones without a change in your code.
+**3D styles in a material**, such as `felt-3d` and `candy-glass`, have two ways to draw. A player gets a quick picture from WebGL. For a saved film, draw with real light: `import { printing } from "./scene-library.js"; printing.on = true;`. Set it after `loadPictures` and `settle`, and only in a program that saves frame by frame, because one full-size picture takes 3 to 10 seconds on one processor core. `printing.quality` is `auto` until you change it: the fast way for new films, and the careful one for films made before 2.37.0, so that they draw the same pictures as ever. You can set it to `fast`, `good`, `draft` or `best`. `good` looks nearly the same as `fast` and takes more than twice the time, so if your code sets it, leave that out. It needs no graphics card, and the same time always gives the same picture. A person who saves a film in their browser while it plays gets the quick picture. `render.mjs` does all this by itself. These styles are ordinary values of `look`, so a list that you fill from `parts().looks` shows new ones without a change in your code.
 
 ## Record it yourself
 
@@ -386,6 +418,26 @@ const opened = await SceneLibrary.open({ id: "my-script", inputs: [], film }, { 
 ```
 
 A scene can also have `scene: { draw: "flow", options }` for an explainer drawing, or its own `design`.
+
+## A film from a screenplay
+
+For a story with people who talk, a screenplay is shorter than a recipe, and your model writes it more easily. It needs no second request: `coverage` directs the camera.
+
+```js
+const { recipe, notes } = SceneHost.screenplay(`
+title: The first arrow
+format: wide
+coverage: cinema
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 hold-bow
+ARJUNA (sad, wait 1): My hands are *cold*.
+KRISHNA (thinks, tender): Let him speak.
+`);
+if (notes.length) sendBack(notes);            // "line 5: there is no action \"hold bow\", perhaps hold-bow"
+const film = SceneHost.createFilm(recipe), numbers = SceneHost.measure(film);      // minutes, cuts, lines of each person
+```
+
+The format is at the top of `screenplay.js`, and the skill `gita-universe` has 16 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
 
 ## Start a channel
 
@@ -428,6 +480,7 @@ const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel
 - The same goodbye in every episode is fine, so a last line alone is no fault.
 - With `plot` it also finds a translation, and the same story in other words. `create()` gets the plot in the answer that writes the film, so it costs no extra call, and comparing asks no model.
 - In our tests it found all 38 translations from English to Hindi and 12 of 16 stories told again in other words. It stopped none of 16 new stories on the same subjects. `tests/plots.json` has them.
+- In one channel, words that a third of its films share do not count, such as the people of a series. So 17 different episodes of two test series pass. Among the first three or four films of a series there is too little to go by, and two of them can be called close by mistake: let a person decide.
 - A story that was changed a lot can still pass, and so can a translation of a film without a plot: an older film, a sample of this library, or your own finished script. `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
 - After `revise()` or a rewrite by hand the plot stays as it was. When the story itself has changed, make the film again with `create()`.
 - For one film in several languages, add the other voices as sound tracks of the same video where the platform allows it. Do not fill a second channel with translations.
@@ -438,7 +491,7 @@ const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel
 One sentence about a channel goes in. What stays the same in every film, and a list of episodes, come out:
 
 ```js
-import { create, episodeInput, planSeries } from "./scene-host.js";
+import { create, episodeInput, planSeries, remember } from "./scene-host.js";
 const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
 plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
 plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
@@ -456,7 +509,23 @@ plan.episodes.push(...more.episodes);
 - **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
 - `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
 - **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
-- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice.
+- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice. When the model draws a person of the series again, `create()` puts their own look back.
+
+**A channel from a person's own story.** Send the whole story as `premise`, uncut. From 80 words on, `planSeries()` reads it as a story and not as an idea:
+
+```js
+let plan = await planSeries({ premise: story, count: 10 }, { ask, films, kinds });
+plan.episodes[0].part;                                        // the piece of the story in this film, letter by letter. New episodes after the story have none
+const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
+plan = remember(plan, 1, made);                               // when the person keeps the film: new people stay in the series
+```
+
+- The first episodes tell the story in its own words and order. Code cuts it at the sentences that the model names, so no sentence is lost or told twice. When the story is told, the next episodes are new, with the same people.
+- `plan.told` says how far the episodes are. When `count` is too small for the whole story, `problems` says where it stops: send the `plan` again for more episodes, and it goes on from there. A long story is read in windows of 12,000 letters.
+- `story: true` reads a short text as a story too, and `story: false` never does. A long description of a channel has no parts, and is planned as before.
+- Every person of the plan is drawn as the story says, in `series.characters`. `plan.teller` is whoever tells it as "I", and `series.narrator` is the voice for that. To let your user change a look, change the fields of that character before the first film.
+- `remember()` keeps up to 12 people, with look and voice. It also keeps the storyteller's voice, the font and the frame of the words. It also keeps how each film turned and ended, so that a new episode does it in another way.
+- `create()` completes and checks a part as it does with any story, so it also asks the model to plan it.
 
 ## Pickers, labels and results
 
@@ -496,7 +565,7 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
  "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
 ```
 
-Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. Without `webgl`, the 3D styles are left out, and so is every template that was made in one, such as `shadow-taller-than-trees`: its film would be flat, and not like its preview. A film that somebody already has still plays, flat. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
 
 **3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
 
@@ -510,7 +579,7 @@ code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" -
 # 2: nothing is newer.
 ```
 
-`adopt.mjs` needs only Node. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
+`adopt.mjs` needs only Node. The folder of `--from` may also hold files of your own: only the files in its `SHA256SUMS` count. The new folder has to be exactly as it was published, with nothing added. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
 
 - **Use one release at a time.** A page, its `catalogue.json`, its engine and the server's `create()` come from the same version folder. An open page keeps its version until it is loaded again, and a film that is being made finishes with the version it started with. Keep older folders, so that going back is only another value in `current`.
 - **What a release promises:** nothing is taken away while the first number stays the same, and old recipes draw the same pictures. A release that breaks this is not published. `adopt.mjs` never switches to a new first number: that one needs a person.

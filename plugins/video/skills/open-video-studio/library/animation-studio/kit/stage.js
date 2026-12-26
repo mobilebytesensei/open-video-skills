@@ -130,14 +130,14 @@ export const eye = (c, x, y, r, { look = [0, 0], lid = 0, wide = 1, smile = 0, i
   if (lid > 0.9) { c.beginPath(); c.arc(0, -r * 0.35, r * 0.78, 0.18 * Math.PI, 0.82 * Math.PI); c.strokeStyle = line; c.lineWidth = r * 0.17; c.lineCap = "round"; c.stroke(); }
 });
 /** A mouth: `open` 0 to 1, `smile` -1 to 1, `width` in pixels. */
-export const mouth = (c, x, y, width, { open = 0, smile = 0.5, round = 0, line = "#2a1410", teeth = true }) => at(c, x, y, 0, 1, 1, () => { // round: -1 as in "oo", 1 as in "ee"
+export const mouth = (c, x, y, width, { open = 0, smile = 0.5, round = 0, line = "#2a1410", teeth = true, edge = false }) => at(c, x, y, 0, 1, 1, () => { // round: -1 as in "oo", 1 as in "ee"
   const w = (width / 2) * (1 + round * (round < 0 ? 0.46 : 0.18)), bend = smile * w * 0.55, drop = open * w * 1.5; c.lineCap = c.lineJoin = "round"; c.strokeStyle = line; c.lineWidth = Math.max(3, width * 0.075);
   c.beginPath(); c.moveTo(-w, -bend * 0.5); c.quadraticCurveTo(0, bend, w, -bend * 0.5);
   if (open > 0.03) {
-    c.bezierCurveTo(w * 0.9, bend + drop, -w * 0.9, bend + drop, -w, -bend * 0.5); c.closePath(); c.fillStyle = "#4a1220"; c.fill(); c.save(); c.clip();
+    c.bezierCurveTo(w * 0.9, bend + drop, -w * 0.9, bend + drop, -w, -bend * 0.5); c.closePath(); c.fillStyle = "#4a1220"; c.fill(); if (edge) c.stroke(); c.save(); c.clip();
     oval(c, 0, bend + drop * 0.85, w * 0.6, drop * 0.42); c.fillStyle = "#e0607a"; c.fill(); if (teeth) { c.fillStyle = "#fff6e6"; box(c, -w * 0.62, -bend, w * 1.24, bend * 1.45 + drop * 0.16, 6); c.fill(); } c.restore();
   }
-  c.stroke();
+  if (!edge || open <= 0.03) c.stroke(); // edge: the line goes around the open mouth, and not around the tongue
 });
 
 // ---- World ----

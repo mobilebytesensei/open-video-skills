@@ -1,0 +1,29 @@
+title: उसे केवल भीतर का रास्ता पता था
+language: hi
+music: raga-war
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// महाभारत, द्रोण पर्व: अभिमन्यु चक्रव्यूह में प्रवेश करता है
+== kurukshetra | morning
+@ abhimanyu 32 hold-bow, yudhishthira 70 think
+[close abhimanyu push-in]
+~ वह सोलह वर्ष का था। और उसे केवल *आधा* रहस्य पता था।
+YUDHISHTHIRA (worried): अर्जुन बहुत दूर हैं। चक्रव्यूह और कोई नहीं तोड़ सकता।
+ABHIMANYU (proud): मैं तोड़ सकता हूँ, तात। पिता ने मुझे *सिखाया* है।
+YUDHISHTHIRA (hopeful): तो हमें रास्ता दिखाओ, पुत्र!
+ABHIMANYU (tender): पर *बाहर* आने का रास्ता मुझे नहीं पता।
+YUDHISHTHIRA (proud): हम ठीक तुम्हारे *पीछे* रहेंगे।
+! war-drum
+* soldier-wheel | 9 | {"title": "चक्रव्यूह", "caption": "सात घेरे। वह एक-एक कर तोड़ता गया। और उसके पीछे… चक्र *बंद* हो गया।"}
+! horses
+== kurukshetra-battle | sunset
+@ abhimanyu 50 swing-sword
+[full abhimanyu shake]
+> abhimanyu swing-sword angry | 3
+ABHIMANYU (thinks, sad): वे नहीं आ पाए। तो मैं *सबके* लिए खड़ा रहूँगा।
+ABHIMANYU (proud, hold-bow): पिता से कहना… मैंने पीठ *नहीं* दिखाई!
+[wide pull-back]
+> abhimanyu look-far proud | 3
+~ एक बालक भीतर गया। एक *वीर* अमर हो गया।

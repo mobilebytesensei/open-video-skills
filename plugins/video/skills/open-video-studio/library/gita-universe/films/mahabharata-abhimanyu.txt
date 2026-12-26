@@ -1,0 +1,29 @@
+title: He knew only the way in
+language: en
+music: raga-war
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// Mahabharata, Drona Parva: Abhimanyu enters the wheel of soldiers
+== kurukshetra | morning
+@ abhimanyu 32 hold-bow, yudhishthira 70 think
+[close abhimanyu push-in]
+~ He was sixteen. And he knew only *half* of the secret.
+YUDHISHTHIRA (worried): Arjuna is far away. Nobody else can open the wheel.
+ABHIMANYU (proud): I can open it, uncle. My father *taught* me.
+YUDHISHTHIRA (hopeful): Then lead us, my son!
+ABHIMANYU (tender): But I never learned the way *out*.
+YUDHISHTHIRA (proud): We will be right *behind* you.
+! war-drum
+* soldier-wheel | 9 | {"title": "Chakravyuha", "caption": "Seven rings. He broke them, one after another. And behind him… the wheel *closed*."}
+! horses
+== kurukshetra-battle | sunset
+@ abhimanyu 50 swing-sword
+[full abhimanyu shake]
+> abhimanyu swing-sword angry | 3
+ABHIMANYU (thinks, sad): They are not coming. So I will stand for *all* of them.
+ABHIMANYU (proud, hold-bow): Tell my father… I did *not* turn my back!
+[wide pull-back]
+> abhimanyu look-far proud | 3
+~ A boy went in. A *legend* never came out.

@@ -365,6 +365,24 @@
    ]
   },
   {
+   "name": "gita-universe",
+   "category": "style",
+   "label": "Gita Universe",
+   "summary": "Directed films of the Gita and the Mahabharata, where everyone talks, thinks and feels",
+   "best_for": "Devotional and mythology channels, series, reels and long films, in English and Hindi",
+   "limits": "Computer voices can't chant Sanskrit, and battles are told with cuts and faces, without blood",
+   "needs": "Node, Playwright and ffmpeg to save films; a browser is enough to play them",
+   "cost": "Free",
+   "website": "film",
+   "actions": [
+    "Make a Gita reel",
+    "Make a long film",
+    "Plan my Gita channel",
+    "Tell a story of the Mahabharata",
+    "Who is who?"
+   ]
+  },
+  {
    "name": "growkaz-cutout-tales",
    "category": "style",
    "label": "GrowKaz Cutout Tales",

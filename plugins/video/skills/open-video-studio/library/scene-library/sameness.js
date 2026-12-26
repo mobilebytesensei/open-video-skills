@@ -2,7 +2,7 @@
 // A print of a film holds codes in place of its words, so a host can compare the films of different people without showing them to each other.
 import { createFilm, normalise } from "./engine/draw.js";
 import { fill } from "./engine/index.js";
-import { plotPrint, samePlot } from "./plot.js";
+import { plotPrint, samePlot, usualIn } from "./plot.js";
 
 /** Codes kept for one film. Long films keep the lowest ones, and two films are compared only as far as both lists reach. */
 const MOST = 400;
@@ -48,8 +48,9 @@ const shared = (a, b) => {
  */
 export const sameness = (film, others = [], { channel = film?.channel || "", latest = 10 } = {}) => {
   const own = isPrint(film) ? film : filmPrint(film, { channel }), rest = others.filter((o) => isPrint(o) && !(own.id && o.id === own.id && o.channel === own.channel)), rank = { fine: 0, close: 1, same: 2 };
+  const usual = usualIn(channel ? rest.filter((o) => o.channel === channel).map((o) => o.plot) : []);
   const nearest = rest.map((o) => {
-    const part = shared(own.words, o.words), words = part ?? 0, first = own.first && own.first === o.first, last = own.last && own.last === o.last, mute = !own.words.length && !o.words.length && own.pictures === o.pictures, story = samePlot(own.plot, o.plot);
+    const part = shared(own.words, o.words), words = part ?? 0, first = own.first && own.first === o.first, last = own.last && own.last === o.last, mute = !own.words.length && !o.words.length && own.pictures === o.pictures, story = samePlot(own.plot, o.plot, channel && o.channel === channel ? usual(o.plot) : null);
     // The same goodbye in every episode is normal, so a last line alone is no fault.
     const why = [words >= CLOSE && "words", first && "first line", (words >= CLOSE || first) && last && "last line", mute && "pictures", story.level !== "fine" && "plot"].filter(Boolean);
     return { id: o.id, channel: o.channel, level: words >= SAME || (part === null && first && last) || mute || story.level === "same" ? "same" : why.length ? "close" : "fine", words: Math.round(words * 100) / 100, plot: Math.round(story.words * 100) / 100, why };

@@ -26,7 +26,7 @@ const shell = ({ line, front = 0.8, back = front, bumps = [], paint, backPaint, 
   const g = new T.BufferGeometry(), place = new T.BufferAttribute(new Float32Array(pos), 3); g.setAttribute("position", place); g.setAttribute("uv", new T.BufferAttribute(new Float32Array(uv), 2)); g.setIndex([...faces[0], ...faces[1]]); g.computeVertexNormals(); seam(g, n, cols);
   const pic = (draw) => { const s = sheet(most * 2, low - top + 8, res, -most, top - 4); s.paint(draw); s.texture.anisotropy = 4; return mat("#ffffff", part, { map: s.texture }); }, one = group(), half = (list, m) => { const h = new T.BufferGeometry(); for (const k of ["position", "uv", "normal"]) h.setAttribute(k, g.attributes[k]); h.setIndex(list); return mesh(h, m); };
   one.add(half(faces[0], pic((c) => paint(c, false))), half(faces[1], typeof backPaint === "string" ? mat(backPaint, part) : pic((c) => (backPaint || paint)(c, true))));
-  return { group: one, surface, wide, top, low, place, home: new Float32Array(pos) };
+  return { group: one, surface, wide, top, low, place, home: new Float32Array(pos), geometry: g, pic };
 };
 /** The first and the last column of a round shape are the same line, so they need the same light. */
 const seam = (g, rows, cols) => { const n = g.attributes.normal; for (let i = 0; i < rows; i++) { const a = i * (cols + 1), b = a + cols, x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1; n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l); } n.needsUpdate = true; };
@@ -140,10 +140,10 @@ const eyesOf = (surface, e, b, q, fur, lash) => {
 };
 /** The mouth, the cheeks and small marks: a thin skin over the front of the head. */
 const skinOf = (head, kind, size, blushInk) => {
-  const [bx, by, soft] = kind.blush, W = Math.max(kind.mouth.w * 1.5, bx + 20), top = Math.min(kind.mouth.y - 34, by - 22, kind.marks ? -40 : 99), low = head.low + 14, n = 34, pic = sheet(W * 2, low - top, 3.2, -W, top), g = new T.PlaneGeometry(W * 2, low - top, n, n), p = g.attributes.position, spots = []; for (let i = 0; i < p.count; i++) spots.push([p.getX(i), (top + low) / 2 - p.getY(i)]);
+  const [bx, by, soft] = kind.blush, W = Math.max(kind.mouth.w * 1.5, bx + 20), top = Math.min(kind.mouth.y - 34, by - 22, kind.marks ? -40 : 99, kind.from ?? 99), low = head.low + 14, n = kind.fine || 34, pic = sheet(W * 2, low - top, 3.2, -W, top), g = new T.PlaneGeometry(W * 2, low - top, n, n), p = g.attributes.position, spots = []; for (let i = 0; i < p.count; i++) spots.push([p.getX(i), (top + low) / 2 - p.getY(i)]);
   const layer = mesh(g, mat("#ffffff", "mouth", { map: pic.texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); layer.castShadow = false; let last = "", was = -1;
   return { group: layer, set(p2, drop, nose) { if (drop !== was) { was = drop; spots.forEach(([x, y], i) => p.setXYZ(i, x, -y, head.surface(x, head.unopened(y)) + 0.9)); p.needsUpdate = true; g.computeVertexNormals(); } const [open, smile, round, blush] = [p2.open, p2.smile, p2.round, p2.blush].map((v) => Math.round((v || 0) * 60) / 60), key = [open, smile, round, blush].join(); if (key === last) return; last = key; p2 = { open, smile, round, blush };
-    pic.paint((c) => { const a = p2.blush ? 0.6 : soft; if (a) for (const s of [-1, 1]) { c.globalAlpha = a; spot(c, s * bx, by, 19 * size, blushInk, 12 * size, 1); c.globalAlpha = 1; } kind.marks?.(c); if (nose) stroke(c, "#3a1420", 3.6 * size, () => { c.moveTo(0, nose); c.lineTo(0, kind.mouth.y - 1); }); lips(c, p2, kind.mouth, size, 0); }); } };
+    pic.paint((c) => { const a = p2.blush ? 0.6 : soft; if (a) for (const s of [-1, 1]) { c.globalAlpha = a; spot(c, s * bx, by, 19 * size, blushInk, 12 * size, 1); c.globalAlpha = 1; } kind.marks?.(c); if (nose) stroke(c, "#3a1420", 3.6 * size, () => { c.moveTo(0, nose); c.lineTo(0, kind.mouth.y - 1); }); (kind.lips || lips)(c, p2, kind.mouth, size, 0); }); } };
 };
 const headOf = (q, name, big, { spare = {} } = {}) => {
   const kind = { ...KINDS[name](q, big), ...spare }, size = big ? 1 : 0.8, line = side(kind.line), fur = mat(q.fur, "fur"), g = group();
@@ -246,3 +246,5 @@ const onFour = (model) => {
 };
 /** The solid body of a character that has a `model`. Its pieces are always drawn in the same order, so a picture depends on the time alone and not on which bodies were made before. */
 export const sheruFigure = (def) => { const f = (def.model.kind === "wild" ? onFour : upright)(def.model); let n = 0; f.root.traverse((o) => { if (o.isMesh && !o.material.transparent) o.renderOrder = ++n * 1e-6; }); return f; };
+// Shared with the bodies of the epics, see solid-epic.js.
+export { side, shell, seam, wayOf, bent, hose, strand, eyesOf, skinOf, spot, stroke, shape, ring, KINDS, headOf, skirtOf, at as along };

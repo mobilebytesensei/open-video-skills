@@ -357,6 +357,7 @@ One skill that makes the complete video in its own look.
 | [C++ 3D Films](plugins/video/skills/open-video-studio/library/cpp-3d-films) | Find a 3D look among 630, use the closest ready 3D style, or build your own shot in C++ | Rare 3D looks: wet neon streets, felt, glass, engraving, puppets, liquid metal, and 3D without a graphics card | Python to search. For an own shot: a C++20 compiler, ffmpeg and a 55 MB download |
 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | True stories on a board of photos, maps, papers and numbers, with an acted voice | History, crime, biographies, science facts, launches and family memories | Python, Node, Playwright and ffmpeg; 130 MB for voices |
 | [Explainer Studio](plugins/video/skills/open-video-studio/library/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
+| [Gita Universe](plugins/video/skills/open-video-studio/library/gita-universe) | Directed films of the Gita and the Mahabharata, where everyone talks, thinks and feels | Devotional and mythology channels, series, reels and long films, in English and Hindi | Node, Playwright and ffmpeg to save films; a browser is enough to play them |
 | [GrowKaz Cutout Tales](plugins/video/skills/open-video-studio/library/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
 | [Product Launch](plugins/video/skills/open-video-studio/library/product-launch) | Launch videos for something new: teaser, film of the day, demo and follow-ups, with a voice | Apps, objects, drinks, books, courses, shops, podcasts, open projects and new versions, by a small team or one person | The true facts about the product. Photos and a logo help. Films need Node and Chromium |
 | [Ramayana Universe](plugins/video/skills/open-video-studio/library/ramayana-universe) | Cinematic films of the whole Ramayana: over 150 people, animals, armies and 32 places | Reels of 30 seconds to 3 minutes, a series, or a directed film of 15 to 30 minutes, in Hindi or English | Node, Playwright and ffmpeg; the Cinema Studio |
@@ -440,7 +441,7 @@ The hook and story method in the Scene Library was also shaped by reading [youtu
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
 
-Documentary Studio draws with the Cinematic Film Engine. Its coastlines come from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. 3D Studio runs [Blender](https://www.blender.org), which you install yourself.
+Documentary Studio draws with the Cinematic Film Engine. Its coastlines come from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. The Sanskrit text of the Bhagavad Gita in the Scene Library comes from the [Vedic Scriptures API](https://github.com/vedicscriptures) (MIT). 3D Studio runs [Blender](https://www.blender.org), which you install yourself.
 
 ## Contribute
 
