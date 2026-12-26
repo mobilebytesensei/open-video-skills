@@ -4,12 +4,18 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Old recipes draw exactly the same pictures.
+Old recipes draw exactly the same pictures, and every older name still works.
 
 - **Every studio template now has a version that plays in the browser** (#132). Its field `browser`, in `registry.json` and `catalogue.json`, names it. Five were there already. Eleven are new: `launch-on-a-board`, `the-box-he-left`, `floor-thirteen`, `the-last-cookie`, `one-turn-one-line`, `name-in-lights`, `four-thousand-days`, `two-sets-of-footprints`, `case-of-the-quiet-city`, `your-own-tide` and `chaand-kisne-churaya`. `HOST.md` also says how to render the studio's own picture: the command, the time, what it needs and the licences.
 - **`speaks`** says whether anybody speaks in a template (#132). It is `false` for `wordless-balloon`, `sheru-mook-film` and `name-in-lights`, so a host can skip the voices. In `registry.json`, `told` is now `none` for these three, and `steps()` offers no voice or spoken language for them.
 - **Shapes and lengths of each template** (#134): `format`, `mode` and `lengths` in `catalogue.json`, and **`shapeFor(template, seconds)`**, which gives `{ format, mode, seconds }`. The rules are in one place, `engine/lengths.js`.
 - The gallery has a button on each studio template that opens the version for the browser.
+- **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
+- **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
+- **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
+- `code` on every template in `catalogue.json` changes when its film changes.
+- A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
+- `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
 - **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.33.0

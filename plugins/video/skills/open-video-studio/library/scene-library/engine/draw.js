@@ -32,8 +32,9 @@ export { register } from "./packs.js";
 export { speechData, speechFrom } from "./speech-data.js";
 export { RECIPE, RELEASE, codeOf, migrate } from "./version.js";
 export { settle } from "./ready.js";
-import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js";
+import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js"; import { makeNeedsOf } from "./needs.js";
 export { requestFrom, rowOf, steps } from "./choose.js"; export { shapeFor } from "./lengths.js";
+export { NEEDS, adopt, offered } from "./adopt.js";
 export { drawCast, ignoredIn, lint, repair, scriptCheck, timing } from "./check.js";
 export { createFilm, normalise };
 
@@ -58,7 +59,7 @@ export const fill = (template, values = {}, change = {}) => {
   if (change.hero) { const old = leadOf(film); if (film.host === old) film.host = change.hero; for (const s of film.shots) for (const a of s.cast || []) if (a.who === old) a.who = change.hero; else if (a.who === change.hero) a.who = old; } if (change.characters) recast(film, change.characters); if (change.place) { const old = homeOf(film); for (const s of film.shots) if (s.world === old) s.world = change.place; }
   const design = DESIGNS[change.design] ? change.design : DESIGNS[change.look] ? change.look : ""; if (design) { change = { ...change, look: "", design: "" }; for (const s of film.shots) if (s.scene && (s.scene.draw === "layout" || EXPLAINERS[s.scene.draw])) s.scene.options = { ...s.scene.options, design }; }
   for (const k of ["look", "format", "music", "accent", "language", "captions", "closed", "font"]) if (change[k]) film[k] = change[k]; if (change.voice) film.narrator = change.voice; if (change.voices) { const { narrator, ...own } = change.voices; if (narrator) film.narrator = narrator; film.voices = { ...film.voices, ...own }; } const variant = Object.entries({ ...change, ...(design && { design }) }).filter(([, v]) => v).map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); film.made = { template: template.id || "", variant, ...film.made }; return film; };
-export const open = makeOpen(fill), linesOf = makeLinesOf(fill);
+export const open = makeOpen(fill), linesOf = makeLinesOf(fill), needsOf = makeNeedsOf(fill);
 /**
  * A narrated film made of layouts alone, from a script that says for each scene what is spoken and what is shown:
  *   layoutFilm({ title, design, format, language, music, scenes: [{ say, layout: "points", title: "...", points: ["...", "..."] }] })

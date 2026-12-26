@@ -64,7 +64,8 @@
   "retired",
   "names",
   "ways",
-  "shapes"
+  "shapes",
+  "needs"
  ],
  "properties": {
   "name": {
@@ -177,7 +178,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "cartoon",
        "board",
        "3d",
@@ -243,7 +246,8 @@
      "changes",
      "preview",
      "since",
-     "series"
+     "series",
+     "needs"
     ],
     "properties": {
      "id": {
@@ -284,7 +288,9 @@
      "formats": {
       "type": "array",
       "items": {
-       "enum": [
+       "type": "string",
+       "description": "More may be added.",
+       "examples": [
         "vertical",
         "wide",
         "square"
@@ -292,19 +298,21 @@
       }
      },
      "format": {
-      "enum": [
+      "type": "string",
+       "examples": [
        "vertical",
        "wide",
        "square"
       ],
-      "description": "The shape it is made for. formats has every shape that it can be made in."
+      "description": "The shape it is made for. formats has every shape that it can be made in. More may be added."
      },
      "mode": {
-      "enum": [
+      "type": "string",
+       "examples": [
        "short",
        "long"
       ],
-      "description": "The mode of the film as it is."
+      "description": "The mode of the film as it is. More may be added."
      },
      "lengths": {
       "type": "object",
@@ -362,7 +370,9 @@
       "type": "number"
      },
      "length": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "short",
        "medium",
        "long"
@@ -372,11 +382,12 @@
       "type": "string"
      },
      "plays": {
-      "enum": [
+      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it: its field browser names the template that can. More may be added.",
+      "type": "string",
+      "examples": [
        "browser",
        "studio"
-      ],
-      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it: its field browser names the template that can."
+      ]
      },
      "styles": {
       "type": "array",
@@ -501,7 +512,8 @@
           },
           "age": {
            "type": "string",
-           "enum": [
+           "description": "More may be added.",
+           "examples": [
             "child",
             "adult",
             "old"
@@ -596,11 +608,12 @@
       "description": "The id of the template that takes its place."
      },
      "writes": {
-      "enum": [
+      "description": "words: filling the inputs makes a new film. whole: most lines are fixed, so create() writes the film itself. More may be added.",
+      "type": "string",
+      "examples": [
        "words",
        "whole"
-      ],
-      "description": "words: filling the inputs makes a new film. whole: most lines are fixed, so create() writes the film itself."
+      ]
      },
      "versions": {
       "type": "object",
@@ -608,6 +621,17 @@
       "additionalProperties": {
        "type": "string"
       }
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for this template. Ids of needs. Leave the template out when one of them is unknown to you: offered() does that."
+     },
+     "code": {
+      "type": "string",
+      "description": "Changes when the film of the template changes."
      }
     }
    }
@@ -1015,7 +1039,9 @@
          "type": "string"
         },
         "type": {
-         "enum": [
+         "type": "string",
+         "description": "More may be added.",
+         "examples": [
           "text",
           "list",
           "number",
@@ -1616,6 +1642,21 @@
        "type": "string"
       },
       "description": "Older words. Do not show them."
+     },
+     "key": {
+      "type": "string",
+      "description": "The field of picked that holds the answer, for names that are a choice."
+     },
+     "control": {
+      "type": "string",
+      "examples": [
+       "one",
+       "roles",
+       "fields",
+       "text",
+       "colour"
+      ],
+      "description": "How to show the choice. More may be added."
      }
     }
    }
@@ -1633,7 +1674,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "template",
        "story"
       ]
@@ -1681,7 +1724,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "vertical",
        "wide",
        "square"
@@ -1700,6 +1745,13 @@
       "type": "integer"
      }
     }
+   }
+  },
+  "needs": {
+   "type": "object",
+   "description": "Everything that a template or a choice can ask of an application, with what it means. offered() uses the ids.",
+   "additionalProperties": {
+    "type": "string"
    }
   }
  }

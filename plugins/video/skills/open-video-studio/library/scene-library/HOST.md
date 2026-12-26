@@ -163,7 +163,7 @@ SceneLibrary.shapeFor(row, 300);   // { format: "vertical", mode: "long", second
 
 ## A template without a voice
 
-`speaks` in `catalogue.json` is `false` when nobody says a word, as in `wordless-balloon` and `name-in-lights`. Skip the voices, and do not treat the empty list as an error: `linesOf()` gives `[]`, `open()` needs no `speech`, and `cues` and the music are the whole sound. `steps()` shows no voice, captions or language of the voice for it.
+`speaks` in `catalogue.json` is `false` when nobody says a word, as in `wordless-balloon` and `name-in-lights`. Skip the voices, and do not treat the empty list as an error: `linesOf()` gives `[]`, `open()` needs no `speech`, and `cues` and the music are the whole sound. `steps()` shows no voice, captions or language of the voice for it. Such a template also has `silent` in its `needs`, so `offered()` leaves it out until you say that you can do that.
 
 ## The templates that are made in the studio
 
@@ -272,7 +272,51 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
 - To say what worked, send rows with `template`, `hook`, `look` (the art style), `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
 
-## Upgrade
+## Take new releases by itself
+
+New styles, characters, places, templates and choices can reach your users with no change to your code. Three things make that work.
+
+**1. Keep no list of your own.** Read `catalogue.json` and `scene-library.global.js` from the folder of one release, and let `steps()` say what to show. Each step has a `control` and a `key`, and that is enough to show a choice that did not exist when you wrote the screen:
+
+```js
+const { catalogue: mine, hidden } = SceneLibrary.offered(catalogue, can);      // only what your application can do
+for (const s of SceneLibrary.steps(mine, picked).steps) {
+  if (s.control === "one") pickOne(s, (id) => (picked[s.key] = id));            // s.options are ids of catalogue[s.list], with label, preview or sample
+  if (s.control === "roles") for (const r of s.roles) pickOne({ ...s, ...r }, (id) => (picked[s.key] = { ...picked[s.key], [r.id]: id }));
+  if (s.control === "fields") for (const f of s.fields) field(f, (text) => (picked[s.key] = { ...picked[s.key], [f.key]: text }));
+  if (s.control === "text") textArea(s, (text) => (picked[s.key] = text));
+  if (s.control === "colour") colour(s, (hex) => (picked[s.key] = hex));
+}
+```
+
+**2. Say once what your application can do**, in a file such as `can.json`. The ids and what they mean are in `needs` in `catalogue.json`:
+
+```json
+["play:browser", "input:text", "input:longtext", "input:number", "input:prop", "input:character",
+ "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
+```
+
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+
+**3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
+
+```bash
+repo=mobilebytesensei/open-video-skills; now=$(cat current); tag=$(gh api "repos/$repo/releases/latest" -q .tag_name); next=${tag#scene-library-v}
+[ "$next" = "$now" ] && exit 0
+gh release download "$tag" -R "$repo" -p "$tag.zip" -D new && unzip -q "new/$tag.zip" -d "releases/$next"
+code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" --can can.json --json > answer.json || code=$?
+# 0: put releases/$next on your own address as /scene-library/v$next/, write $next to current, and publish.
+# 1: stay on $now, and send answer.json to a person. `reasons` says why.
+# 2: nothing is newer.
+```
+
+`adopt.mjs` needs only Node. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
+
+- **Use one release at a time.** A page, its `catalogue.json`, its engine and the server's `create()` come from the same version folder. An open page keeps its version until it is loaded again, and a film that is being made finishes with the version it started with. Keep older folders, so that going back is only another value in `current`.
+- **What a release promises:** nothing is taken away while the first number stays the same, and old recipes draw the same pictures. A release that breaks this is not published. `adopt.mjs` never switches to a new first number: that one needs a person.
+- **What you must accept:** new fields, new parts and new values can come at any time. Leave out what you do not know, and do not stop on it.
+
+## Upgrade by hand
 
 1. Read `CHANGELOG.md`. Saved recipes go through `migrate()` by themselves, and `made.release` says where each one came from.
 2. Run `node compare.mjs --from scene-library-v2.0.0 --to scene-library-v2.1.0 your-recipes/`. It draws your films with both releases and shows what changed.
@@ -287,6 +331,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 | `scene-library.global.js` | The same, as a classic script that defines `SceneLibrary`. For a page that you build as text, with the engine inside a `<script>` |
 | `scene-director.js` | Only the instructions and schemas for the model |
 | `catalogue.json`, `catalogue.schema.json` | Everything the screens show, in one file |
+| `adopt.mjs` | Says whether your application may switch to this release by itself |
 | `NAMES.md` | The names and the order of the choices, to read |
 | `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
 | `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |
