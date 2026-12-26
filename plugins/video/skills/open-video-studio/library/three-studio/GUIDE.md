@@ -38,7 +38,8 @@ How each part becomes solid:
 | Part | In Real 3D |
 | --- | --- |
 | People and animals | A built body with joints, from the same description as the flat drawing: hair, hat, clothes, glasses, ears, tail. Your own characters too |
-| Things with a face, the family of Sheru Bhai, characters from packs | Their own drawing, blown up like a cushion on every frame, so that the face and the acting stay |
+| The family of Sheru Bhai: small, tall and wild | Full models with the faces, sizes and clothes of the drawings. A film whose `made.release` is older than 2.36.0 keeps the blown-up bodies it was made with |
+| Things with a face, characters from packs | Their own drawing, blown up like a cushion on every frame, so that the face and the acting stay |
 | Props | Their own drawing, blown up. Lamps and fires give light |
 | Trees | Built trees: round, pine and palm |
 | Places | Painted layers at their real distance, on a floor that takes shadows |
