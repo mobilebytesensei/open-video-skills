@@ -256,6 +256,8 @@ export interface PickProblem { step: string; value: string; text: string }
 export function steps(catalogue: unknown, picked?: Picked): { way: string; steps: Step[]; next: string; problems: PickProblem[] };
 /** The call that makes the film of these choices. */
 export function requestFrom(catalogue: unknown, picked?: Picked): { use: "open"; template: string | Template; words: Record<string, string>; change: Change; problems: PickProblem[] } | { use: "create"; input: CreateInput; problems: PickProblem[] } | { use: ""; next: string; problems: PickProblem[] };
+/** The shape, the mode and the length for a film of a template. row is a template of catalogue.json. A length that does not fit becomes the nearest one that does. */
+export function shapeFor(row: unknown, seconds?: number): { format: Shape; mode: "short" | "long"; seconds: number };
 /** What a template or a choice can ask of an application, with what it means. */
 export const NEEDS: Record<string, string>;
 /** What one template asks of an application, also a template of your own. Ids of NEEDS. */
