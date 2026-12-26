@@ -15,6 +15,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
