@@ -6,6 +6,11 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.29.1
+
+- **Every member of the Sheru Bhai family has one voice of his or her own**, the same in every Hindi film. Before, the voice could change from film to film.
+- **3D characters speak as themselves.** With `speaks` in the scene `sheru-3d`, the caption is said by that character, in his voice, and his lips move. Without it the narrator speaks and all lips rest.
+
 ## 2.29.0
 
 - **The family of Sheru Bhai**: a whole jungle series of grown-up animals. Nine who walk upright and talk (Sheru the lion, Hirani the deer, Bunty the monkey, Shamsher the tiger, Golu the bear, Raja Kesari, Rani Maa, Shera the panther, Kaalu the hyena), five real animals on four legs, and four places: Sheru's Adda, the lotus pond, the tea stall and the dark hills.
