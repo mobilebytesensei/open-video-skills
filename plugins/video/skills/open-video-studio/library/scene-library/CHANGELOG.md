@@ -6,6 +6,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **A story told in a phone chat.** The new scene `phone` draws a phone of our own design: messages pop in one by one, three dots move while somebody writes, and older messages go up. Two templates use it, `chat-the-neighbour-below` in English and Hindi, and both people have a voice.
 - **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
 - `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
 - The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.

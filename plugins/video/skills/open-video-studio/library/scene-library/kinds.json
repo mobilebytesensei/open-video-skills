@@ -391,6 +391,8 @@
   "two-sets-of-footprints": {"kind": "story", "also": [], "title": {"hi": "दरवाज़े पर कौन था?"}},
   "case-of-the-quiet-city": {"kind": "story", "also": ["comedy"], "title": {"hi": "चुप शहर का केस"}},
   "your-own-tide": {"kind": "motivation", "also": [], "title": {"hi": "एक छोटा सा द्वीप"}},
-  "chaand-kisne-churaya": {"kind": "story", "also": ["kids"], "title": {"en": "Who Stole the Moon?"}}
+  "chaand-kisne-churaya": {"kind": "story", "also": ["kids"], "title": {"en": "Who Stole the Moon?"}},
+  "chat-the-neighbour-below": {"kind": "story", "title": {"hi": "नीचे वाला पड़ोसी"}},
+  "chat-the-neighbour-below-hi": {"kind": "story", "title": {"en": "The Neighbour Below"}}
  }
 }
