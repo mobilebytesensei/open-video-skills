@@ -31,7 +31,7 @@ export default ({ stage, look }) => {
   const tube = (c, k, points, widths, fill, { from = 0, to = 1, grow = 0, ...o } = {}) => {
     const part = points.filter((p) => p[3] >= from - 1e-6 && p[3] <= to + 1e-6); if (part.length < 3) return; const w = (u) => { const x = u * (widths.length - 1), i = Math.min(widths.length - 2, Math.floor(x)), f = x - i, e = f * f * (3 - 2 * f); return widths[i] + (widths[i + 1] - widths[i]) * e + grow; };
     const side = (s) => part.map(([x, y, t, u]) => [x - Math.sin(t) * w(u) * s, y + Math.cos(t) * w(u) * s]), L = side(1), R = side(-1).reverse(), end = part.at(-1), start = part[0];
-    S(c, k, () => { c.beginPath(); L.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); if (end === points.at(-1)) c.arc(end[0], end[1], w(end[3]), end[2] + PI / 2, end[2] - PI / 2, true); R.forEach((p) => c.lineTo(...p)); if (start === points[0]) c.arc(start[0], start[1], w(start[3]), start[2] - PI / 2, start[2] + PI / 2, true); c.closePath(); }, fill, { size: 44, ...o });
+    S(c, k, () => { c.beginPath(); L.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); if (end === points.at(-1)) c.arc(end[0], end[1], w(end[3]), end[2] + PI / 2, end[2] - PI / 2, true); else { const l = w(end[3]) * 0.3; c.quadraticCurveTo(end[0] + Math.cos(end[2]) * l, end[1] + Math.sin(end[2]) * l, ...R[0]); } R.forEach((p) => c.lineTo(...p)); if (start === points[0]) c.arc(start[0], start[1], w(start[3]), start[2] - PI / 2, start[2] + PI / 2, true); c.closePath(); }, fill, { size: 44, ...o });
   };
   const stripesOn = (c, k, points, width, colour, from = 0) => () => { for (let i = 3; i < points.length - 2; i += 4) if (points[i][3] >= from) { const [x, y, t] = points[i]; at(c, x, y, t, 1, 1, () => { for (const s of [-1, 1]) { c.fillStyle = k(colour); poly(c, [[-6, s * width * 1.5], [7, s * width * 1.5], [2 + s * 2, s * width * 0.12]]); c.fill(); } }); } };
 
@@ -156,19 +156,24 @@ export default ({ stage, look }) => {
         for (let i = -4; i <= 4; i++) line(c, k, mix(q.skirt, i % 2 ? NIGHT : "#ffffff", 0.14), 7, () => { c.moveTo(shift + i * q.ww * 0.2, hip); c.quadraticCurveTo(i * H * 0.17, (hip + low) / 2, i * H * 0.235 + w, low + 14); }); const hem = (up, width, colour) => line(c, k, colour, width, () => { c.moveTo(-H * 1.15 + w, low - up); c.quadraticCurveTo(w, low + 26 - up, H * 1.15 + w, low - up); }); hem(8, 17, gold); hem(32, 4, gold); for (let i = -9; i <= 9; i++) dot(c, k, i * H * 0.115 + w, low - 33 + 13 * (1 - (i / 9) ** 2), 4.6, gold); } }); if (q.drape) q.drape(kit); }
       // Arms: the left one behind the body, the right one in front
       const R = (T * 0.27) * q.reach, reach = (s) => {
-        const g = s < 0 ? p.left : p.right, aim = p.aim?.[s < 0 ? 0 : 1], ratio = R / 173, from = [s * (q.sw - q.arm * 0.9) + sway * 0.4, shoulder + q.arm * 1.05], out = Math.max(0, Math.abs(g[0]) - 0.72) * 2.5 * q.sw * Math.sign(g[0]), goal = aim ? aim.map((v) => v / SCALE) : [g[0] * 126 * ratio + s * (q.sw - 72 * ratio) + out, shoulder + (98 + g[1] * 280) * ratio], wide = joint(from, goal, R * 0.52, R * 0.48, -s), down = joint(from, goal, R * 0.52, R * 0.48, s);
-        return { from, ...(goal[1] < shoulder + 90 && Math.abs(goal[0]) > q.sw * 0.9 && down.mid[1] > wide.mid[1] ? down : wide) };
+        const g = s < 0 ? p.left : p.right, aim = p.aim?.[s < 0 ? 0 : 1], ratio = R / 173, from = [s * (q.sw - q.arm * 0.9) + sway * 0.4, shoulder + q.arm * 1.05], far = Math.max(0, Math.abs(g[0]) - 0.72) * 2.5 * q.sw * Math.sign(g[0]), goal = aim ? aim.map((v) => v / SCALE) : [g[0] * 126 * ratio + s * (q.sw - 72 * ratio) + far, shoulder + (98 + g[1] * 280) * ratio], wide = joint(from, goal, R * 0.52, R * 0.48, -s), down = joint(from, goal, R * 0.52, R * 0.48, s);
+        const out = { from, ...(goal[1] < shoulder + 90 && Math.abs(goal[0]) > q.sw * 0.9 && down.mid[1] > wide.mid[1] ? down : wide) };
+        // A hand beside the body: the upper arm falls from the shoulder, and does not stick out sideways like the arm of a doll. A hand high above lifts the elbow with it
+        const least = aim ? 0 : R * 0.3 * clamp((goal[1] - shoulder) / (R * 0.5) + 1.1) * clamp((Math.abs(goal[0]) / q.sw - 0.8) / 0.25), upper = R * 0.52;
+        if (out.mid[1] - from[1] < least) { const mid = [from[0] + s * Math.sqrt(upper * upper - least * least), from[1] + least], dx = goal[0] - mid[0], dy = goal[1] - mid[1], long = Math.hypot(dx, dy) || 1; out.mid = mid; out.end = [mid[0] + dx / long * R * 0.48, mid[1] + dy / long * R * 0.48]; }
+        return out;
       };
-      const arm = (s) => {
+      const arm = (s, front) => { // front: only the lower half
         const j = reach(s), from = j.from, parts = run(from, j.mid, j.end), t = Math.atan2(j.end[1] - j.mid[1], j.end[0] - j.mid[0]), A = q.arm, W = [A * 1.12, A * 1.16, A * 0.86, A * 0.9, A * 0.6], cloth = q.shirt;
         const palm = () => hand(c, k, j.end, t + (p.wrist?.[s < 0 ? 0 : 1] || 0), s, q, p.fist?.[s < 0 ? 0 : 1]), light = q.cuff || mix(cloth, "#ffffff", 0.16);
         parts.forEach((way, n) => {
+          if (front && n < parts.length - 1) return;
           if (n === parts.length - 1) palm();
           if (q.sleeve < 2) tube(c, k, way, W, q.fur, { detail: q.stripes && stripesOn(c, k, way, A, q.stripes, 0.1) });
           if (q.sleeve) { const [end, a, b, g] = { 0.5: [0.31, 0.25, 0.33, 5], 1: [0.54, 0.48, 0.58, 6], 2: [0.97, 0.89, 0.98, 6] }[q.sleeve]; tube(c, k, way, W, cloth, { to: end, grow: 3 }); if (way.at(-1)[3] >= b) tube(c, k, way, W, light, { from: Math.max(a, way[1][3]), to: b, grow: g }); }
         });
         const way = parts.flat();
-        if (s > 0 && q.sleeve > 0 && look.plainLook()) { c.save(); c.beginPath(); c.arc(from[0] - A * 0.62, from[1] + A * 0.1, A * 0.98, 0, TAU); c.fillStyle = k(q.shirt); c.fill(); c.restore(); }
+        if (s > 0 && q.sleeve > 0 && !front && look.plainLook()) { c.save(); c.beginPath(); c.arc(from[0] - A * 0.62, from[1] + A * 0.1, A * 0.98, 0, TAU); c.fillStyle = k(q.shirt); c.fill(); c.restore(); }
         if (q.bangle) for (const [u, colour] of [[23, q.bangle], [24.2, q.bangle2 || "#d8323a"], [25.2, q.bangle]]) { const [x, y, a] = way.at(Math.floor(u) - 27); at(c, x, y, a, 1, 1, () => line(c, k, colour, 5, () => { c.moveTo((u % 1) * 9, -A * 0.74); c.quadraticCurveTo((u % 1) * 9 + 5, 0, (u % 1) * 9, A * 0.74); })); } if (q.wrist && q.wrist.side === s) { const [x, y, a] = way.at(-4); at(c, x, y, a, 1, 1, () => q.wrist.draw(kit, A)); }
         const grip = [(j.end[0] + Math.cos(t) * 26) * SCALE, (j.end[1] + Math.sin(t) * 26) * SCALE]; if (s > 0) p.grip = grip; else p.gripLeft = grip; };
       arm(-1);
@@ -179,9 +184,10 @@ export default ({ stage, look }) => {
       if (q.belt) { S(c, k, () => { c.beginPath(); c.roundRect(-q.hw * 1.0 + shift, hip + 6, q.hw * 2, 22, 7); }, q.belt, { size: 40, width: 4 }); S(c, k, () => { c.beginPath(); c.roundRect(-15 + shift, hip + 3, 30, 28, 6); }, "#e8b13e", { size: 20, width: 3.6 }); }
       // An arm that hangs goes under the hair and under a cloth on the shoulder. An arm that is raised, or in front of the chest, goes over them
       const over = () => { if (q.over) at(c, 0, shoulder, 0, 1, 1, () => q.over(kit)); }, reached = reach(1).end, hangs = reached[1] > shoulder + body * 0.3, beside = hangs && reached[0] > q.sw * 0.5;
-      if (beside) { arm(1); over(); } else over(); if (hangs && !beside) arm(1);
+      if (beside) { arm(1); over(); } else over(); if ((hangs && !beside) || (!hangs && q.veil)) arm(1); // under a veil only the hand of a raised arm comes out in front
       headOn(() => { q.hair?.(kit); HEADS[q.face](c, k, p, q); q.crown?.(kit); });
-      if (!hangs) arm(1); if (q.front) at(c, 0, shoulder, 0, 1, 1, () => q.front(kit));
+      if (!hangs && q.veil) { const { mid, end } = reach(1); c.save(); c.beginPath(); c.arc(...end, Math.hypot(end[0] - mid[0], end[1] - mid[1]) + q.arm * 1.4, 0, TAU); c.clip(); arm(1, true); c.restore(); } else if (!hangs) arm(1);
+      if (q.front) at(c, 0, shoulder, 0, 1, 1, () => q.front(kit));
     });
     /** Where the shoulders, the waist and the side of the hips are, for a pose that puts a hand there. */
     const chest = -T + (q.top + 72) * q.head + q.neck, low = -T * q.legs, build = { shoulder: chest * SCALE, waist: (low - (low - chest) * 0.04) * SCALE, hip: q.hw * SCALE };
