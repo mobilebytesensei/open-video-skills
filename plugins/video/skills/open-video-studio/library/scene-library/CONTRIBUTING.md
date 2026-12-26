@@ -28,7 +28,8 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, and `meter()` |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `revise.js` | Changes a film after a written note, and sets how a character talks and moves |
-| `series.js` | Plans a series and its episodes from a premise |
+| `series.js` | Plans a series and its episodes from a premise or a person's own story, and remembers new people |
+| `retell.js` | Cuts a person's own story into the parts of the episodes, without a model |
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |

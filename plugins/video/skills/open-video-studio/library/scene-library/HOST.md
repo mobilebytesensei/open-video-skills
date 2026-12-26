@@ -476,6 +476,7 @@ const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel
 - The same goodbye in every episode is fine, so a last line alone is no fault.
 - With `plot` it also finds a translation, and the same story in other words. `create()` gets the plot in the answer that writes the film, so it costs no extra call, and comparing asks no model.
 - In our tests it found all 38 translations from English to Hindi and 12 of 16 stories told again in other words. It stopped none of 16 new stories on the same subjects. `tests/plots.json` has them.
+- In one channel, words that a third of its films share do not count, such as the people of a series. So 17 different episodes of two test series pass. Among the first three or four films of a series there is too little to go by, and two of them can be called close by mistake: let a person decide.
 - A story that was changed a lot can still pass, and so can a translation of a film without a plot: an older film, a sample of this library, or your own finished script. `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
 - After `revise()` or a rewrite by hand the plot stays as it was. When the story itself has changed, make the film again with `create()`.
 - For one film in several languages, add the other voices as sound tracks of the same video where the platform allows it. Do not fill a second channel with translations.
@@ -486,7 +487,7 @@ const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel
 One sentence about a channel goes in. What stays the same in every film, and a list of episodes, come out:
 
 ```js
-import { create, episodeInput, planSeries } from "./scene-host.js";
+import { create, episodeInput, planSeries, remember } from "./scene-host.js";
 const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
 plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
 plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
@@ -504,7 +505,22 @@ plan.episodes.push(...more.episodes);
 - **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
 - `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
 - **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
-- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice.
+- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice. When the model draws a person of the series again, `create()` puts their own look back.
+
+**A channel from a person's own story.** Send the whole story as `premise`, uncut. From 80 words on, `planSeries()` reads it as a story and not as an idea:
+
+```js
+let plan = await planSeries({ premise: story, count: 10 }, { ask, films, kinds });
+plan.episodes[0].part;                                        // the piece of the story in this film, letter by letter. New episodes after the story have none
+const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
+plan = remember(plan, 1, made);                               // when the person keeps the film: new people stay in the series
+```
+
+- The first episodes tell the story in its own words and order. Code cuts it at the sentences that the model names, so no sentence is lost or told twice. When the story is told, the next episodes are new, with the same people.
+- `plan.told` says how far the episodes are. When `count` is too small for the whole story, `problems` says where it stops: send the `plan` again for more episodes, and it goes on from there. A long story is read in windows of 12,000 letters.
+- `story: true` reads a short text as a story too, and `story: false` never does. A long description of a channel has no parts, and is planned as before.
+- `remember()` keeps up to 12 people, with look and voice. It also keeps how each film turned and ended, so that a new episode does it in another way.
+- `create()` completes and checks a part as it does with any story, so it also asks the model to plan it.
 
 ## Pickers, labels and results
 

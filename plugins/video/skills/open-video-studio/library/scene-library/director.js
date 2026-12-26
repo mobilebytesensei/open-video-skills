@@ -168,7 +168,13 @@ export const wantedOf = (r) => (Array.isArray(r?.wanted) ? r.wanted : []).slice(
 /**
  * What stays the same in every episode: { characters, cast: { "Name in the script": "who" }, voices: { who: "voice id" }, homes: ["world"], style, captions, closed, font, music, accent, narrator, language, tone, brand, say }.
  */
-export const applySeries = (recipe, series) => { if (!series) return recipe; series = styled(series); const out = structuredClone(recipe); if (series.characters) out.characters = { ...(Array.isArray(out.characters) ? Object.fromEntries(out.characters.map((c) => [c.id, c])) : out.characters), ...series.characters }; if (series.voices) out.voices = { ...out.voices, ...series.voices };
+/** A person of the series whom the model drew again under another id gets their own look back. They are known by their name. */
+const keepCast = (out, series) => {
+  const fold = (v) => String(v || "").trim().toLowerCase(), ids = Object.fromEntries(Object.entries(series.cast || {}).map(([name, id]) => [fold(name), id])), rows = Array.isArray(out.characters) ? out.characters.map((c) => [c.id, c]) : Object.entries(out.characters || {}), again = {};
+  for (const [id, c] of rows) { const own = series.characters?.[id] ? "" : ids[fold(c?.label)] || ids[fold(id)]; if (own && own !== id) again[id] = own; } if (!Object.keys(again).length) return;
+  out.characters = Object.fromEntries(rows.filter(([id]) => !again[id])); for (const s of out.shots || []) for (const a of s.cast || []) if (again[a.who]) { a.who = again[a.who]; delete a.voice; } for (const key of ["voices", "paces"]) for (const id of Object.keys(again)) if (out[key]) delete out[key][id]; if (again[out.host]) out.host = again[out.host];
+};
+export const applySeries = (recipe, series) => { if (!series) return recipe; series = styled(series); const out = structuredClone(recipe); if (series.cast) keepCast(out, series); if (series.characters) out.characters = { ...(Array.isArray(out.characters) ? Object.fromEntries(out.characters.map((c) => [c.id, c])) : out.characters), ...series.characters }; if (series.voices) out.voices = { ...out.voices, ...series.voices };
   for (const k of ["places", "things"]) if (series[k] && Object.keys(series[k]).length) out[k] = { ...out[k], ...series[k] };
   for (const k of ["look", "captions", "closed", "font", "music", "accent", "narrator", "language", "brand", "say", "transition"]) if (series[k]) out[k] = series[k]; if (series.paces) out.paces = { ...out.paces, ...series.paces }; if (series.voices) for (const s of out.shots || []) for (const a of s.cast || []) if (series.voices[a.who]) a.voice = series.voices[a.who]; return out; };
 /**

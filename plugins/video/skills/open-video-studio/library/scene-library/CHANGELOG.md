@@ -30,6 +30,10 @@ Old recipes draw exactly the same pictures.
 - **Fog.** The effect `fog` hides what is far away, and drifts.
 - `repair()` widens a picture in which somebody looks at a thing that nobody can see.
 - New in `scene-host.js`: `makeParts`, `makeSeriesParts`, `canMake`, `partsQuestion`, `partsFrom` and `placeParts`.
+- **A whole channel from a person's own story** (#204). `planSeries({ premise: story })` cuts a story into episodes in its own words, with nothing lost and nothing told twice, and then goes on with new episodes. Each episode has its `part`, and `episodeInput()` hands it to `create()` letter by letter. It asks no further question.
+- **The same people in every film.** When the model draws a person of the series again, they get their own look and voice back. `remember(plan, number, made)` keeps the people who are new in a film, and how it turned and ended.
+- Two people of a planned series are never copies of the same character.
+- `sameness()` no longer takes two episodes of one series for the same story because they share people and places. A copy is still found.
 
 ## 2.36.0
 
