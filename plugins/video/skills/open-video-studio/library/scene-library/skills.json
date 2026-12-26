@@ -348,6 +348,21 @@
    ]
   },
   {
+   "name": "hook-master",
+   "category": "story",
+   "label": "Hook Master",
+   "summary": "Finds why people swipe away, and rewrites the first seconds in six ways",
+   "best_for": "A weak opening of a real video: the exact words, the first shot and the next five seconds",
+   "limits": "It does not promise views, and refuses made-up numbers and trends",
+   "needs": "The first lines, or what the video shows in its first seconds",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Why do people swipe away?",
+    "Give me six different openings"
+   ]
+  },
+  {
    "name": "hv-analysis",
    "category": "story",
    "label": "Deep Research (HV Analysis)",

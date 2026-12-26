@@ -1,6 +1,7 @@
 name: Record the voices
 
 # Records the voices of every template, so that the gallery plays a film at once. Films whose lines did not change are taken from the last recording.
+# Hindi lines are acted first, by act/hindi.py, and are kept in acted.zip.
 # The files are the asset spoken.zip of the release "film-voices". They are never committed.
 on:
   push:
@@ -9,6 +10,7 @@ on:
       - "plugins/video/skills/open-video-studio/library/scene-library/templates.json"
       - "plugins/video/skills/open-video-studio/library/scene-library/voicepack.mjs"
       - "plugins/video/skills/open-video-studio/library/scene-library/record.mjs"
+      - "plugins/video/skills/open-video-studio/library/scene-library/act/**"
       - "plugins/video/skills/open-video-studio/library/scene-library/engine/voices.js"
       - "plugins/video/skills/open-video-studio/library/scene-library/engine/feelings.js"
       - "plugins/video/skills/open-video-studio/library/scene-library/engine/speak*.js"
@@ -26,7 +28,99 @@ defaults:
     working-directory: plugins/video/skills/open-video-studio/library/scene-library
 
 jobs:
+  lines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      count: ${{ steps.count.outputs.count }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Get the acted lines that are ready
+        run: |
+          mkdir -p acted
+          if gh release download film-voices --pattern acted.zip; then unzip -q acted.zip -d acted; else echo "There are none yet"; fi
+      - run: npm install --global playwright@1.56.1 && node record.mjs --list lines.json --language hi
+      - id: count
+        run: python3 act/hindi.py lines.json --out new --have acted --count
+      - uses: actions/upload-artifact@v4
+        with:
+          name: before
+          path: |
+            plugins/video/skills/open-video-studio/library/scene-library/acted
+            plugins/video/skills/open-video-studio/library/scene-library/lines.json
+          retention-days: 3
+  act:
+    needs: lines
+    if: needs.lines.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: before
+          path: plugins/video/skills/open-video-studio/library/scene-library
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "optimum[openvino]" transformers snac soundfile faster-whisper sentencepiece
+      - run: mkdir -p acted && python act/hindi.py lines.json --out new --have acted --part ${{ matrix.part }}/19
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acted-${{ matrix.part }}
+          path: plugins/video/skills/open-video-studio/library/scene-library/new
+          retention-days: 3
+  acted:
+    needs: [lines, act]
+    if: always() && needs.lines.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: .
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: before
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: acted-*
+          path: acted
+          merge-multiple: true
+      - name: Put the acted lines into one file
+        run: |
+          mkdir -p acted && ls acted | wc -l && (cd acted && find . -name "*.mp3" -o -name "*.json" | zip -q0 ../acted.zip -@ || true); ls -la
+      - name: Attach it to the release film-voices
+        if: needs.lines.outputs.count != '0'
+        run: gh release upload film-voices acted.zip --clobber --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-acted
+          path: acted
+          retention-days: 3
+          if-no-files-found: ignore
   record:
+    needs: acted
+    if: always() && needs.acted.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -46,7 +140,12 @@ jobs:
         run: |
           mkdir -p old
           if gh release download film-voices --pattern spoken.zip --dir old; then unzip -q old/spoken.zip -d old && rm old/spoken.zip; else echo "There is no recording yet"; fi
-      - run: node record.mjs --out spoken --have old --part ${{ matrix.part }}/10 --workers 4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: all-acted
+          path: plugins/video/skills/open-video-studio/library/scene-library/acted
+      - run: node record.mjs --out spoken --have old --acted acted --part ${{ matrix.part }}/10 --workers 4
       - uses: actions/upload-artifact@v4
         with:
           name: spoken-${{ matrix.part }}
@@ -54,6 +153,7 @@ jobs:
           retention-days: 3
   join:
     needs: record
+    if: always() && needs.record.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -79,6 +179,6 @@ jobs:
           cd spoken && zip -q0r ../spoken.zip . && ls -la ../spoken.zip
       - name: Attach it to the release film-voices
         run: |
-          gh release view film-voices > /dev/null 2>&1 || gh release create film-voices --prerelease --latest=false --target "$GITHUB_SHA" --title "Recorded voices of the films" --notes "The voices of every template, recorded with the free voices of the Scene Library (Kokoro-82M, Apache-2.0). The gallery plays them. Made by the workflow Record the voices."
+          gh release view film-voices > /dev/null 2>&1 || gh release create film-voices --prerelease --latest=false --target "$GITHUB_SHA" --title "Recorded voices of the films" --notes "The voices of every template, recorded with the free voices of the Scene Library (Kokoro-82M, Apache-2.0). Hindi: Svara-TTS v1 by Kenpath, Apache-2.0. The gallery plays them. Made by the workflow Record the voices."
           gh release upload film-voices spoken.zip --clobber
           gh workflow run pages.yml --ref "$GITHUB_REF_NAME"

@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.27.0
+
+Old recipes draw exactly the same pictures.
+
+- **Hindi films have voices that act, with an Indian accent.** `act/hindi.py` records each line with Svara-TTS v1 by Kenpath (Apache-2.0), in several takes, and keeps the one that a listener understands best. The workflow does it for all Hindi templates. `record.mjs --acted` puts the lines into the film, with words and lips in time. A line that you write yourself on the page still has the free voice of before.
+- `openActed()` gives such lines to `speak()`. `record.mjs --list` writes every line of a language.
+- The writing rules ask for the contrast under an opening, for a second line that pays it back, and for facts in their true size. Thanks to Hook Master by Liam Johnston (MIT), which is now in the studio, too.
+
 ## 2.26.0
 
 Old recipes draw exactly the same pictures.
