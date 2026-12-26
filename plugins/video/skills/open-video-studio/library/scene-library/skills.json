@@ -27,6 +27,11 @@
    "summary": "Join everything, add captions, mix the sound and check it"
   },
   {
+   "id": "publish",
+   "label": "After the film",
+   "summary": "Titles, covers, platform rules, results, the next episode and other languages"
+  },
+  {
    "id": "animate",
    "label": "2D and 3D animation",
    "summary": "Characters, living worlds and animated films, drawn in code without image or video AI"
@@ -374,6 +379,22 @@
    ]
   },
   {
+   "name": "localise-a-film",
+   "category": "publish",
+   "label": "Another Language",
+   "summary": "The same film in another language, with the same timing and jokes that work there",
+   "best_for": "Finished films that did well and deserve a second audience",
+   "limits": "For small languages and dialects a native speaker should read it",
+   "needs": "The script or film.json",
+   "cost": "Free, apart from paid voices",
+   "website": "text",
+   "actions": [
+    "Make my film in another language",
+    "Translate my captions",
+    "Check a translation"
+   ]
+  },
+  {
    "name": "model-adapters",
    "category": "footage",
    "label": "Tool Chooser",
@@ -404,6 +425,38 @@
    ]
   },
   {
+   "name": "platform-rules-check",
+   "category": "publish",
+   "label": "Before You Post",
+   "summary": "Checks the AI label, made-for-kids, music rights, claims and settings before the upload",
+   "best_for": "Videos with AI voices or pictures, films for children, facts and adverts",
+   "limits": "A careful reading and no legal advice. Rules change, so it looks again when it can search",
+   "needs": "The film or script. Web search helps",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Check my video before I post it",
+    "Do I need the AI label?",
+    "Is my video made for kids?"
+   ]
+  },
+  {
+   "name": "publish-kit",
+   "category": "publish",
+   "label": "Publish Kit",
+   "summary": "Titles, captions, descriptions and hashtags for every platform, in the language of the film",
+   "best_for": "A finished video that needs words on several platforms",
+   "limits": "It cannot promise views. Platform limits change, and the list is from December 2026",
+   "needs": "The script or the film",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Write everything for my video",
+    "Give me five titles",
+    "Fix my caption"
+   ]
+  },
+  {
    "name": "red-thread-stories",
    "category": "style",
    "label": "Red Thread True Stories",
@@ -417,6 +470,22 @@
     "Start a new story",
     "Use my story idea",
     "Build the video from my pictures"
+   ]
+  },
+  {
+   "name": "results-to-next-episode",
+   "category": "publish",
+   "label": "What to Change Next",
+   "summary": "Reads your numbers, finds where viewers leave, and gives one change for the next video",
+   "best_for": "Channels with five or more videos",
+   "limits": "With fewer than five videos it can only give hints. It cannot promise views",
+   "needs": "Your numbers: a table, a file or screenshots",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Look at my results",
+    "Why did this video do badly?",
+    "What should I make next?"
    ]
   },
   {
@@ -454,6 +523,22 @@
     "Choose voices, music, captions or fonts",
     "Film my finished script, word for word",
     "Put the library on my website"
+   ]
+  },
+  {
+   "name": "series-planner",
+   "category": "publish",
+   "label": "Series Planner",
+   "summary": "From one idea to a series: the cast, the format, 30 planned episodes and the first script",
+   "best_for": "Channels, micro-dramas and everybody who asks what to post next",
+   "limits": "It plans. Each episode is written and made with the other skills",
+   "needs": "Nothing",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Plan a series from my idea",
+    "Turn my video into a series",
+    "Plan my next ten episodes"
    ]
   },
   {
@@ -578,6 +663,22 @@
     "Turn my story into a reel",
     "Make a reel from my voice",
     "Make the next part"
+   ]
+  },
+  {
+   "name": "thumbnail-and-cover",
+   "category": "publish",
+   "label": "Thumbnail and Cover",
+   "summary": "A thumbnail and a cover, drawn from the film with its own characters and big words",
+   "best_for": "Films of the Scene Library: the picture is made in seconds",
+   "limits": "For filmed videos it plans the picture and chooses a frame. It does not draw real people",
+   "needs": "Node and Playwright for drawing. Nothing for a plan",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Make a thumbnail and a cover",
+    "Give me three ideas for a thumbnail",
+    "Why does nobody click?"
    ]
   },
   {

@@ -349,7 +349,95 @@ Open: `library/video-qa/GUIDE.md`. Checks every clip and cut before you publish.
 | Check my clips | Ask for the clips and shot list, then follow the workflow |
 | Check my plan before I pay | Follow references/preflight-audit.md |
 
-## 6. 2D and 3D animation
+## 6. After the film
+
+Titles, covers, platform rules, results, the next episode and other languages
+
+### Another Language
+
+Open: `library/localise-a-film/GUIDE.md`. The same film in another language, with the same timing and jokes that work there.
+
+- **Best for:** Finished films that did well and deserve a second audience.
+- **Limits:** For small languages and dialects a native speaker should read it.
+- **Needs:** The script or film.json. **Cost:** Free, apart from paid voices.
+
+| Action | What to do |
+| --- | --- |
+| Make my film in another language | Ask for the film, language and region, then follow the workflow |
+| Translate my captions | Do steps 1 to 3 for the captions, and keep the times |
+| Check a translation | Ask for both versions, and do steps 5 and 7 |
+
+### Before You Post
+
+Open: `library/platform-rules-check/GUIDE.md`. Checks the AI label, made-for-kids, music rights, claims and settings before the upload.
+
+- **Best for:** Videos with AI voices or pictures, films for children, facts and adverts.
+- **Limits:** A careful reading and no legal advice. Rules change, so it looks again when it can search.
+- **Needs:** The film or script. Web search helps. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Check my video before I post it | Ask for the film, title, platforms and country, then go through all nine points |
+| Do I need the AI label? | Do point 1 only, for each platform |
+| Is my video made for kids? | Do point 2 only |
+
+### Publish Kit
+
+Open: `library/publish-kit/GUIDE.md`. Titles, captions, descriptions and hashtags for every platform, in the language of the film.
+
+- **Best for:** A finished video that needs words on several platforms.
+- **Limits:** It cannot promise views. Platform limits change, and the list is from December 2026.
+- **Needs:** The script or the film. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Write everything for my video | Ask for the film or script and the platforms, then follow the workflow |
+| Give me five titles | Do steps 1 and 2 only |
+| Fix my caption | Ask for the caption and the platform, name what is weak, and write a new one |
+
+### What to Change Next
+
+Open: `library/results-to-next-episode/GUIDE.md`. Reads your numbers, finds where viewers leave, and gives one change for the next video.
+
+- **Best for:** Channels with five or more videos.
+- **Limits:** With fewer than five videos it can only give hints. It cannot promise views.
+- **Needs:** Your numbers: a table, a file or screenshots. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Look at my results | Ask for the numbers of the last videos, then follow the workflow |
+| Why did this video do badly? | Ask for its numbers and those of a few others, then do steps 1 to 3 |
+| What should I make next? | Do the whole workflow, and start the answer with step 5 |
+
+### Series Planner
+
+Open: `library/series-planner/GUIDE.md`. From one idea to a series: the cast, the format, 30 planned episodes and the first script.
+
+- **Best for:** Channels, micro-dramas and everybody who asks what to post next.
+- **Limits:** It plans. Each episode is written and made with the other skills.
+- **Needs:** Nothing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Plan a series from my idea | Ask for the idea, audience and how many episodes a week, then follow the workflow |
+| Turn my video into a series | Read the video or script, find what can stay the same, and offer three kinds of series |
+| Plan my next ten episodes | Ask for the series bible or the last episodes, then do step 5 for ten |
+
+### Thumbnail and Cover
+
+Open: `library/thumbnail-and-cover/GUIDE.md`. A thumbnail and a cover, drawn from the film with its own characters and big words.
+
+- **Best for:** Films of the Scene Library: the picture is made in seconds.
+- **Limits:** For filmed videos it plans the picture and chooses a frame. It does not draw real people.
+- **Needs:** Node and Playwright for drawing. Nothing for a plan. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a thumbnail and a cover | Ask for the film, then follow the workflow |
+| Give me three ideas for a thumbnail | Do steps 1 and 2 only |
+| Why does nobody click? | Ask for the thumbnail and the title, look at them small, and name the one thing to change first |
+
+## 7. 2D and 3D animation
 
 Characters, living worlds and animated films, drawn in code without image or video AI
 
@@ -479,7 +567,7 @@ Open: `library/story-animator/GUIDE.md`. Narrated 2D stories for children, fable
 | --- | --- |
 | Animate my story | State the voice cost and wait for a yes, then follow the skill |
 
-## 7. Whole video in a ready style
+## 8. Whole video in a ready style
 
 One skill that makes the complete video in its own look
 
@@ -596,7 +684,7 @@ Skill: `zelva-story-video`. True-story vertical Shorts in a hand-drawn 2D style.
 | Start a new Short | Start at the skill's topic phase |
 | Put my clips together | Ask for the clips and voiceover, then start at the skill's assembly phase |
 
-## 8. Create your own skill
+## 9. Create your own skill
 
 Save your own style or method, for yourself or to share
 

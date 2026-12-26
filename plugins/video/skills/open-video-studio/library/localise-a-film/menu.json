@@ -1,0 +1,24 @@
+{
+  "category": "publish",
+  "website": "text",
+  "label": "Another Language",
+  "summary": "The same film in another language, with the same timing and jokes that work there",
+  "best_for": "Finished films that did well and deserve a second audience",
+  "limits": "For small languages and dialects a native speaker should read it",
+  "needs": "The script or film.json",
+  "cost": "Free, apart from paid voices",
+  "actions": [
+    {
+      "label": "Make my film in another language",
+      "do": "Ask for the film, language and region, then follow the workflow"
+    },
+    {
+      "label": "Translate my captions",
+      "do": "Do steps 1 to 3 for the captions, and keep the times"
+    },
+    {
+      "label": "Check a translation",
+      "do": "Ask for both versions, and do steps 5 and 7"
+    }
+  ]
+}

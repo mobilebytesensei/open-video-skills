@@ -1,0 +1,24 @@
+{
+  "category": "publish",
+  "website": "text",
+  "label": "Before You Post",
+  "summary": "Checks the AI label, made-for-kids, music rights, claims and settings before the upload",
+  "best_for": "Videos with AI voices or pictures, films for children, facts and adverts",
+  "limits": "A careful reading and no legal advice. Rules change, so it looks again when it can search",
+  "needs": "The film or script. Web search helps",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Check my video before I post it",
+      "do": "Ask for the film, title, platforms and country, then go through all nine points"
+    },
+    {
+      "label": "Do I need the AI label?",
+      "do": "Do point 1 only, for each platform"
+    },
+    {
+      "label": "Is my video made for kids?",
+      "do": "Do point 2 only"
+    }
+  ]
+}

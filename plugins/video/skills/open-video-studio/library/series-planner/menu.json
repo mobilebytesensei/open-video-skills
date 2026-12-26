@@ -1,0 +1,24 @@
+{
+  "category": "publish",
+  "website": "text",
+  "label": "Series Planner",
+  "summary": "From one idea to a series: the cast, the format, 30 planned episodes and the first script",
+  "best_for": "Channels, micro-dramas and everybody who asks what to post next",
+  "limits": "It plans. Each episode is written and made with the other skills",
+  "needs": "Nothing",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Plan a series from my idea",
+      "do": "Ask for the idea, audience and how many episodes a week, then follow the workflow"
+    },
+    {
+      "label": "Turn my video into a series",
+      "do": "Read the video or script, find what can stay the same, and offer three kinds of series"
+    },
+    {
+      "label": "Plan my next ten episodes",
+      "do": "Ask for the series bible or the last episodes, then do step 5 for ten"
+    }
+  ]
+}

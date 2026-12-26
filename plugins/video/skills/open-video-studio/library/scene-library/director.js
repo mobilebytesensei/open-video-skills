@@ -23,7 +23,7 @@ export const schema = ({ full = false } = {}) => { const p = parts(), ids = (v) 
 
 const ACTING = (p) => `
 ACTING INSIDE A SHOT. Use these when they help the story. Otherwise leave the lists empty and the texts "".
-- characters: design your own cast when the story needs people who are not in the library. id is the name you then use in who. Use the same id in every shot. Colours are #rrggbb. Fields that do not fit the builder are "".
+- characters: design your own cast when the story needs people who are not in the library. id is the name you then use in who. Use the same id in every shot. A thing that is broken has extras ["crack"]. Colours are #rrggbb. Fields that do not fit the builder are "".
 - beats are what a character does after the shot has begun: at is the second, or line is the number of the spoken line that starts it (0 when at is used). Each beat can change action, face, holds, to (null to stay), facing and look. look and focus are "1" to "6" for a person, "prop1" for the first prop, "viewer", "left", "right", "up", "down" or "".
 - pairs are done by two people together: ${p.pairs.join(", ")}. a and b are their numbers. "give" hands over what.
 - framing is how close the camera is: ${p.framings.join(", ")}. "auto" leaves it to camera. cuts change it inside the shot, and nobody moves or enters again.

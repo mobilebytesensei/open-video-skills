@@ -1,0 +1,23 @@
+{
+  "category": "publish",
+  "label": "Thumbnail and Cover",
+  "summary": "A thumbnail and a cover, drawn from the film with its own characters and big words",
+  "best_for": "Films of the Scene Library: the picture is made in seconds",
+  "limits": "For filmed videos it plans the picture and chooses a frame. It does not draw real people",
+  "needs": "Node and Playwright for drawing. Nothing for a plan",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Make a thumbnail and a cover",
+      "do": "Ask for the film, then follow the workflow"
+    },
+    {
+      "label": "Give me three ideas for a thumbnail",
+      "do": "Do steps 1 and 2 only"
+    },
+    {
+      "label": "Why does nobody click?",
+      "do": "Ask for the thumbnail and the title, look at them small, and name the one thing to change first"
+    }
+  ]
+}

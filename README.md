@@ -33,7 +33,9 @@ Your idea
    ↓
 5  Final cut             joins it all, with captions, music and sound
    ↓
-Finished video, with a title and description
+Finished video
+   ↓
+6  After the film        title, captions, cover → rules check → you post → results → the next episode
 ```
 
 A recommendation looks like this:
@@ -298,7 +300,20 @@ Join everything, add captions, mix the sound and check it.
 | [Final Cut](plugins/video/skills/open-video-studio/library/final-cut) | Joins pictures, clips, voice, music, sounds and captions into one video | Finishing any video made in this studio, vertical or wide | Python, Pillow, numpy, ffmpeg |
 | [Quality Check](plugins/video/skills/open-video-studio/library/video-qa) | Checks every clip and cut before you publish | Finding changed faces, jumps, bad hands and weak clips | ffmpeg for contact sheets |
 
-### 6. 2D and 3D animation
+### 6. After the film
+
+Titles, covers, platform rules, results, the next episode and other languages.
+
+| Skill | What it does | Best for | Needs |
+| --- | --- | --- | --- |
+| [Another Language](plugins/video/skills/open-video-studio/library/localise-a-film) | The same film in another language, with the same timing and jokes that work there | Finished films that did well and deserve a second audience | The script or film.json |
+| [Before You Post](plugins/video/skills/open-video-studio/library/platform-rules-check) | Checks the AI label, made-for-kids, music rights, claims and settings before the upload | Videos with AI voices or pictures, films for children, facts and adverts | The film or script. Web search helps |
+| [Publish Kit](plugins/video/skills/open-video-studio/library/publish-kit) | Titles, captions, descriptions and hashtags for every platform, in the language of the film | A finished video that needs words on several platforms | The script or the film |
+| [What to Change Next](plugins/video/skills/open-video-studio/library/results-to-next-episode) | Reads your numbers, finds where viewers leave, and gives one change for the next video | Channels with five or more videos | Your numbers: a table, a file or screenshots |
+| [Series Planner](plugins/video/skills/open-video-studio/library/series-planner) | From one idea to a series: the cast, the format, 30 planned episodes and the first script | Channels, micro-dramas and everybody who asks what to post next | Nothing |
+| [Thumbnail and Cover](plugins/video/skills/open-video-studio/library/thumbnail-and-cover) | A thumbnail and a cover, drawn from the film with its own characters and big words | Films of the Scene Library: the picture is made in seconds | Node and Playwright for drawing. Nothing for a plan |
+
+### 7. 2D and 3D animation
 
 Characters, living worlds and animated films, drawn in code without image or video AI.
 
@@ -314,7 +329,7 @@ Characters, living worlds and animated films, drawn in code without image or vid
 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Ready templates, characters and places that turn a prompt into an animated film in minutes | Quick animated videos: storytellers, talking characters, hosts, explainers, adverts, greetings, kids stories | Nothing to preview; Node, Playwright and ffmpeg for a video; 130 MB for voices |
 | [Story Animator](plugins/video/skills/open-video-studio/library/story-animator) | Narrated 2D stories for children, fables and festivals, by Deenu Khan | Gentle stories for children with a narrator, about a minute long | Node, Remotion, ffmpeg; ElevenLabs |
 
-### 7. Whole video in a ready style
+### 8. Whole video in a ready style
 
 One skill that makes the complete video in its own look.
 
@@ -327,7 +342,7 @@ One skill that makes the complete video in its own look.
 | [Red Thread True Stories](plugins/video/skills/open-video-studio/library/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
 | [Tech Horror Reels](plugins/video/skills/open-video-studio/library/tech-horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 
-### 8. Create your own skill
+### 9. Create your own skill
 
 Save your own style or method, for yourself or to share.
 
