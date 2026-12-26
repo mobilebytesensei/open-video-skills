@@ -13,3 +13,4 @@ export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpeni
 export { VIEWERS, countPanel, panelQuestion } from "../panel.js";
 export { LEVELS, SHOTS, hookFaults, nextFaults } from "../hook-rules.js";
 export { addFilm, buildHooks, carried, checkHooks, hooksQuestion, levelRules, openHooks } from "../hook-engine.js";
+export { measure, screenplay } from "../screenplay.js";

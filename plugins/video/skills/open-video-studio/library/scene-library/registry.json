@@ -36604,7 +36604,7 @@
      "type": "longtext",
      "key": "line20",
      "label": "Krishna says",
-     "value": "It does not suit you. Shake it off, and *stand up*."
+     "value": "This weakness is not you. I *know* you. Stand up, my friend."
     },
     {
      "type": "longtext",
@@ -36658,7 +36658,7 @@
    "format": "wide",
    "style": "story",
    "told": "story",
-   "seconds": 152,
+   "seconds": 153,
    "speaks": true,
    "length": "long",
    "shots": 17,
@@ -36826,7 +36826,7 @@
      "type": "longtext",
      "key": "line20",
      "label": "Krishna says",
-     "value": "हृदय की यह दुर्बलता तुम्हें शोभा नहीं देती। *उठो!*"
+     "value": "यह दुर्बलता तुम नहीं हो, पार्थ। मैं तुम्हें *जानता* हूँ। उठो, मित्र।"
     },
     {
      "type": "longtext",
@@ -36880,7 +36880,7 @@
    "format": "wide",
    "style": "story",
    "told": "story",
-   "seconds": 146,
+   "seconds": 148,
    "speaks": true,
    "length": "long",
    "shots": 17,
@@ -45903,7 +45903,7 @@
     "label": "Royal court of Hastinapura",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ],
     "since": "2.36.0",
@@ -45914,7 +45914,7 @@
     "label": "Chamber of the blind king",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "gita",
      "night"
     ],
@@ -45926,7 +45926,7 @@
     "label": "The dice hall",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ],
     "since": "2.36.0",
@@ -45945,10 +45945,10 @@
    },
    {
     "id": "indraprastha",
-    "label": "Indraprastha, the palace of wonders",
+    "label": "Indraprastha, the hall of wonders",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "magic"
     ],
     "since": "2.36.0",
@@ -56716,7 +56716,7 @@
     "label": "Royal court of Hastinapura",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ]
    },
@@ -56725,7 +56725,7 @@
     "label": "Chamber of the blind king",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "gita",
      "night"
     ]
@@ -56735,7 +56735,7 @@
     "label": "The dice hall",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ]
    },
@@ -56750,10 +56750,10 @@
    },
    {
     "id": "indraprastha",
-    "label": "Indraprastha, the palace of wonders",
+    "label": "Indraprastha, the hall of wonders",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "magic"
     ]
    },

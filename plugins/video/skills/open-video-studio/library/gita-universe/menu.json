@@ -1,0 +1,17 @@
+{
+  "category": "style",
+  "website": "film",
+  "label": "Gita Universe",
+  "summary": "Directed films of the Gita and the Mahabharata, where everyone talks, thinks and feels",
+  "best_for": "Devotional and mythology channels, series, reels and long films, in English and Hindi",
+  "limits": "Computer voices can't chant Sanskrit, and battles are told with cuts and faces, without blood",
+  "needs": "Node, Playwright and ffmpeg to save films; a browser is enough to play them",
+  "cost": "Free",
+  "actions": [
+    { "label": "Make a Gita reel", "do": "Ask which worry or which verse, find it in references/chapters.md, then write a 30 to 60 second screenplay from the nearest film in films/ and show it with its sheet" },
+    { "label": "Make a long film", "do": "Ask for the chapter or the story and the length, start from films/gita-first-question.txt or films/gita-whole.txt, and show the screenplay before saving" },
+    { "label": "Plan my Gita channel", "do": "Follow references/channel-plan.md, with the hooks from the hook-engine skill, and give the first ten episodes" },
+    { "label": "Tell a story of the Mahabharata", "do": "Ask for the person or the moment, check it in a source of references/sources.md, then write the screenplay" },
+    { "label": "Who is who?", "do": "Answer from references/cast.md, and offer a family tree or two sides as a short film" }
+  ]
+}
