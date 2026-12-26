@@ -83,6 +83,13 @@ def background(kind, seconds):
     return 0.016 * crickets + 0.035 * noise(seconds, 100, 500)
 
 
+def between(seconds, start, stop, fade=0.4):
+    """1 between two times and 0 outside, with a short fade. A sound that starts at 0 has no fade in."""
+    t = time(seconds)
+    rise = np.ones(len(t)) if start <= 0 else np.clip((t - start) / fade, 0, 1)
+    return rise * np.clip((stop - t) / fade, 0, 1)
+
+
 def music(seconds):
     """A quiet, slow music-box line over soft chords."""
     sound, t = np.zeros(int(seconds * RATE)), time(seconds)
@@ -107,14 +114,18 @@ def main():
     options = parser.parse_args()
     plan = json.loads(options.video.with_name(f"{options.video.stem}-cues.json").read_text(encoding="utf-8"))
     seconds = float(plan["seconds"])
-    mix = np.zeros((int(seconds * RATE), 2))
+    mix, quiet = np.zeros((int(seconds * RATE), 2)), []
     for cue in plan["cues"]:
         name = cue["sound"]
+        if name == "silence":
+            quiet.append((cue["t"], cue.get("until", cue["t"] + 1)))
+            continue
         if name in ("night", "rain", "wind", "day"):
-            mix += background(name, seconds)[:len(mix), None]
+            level = between(seconds, cue["t"], cue["until"] if "until" in cue else seconds + 1)
+            mix += (background(name, seconds) * level * float(cue.get("volume", 1)))[:len(mix), None]
             continue
         if name not in SOUNDS:
-            sys.exit(f"Error: unknown sound '{name}'. Use: night, rain, wind, day, {', '.join(SOUNDS)}")
+            sys.exit(f"Error: unknown sound '{name}'. Use: night, rain, wind, day, silence, {', '.join(SOUNDS)}")
         loudness, make = SOUNDS[name]
         sound = make()
         sound = sound / np.abs(sound).max() * loudness * float(cue.get("volume", 1))
@@ -129,6 +140,8 @@ def main():
         step = int(delay * RATE)
         echo[step:] += mix[:-step] * level
     mix = np.tanh((mix + echo) * 1.2)
+    for start, stop in quiet:  # after the echo, so that nothing rings on
+        mix *= (1 - between(seconds, start, stop, 0.12))[:len(mix), None]
     ramp = np.minimum(1, np.minimum(np.arange(len(mix)), np.arange(len(mix))[::-1]) / (0.5 * RATE))
     track = options.video.with_name(f"{options.video.stem}-sound.wav")
     with wave.open(str(track), "wb") as file:
