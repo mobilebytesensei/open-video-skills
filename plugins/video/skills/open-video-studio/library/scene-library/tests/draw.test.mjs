@@ -20,3 +20,24 @@ test("a drawn scene depends on the time alone", async () => { const { film } = r
 test("an explainer depends on the time alone, in each shape", async () => { const T = read("templates.json"), { fill } = await import("../engine/index.js"); for (const id of ["explain-journey", "explain-inside-engine", "explain-inflation"]) for (const format of ["vertical", "wide"]) { const film = fill(T.find((t) => t.id === id), {}, { format }), list = [0.4, 3, 9, 15, 21], a = await prints(film, list), b = await prints(film, [...list].reverse()); assert.deepEqual(a.notes, []); assert.deepEqual(b.out.reverse(), a.out); assert.equal(new Set(a.out).size, list.length); } });
 
 test("every layout draws in each shape, and every design looks different", async () => { const { layoutFilm, parts } = await import("../engine/index.js"), p = parts(), shot = (l, design) => ({ say: "", seconds: 3, layout: l.id, design, ...Object.fromEntries(l.slots.map((s) => [s.name, s.example])) }); for (const format of ["vertical", "wide", "square"]) { const film = { ...layoutFilm({ format, scenes: p.layouts.slice(0, 20).map((l, i) => shot(l, p.designs[i].id)) }), closed: "none" }, times = film.shots.map((_, i) => i * 3 + 2.6), a = await prints(film, times), b = await prints(film, [...times].reverse()); assert.deepEqual(a.notes, []); assert.deepEqual(b.out.reverse(), a.out); assert.equal(new Set(a.out).size, times.length); } const seen = new Set(); for (let k = 0; k < 60; k += 20) { const film = { ...layoutFilm({ scenes: p.designs.slice(k, k + 20).map((d) => shot(p.layouts[26], d.id)) }), closed: "none" }; for (const v of (await prints(film, film.shots.map((_, i) => i * 3 + 2.6))).out) seen.add(v); } assert.equal(seen.size, 60); });
+// Real 3D needs its stage, which loadPictures fetches. Before that, and without WebGL, the film is drawn flat.
+const solid = (recipe, list, { flat = false } = {}) => view.page.evaluate(async ([recipe, list, flat]) => {
+  const E = await import("/engine/index.js"), f = E.createFilm(recipe, { quality: 0.2 }), c = Object.assign(document.createElement("canvas"), { width: f.settings.width, height: f.settings.height }), g = c.getContext("2d", { willReadFrequently: true });
+  if (!flat) await E.loadPictures(f.film); f.draw(g, list[0]); return list.map((t) => { f.draw(g, t); return c.toDataURL(); });
+}, [recipe, list, flat]);
+test("Real 3D draws solid, and a frame depends on the time alone", async () => {
+  const recipe = { ...fill(templates.find((t) => t.id === "lost-star")), look: "real3d" }, list = [0.5, 4, 8.3, 14.1], flat = await solid(recipe, list, { flat: true }), a = await solid(recipe, list), b = await solid(recipe, [...list].reverse());
+  assert.deepEqual(b.reverse(), a); a.forEach((v, i) => assert.notEqual(v, flat[i], `${list[i]} is solid`)); assert.equal(new Set(a).size, list.length);
+});
+test("a pack can give its own 3D model", async () => {
+  const made = await view.page.evaluate(async () => {
+    const E = await import("/engine/index.js"), calls = []; E.register({ name: "model-test", props: { "test-cube": { label: "Cube", draw: (o) => { o.box(-20, -40, 40, 40, 4, "#ff0000"); }, solid: (kit) => { calls.push(typeof kit); return new kit.T.Group(); } } } });
+    const f = E.createFilm({ look: "real3d", shots: [{ seconds: 2, world: "park", props: [{ what: "test-cube", x: 50 }] }] }, { quality: 0.2 }); await E.loadPictures(f.film); f.draw(new OffscreenCanvas(f.settings.width, f.settings.height).getContext("2d"), 1); return calls;
+  }); assert.deepEqual(made, ["object"]);
+});
+test("Real 3D stands on a person's own picture", async () => {
+  const [r, g, b] = await view.page.evaluate(async () => {
+    const E = await import("/engine/index.js"), red = Object.assign(document.createElement("canvas"), { width: 90, height: 160 }), p = red.getContext("2d"); p.fillStyle = "#ff0000"; p.fillRect(0, 0, 90, 160);
+    const f = E.createFilm({ look: "real3d", hook: "none", open: { event: "none" }, shots: [{ seconds: 2, world: "park", set: { picture: red.toDataURL() }, cast: [{ who: "dog", x: 50 }] }] }, { quality: 0.2 }), c = new OffscreenCanvas(f.settings.width, f.settings.height).getContext("2d"); await E.loadPictures(f.film); f.draw(c, 1); return [...c.getImageData(12, Math.round(f.settings.height * 0.3), 1, 1).data];
+  }); assert.ok(r > 180 && g < 60 && b < 60, `${r},${g},${b}`);
+});

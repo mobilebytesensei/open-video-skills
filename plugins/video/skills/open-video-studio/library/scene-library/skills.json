@@ -697,6 +697,23 @@
    ]
   },
   {
+   "name": "three-studio",
+   "category": "animate",
+   "label": "Three.js Studio",
+   "summary": "Real 3D films in the browser, with light, shadow and your own 3D models in code",
+   "best_for": "Any story or template in 3D without Blender, and a product, a toy or a hero of your own as a 3D model",
+   "limits": "Toy-like shapes, not real people. Slower to save without a graphics card",
+   "needs": "Node, Playwright and ffmpeg for a video file. A browser is enough to watch",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Make a film in Real 3D",
+    "Turn my old film into 3D",
+    "Build my own 3D model",
+    "Help me with Three.js"
+   ]
+  },
+  {
    "name": "thumbnail-and-cover",
    "category": "publish",
    "label": "Thumbnail and Cover",

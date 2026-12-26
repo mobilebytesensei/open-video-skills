@@ -4,7 +4,7 @@ import { cardOnFace, coversFace } from "./info.js";
 import { structureOf } from "./playbook.js";
 import { CAST, EXPRESSIONS, actor, bodyOf } from "./cast.js";
 import { LIMITS, createFilm, normalise } from "./film.js";
-import { fontOf } from "./fonts.js";
+import { fontOf } from "./fonts.js"; import { SPANS } from "./lengths.js";
 import { feelingOf, plain } from "./feelings.js";
 import { HOOKS, scoreLine } from "./hooks.js";
 import { languageInfo, languageOf } from "./voices.js";
@@ -47,7 +47,7 @@ export const lint = (recipe, options = {}) => {
     if (made.shots[i].seconds > 7.5 && s.talk.length < 2 && !s.cuts.length && !s.elements.length && !s.pairs.length && s.camera !== "scene" && !s.cast.some((a) => a.beats.length || a.then || a.to !== a.x)) add(n, "frozen", `Nothing changes for ${made.shots[i].seconds.toFixed(1)} seconds.`, "Add beats, a cut, or split the shot.", true);
   });
   const look = (s) => `${s.world}|${s.light}|${s.camera}|${s.framing}`; if (film.shots.length > 2 && new Set(film.shots.map(look)).size === 1 && !film.shots.every((q) => q.scene?.draw)) add(0, "same", "Every shot has the same place, light and camera.", "Change the camera or the light between shots.", true);
-  const accent = [1, 3, 5].map((k) => parseInt(film.accent.slice(k, k + 2), 16) / 255), bright = accent[0] * 0.3 + accent[1] * 0.59 + accent[2] * 0.11; if ((film.captions === "bold" || film.captions === "neon" || film.closed !== "none") && bright < 0.22) add(0, "contrast", "The accent colour is too dark for words on a picture.", "Choose a lighter accent colour.", true); if (!long && made.settings.seconds > 90) add(0, "too-long", `The film is ${Math.round(made.settings.seconds)} seconds long.`, "Set mode to long, or cut shots.");
+  const accent = [1, 3, 5].map((k) => parseInt(film.accent.slice(k, k + 2), 16) / 255), bright = accent[0] * 0.3 + accent[1] * 0.59 + accent[2] * 0.11; if ((film.captions === "bold" || film.captions === "neon" || film.closed !== "none") && bright < 0.22) add(0, "contrast", "The accent colour is too dark for words on a picture.", "Choose a lighter accent colour.", true); if (!long && made.settings.seconds > SPANS.short.most) add(0, "too-long", `The film is ${Math.round(made.settings.seconds)} seconds long.`, "Set mode to long, or cut shots.");
   return out;
 };
 /** Put right what can be put right without changing a word: positions, lengths, missing names, colours. Gives { recipe, fixed, left }. */
