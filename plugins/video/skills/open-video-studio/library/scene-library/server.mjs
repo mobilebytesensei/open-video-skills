@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { once } from "./questions.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_SMALL_MODEL: small = "", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -29,8 +29,8 @@ const note = (task, used, u = {}) => console.log(`claude ${task} ${used}: ${u.in
 /** The part of the instructions that never changes is remembered for every kind of film, and the rest apart from it. */
 const remembered = (system, shared) => (shared && system.startsWith(shared) && system.length > shared.length ? [shared, system.slice(shared.length)] : [system]).map((text) => ({ type: "text", text, cache_control: { type: "ephemeral" } }));
 /** One call to the Messages API. With a schema, the answer is JSON that fits it. `effort` is how long the model may think: "low" is enough for a choice. Thinking counts as part of the answer, so the limit is high. */
-const claude = async ({ system, prompt, schema, effort, images, shared, size, task = "other" }) => {
-  const uses = size === "small" && small ? small : model;
+const claude = async ({ system, prompt, schema: whole, effort, images, shared, size, task = "other" }) => {
+  const uses = size === "small" && small ? small : model, schema = whole && once(whole); // Claude knows $defs and $ref
   if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first."); let form = Boolean(schema), think = effort, response, wrong;
   const words = () => (form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}`), send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model: uses, max_tokens: Number(maxTokens) || 48000, stream: true, system: remembered(system, shared), messages: [{ role: "user", content: images?.length ? [...images.map((v) => ({ type: "image", source: { type: "base64", media_type: v.type, data: v.data } })), { type: "text", text: words() }] : words() }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
   for (let n = 0; n < 3; n++) {

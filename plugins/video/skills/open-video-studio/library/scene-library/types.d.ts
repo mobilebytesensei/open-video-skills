@@ -339,6 +339,8 @@ export function improve(recipe: Recipe, images: Still[], options: { ask: Ask; pr
 export interface Question { system: string; prompt: string; schema: unknown; task?: string; size?: string; shared?: string; effort?: string }
 /** Your ask with a list of what each question sent and got back, in letters. */
 export interface Metered extends Ask { rows: { task: string; size: string; sent: number; shared: number; answered: number; seconds: number; failed: boolean }[]; total(): { calls: number; sent: number; shared: number; answered: number } }
+/** The same JSON schema, with each long list of names written once, in $defs. Use it in your own ask when your model access knows $ref. */
+export function once(schema: unknown, least?: number): unknown;
 export function meter(ask: Ask): Metered; export function lettersOf(question: Question): { system: number; prompt: number; schema: number; shared: number; sent: number };
 export function chooseQuestion(input: CreateInput, library: Pick<WriterFiles, "films" | "kinds" | "skills">): Question & { list: { key: string; kind: string; also: string[]; ids: Record<string, string>; idea: string; title: string }[] };
 export function writeQuestion(input: CreateInput, template: Template, options?: { skill?: string; limits?: Record<string, number> }): Question;

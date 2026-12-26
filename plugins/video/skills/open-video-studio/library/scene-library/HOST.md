@@ -35,6 +35,8 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 | `shared` | `system` begins with exactly this text in every question of the task. Send `system` as two blocks, `shared` and the rest, each with `cache_control: { type: "ephemeral" }`. The long manual of a film is then remembered for all types of film together. It helps only when questions follow each other within minutes |
 | `size` | `"small"` marks a simple choice. A small model may answer it. Compare its answers with those of your usual model first, in every language that you offer |
 
+**Shorter schemas.** `once(schema)` writes each long list of names one time, in `$defs`, and points to it with `$ref`. Exactly the same answers fit. Claude's structured outputs know both, so with Claude you can send `once(question.schema)`: a whole film then sends 6,500 letters less. The library does not do this by itself, because another model, or a schema converter on the way, may not know `$ref`. Test yours first. Only the question `words` has always used it, for a template in which the user picks a prop or a character.
+
 `meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
 
 **A scene** has `narration` or `lines`. Two more fields help the picture:

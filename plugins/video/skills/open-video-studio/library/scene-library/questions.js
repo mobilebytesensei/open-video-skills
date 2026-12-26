@@ -5,7 +5,7 @@
 //   shared  how system begins, word for word the same in every question of this task. Let the model remember that part (prompt caching), and the rest of system apart from it. Without it, treat system as one piece
 
 const walk = (v, visit) => { if (Array.isArray(v)) v.forEach((q) => walk(q, visit)); else if (v && typeof v === "object") { visit(v); Object.values(v).forEach((q) => walk(q, visit)); } };
-/** The same schema, with each long list of names written only once. A list that is used in several places goes to $defs. The answers that fit stay exactly the same. */
+/** The same schema, with each long list of names written only once. A list that is used in several places goes to $defs. The answers that fit stay exactly the same. It is not done for you, because not every model access knows $defs and $ref: call it in your own ask, after you tested that. */
 export const once = (schema, least = 60) => {
   const count = new Map(), keyOf = (v) => (Array.isArray(v?.enum) ? JSON.stringify(v) : ""), defs = { ...schema.$defs }, names = new Map();
   walk(schema, (v) => { const key = keyOf(v); if (key.length >= least) count.set(key, (count.get(key) || 0) + 1); });
@@ -34,4 +34,4 @@ export const meter = (ask) => {
 };
 
 /** The most letters that a usual question of each task may send. tests/questions.test.mjs holds us to it. Raise a number only when the films become better for it, and say so in the pull request. */
-export const LIMITS = { choose: 46000, words: 19000, film: 76000, shot: 16000, script: 51000, story: 26500, viewers: 4000, change: 9000, series: 52000, hooks: 9500, look: 8000 };
+export const LIMITS = { choose: 46000, words: 19000, film: 82000, shot: 17500, script: 51000, story: 26500, viewers: 4000, change: 9000, series: 52000, hooks: 9500, look: 8000 };

@@ -7,7 +7,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 Old recipes draw exactly the same pictures, and every older name still works.
 
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
-- **Smaller questions to the model** (#185). Making one shot again sends about a fifth of what it did, and a whole film about a tenth less, because each list of names is sent once. No rule for a film changed.
+- **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` makes a whole film about a tenth smaller too, for a host whose model knows `$ref`.
 - **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 
