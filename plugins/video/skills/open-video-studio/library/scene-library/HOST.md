@@ -6,7 +6,7 @@ For an application that already has channels, episodes, scripts, voices or rende
 
 | The host owns | The library owns |
 | --- | --- |
-| The idea, the script and the facts | Templates, looks and all parts |
+| The idea, the script and the facts | Templates, styles and all parts |
 | Voices, and which words are approved | Direction: places, cast, acting, camera, timing |
 | Review, notes and approval | The drawing, the music and the sound effects |
 | Model access and keys | The instructions and schemas for the model |
@@ -36,7 +36,8 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 
 **The package:** `script` (scenes with narration and lines), or a `prompt`, or a `template` with `words`. Add `series`, `format`, `language`, `seconds`, `take`, `speech` and `meta` when you have them.
 
-- `change` is what a viewer picked: `hero`, `place`, `look`, `music`, `accent` and so on (see `changes` in `registry.json`). It works for a script, a prompt and a template, and the words stay the same. `place` is used where the script names no place. A change that cannot be used is in `plan.notes`.
+- `change` is what a viewer picked: `hero`, `place`, `style`, `music`, `accent` and so on (see `changes` in `registry.json`; leave out a row with `deprecated`). It works for a script, a prompt and a template, and the words stay the same. `place` is used where the script names no place. A change that cannot be used is in `plan.notes`.
+- **`style` is the one word for the art style**: in `change`, in `series`, in `open()`, in `catalogue.json` and in `previews/parts/styles/`. Until 2.30.0 some of these said `look`. `change.look`, `series.look` and `previews/parts/looks/` still work, but use `style` in new code. Two places inside the library keep the older name, because `style` already means something else there, how the story is told (`story`, `narrator`, `host`…): the field `look` of a finished recipe, and the list `looks` in `registry.json`. If you build your screens from `catalogue.json`, you never meet them.
 - `mode` is `short` or `long`. Leave it out: the library takes `long` when the script has more than 20 shots or a line over 200 letters. One line holds up to 600 letters, and `plan.notes` says so if a longer one is cut.
 - `title` is the film's title. Left out, it is the start of the first line.
 
@@ -48,7 +49,7 @@ A field that the library does not know is named in `plan.notes`, so nothing is l
 
 **The plan:** `recipe`, `code` (changes when anything drawn or said changes, so use it as a cache key), `notes`, `lint`, `lines`, `timing`, `wanted` (parts that the package or the model named and the library does not have, with the part that was used instead), `check` and your `meta`, unchanged.
 
-**A series** keeps the cast, voices, places, look, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.
+**A series** keeps the cast, voices, places, style, music and brand the same in every episode. The words of a script never pass through the model: it answers with line numbers, and the library puts the words back.
 
 ## One sentence in, a film out
 
@@ -83,7 +84,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 | --- | --- |
 | `prompt` | The user's own sentence, in any language |
 | `kind` or `template` | What the user picked. Both can be left out |
-| `language`, `format`, `tone`, `change` | `change` is the same as everywhere: `{ look: "old-atlas", voices: { … } }` |
+| `language`, `format`, `tone`, `change` | `change` is the same as everywhere: `{ style: "old-atlas", voices: { … } }` |
 | `facts` | Facts that you have checked. The film uses these and adds no others. **Always send them for `news`** |
 | `words` | Fields to keep exactly, such as a price or a name |
 | `avoid` | Subjects that the channel has already used |
@@ -179,7 +180,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 - An older way that still works: build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
 - Serve the pictures from your own address. Each `preview`, `sample` and `clip` is a path from the top of the release, so put your address in front of it and not `base` or `media`, which only work while the library's repository is public. After a download, run `sha256sum -c SHA256SUMS`: it lists every file.
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
-- To say what worked, send rows with `template`, `hook`, `look`, `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
+- To say what worked, send rows with `template`, `hook`, `look` (the art style), `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
 
 ## Upgrade
 
