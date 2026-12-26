@@ -1,0 +1,21 @@
+title: मन हवा जैसा है
+language: hi
+music: raga-dawn
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// 6.34, 6.35, 6.26
+== gita-chariot-deck | sunset
+@ arjuna 68 despair worried, krishna 32 listen
+[close arjuna push-in]
+ARJUNA (desperate): मेरा अपना ही मन मेरी बात *नहीं* मानता, कृष्ण!
+ARJUNA (worried): यह चंचल है, बलवान है। इसे रोकना *हवा* को रोकने जैसा है।
+KRISHNA (thinks, tender): इसे लगता है, ऐसा केवल इसी के साथ होता है।
+KRISHNA (calm, teach): ठीक कहते हो। मन को रोकना *कठिन* है।
+ARJUNA (sad): तो क्या मैं पहले ही हार गया?
+KRISHNA (tender, teach): नहीं। मन वश में आता है। *अभ्यास* से… और वैराग्य से।
+* palm-leaf-verse | 8 | {"by": "krishna", "caption": "जब-जब यह भागे, इसे *लौटा* लाओ। धीरे से।", "place": "भगवद्गीता 6.35", "lines": ["अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"]}
+@ arjuna 68 idle, krishna 32 bless
+ARJUNA (hopeful): बार-बार… *हर* बार?
+KRISHNA (tender, bless): हर बार। *आज* भी।

@@ -1,0 +1,29 @@
+title: मुँह खोलो, कान्हा
+language: hi
+music: raga-dawn
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// भागवत पुराण 10.8: यशोदा उसके मुख में सारे लोक देखती हैं
+== gokul-home | morning
+@ yashoda 68 idle, bal-krishna 34 idle
+[close bal-krishna push-in]
+YASHODA (worried): कान्हा, तेरे *मुँह* में क्या है?
+BAL KRISHNA (shy, shrug): कुछ नहीं, मैया। *कुछ* भी तो नहीं।
+YASHODA (thinks, laughing): यह चेहरा। मैं यह चेहरा ख़ूब पहचानती हूँ।
+YASHODA (tender): तूने फिर *मिट्टी* खाई! बच्चों ने बताया मुझे।
+BAL KRISHNA (worried, plead): सब झूठ बोल रहे हैं, मैया। आप *ख़ुद* देख लो!
+YASHODA (curious): तो मुँह खोल। *बड़ा* सा।
+! shimmer
+[extreme bal-krishna push-in]
+> bal-krishna surprised | 2.4
+== gita-cosmos | night
+@ yashoda 50 surprised
+YASHODA (thinks, shocked): तारे… नदियाँ… पर्वत। *पूरा* आकाश!
+YASHODA (thinks, secret): और वहाँ, एक छोटे से गाँव में… वह *मैं* हूँ?
+== gokul-home | morning
+@ yashoda 62 love, bal-krishna 38 idle
+BAL KRISHNA (happy, wave): मैया? अब *माखन* मिलेगा?
+[two yashoda push-in]
+~ मैया तारे भूल गईं। उन्हें केवल अपना *लाल* दिखा।

@@ -20,6 +20,10 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `hook-rules.js`, `hook-engine.js` | The one home of the rules for hooks, and the open questions of a series. The prompts and `../hook-engine/references/levels.md` take their rules from here |
+| `engine/epic-*.js` | The Gita and the Mahabharata: characters, movements, places, things, drawn scenes, and who speaks how |
+| `engine/coverage.js` | Cuts a talk like an editor, when a film has `coverage` |
+| `engine/voice-nature.js` | The nature and weight of each speaker, and the direction of each line for a voice that can act |
+| `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `revise.js` | Changes a film after a written note, and sets how a character talks and moves |

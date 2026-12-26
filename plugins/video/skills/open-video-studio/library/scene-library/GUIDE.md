@@ -14,6 +14,7 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `templates.json`: the full recipes. `previews/`: one picture for each template.
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
 - `hook-rules.js` and `hook-engine.js`: the rules for hooks on every level, and the list of open questions of a series. The skill for people is `../hook-engine`.
+- `screenplay.js`: a film with people who talk, written as plain text like a film script. `coverage` in a film lets the camera direct itself. For the Gita, Krishna and the Mahabharata use the skill `../gita-universe`.
 - `watch.js`: the chapters of a long film, and a check that finds where nothing new happens. It is code only, and asks no model.
 - `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
 - `skills.json`: every skill in the studio, for websites. It is generated.
