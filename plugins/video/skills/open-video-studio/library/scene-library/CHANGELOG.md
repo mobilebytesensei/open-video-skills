@@ -15,7 +15,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Actions that the library does not have** are drawn new too: juggling, fishing, climbing. A recipe has them in `actions`, as a few poses, and every figure can do them, also in 3D. A thing can move beside the figure on a way of its own, such as a juggled ball.
 - **A channel keeps what was drawn for it.** `planSeries()` also draws up to four things that a story needs again and again, such as a rope or a water tanker. `remember()` keeps every new animal, place, thing and action of a film, and a later film that asks for "old rope" gets the same rope, without a question to the model.
 - **A new thing gets its place.** When nothing stood for it, or only an emoji, the model says who holds it or where it stands, and the emoji goes away. An action or a place can bring a thing of its own, such as the rope to climb.
-- **Night is dark in a place of the film's own.** A place with a pale sky by day looked like fog at night. A film that was made with 2.37.0 keeps its picture.
+- **Night is dark in a place of the film's own.** A place with a pale sky by day looked like fog at night. A film that was made before 2.39.0 keeps its picture.
 - **A tall animal keeps its head.** In a close shot of somebody beside a camel or a giraffe, the picture gets wider until both faces are in it.
 
 ## 2.38.0
