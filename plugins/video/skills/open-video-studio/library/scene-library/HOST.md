@@ -39,6 +39,8 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 
 `meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
 
+**Craft rules for your own questions.** `craftRules(["acting", "camera", "light"])` gives short rules as text, for a question that you send yourself, such as one about a trailer. `CRAFT` and `MOMENTS` have them as data. The questions of the library have theirs already.
+
 **Keep answers.** `remember(ask, store)` gives back an `ask` that looks in your store first. `store` has `get(key)` and `set(key, answer)`: a `Map`, or a table in your database.
 
 ```js

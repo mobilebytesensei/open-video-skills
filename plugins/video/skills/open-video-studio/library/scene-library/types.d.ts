@@ -351,6 +351,11 @@ export function inLanguage(recipe: Recipe, language: string, options: { ask: Ask
 export function languageQuestion(recipe: Recipe, language: string, options?: { names?: Record<string, string> }): Question;
 /** The same JSON schema, with each long list of names written once, in $defs. Use it in your own ask when your model access knows $ref. */
 export function once(schema: unknown, least?: number): unknown;
+/** The rules for story, acting, camera, light, place, sound and the cut. */
+export const CRAFT: { id: string; label: string; asks: string; says: Record<string, string>; does: string[]; weak: string; strong: string; test: string; never: string }[];
+export const MOMENTS: { feeling: string; frame: string; move: string; light: string; body: string; sound: string }[];
+/** The rules of some crafts as short text, for your own question to a model. */
+export function craftRules(ids?: string[]): string;
 export function meter(ask: Ask): Metered; export function lettersOf(question: Question): { system: number; prompt: number; schema: number; shared: number; sent: number };
 export function chooseQuestion(input: CreateInput, library: Pick<WriterFiles, "films" | "kinds" | "skills">): Question & { list: { key: string; kind: string; also: string[]; ids: Record<string, string>; idea: string; title: string }[] };
 export function writeQuestion(input: CreateInput, template: Template, options?: { skill?: string; limits?: Record<string, number> }): Question;

@@ -11,6 +11,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
 - **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
 - **Ask once, and pay less for what can wait** (#188). `remember(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
+- **One home for the craft of a film** (#189). The rules for story, acting, camera, light, place, sound and cuts are in `film-craft.js`. The new skill `film-craft` and the questions to the model use the same ones, and `craftRules(["camera", "light"])` gives them for a question of your own. The questions of the library did not change.
 - Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 

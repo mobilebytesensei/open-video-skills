@@ -20,6 +20,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `hook-rules.js`, `hook-engine.js` | The one home of the rules for hooks, and the open questions of a series. The prompts and `../hook-engine/references/levels.md` take their rules from here |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `film-craft.js` | The one home of the rules for story, acting, camera, light, place, sound and cuts. `director.js` and the skill `film-craft` take them from here |
 | `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, and `meter()` |
 | `answers.js` | Keeps answers for later, and sends the questions of many films in batches |
 | `language.js` | A finished film in another language, with the same shots |

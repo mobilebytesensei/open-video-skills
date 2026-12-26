@@ -65,7 +65,7 @@ For a mystery, a series, horror or a film over three minutes, open `storycraft` 
 
 ## 4. The first three seconds
 
-All hooks come from [`hook-engine`](../hook-engine/GUIDE.md). For the opening, follow [its page on the first three seconds](../hook-engine/references/first-three-seconds.md): the method, the second line, the check that every video must pass, and what research says about why people stay. Then let its six viewers see the best three.
+What makes a story and a scene work comes from [`film-craft`](../film-craft/GUIDE.md). All hooks come from [`hook-engine`](../hook-engine/GUIDE.md). For the opening, follow [its page on the first three seconds](../hook-engine/references/first-three-seconds.md): the method, the second line, the check that every video must pass, and what research says about why people stay. Then let its six viewers see the best three.
 
 Is the film part of a series? Then `hooks.json` says which question it answers, and which it leaves open.
 
