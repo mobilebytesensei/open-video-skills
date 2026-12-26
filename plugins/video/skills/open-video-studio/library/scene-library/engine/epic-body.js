@@ -304,5 +304,5 @@ export default ({ stage, look }) => {
     const height = T * SCALE, chest = (-T + 154 * q.head + q.neck) * SCALE;
     return { height, size: 1, kind: "person", tall: q.tall, epic: true, sinks: (p) => { const legs = p.legs || (p.sit > 1.1 ? "kneel" : p.sit ? "seat" : ""); return SCALE * T * (legs === "lotus" ? 0.44 : legs === "kneel" ? 0.25 : legs === "seat" ? 0.2 * (p.sit || 1) : legs === "lunge" ? 0.055 : 0); }, model: { kind: "epic", q }, woman, aged: !!q.old, paw: q.skin, label: q.label, short: q.short || q.label, build: { shoulder: chest, waist: -T * (q.legs + 0.05) * SCALE, hip: HW * SCALE }, frame: { close: [0.62, 0.36, 0.86], extreme: [0.66, 0.2, 0.905], medium: [0.7, 0.62, 0.72] }, tags: ["person", "epic", ...(q.tags || [])], draw };
   };
-  return { person, S, line, dot, glow, gem, chain, beads, feather, mix, curve, poly, oval, tube, HEADS, TILAK, eyesOf: eyes, browsOf: brows, NIGHT, GOLD, DEEP, PALE, SCALE };
+  return { person, S, line, dot, glow, gem, chain, beads, feather, mix, curve, poly, oval, tube, HEADS, TILAK, CROWN, FRONT, BACK, hand, eyesOf: eyes, browsOf: brows, NIGHT, GOLD, DEEP, PALE, SCALE };
 };

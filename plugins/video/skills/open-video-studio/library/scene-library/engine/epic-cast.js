@@ -6,6 +6,7 @@ import heads from "./epic-heads.js";
 import acting from "./epic-acting.js";
 import things from "./epic-props.js";
 import places from "./epic-places.js";
+import drawn from "./epic-scenes.js";
 
 export default (kit) => {
   const body = bodies(kit), { person } = body; Object.assign(body, heads(kit, body));
@@ -73,7 +74,7 @@ export default (kit) => {
     yuyutsu: hero("Yuyutsu", 180, BROWN, "#a09470", "#efe4c8", "#a8662c", { face: "soft", crown: crown("band"), beard: beard("moustache", "", { curl: 0.4 }), tags: ["pandava", "kaurava"] }),
     somadatta: elder("Somadatta", 178, FAIR, "#a89a78", "#4a3424", "#c8a04a", { tags: ["kaurava", "king"] }),
     bahlika: elder("Bahlika", 180, PALE, "#988a80", "#34242c", "#a87a4a", { beard: beard("full", WHITE, { long: 180 }), tags: ["kaurava", "king"] }),
-    lakshmana: hero("Lakshmana Kumara", 175, WHEAT, "#a05054", "#2a1a24", "#d85a4a", { face: "soft", sw: 0.134, crown: crown("prince"), tags: ["kaurava", "young"] }),
+    "lakshmana-kumara": hero("Lakshmana Kumara", 175, WHEAT, "#a05054", "#2a1a24", "#d85a4a", { face: "soft", sw: 0.134, crown: crown("prince"), tags: ["kaurava", "young"] }),
     vrishasena: hero("Vrishasena", 180, GOLDEN, "#d8a03c", "#7a2a1c", "#f0a02c", { face: "soft", earring: "sun", quiver: "#d8502c", crown: crown("band"), tags: ["kaurava", "young"] }),
     // ---- The house of Hastinapura ----
     kunti: lady("Kunti", 166, FAIR, { old: true, colour: "#f3ead8", shirt: "#d8c8a8", shawl: "#f8f2e4", veil: "#f8f2e4", hem: "#c88a3c", jewels: 1, hair: { colour: GREY }, tilak: "sandal", tags: ["queen", "pandava"] }),
@@ -144,7 +145,7 @@ export default (kit) => {
     brahmin: man("Brahmin", 172, WHEAT, { face: "lean", colour: "#fbf3df", hem: "#d8602c", shawl: "#f4b04a", sash: "", jewels: 0, thread: true, hair: { style: "short", front: "thin", colour: "#2a1c1c" }, tilak: "shiva", tags: ["people"] }), disciple: man("Young disciple", 158, BROWN, { sw: 0.128, colour: "#e8902c", hem: "#a8502c", shawl: "#f4b04a", sash: "", jewels: 0, thread: true, sandal: "", hair: { style: "short", front: "swept", bun: true }, tilak: "sandal", tags: ["people", "young"] }), gopi: lady("Gopi", 163, WHEAT, { colour: "#e8a02c", shirt: "#8a2a6a", shawl: "#f07a4a", jewels: 2, maang: true, hair: { style: "braid", flowers: "#fff3d8" }, tags: ["people", "gokul"] }), gopa: man("Cowherd", 165, BROWN, { face: "round", sw: 0.134, colour: "#f0e0b8", sash: "#c8502c", hem: "#c8502c", jewels: 0, sandal: "", beadsOf: "#c8502c", hair: { style: "curls", front: "curls" }, crown: crown("turban", { colour: "#4a8a5a" }), tilak: "vishnu", tags: ["people", "gokul"] }),
     "epic-villager": man("Villager of old", 172, BROWN, { colour: "#d8c8a8", shawl: "#a89a7a", sash: "", hem: "#8a6a3a", jewels: 0, beard: beard("moustache"), crown: crown("turban", { colour: "#d8c8a8" }), tilak: "none", tags: ["people"] }), "epic-mother": lady("Mother of old", 162, BROWN, { colour: "#8a5a3a", shirt: "#4a6a4a", shawl: "#b88a5a", veil: "#b88a5a", jewels: 1, hair: { sindoor: true }, tags: ["people"] }), "epic-child": man("Child of old", 118, BROWN, { age: "child", face: "round", sw: 0.138, legs: 0.43, neck: 20, colour: "#e8d0a0", hem: "#c8502c", jewels: 0, sandal: "", eye: { w: 19, h: 13 }, hair: { style: "short", front: "swept" }, tags: ["people", "child"] }),
   };
-  return { characters, actions: acting(kit.stage), ...things(kit, body), worlds: places(kit, body), voices: voicesOf(characters) };
+  return { characters, actions: acting(kit.stage), ...things(kit, body), worlds: places(kit, body), scenes: drawn(kit, body), voices: voicesOf(characters) };
 };
 
 /** A voice for everyone: Indian voices, high or low, slow or quick, so that two people in one scene never sound alike. */
