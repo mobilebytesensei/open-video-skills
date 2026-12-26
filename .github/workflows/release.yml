@@ -27,6 +27,17 @@ jobs:
           echo "TAG=$tag" >> "$GITHUB_ENV"
           node build.mjs --release dist
           cd dist && zip -qr "../$tag.zip" .
+      # Applications take a release by themselves, so it has to keep every promise of the one before. Only a new first number (3.0.0) may break one.
+      - name: Check that the last release can move to it
+        working-directory: plugins/video/skills/open-video-studio/library/scene-library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$TAG" in *-v*.0.0) exit 0 ;; esac
+          last="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" -q .tag_name)"
+          gh release download "$last" --pattern "$last.zip" --dir "$RUNNER_TEMP/last"
+          unzip -q "$RUNNER_TEMP/last/$last.zip" -d "$RUNNER_TEMP/last/files"
+          node dist/adopt.mjs dist --from "$RUNNER_TEMP/last/files"
       - name: Attach them to a release
         working-directory: plugins/video/skills/open-video-studio/library/scene-library
         env:
