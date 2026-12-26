@@ -33,6 +33,39 @@
      "pattern": "^[0-9a-f]{64}$"
     }
    }
+  },
+  "text": {
+   "type": "object",
+   "description": "The words for a public page, in English and Hindi. Show them as they are. The source is texts.json of the library.",
+   "required": [
+    "about",
+    "long"
+   ],
+   "properties": {
+    "about": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "One sentence that a viewer understands."
+    },
+    "long": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "Two or three sentences: what it looks like and what it is good for."
+    },
+    "good_for": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "On a style: a few topics, each one also a tag of some template. Missing when there is none. For a template use its tags."
+    }
+   }
   }
  },
  "type": "object",
@@ -64,7 +97,8 @@
   "retired",
   "names",
   "ways",
-  "shapes"
+  "shapes",
+  "needs"
  ],
  "properties": {
   "name": {
@@ -177,7 +211,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "cartoon",
        "board",
        "3d",
@@ -232,6 +268,10 @@
      "length",
      "engine",
      "plays",
+     "format",
+     "mode",
+     "lengths",
+     "speaks",
      "styles",
      "voices",
      "inputs",
@@ -239,7 +279,8 @@
      "changes",
      "preview",
      "since",
-     "series"
+     "series",
+     "needs"
     ],
     "properties": {
      "id": {
@@ -280,18 +321,91 @@
      "formats": {
       "type": "array",
       "items": {
-       "enum": [
+       "type": "string",
+       "description": "More may be added.",
+       "examples": [
         "vertical",
         "wide",
         "square"
        ]
       }
      },
+     "format": {
+      "type": "string",
+      "examples": [
+       "vertical",
+       "wide",
+       "square"
+      ],
+      "description": "The shape it is made for. formats has every shape that it can be made in. More may be added."
+     },
+     "mode": {
+      "type": "string",
+      "examples": [
+       "short",
+       "long"
+      ],
+      "description": "The mode of the film as it is. More may be added."
+     },
+     "lengths": {
+      "type": "object",
+      "description": "The seconds that it can last, for each mode that fits. Ask shapeFor() instead of comparing them yourself.",
+      "properties": {
+       "short": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       },
+       "long": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     },
+     "speaks": {
+      "type": "boolean",
+      "description": "false: nobody says a word, so skip the voices and use the music and the sounds."
+     },
+     "browser": {
+      "type": "string",
+      "description": "Only for a studio template: the template that tells the same film in the browser."
+     },
      "seconds": {
       "type": "number"
      },
      "length": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "short",
        "medium",
        "long"
@@ -301,11 +415,12 @@
       "type": "string"
      },
      "plays": {
-      "enum": [
+      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it: its field browser names the template that can. More may be added.",
+      "type": "string",
+      "examples": [
        "browser",
        "studio"
-      ],
-      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it."
+      ]
      },
      "styles": {
       "type": "array",
@@ -430,7 +545,8 @@
           },
           "age": {
            "type": "string",
-           "enum": [
+           "description": "More may be added.",
+           "examples": [
             "child",
             "adult",
             "old"
@@ -494,6 +610,14 @@
        "place": {
         "type": "string",
         "description": "The main place, which change.place replaces."
+       },
+       "host": {
+        "type": "string",
+        "description": "Who presents it. Only there when somebody does. Then change.host takes any character."
+       },
+       "pictures": {
+        "type": "integer",
+        "description": "How many pictures of a person's own find a place in it."
        }
       }
      },
@@ -525,11 +649,12 @@
       "description": "The id of the template that takes its place."
      },
      "writes": {
-      "enum": [
+      "description": "words: filling the inputs makes a new film. whole: most lines are fixed, so create() writes the film itself. More may be added.",
+      "type": "string",
+      "examples": [
        "words",
        "whole"
-      ],
-      "description": "words: filling the inputs makes a new film. whole: most lines are fixed, so create() writes the film itself."
+      ]
      },
      "versions": {
       "type": "object",
@@ -537,6 +662,20 @@
       "additionalProperties": {
        "type": "string"
       }
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for this template. Ids of needs. Leave the template out when one of them is unknown to you: offered() does that."
+     },
+     "code": {
+      "type": "string",
+      "description": "Changes when the film of the template changes."
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }
@@ -561,7 +700,8 @@
       "$ref": "#/$defs/label"
      },
      "about": {
-      "type": "string"
+      "type": "string",
+      "description": "The same sentence as text.about.en. For Hindi, read text."
      },
      "tags": {
       "type": "array",
@@ -613,6 +753,16 @@
        "type": "string"
       },
       "description": "Top and bottom of the background, and two accents."
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }
@@ -829,7 +979,14 @@
      "pack": {
       "type": "string"
      },
-     "fields": {}
+     "fields": {},
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
+     }
     }
    }
   },
@@ -944,7 +1101,9 @@
          "type": "string"
         },
         "type": {
-         "enum": [
+         "type": "string",
+         "description": "More may be added.",
+         "examples": [
           "text",
           "list",
           "number",
@@ -1545,6 +1704,23 @@
        "type": "string"
       },
       "description": "Older words. Do not show them."
+     },
+     "key": {
+      "type": "string",
+      "description": "The field of picked that holds the answer, for names that are a choice."
+     },
+     "control": {
+      "type": "string",
+      "examples": [
+       "one",
+       "roles",
+       "fields",
+       "text",
+       "colour",
+       "picture",
+       "pictures"
+      ],
+      "description": "How to show the choice. More may be added."
      }
     }
    }
@@ -1562,7 +1738,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "template",
        "story"
       ]
@@ -1610,7 +1788,9 @@
     ],
     "properties": {
      "id": {
-      "enum": [
+      "type": "string",
+      "description": "More may be added.",
+      "examples": [
        "vertical",
        "wide",
        "square"
@@ -1629,6 +1809,13 @@
       "type": "integer"
      }
     }
+   }
+  },
+  "needs": {
+   "type": "object",
+   "description": "Everything that a template or a choice can ask of an application, with what it means. offered() uses the ids.",
+   "additionalProperties": {
+    "type": "string"
    }
   }
  }

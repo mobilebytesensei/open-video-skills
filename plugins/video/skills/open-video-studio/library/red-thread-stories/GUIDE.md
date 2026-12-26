@@ -42,12 +42,12 @@ If the object or the ending does not hold up, say so and pick another story.
 
 About 150 words for 60 seconds. Four parts:
 
-1. **The object (0 to 5 seconds).** Show it doing something odd. Do not explain it yet.
+1. **The object (0 to 5 seconds).** Show it doing something odd. Do not explain it yet. Find the line with `../hook-engine/references/first-three-seconds.md`, and use only confirmed facts.
 2. **The owner (5 to 20 seconds).** Who had it, and what it meant to them.
 3. **The turn (20 to 45 seconds).** The choice, and what it costs. The object is lost, broken, hidden or handed over.
 4. **The object again (45 to 60 seconds).** The same thing, now with a different meaning. End on it. Do not state a moral.
 
-Use plain spoken sentences, mostly under 14 words. Name the object at least once in every part. Use dates only when they matter.
+Use plain spoken sentences, mostly under 14 words. Name the object at least once in every part. Each part ends on a question that the next one answers. Use dates only when they matter.
 
 Show the script with its fact list, and wait for the user's approval. For another voice or structure, the user can bring a script from a writing skill. Keep the object and the fact check.
 

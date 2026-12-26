@@ -1,0 +1,8 @@
+{ "version": 1, "language": "en", "premise": "A repair shop in a hill town", "total": 6, "episode": 0, "items": [
+  {"id":"universe","level":"universe","of":"","hook":"No clock in this town shows the same time.","asks":"Why did all the clocks part?","answer":"The town stopped them on the night of the flood, each family at the minute when it lost something.","from":1,"due":"end"},
+  {"id":"channel","level":"channel","of":"universe","hook":"Somebody brings a broken thing and lies about it.","asks":"What is today's lie hiding?","answer":"A kindness that they are ashamed of.","from":1,"due":"every"},
+  {"id":"series","level":"series","of":"universe","hook":"One parcel on the top shelf has no name.","asks":"Who left the parcel, and never came back?","answer":"Meera's own mother.","from":1,"due":6},
+  {"id":"meera","level":"character","of":"series","who":"Meera","hook":"She repairs every clock in town. Her own watch has stopped.","asks":"Why does Meera not repair her own watch?","answer":"It stopped when her mother left.","from":1,"due":5},
+  {"id":"e1","level":"episode","of":"series","hook":"He says the radio fell. It was cut with a knife.","asks":"Who cut the radio?","answer":"He did, so that his father would stop hearing the news of the war.","from":1,"due":1},
+  {"id":"e1-o1","level":"episode","of":"series","hook":"The radio plays, and says Meera's name.","asks":"Who is speaking to Meera on the radio?","answer":"An old recording of the town's choir.","from":1,"due":2}
+] }

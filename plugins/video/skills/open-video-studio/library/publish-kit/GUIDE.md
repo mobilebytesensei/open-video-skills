@@ -22,7 +22,7 @@ The film, its script or its `film.json`. If the user did not say, ask in one mes
 1. **Say the film in one sentence:** who wants what, and what is in the way. If you only have a topic, ask for the script. Never invent a detail, a number or a result.
 2. **Write five titles** for YouTube, each from a different side: the question that the film answers, the strangest true detail, the moment before the turn, the person, and the plain search words. Recommend one, and say why in half a line.
    - The first 40 characters carry the meaning.
-   - It opens the question and never gives the answer.
+   - It opens the question of the film and never gives the answer. The question is the episode hook from [`hook-engine`](../hook-engine/GUIDE.md): take it from the script or `hooks.json`, and do not make up another one.
    - Say it aloud. If nobody would say it to a friend, write it again.
 3. **Write the first line of the caption.** It is not the title again: it adds the reason to watch, or a second question. About 100 characters are seen before "more".
 4. **Write one version for each platform.** Use `references/platform-limits.md`.
@@ -42,6 +42,7 @@ The film, its script or its `film.json`. If the user did not say, ask in one mes
 
 ## Never
 
+- An answer from `hooks.json` in a title, a caption or a comment.
 - A title about something that is not in the film. A result, a price or a promise of health or money that the film does not prove.
 - "You won't believe", "shocking", "gone wrong", or a row of emojis in place of a reason.
 - Names of brands or people as hashtags when they are not in the film.

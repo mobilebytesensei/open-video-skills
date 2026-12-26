@@ -4,7 +4,7 @@ import { cardOnFace, coversFace } from "./info.js";
 import { structureOf } from "./playbook.js";
 import { CAST, EXPRESSIONS, actor, bodyOf } from "./cast.js";
 import { LIMITS, createFilm, normalise } from "./film.js";
-import { fontOf } from "./fonts.js";
+import { fontOf } from "./fonts.js"; import { SPANS } from "./lengths.js";
 import { feelingOf, plain } from "./feelings.js";
 import { HOOKS, scoreLine } from "./hooks.js";
 import { languageInfo, languageOf } from "./voices.js";
@@ -47,7 +47,7 @@ export const lint = (recipe, options = {}) => {
     if (made.shots[i].seconds > 7.5 && s.talk.length < 2 && !s.cuts.length && !s.elements.length && !s.pairs.length && s.camera !== "scene" && !s.cast.some((a) => a.beats.length || a.then || a.to !== a.x)) add(n, "frozen", `Nothing changes for ${made.shots[i].seconds.toFixed(1)} seconds.`, "Add beats, a cut, or split the shot.", true);
   });
   const look = (s) => `${s.world}|${s.light}|${s.camera}|${s.framing}`; if (film.shots.length > 2 && new Set(film.shots.map(look)).size === 1 && !film.shots.every((q) => q.scene?.draw)) add(0, "same", "Every shot has the same place, light and camera.", "Change the camera or the light between shots.", true);
-  const accent = [1, 3, 5].map((k) => parseInt(film.accent.slice(k, k + 2), 16) / 255), bright = accent[0] * 0.3 + accent[1] * 0.59 + accent[2] * 0.11; if ((film.captions === "bold" || film.captions === "neon" || film.closed !== "none") && bright < 0.22) add(0, "contrast", "The accent colour is too dark for words on a picture.", "Choose a lighter accent colour.", true); if (!long && made.settings.seconds > 90) add(0, "too-long", `The film is ${Math.round(made.settings.seconds)} seconds long.`, "Set mode to long, or cut shots.");
+  const accent = [1, 3, 5].map((k) => parseInt(film.accent.slice(k, k + 2), 16) / 255), bright = accent[0] * 0.3 + accent[1] * 0.59 + accent[2] * 0.11; if ((film.captions === "bold" || film.captions === "neon" || film.closed !== "none") && bright < 0.22) add(0, "contrast", "The accent colour is too dark for words on a picture.", "Choose a lighter accent colour.", true); if (!long && made.settings.seconds > SPANS.short.most) add(0, "too-long", `The film is ${Math.round(made.settings.seconds)} seconds long.`, "Set mode to long, or cut shots.");
   return out;
 };
 /** Put right what can be put right without changing a word: positions, lengths, missing names, colours. Gives { recipe, fixed, left }. */
@@ -62,7 +62,7 @@ export const repair = (recipe, options = {}) => {
   const left = lint(out, options); return { recipe: out, fixed: before.filter((v) => !left.some((w) => w.shot === v.shot && w.problem === v.problem && w.text === v.text)), left };
 };
 
-const HARD = /(?:\b(\p{L})\p{L}+\s+\1\p{L}+\s+\1\p{L}+\s+\1)|\d{5,}|\d+\.\d{3,}|\b[bcdfghjklmnpqrstvwxz]{5,}\b/iu, GREETING = /^(?:hi|hello|hey|welcome|good (?:morning|evening)|namaste|today (?:we|i)|in this video|let me tell|नमस्ते|हैलो|आज हम|hola|bonjour|bienvenid)/i;
+const HARD = /(?:\b(\p{L})\p{L}+\s+\1\p{L}+\s+\1\p{L}+\s+\1)|\d{5,}|\d+\.\d{3,}|\b[bcdfghjklmnpqrstvwxz]{5,}\b/iu, GREETING = /^(?:hi|hello|hey|welcome|good (?:morning|evening)|namaste|today (?:we|i)|in this video|let me tell|नमस्ते|हैलो|आज हम|hola|bonjour|bienvenid\p{L}*)(?![\p{L}\p{M}])/iu;
 const kindOf = (line) => { const text = plain(line).toLowerCase(), words = new Set(text.match(/[\p{L}\p{M}\p{N}]{3,}/gu) || []); let best = null, most = 0; for (const h of HOOKS) { const sample = `${h.example} ${h.label} ${h.how}`.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || [], n = new Set(sample.filter((w) => words.has(w))).size + (/\?/.test(h.example) && /\?/.test(text) ? 1.5 : 0) + (/^you\b|\byour\b/i.test(h.example) && /\byou\b|\byour\b/.test(text) ? 1 : 0) + (/\d/.test(h.example) && /\d/.test(text) ? 1.5 : 0); if (n > most) { most = n; best = h; } } return most >= 2 ? { id: best.id, label: best.label } : null; };
 /** A script as a list of { scene, by, say }. Takes scenes ([{ lines: [{ by, say }] }] or { narration }), a list of lines, or plain text with "Name: words". */
 export const readScript = (script) => { if (typeof script === "string") return script.split(/\n\s*\n/).flatMap((block, scene) => block.split(/\n/).map((v) => v.trim()).filter(Boolean).map((v) => { const m = /^([\p{L}][\p{L}\p{M}\p{N} .'-]{0,24}):\s+(.+)$/u.exec(v); return { scene, by: m ? m[1].trim() : "", say: m ? m[2] : v }; })); const scenes = Array.isArray(script) ? script : script?.scenes || []; return scenes.flatMap((s, scene) => (typeof s === "string" ? [{ scene, by: "", say: s }] : s.say ? [{ scene, by: s.by || s.speaker || "", say: s.say, seconds: s.seconds, feel: s.feel }] : [...(s.narration ? [{ scene, by: "", say: s.narration, seconds: s.seconds }] : []), ...(s.lines || []).map((l) => (typeof l === "string" ? { scene, by: "", say: l } : { scene, by: l.by || l.speaker || "", say: l.say || l.text || "", seconds: l.seconds, feel: l.feel }))])).filter((l) => String(l.say || "").trim()); };

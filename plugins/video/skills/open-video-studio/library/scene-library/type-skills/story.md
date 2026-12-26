@@ -2,7 +2,7 @@
 **For:** a made-up tale with a beginning, a turn and an end: mystery, wonder, love, fear, small dramas.
 
 ## Choose the shape
-One impossible thing in an ordinary place: horror and mystery. Two people and one object: love and drama. An old person at a fire: folk tale, with a storyteller. The same cast every day: a series.
+One impossible thing in an ordinary place: horror and mystery. Two people and one object: love and drama. An old person at a fire: folk tale, with a storyteller. The same cast every day: a series. A secret between two people: a chat on a phone, six to eight short messages, and a long pause before the last one.
 
 ## Write it
 1. Know the last line first. It changes what the first line meant.
