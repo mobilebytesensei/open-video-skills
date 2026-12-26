@@ -78,9 +78,9 @@ For the finest film, write `film.js` instead and give every shot yourself. `../r
 
 ## A new world
 
-1. **People.** `kit/figure.js` makes one from numbers: `body` (male, age, muscle, weight, tall), `skin`, `locks`, `beard`, `wear`. Give each person one thing that is known at once from far away: a colour, a hair line, a way to stand. `../ramayana-universe/cast.js` makes over 70 people from one table.
+1. **People.** `kit/figure.js` makes one from numbers: `body` (male, age, muscle, weight, tall), `skin`, `locks`, `beard`, `wear`. Give each person one thing that is known at once from far away: a colour, a hair line, a way to stand. `../ramayana-universe/cast.js` makes over 150 people from two tables.
 2. **Places.** `kit/world.js` has ground, grass, trees, rocks, water, mountains, sky, mist, flames, columns and a city. `make()` in `../ramayana-universe/places.js` builds a place from a short description.
-3. **Animals and crowds.** `kit/beasts/`: deer, horse, elephant, Jatayu, Garuda, and `crowd.js` with hundreds of figures. `kit/creature.js` lets an animal act, look and speak like a person. `kit/chariot.js` is a chariot with its horses.
+3. **Animals and crowds.** `kit/beasts/`: deer, horse, elephant, Jatayu, Garuda, Kabandha, and `crowd.js` with hundreds of figures. `kit/creature.js` lets an animal act, look and speak like a person. `kit/chariot.js` is a chariot with its horses.
 4. `films/screenplay.js` of a world says which name is which person and which place.
 
 Every person is dressed: `kit/dress.js` gives a lower cloth, and a blouse to a woman, when a description forgets them. Do not take that away, and make no undressed pictures, also not for tests.

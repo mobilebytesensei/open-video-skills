@@ -20,7 +20,8 @@ for (const p of PLUMES) p.shut = between(p.d, UP, p.set, p.out);
 
 const COLOURS = { back: "#7a5f45", breast: "#a48a69", edge: "#c9b48e", wing: "#2b211a", cover: "#8c7253", under: "#a3927a", ruff: "#e2d8c4", down: "#ece6da", skin: "#8d7f7c", flush: "#a8746a", beak: "#a89c86", tip: "#3a332c", leg: "#8a8278" };
 
-export const makeJatayu = ({ scale = 1, colours = {}, seed = 5, age = 1, feathered = 3400 } = {}) => {
+/** burnt: true gives the wings of Sampati, his elder brother, that the sun burnt: few long feathers are left, short and black at the ends. */
+export const makeJatayu = ({ scale = 1, colours = {}, seed = 5, age = 1, feathered = 3400, burnt = false } = {}) => {
   const C = Object.fromEntries(Object.entries({ ...COLOURS, ...colours }).map(([k, v]) => [k, tone(v)])), rnd = dice(seed), vary = (c, by = 0.16) => c.clone().multiplyScalar(1 - by / 2 + by * rnd());
   const names = ["L", "R"].flatMap((s) => PLUMES.flatMap((_, i) => [`f${i}${s}`, `g${i}${s}`]));
   const s = new Skeleton([["hips", null, [0, 0.86, -0.1]], ["chest", "hips", [0, 1.08, 0.04]], ["neck1", "chest", [0, 1.27, 0.15]], ["neck2", "neck1", [0, 1.4, 0.245]], ["neck3", "neck2", [0, 1.53, 0.27]], ["neck4", "neck3", [0, 1.65, 0.25]], ["head", "neck4", [0, 1.735, 0.262]], ["jaw", "head", [0, 1.722, 0.295]],
@@ -40,7 +41,7 @@ export const makeJatayu = ({ scale = 1, colours = {}, seed = 5, age = 1, feather
     { bone: "armL", a: J.armL, b: J.foreL, ra: 0.075, rb: 0.045, k: 0.05, wide: [1, 0.7, 1.3] }, { bone: "foreL", a: J.foreL, b: J.handL, ra: 0.045, rb: 0.034, k: 0.03, wide: [1, 0.7, 1.5] }, { bone: "handL", a: J.handL, b: J.endL, ra: 0.034, rb: 0.016, k: 0.02, wide: [1, 0.7, 1.4] }], wrinkle);
   const headward = (y, z) => y > 1.36 && z > 0.05, low = (y) => y < 0.4, group = new THREE.Group(), hides = [], add = (part, material, shadow) => { const h = new Hide(part, material, { shadow }); hides.push(h); group.add(h.mesh); return h; };
   const body = bindSkin(skinOf(flesh, { cell: 0.014, keep: (x, y, z) => !(headward(y - 0.015, z) && Math.abs(x) < 0.1) && !low(y + 0.015) }), flesh, s, { soft: 0.025 }), rough = hideMaterial({ rough: 0.85, grain: 0.01 });
-  add(colourOf(body, (x, y) => (Math.abs(x) > 0.2 ? C.cover : y < 0.6 ? C.breast : C.back).clone().multiplyScalar(0.45)), rough);
+  add(colourOf(body, (x, y) => (Math.abs(x) > 0.2 ? (burnt ? C.skin.clone().lerp(C.tip, 0.5) : C.cover) : y < 0.6 ? C.breast : C.back).clone().multiplyScalar(0.45)), rough);
   const skin = bindSkin(skinOf(flesh, { cell: 0.0055, keep: (x, y, z) => headward(y, z) && Math.abs(x) < 0.12 }), flesh, s, { soft: 0.016 });
   add(colourOf(skin, (x, y, z) => { const c = C.skin.clone().lerp(C.flush, 0.55 * cloud(x * 30, y * 24, z * 30) * smooth(1.72, 1.4, y)).lerp(C.down, 0.25); const eye = Math.hypot(Math.abs(x) - 0.045, y - 1.76, z - 0.312); return c.multiplyScalar(mix(0.42, 1, smooth(0.012, 0.03, eye)) * mix(1, 0.6, smooth(0.335, 0.365, z))); }), hideMaterial({ rough: 0.6, grain: 0.004, relief: 0.8, vary: 0.3, creases: 0.6 }));
   const legs = bindSkin(skinOf(flesh, { cell: 0.007, keep: (_, y) => low(y) }), flesh, s, { soft: 0.012 }); add(colourOf(legs, (x, y, z) => C.leg.clone().multiplyScalar(0.7 + 0.4 * cloud(x * 60, y * 60, z * 60))), hideMaterial({ rough: 0.55, grain: 0.007, relief: 1.2, vary: 0.5, creases: 0.9, shine: 0.5 }));
@@ -71,6 +72,10 @@ export const makeJatayu = ({ scale = 1, colours = {}, seed = 5, age = 1, feather
     row(0.5, 0.016, 0.02, C.cover.clone().lerp(C.wing, 0.35), 0.1); row(0.34, 0.03, 0.01, C.cover, 0.085); row(0.23, 0.041, -0.01, C.cover, 0.075); row(0.5, -0.016, 0.02, C.under, 0.1); row(0.3, -0.026, 0.0, C.under, 0.085); }); }
   const tailUp = V(0, 0.62, -0.78).normalize(), tailWay = V(0, -0.78, -0.62).normalize(), fan = (i) => (i / (TAIL - 1) - 0.5) * 2;
   for (let i = 0; i < TAIL; i++) { const k = fan(i), d = tailWay.clone().applyAxisAngle(tailUp, k * 0.16), at = V(k * 0.045, 0.71, -0.25).addScaledVector(tailUp, 0.012 - Math.abs(k) * 0.012), bones = [[s.index[`tf${i}`], 1]]; long.push({ at, along: d, up: tailUp, long: 0.47 - 0.05 * k * k, wide: 0.095, kind: 1, droop: 0.04, colour: vary(C.wing, 0.3), shade: 0.8, bones }); for (const [y, l] of [[0.015, 0.24], [-0.015, 0.2]]) long.push({ at: at.clone().addScaledVector(tailUp, y), along: d, up: tailUp, long: l, wide: 0.09, droop: 0.08, colour: vary(C.cover, 0.3), end: C.edge, bones }); }
+  if (burnt) { // The sun took most of his wings
+    const fire = dice(seed + 77), coal = tone("#17110e"), left = {}, stays = (q) => (left[q] ??= fire() < 0.4 ? 0 : 0.34 + 0.4 * fire()), of = (f) => /^f(\d+)[LR]$/.exec(s.bones[f.bones[0][0]].name), kept = long.filter((f) => !of(f) || stays(f.bones[0][0]) > 0);
+    for (const f of kept) if (of(f)) { const k = stays(f.bones[0][0]), small = f.long < 0.42; f.long *= small ? mix(0.55, 0.95, fire()) : k * (0.85 + 0.3 * fire()); f.wide *= small ? 0.8 : 0.62; f.droop = (f.droop || 0) + 0.12 * fire(); f.colour.lerp(coal, 0.55 + 0.35 * fire()); f.end = coal; } long.length = 0; long.push(...kept);
+    const thin = list.filter((f) => Math.abs(f.at.x) < 0.2 || f.at.y < 1.1 || f.kind > 1 || fire() < 0.5); for (const f of thin) if (Math.abs(f.at.x) > 0.19 && f.kind === 0) { f.long *= 0.55 + 0.4 * fire(); f.colour.lerp(coal, 0.35 + 0.5 * fire()); f.end = coal; } list.length = 0; list.push(...thin); }
   add(feathers(list, { steps: 3 }), plume); add(feathers(long, { steps: 6 }), plume);
 
   // ---- Movement ----
