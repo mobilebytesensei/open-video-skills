@@ -118,12 +118,15 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 
 The test for a hook: would a stranger think "I have to know what happens next"? An ordinary event fails it. "You are five minutes late" happens to everyone. "Tomorrow's newspaper says I vanish at 9:14. It is 9:09" does not.
 
+Every kind of film gets such an opening: an explainer, a quiz, the news and a comparison too. Do not name the subject first. Weak: "What happens when you pay by phone". Strong: "The money left your phone. The shop does not have it yet. So where is it?"
+
 1. Write six first lines, each a different kind from `HOOKS` in `engine/hooks.js`. Start from the strangest true thing in the story, not from its beginning.
 2. Drop every line that could happen to anyone on an ordinary day. Keep the one with the most of these: something impossible or forbidden, something to lose, one exact detail, a question with no answer yet.
 3. Build the first shot from three things at once, in `open`:
    - `event`: what happens on the screen before a word is understood. There are 14, such as `peek` (the worst moment first, then a rewind), `eyes`, `freeze`, `giant` and `crack`. For `peek`, `shot` is the number of the shot to show.
    - the spoken line, said with a strong feeling
    - `words`: two to five big words that work without sound and do not repeat the line
+   - `clear`: true when the first shot has a heading, a chart or other words. It darkens the picture behind the big words. `lint` finds this as `words-on-words`, and `repair` sets it.
 4. Save three other ways to open it in `openings`, each `{ "say", "words", "event" }`.
 5. Run `hookCheck(createFilm(recipe))`, which gives a score out of 100 and says how to fix each weak point. Then judge the line yourself, because a score cannot hear whether a line is good.
 6. Keep the promise. The end must answer the first line, with something better than the viewer's guess.

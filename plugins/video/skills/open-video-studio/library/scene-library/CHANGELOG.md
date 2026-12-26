@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.26.0
+
+Old recipes draw exactly the same pictures.
+
+- **Stronger openings in every kind of film.** Before, explainers, quizzes, news and comparisons began with a quiet chart. Now 118 templates start with something that happens on the screen, a stronger first line and big words. The big words are a new field, `big`, in the templates that people fill in.
+- The rules that `create()` and `direct()` send say the same, and the model writes six first lines before it chooses one.
+- `open.clear` darkens the picture behind the big words. `lint` has a new warning, `words-on-words`, and `repair` sets the field.
+
 ## 2.25.0
 
 Old recipes draw exactly the same pictures.
