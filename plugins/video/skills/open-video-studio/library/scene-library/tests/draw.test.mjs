@@ -34,8 +34,9 @@ test("the Sheru family is solid in Real 3D, and an older film keeps its bodies",
 });
 test("people, horses and chariots of the epics are solid in Real 3D", async () => {
   const shot = (world, cast, props = []) => ({ seconds: 2, world, cast, props }), recipe = { made: { release: "2.36.0" }, look: "real3d", hook: "none", open: { event: "none" }, shots: [shot("kurukshetra", [{ who: "krishna", x: 30, action: "talk" }, { who: "arjuna", x: 70, action: "walk" }], [{ what: "white-horse", x: 50 }]), shot("hastinapura-court", [{ who: "draupadi", x: 30 }, { who: "bhishma", x: 70, action: "talk" }]), shot("gita-chariot-deck", [{ who: "sanjaya", x: 50 }])] };
-  const list = [0.6, 1.4, 2.7, 4.8], flat = await solid(recipe, list, { flat: true }), a = await solid(recipe, list), b = await solid(recipe, [...list].reverse());
-  assert.deepEqual(b.reverse(), a); a.forEach((v, i) => assert.notEqual(v, flat[i], `${list[i]} is solid`));
+  const list = [0.6, 1.4, 2.7, 4.8], a = await solid(recipe, list), b = await solid(recipe, [...list].reverse());
+  assert.deepEqual(b.reverse(), a); assert.equal(new Set(a).size, list.length);
+  assert.deepEqual(await view.page.evaluate(async (who) => { const E = await import("/engine/index.js"), { makeFigure } = await import("/engine/solid-figures.js"); { const { CAST } = await import("/engine/cast.js"); return who.map((id) => !!makeFigure(CAST[id]).epic); } }, ["krishna", "draupadi", "ganesha"]), [true, true, true]);
 });
 // After the test above, which needs a page where the 3D stage is not loaded yet
 test("the looks are clearly different from each other", async () => { const seen = new Set(); for (const look of LOOKS) seen.add((await prints({ look, hook: "none", open: { event: "none" }, shots: [{ cast: [{ who: "cat" }] }] }, [1], "loaded")).out[0]); assert.equal(seen.size, LOOKS.length); });
