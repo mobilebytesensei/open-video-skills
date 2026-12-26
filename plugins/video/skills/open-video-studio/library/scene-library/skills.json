@@ -462,7 +462,7 @@
    "name": "platform-rules-check",
    "category": "publish",
    "label": "Before You Post",
-   "summary": "Checks the AI label, made-for-kids, music rights, claims and settings before the upload",
+   "summary": "Checks AI label, made-for-kids, music rights, claims and repeated content before the upload",
    "best_for": "Videos with AI voices or pictures, films for children, facts and adverts",
    "limits": "A careful reading and no legal advice. Rules change, so it looks again when it can search",
    "needs": "The film or script. Web search helps",
@@ -471,7 +471,8 @@
    "actions": [
     "Check my video before I post it",
     "Do I need the AI label?",
-    "Is my video made for kids?"
+    "Is my video made for kids?",
+    "Is it safe to run several channels?"
    ]
   },
   {

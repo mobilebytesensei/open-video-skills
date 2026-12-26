@@ -6,6 +6,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **A story told in a phone chat.** The new scene `phone` draws a phone of our own design: messages pop in one by one, three dots move while somebody writes, and older messages go up. Two templates use it, `chat-the-neighbour-below` in English and Hindi, and both people have a voice.
 - **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
 - `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
 - The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
@@ -25,6 +26,13 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - Fixed: `adopt.mjs` could not read `--can` with a full path.
 - **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` now stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
 - **Own pictures stay off faces** in shots that two people fill. The picture goes between them or beside them, and when there is no good place in front, it goes behind them. A film that was saved with 2.34.0 keeps its pictures as they are.
+- **The tall family of Sheru Bhai.** Fourteen characters on one scale, with grown-up bodies and real heights: `tall-sheru` (205 cm), `tall-hirani` (184), `tall-shamsher`, `tall-golu`, `tall-shera`, `tall-kaalu`, `tall-bunty`, `tall-kesari`, `tall-rani`, `tall-chinki`, `tall-dadi`, `tall-barasingha`, and two new ones: `tall-mishti` (a bear who makes sweets) and `tall-bijli` (a leopard who mends engines). They stand beside the first family, which is unchanged. Use one family in a film, not both.
+- `tall-sheru` wears a red gamcha and a brass bell. `tall-sheru-classic` is the same body with the sunglasses and chain of the first Sheru. Change one for the other with `--role tall-sheru=tall-sheru-classic`.
+- **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
+- **Four Hindi love stories:** `sheru-bina-naam-ki-chitthi`, `sheru-maa-ko-sab-pata-hai`, `golu-chalis-dibbe-laddoo` and `shamsher-sau-rupaye`.
+- `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
+- **Starter episodes are samples now.** Everybody who picks a series gets the same ten, so preview them and do not publish them. `starterRequest()` gives `create()` what it needs to write a channel's own episodes from the first one on. It needs the `angle` of the person. The ten samples are still in `starters.json`, unchanged.
+- **Is this film too close to another one?** `filmPrint()` makes a small print of a film, with numbers in place of its words. `sameness()` compares it with the films of the channel, of other channels and of the library (`samplePrints()`), and says what to change. See "Before you publish" in `HOST.md`.
 
 ## 2.34.0
 

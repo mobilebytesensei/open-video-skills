@@ -267,7 +267,22 @@
     "rani-wild",
     "shamsher-wild",
     "shera-wild",
-    "hirani-wild"
+    "hirani-wild",
+    "tall-sheru-classic",
+    "tall-sheru",
+    "tall-hirani",
+    "tall-shamsher",
+    "tall-golu",
+    "tall-shera",
+    "tall-kaalu",
+    "tall-bunty",
+    "tall-kesari",
+    "tall-rani",
+    "tall-chinki",
+    "tall-dadi",
+    "tall-barasingha",
+    "tall-mishti",
+    "tall-bijli"
    ]
   },
   "closed": {
@@ -701,7 +716,11 @@
        "sheru-adda",
        "lotus-pond",
        "chai-tapri",
-       "kaala-pahad"
+       "kaala-pahad",
+       "sheru-ghar",
+       "hirani-ghar",
+       "jhoola-bagh",
+       "mishti-bhandar"
       ]
      },
      "light": {
@@ -885,7 +904,22 @@
           "rani-wild",
           "shamsher-wild",
           "shera-wild",
-          "hirani-wild"
+          "hirani-wild",
+          "tall-sheru-classic",
+          "tall-sheru",
+          "tall-hirani",
+          "tall-shamsher",
+          "tall-golu",
+          "tall-shera",
+          "tall-kaalu",
+          "tall-bunty",
+          "tall-kesari",
+          "tall-rani",
+          "tall-chinki",
+          "tall-dadi",
+          "tall-barasingha",
+          "tall-mishti",
+          "tall-bijli"
          ]
         },
         "x": {
