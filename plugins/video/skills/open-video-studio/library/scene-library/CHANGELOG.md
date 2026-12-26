@@ -2,6 +2,13 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## Next
+
+Old recipes draw exactly the same pictures.
+
+- **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
+- Fixed: `adopt.mjs` could not read `--can` with a full path.
+
 ## 2.34.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
