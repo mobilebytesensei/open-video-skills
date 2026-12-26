@@ -32,7 +32,7 @@ const clouds = (e, n = 5, y = 0.2) => [0.12, (c) => each(n, (i, h) => { const x 
 const ridge = (e, depth, colour, y, height, seed, rough = 0) => [depth, (c) => { const p = [[-e.W, e.H * 2], [-e.W, y]]; for (let i = 0; i <= 14; i++) p.push([-e.W + (i / 14) * e.W * 3, y - hash(i * 3 + seed) * height - (rough ? (i % 2) * rough : 0)]); p.push([e.W * 2, y], [e.W * 2, e.H * 2]); (rough ? poly(c, p) : () => curve(c, p))(); c.fillStyle = e.k(colour); c.fill(); }];
 const ground = (e, colour, edge, detail) => [1, (c) => { c.fillStyle = linear(c, 0, e.G - 30, 0, e.H + 200, e.k(colour), e.k(mix(colour, "#2a1a5a", 0.3))); c.fillRect(-e.W, e.G - 34, e.W * 3, e.H * 2); if (edge) { c.fillStyle = e.k(edge); c.fillRect(-e.W, e.G - 40, e.W * 3, 12); } detail?.(c); }];
 const across = (e, step, draw, from = -600) => { for (let x = from, i = 0; x < e.W + 600; x += step, i++) draw(x, i); };
-const tree = (c, k, t, x, y, s, colour = "#5fb35a", kind = "round", seed = 1) => at(c, x, y, Math.sin(t * 0.8 + x) * 0.012, s, s, () => {
+const tree = (c, k, t, x, y, s, colour = "#5fb35a", kind = "round", seed = 1) => c.solid?.tree?.(c, { x, y, s, colour, kind, seed, t }) || at(c, x, y, Math.sin(t * 0.8 + x) * 0.012, s, s, () => {
   solid(c, k, () => curve(c, [[-22, 6], [-13, -90], [-18, -170], [18, -170], [13, -90], [24, 6]]), "#8a5a3c");
   if (kind === "pine") for (let i = 0; i < 4; i++) solid(c, k, poly(c, [[-112 + i * 20, -70 - i * 66], [112 - i * 20, -70 - i * 66], [0, -196 - i * 66]]), mix(colour, "#ffffff", i * 0.06));
   else if (kind === "palm") for (let i = 0; i < 7; i++) at(c, 0, -176, -PI + (i / 6) * PI + Math.sin(t + i) * 0.05, 1, 1, () => solid(c, k, () => curve(c, [[0, -8], [70, -34], [150, 22], [70, 2], [0, 8]]), mix(colour, "#20603a", (i % 2) * 0.25), { width: 4 }));
@@ -203,7 +203,7 @@ for (const { id, label, tags, art } of MORE) { PROP[id] = drawing(art, { solid, 
 /** Add a prop: draw(c, k, { t, level }) with its base at y 0. */
 export const addProp = (id, draw, info = {}) => { PROP[id] = draw; PROP_INFO[id] = info; if (!PROPS.includes(id)) PROPS.push(id); };
 export const PROPS = Object.keys(PROP);
-export const prop = (c, what, { x = 0, y = 0, s = 1, k, t = 0, shade = false, ...o }) => { if (!PROP[what]) return; if (shade) shadow(c, x, y + 4, 110 * s, 18 * s, 0.32); at(c, x, y, o.turn || 0, s, s, () => PROP[what](c, k, { t, ...o })); };
+export const prop = (c, what, { x = 0, y = 0, s = 1, k, t = 0, shade = false, ...o }) => { if (!PROP[what] || c.solid?.prop?.(c, what, { x, y, s, t, ...o })) return; if (shade) shadow(c, x, y + 4, 110 * s, 18 * s, 0.32); at(c, x, y, o.turn || 0, s, s, () => PROP[what](c, k, { t, ...o })); };
 
 // ---- Effects over the whole picture ----
 const fall = (e, n, speed, draw) => (c) => each(n, (i, h) => { const life = e.H + 160, y = ((h(2) * life + e.t * speed * (0.7 + h(3) * 0.6)) % life) - 80; draw(c, ((h(1) * 1.3 - 0.15) * e.W) + Math.sin(e.t * (0.6 + h(4)) + i) * 30, y, h, i); });
