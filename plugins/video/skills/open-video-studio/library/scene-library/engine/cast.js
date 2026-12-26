@@ -1,6 +1,6 @@
 // Characters. Each one stands on y 0 and is about 260 units tall. Colours go through k(), which applies the light of the scene.
 import { TAU, at, blink, box, clamp, curve, ease, eye, form, glow, hash, keys, leaf, limb, mix, mouth, oval, radial, ring, seg, shadow } from "./stage.js";
-import { edge, limbTint, paint } from "./look.js";
+import { edge, inSolid, limbTint, paint } from "./look.js";
 
 const INK = "#2a1a35", PI = Math.PI;
 const rect = (c, x, y, w, h, r) => () => box(c, x, y, w, h, r);
@@ -158,6 +158,8 @@ const BODY = { necklace: (c, k) => { for (let i = -3; i <= 3; i++) dot(c, k, i *
 const AGES = { child: { size: 0.82, head: 1.06 }, teen: { size: 0.92 }, adult: {}, elder: { size: 0.93, hair: "#d9d6dd" } }, BUILDS = { slim: 0.86, normal: 1, broad: 1.16, round: 1.34 };
 /** What a recipe may say about its own people and animals. Shown in schema.json. */
 export const DESIGN = { ages: Object.keys(AGES), builds: Object.keys(BUILDS), hair: ["short", "spiky", "bun", "curly", "bald", "long", "pony", "braids", "afro", "wavy", "bob", "side", "mohawk", "topknot"], tops: ["tee", "kurta", "saree", "suit", "coat", "apron", "overalls", "space", "star", "hoodie", "uniform", "sports", "jacket", "sherwani", "dress"], hats: ["none", "turban", "cap", "chef", "straw", "crown", "hijab", "helmet", "band", "feather"], extras: [...Object.keys(EXTRAS), ...Object.keys(BODY), "crack"], ears: ["cat", "dog", "fox", "round", "long", "big", "crest", "tuft", "none", "leaf"], tails: ["long", "bush", "short", "none", "fan"], shapes: ["round", "box", "tall", "drop", "star", "cloud", "pot", "cup", "bottle", "leaf"] };
+/** The small drawings on clothes and faces, for the 3D figures. */
+export const DETAILS = { TOP, EXTRAS, BODY };
 const person = (o) => { const wide = BUILDS[o.build] || 1, big = o.head || AGES[o.age]?.head || 1; const q = { skin: "#d99a6c", hair: "#2d1c22", style: "short", top: "tee", colour: "#e8694a", two: "#3a5f9c", legs: "#33456e", shoe: "#c8413b", size: 1, iris: "#4a2c1a", ...AGES[o.age], ...o }; const skirt = q.top === "saree" || q.top === "dress" || q.top === "coat" || q.top === "kurta";
   return { height: 285 * q.size, size: q.size, kind: "person", design: q, tags: q.tags || [], draw: (c, p, k) => at(c, 0, 0, 0, q.size, q.size, () => {
     if (q.cape) solid(c, k, () => curve(c, [[-40, -136], [40, -136], [86 + Math.sin(p.time * 4) * 10, -14], [0, -26], [-86 + Math.sin(p.time * 4 + 1) * 10, -14]]), q.cape);
@@ -320,8 +322,8 @@ export const bodyOf = (film, who) => (film?.characters?.[who] ? design(film.char
 
 const mix2 = (a, b, k) => a + (b - a) * k;
 /** Draw a character. `aim` puts the hands on two points of the scene, `holds` and `wears` are props, drawn by `prop`. */
-export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood, flip = 1, scale = 1, x = 0, y = 0, moving = false, alpha = 1, voice, look, round = 0, change = 1, from, beat: hit = 0, body, much = 1, aim, holds, wears, prop, lean = 0, seated = false }) => {
-  const def = body || CAST[who]; if (!def) return;
+/** How a character stands at this moment: the pose, and where its middle, its feet and its size are. The flat drawing and the 3D figure both use it. */
+export const poseOf = (def, { action = "idle", t = 0, seed = 1, level, mood, flip = 1, scale = 1, x = 0, y = 0, voice, look, round = 0, change = 1, from, beat: hit = 0, much = 1, aim, lean = 0, seated = false }) => {
   const a = (ACTIONS[action] || ACTIONS.idle)(t + seed * 0.37, seed), p = { ...REST, ...a, time: t + seed * 1.7, seed, level };
   const wear = (id, k) => { const v = EXPRESSIONS[id]; if (v) for (const [part, n] of Object.entries(v)) p[part] = mix2(p[part] || 0, id === "happy" && part === "smile" ? Math.max(p.smile, n) : n, k); }; if (change < 1) wear(from, (1 - change) * much); wear(mood, change * much); // one face melts into the next
   if (look) p.look = look; p.lean += lean;
@@ -330,10 +332,15 @@ export const actor = (c, who, { action = "idle", t = 0, seed = 1, k, level, mood
   const breathe = 1 + Math.sin(p.time * 2.4) * 0.012, sq = p.squash * breathe, lift = def.floats && !["fly", "float"].includes(action) ? -70 + Math.sin(p.time * 1.6) * 14 : 0; if (seated && !p.sit) { p.sit = 1; p.seat = 1; } if (def.stiff || def.floats) p.sit = 0;
   const sink = (p.sit || 0) * (def.kind === "animal" ? 12 : 34) * (def.size || 1), roll = (p.roll || 0) * (def.floats ? 0.3 : 1), turn = p.lean * flip + roll * PI / 2 * flip, top = y + (p.y + lift + sink - roll * 44) * scale, left = x - roll * def.height * 0.45 * scale * flip, wide = (scale * flip * (p.flat ?? 1)) / Math.sqrt(sq), size = def.size || 1;
   if (aim) p.aim = aim.map((q) => { if (!q) return null; const dx = q[0] - left, dy = q[1] - top, n = Math.cos(-turn), m = Math.sin(-turn); return [(dx * n - dy * m) / wide / size, (dx * m + dy * n) / (scale * sq) / size]; });
+  return { p, turn, top, left, wide, tall: scale * sq, size, lift, roll, sink };
+};
+export const actor = (c, who, o) => {
+  const { action = "idle", k, scale = 1, x = 0, y = 0, alpha = 1, body, holds, wears, prop, level } = o, def = body || CAST[who]; if (!def) return; if (inSolid(c)?.actor(c, def, o)) return;
+  const { p, turn, top, left, wide, tall, size, lift, roll } = poseOf(def, o);
   c.save(); c.globalAlpha *= alpha;
   shadow(c, x, y + 4, 92 * scale * (1 + (p.y + lift) / 700) * (1 + roll * 0.6), 18 * scale, 0.36 * (1 + (p.y + lift) / 420));
   if (p.seat && p.sit) at(c, x, y, 0, scale * size, scale * size, () => { for (const s of [-1, 1]) solid(c, k, rect(c, s * 66 - 6, -34, 12, 36, 3), "#8a5a3c", { width: 4 }); solid(c, k, rect(c, -82, -48, 164, 22, 9), "#c98a52"); });
-  at(c, left, top, turn, wide, scale * sq, () => { def.draw(c, p, k); if (p.holds === "book" && !holds) at(c, 0, -100, 0, 1, 1, () => { solid(c, k, poly(c, [[0, 8], [-52, -8], [-52, 46], [0, 60], [52, 46], [52, -8]]), "#fff6de"); stroke(c, k, INK, 4, () => { c.moveTo(0, 8); c.lineTo(0, 60); }); });
+  at(c, left, top, turn, wide, tall, () => { def.draw(c, p, k); if (p.holds === "book" && !holds) at(c, 0, -100, 0, 1, 1, () => { solid(c, k, poly(c, [[0, 8], [-52, -8], [-52, 46], [0, 60], [52, 46], [52, -8]]), "#fff6de"); stroke(c, k, INK, 4, () => { c.moveTo(0, 8); c.lineTo(0, 60); }); });
     const what = holds || p.prop, grip = p.grip && [p.grip[0] * size, p.grip[1] * size]; if (what && what !== "none" && prop && grip) { const g = p.both && p.gripLeft ? [(grip[0] + p.gripLeft[0] * size) / 2, grip[1] + 14] : grip; prop(c, what, { x: g[0], y: g[1] + 12, s: p.both ? 0.62 : 0.4, k, t: p.time, level }); if (grip) dot(c, k, grip[0], grip[1], 10 * size, def.design?.skin || def.design?.foot || "#fff6e6"); }
     if (wears && prop) prop(c, wears, { x: 0, y: -def.height + 34 * size, s: 0.42 * size, k, t: p.time, level }); });
   if (action === "sleep") for (let i = 0; i < 3; i++) { const q = (p.time * 0.35 + i / 3) % 1; c.save(); c.globalAlpha *= Math.sin(q * PI) * 0.9; c.fillStyle = "#ffffff"; c.strokeStyle = INK; c.lineWidth = 5; c.font = `800 ${(26 + q * 30) * scale}px system-ui, sans-serif`; const zx = x + (60 + q * 60) * scale, zy = y - (def.height * 0.85 + q * 110) * scale; c.strokeText("z", zx, zy); c.fillText("z", zx, zy); c.restore(); }

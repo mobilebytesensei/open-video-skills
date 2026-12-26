@@ -12,6 +12,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/new-looks.js`, `engine/sheru-*.js` | Eight more art styles; the family of Sheru Bhai with its places and its 3D scene (`engine/three.js` is a cut-down copy of three.js 0.188.0, MIT, loaded only when a film needs it) |
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
+| `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; materials and shapes. The last three load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
@@ -59,6 +60,7 @@ Websites take each release by themselves, so nobody there reads the change first
 
 - **Prop:** one line in `engine/more-props.js`. The top of that file explains the letters.
 - **Place:** `room()` or `outside()` in `engine/world.js` builds one from a colour, a floor and things that stand in it.
+- **A new body part, coat or detail** of a character: look at it in `real3d` too.
 - **Style** (an art style): an entry in `LOOKS` in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
 - **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
 - **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.

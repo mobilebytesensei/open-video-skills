@@ -265,7 +265,7 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **Before the first frame**, call `await loadFonts(fontsFor(film.film))`, `await loadPictures(film.film)` and `await settle(film)`, in that order. A browser that has just started can draw the first frames a little differently. `settle` draws until the picture stays the same, and tells you in `changed` what was different. `render.mjs` does this by itself.
 
-**3D scenes.** `sheru-3d` is drawn with WebGL. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
+**3D scenes.** The style `real3d` and the scene `sheru-3d` are drawn with WebGL. `loadPictures` fetches the 3D part for them, about 0.7 MB more to read in a page that has the engine as files, so do not skip it. Without WebGL, `real3d` draws the same film flat. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
 
 ## Record it yourself
 
