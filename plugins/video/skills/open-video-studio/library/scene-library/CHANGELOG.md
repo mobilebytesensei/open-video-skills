@@ -24,6 +24,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **The types say where each function is.** The first lines of `scene-library.d.ts` name the functions that are not in `scene-library.js`, and a test compares the types with the files of a release. `lineKey` and `openSpoken` were promised but in no file: they are in `voices/scene-voices.js` now.
 - **A translated or retold film is found** (#159). `create()` gives `made.plot`: who, what, the steps, and how it ends, always in English. It comes in the answer that writes the film, so there is no extra call. `filmPrint(film, { plot: made.plot })` keeps it as numbers, and `sameness()` compares it without a model. A new story on the same subject is not stopped. Without `plot` everything works as before.
 - `habits` can name `story`: most of the last films had the same goal, trouble, turn and end.
+- **Several pictures at once.** The new scene `screens` shows two to four small shots at the same moment: security cameras with a running clock, or one screen cut in two. Two templates use it, each in English and Hindi: `cat-on-camera-two` and `both-sides-of-the-wall`.
+- **A secret diary.** The new scene `diary` draws one page: a date, a small moving drawing, and words that a pencil writes. `secret-diary-of-a-dog` uses it, in English and Hindi.
 
 ## 2.35.0
 

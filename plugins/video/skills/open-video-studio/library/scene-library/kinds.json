@@ -404,6 +404,12 @@
   "office-worker-in-the-wild": {"kind": "comedy", "title": {"hi": "ऑफ़िस के जंगल में"}},
   "office-worker-in-the-wild-hi": {"kind": "comedy", "title": {"en": "The Office Worker in the Wild"}},
   "king-who-sold-the-night": {"kind": "story", "also": ["kids"], "title": {"hi": "जिस राजा ने रात बेच दी"}},
-  "king-who-sold-the-night-hi": {"kind": "story", "also": ["kids"], "title": {"en": "The King Who Sold the Night"}}
+  "king-who-sold-the-night-hi": {"kind": "story", "also": ["kids"], "title": {"en": "The King Who Sold the Night"}},
+  "cat-on-camera-two": {"kind": "comedy", "also": ["story"], "title": {"hi": "कैमरा दो ने क्या देखा"}},
+  "cat-on-camera-two-hi": {"kind": "comedy", "also": ["story"], "title": {"en": "What Camera Two Saw"}},
+  "both-sides-of-the-wall": {"kind": "story", "title": {"hi": "दीवार के दोनों तरफ़"}},
+  "both-sides-of-the-wall-hi": {"kind": "story", "title": {"en": "Both Sides of the Wall"}},
+  "secret-diary-of-a-dog": {"kind": "comedy", "also": ["kids"], "title": {"hi": "एक कुत्ते की गुप्त डायरी"}},
+  "secret-diary-of-a-dog-hi": {"kind": "comedy", "also": ["kids"], "title": {"en": "The Secret Diary of a Dog"}}
  }
 }
