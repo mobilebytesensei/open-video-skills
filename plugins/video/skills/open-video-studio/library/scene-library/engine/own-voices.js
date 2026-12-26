@@ -9,6 +9,7 @@ export const voiceRows = (list) => { const seen = new Set(); return (Array.isArr
 export const speaking = (rows, code) => { const fits = rows.filter((v) => { const all = [].concat(v.languages || []); return !code || !all.length || all.some((l) => short(l) === short(code)); }); return fits.length ? fits : rows; };
 /** Woman or man, and child, adult or old: what is known about a character. An empty word means that both fit. known is what the catalogue says about the speaker. */
 export const personOf = (who, design, known = {}) => {
+  if (design?.builder === "copy" && design.of && design.of !== who && (design.sounds || "auto") === "auto") return personOf(design.of, undefined, known); // a copy is who its original is
   if (who === "narrator") return { sex: known.sex || "", age: "adult" }; const person = castById(who), d = cleanCharacters({ one: design || person?.design }).characters.one, m = mannerOf(d) || MANNERS[who], age = (CHILD.includes(d?.sounds) && "child") || (OLD.includes(d?.sounds) && "old") || AGE[plain(d?.age)] || (CHILD.includes(who) ? "child" : OLD.includes(who) ? "old" : known.age || "adult");
   const boy = who === "boy" || (age === "child" && d && m?.pace === MANNERS.boy.pace); return { sex: boy ? "man" : person ? SEX[person.sex] : m ? SEX[m.sex] : known.sex || "", age }; // the library speaks a boy with a woman's voice
 };
