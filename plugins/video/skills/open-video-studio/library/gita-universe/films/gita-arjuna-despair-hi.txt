@@ -1,0 +1,431 @@
+title: मार्ग
+language: hi
+music: raga-grief
+accent: #f2b63c
+closed: clean
+pace: krishna = 0.88
+pace: bhishma = 0.85
+pace: arjuna = 0.96
+
+// THE WAY. The Bhagavad Gita as one morning between two friends. About twelve minutes. The numbers are the verses that a line follows, in our own words, from the Sanskrit.
+// "ours" is a line that we made up. All thoughts and the narrator are ours. Scenes that are not in the Gita name the book they come from.
+// THE QUESTION OF THE FILM: how do I go on, when every way hurts somebody I love?
+// THE SHAPE: he breaks, he is heard, he argues, he understands, and then nobody decides for him.
+// KRISHNA: he asks and shows. He never orders. The Gita does say to Arjuna several times "therefore fight" (2.18, 2.37, 11.33). It also says at the end "think it over, and do as you wish" (18.63). We tell it from that end, and say so in the description.
+// ACTING: Arjuna is not weak. He is the strongest man on the field, and he can't bear what his strength is for. Krishna suffers with him and smiles only once that he has been asked.
+// THINGS THAT COME BACK: the arrow that has left the string, the reins, the dust on a child, and the bow on the floor.
+
+// CAMERA: we don't see the armies. A man sits on the floor of a chariot, and his bow lies where it should never lie.
+== gita-chariot-deck | morning
+@ krishna 30 listen, arjuna 68 sit-low despair
+! wind
+[wide push-in]
+~ लाखों लोग एक आदमी के *उठने* की राह देख रहे थे।
+[close arjuna push-in]
+> arjuna sit-low crying | 2.8
+~ और वह… उठना *नहीं* चाहता था।
+
+# युद्ध से पहले की रात | raga-peace
+// Mahabharata, Udyoga Parva: Arjuna chose Krishna without weapons, and Duryodhana took the army. The talk by the fire is ours.
+// CAMERA: fire on two faces. Krishna works with the horses, like any driver.
+== war-camp | night
+@ krishna 32 idle tender, arjuna 68 look-far
++ campfire 50 front, white-horse 14 back
+ARJUNA (curious): सोए नहीं, कृष्ण?
+KRISHNA (tender): घोड़ों को पानी दे रहा था। कल इन्हें बहुत *दौड़ना* है।
+ARJUNA (laughing): पूरी सेना मिल सकती थी मुझे। और मैंने *सारथी* माँग लिया।
+KRISHNA (happy): पछता रहे हो?
+ARJUNA (tender): एक पल के लिए भी *नहीं*।
+@ abhimanyu 88 idle excited
+ABHIMANYU (excited): पिताजी! कल मैं भी आपके साथ लड़ूँगा। पितामह भी देखेंगे, मैं *कैसा* बाण चलाता हूँ!
+ARJUNA (proud, bless): जाओ, सो जाओ। योद्धा को *नींद* भी चाहिए।
+@ -abhimanyu
+ARJUNA (thinks, worried): पितामह… कल मेरे *सामने* होंगे।
+KRISHNA (thinks, sad): आज वह इसे सोच रहा है। कल वह इसे *देखेगा*।
+
+// Ours. Draupadi asked in the hall whether what is right has died. She is the reason why he can't simply go home.
+== war-camp | night
+@ draupadi 34 look-far sad, arjuna 68 idle
++ campfire 86 back
+DRAUPADI (calm): कल जीत लेकर मत लौटना, अर्जुन।
+ARJUNA (surprised): तो क्या लेकर *लौटूँ*?
+DRAUPADI (sad): *उत्तर*। उस दिन पूरी सभा से मैंने एक प्रश्न पूछा था। आज तक किसी ने नहीं दिया।
+ARJUNA (thinks, sad): उस दिन भी मेरे हाथ में धनुष था। और मैं… *बैठा* रहा।
+> draupadi look-far sad, arjuna sad | 2.6
+
+# बीच में | raga-war
+== gita-chariot-deck | morning
+@ krishna 33 reins, arjuna 66 hold-bow proud
+! conch
+! horses
+// 1.21, 1.22
+ARJUNA (proud, loud 85): आगे, अच्युत! ठीक *बीचोंबीच* रोकिए।
+KRISHNA (calm, reins): जैसा तुम कहो।
+// 1.24, 1.25
+[wide pull-back]
+> krishna reins, arjuna look-far proud | 2.8
+~ रथ रुका। ठीक भीष्म और द्रोण के *सामने*।
+// CAMERA: from here the camera comes closer to Arjuna with each face that he sees, and never goes back until he has fallen.
+// Mahabharata, Bhishma Parva 110 (107 in some editions): as a child he climbed on Bhishma's lap, covered with dust, and called him father
+== hastinapura-court | sunset
+@ bhishma 60 sit-low happy, epic-child 36 run happy
+EPIC CHILD (happy, loud 85): पिताजी! पिताजी!
+BHISHMA (laughing): अरे, मेरे सफ़ेद वस्त्र! पिता नहीं, बेटा। मैं तुम्हारे पिता का *पिता* हूँ।
+> bhishma love happy, epic-child love happy | 2.6
+== kurukshetra | morning
+@ bhishma 50 hold-bow sad
+[close bhishma push-in]
+BHISHMA (thinks, sad): वही आँखें। आज भी *धूल* से भरी हैं।
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 hold-bow worried
+// 1.34
+ARJUNA (worried): वे… मामा शल्य। वह लक्ष्मण, दुर्योधन का बेटा। अभिमन्यु के साथ *खेलता* था।
+== kurukshetra | morning
+@ karna 34 proud, duryodhana 66 proud
+// Mahabharata, Udyoga Parva: Krishna has told Karna that he is the eldest brother of the Pandavas. Arjuna does not know.
+KRISHNA (voice, sad): और वह, जिसे तुम शत्रु कहते हो… वह भी तुम्हारा *भाई* है। यह मैं तुम्हें बता नहीं सकता।
+== gita-chariot-deck | morning
+@ krishna 33 listen sad, arjuna 66 hold-bow scared
+// 1.28
+ARJUNA (scared, wait 1): कृष्ण… ये तो सब… *मेरे* हैं।
+
+# गाण्डीव | raga-grief
+// CAMERA: no cuts away in the first half. He must be allowed to break in front of us. Krishna holds the reins, and does not turn round at once.
+== gita-chariot-deck | morning
+@ krishna 33 listen sad, arjuna 66 shiver scared
+// 1.29, 1.30
+ARJUNA (scared): मेरे हाथ देखिए। ये *काँप* रहे हैं। मेरे हाथ कभी नहीं काँपे।
+ARJUNA (scared): त्वचा जल रही है। सिर घूम रहा है। मैं… खड़ा *नहीं* रह सकता।
+KRISHNA (thinks, tender): साँस लो, मित्र। मैं यहीं हूँ।
+// 1.32, 1.33
+ARJUNA (desperate): किसके लिए जीतूँ? जिनके साथ बैठकर हँसना था… वे ही *सामने* खड़े हैं!
+// 1.36
+ARJUNA (angry): वे लोभ में अंधे हैं, मैं जानता हूँ। पर मैं तो *देख* सकता हूँ!
+// 1.40 to 1.44
+ARJUNA (sad): एक घर टूटता है, तो केवल लोग नहीं मरते। उसकी रीतें, उसकी कहानियाँ… सब *मर* जाता है।
+// The friends and the enemies see him sit down. Ours.
+== kurukshetra | morning
+@ duryodhana 34 proud, karna 66 arms-folded
+DURYODHANA (laughing): देखो! महान अर्जुन… *डर* गया!
+KARNA (calm): वह डरा नहीं है। डरा हुआ आदमी *भागता* है।
+KARNA (thinks, sad): काश मेरे पास भी कोई होता… जिसके सामने मैं *बैठ* सकता।
+== kurukshetra | morning
+@ abhimanyu 36 look-far worried, bhima 68 arms-folded
+ABHIMANYU (worried): काका… पिताजी *रो* रहे हैं?
+BHIMA (tender): हाँ।
+ABHIMANYU (scared): योद्धा भी रोते हैं?
+BHIMA (sad): जो न रोए… उससे *डरना*, बेटा।
+== gita-chariot-deck | morning
+@ krishna 33 listen sad, arjuna 66 cry crying
+// 1.45, 1.46
+ARJUNA (crying): राज्य के लोभ में हम अपनों को मारने चले आए। मुझे *मार* दें वे। मैं हाथ नहीं उठाऊँगा।
+// 1.47. CAMERA: the bow falls. No music for a moment. Then the wind.
+[full arjuna push-in]
+> arjuna drop-bow crying, krishna look-far sad | 4
+! wind
+@ arjuna 66 sit-low despair
+~ जिस धनुष की आवाज़ से सेनाएँ काँपती थीं… वह लकड़ी की तरह *गिरा*।
+[wide pull-back]
+> arjuna sit-low crying, krishna listen sad | 3.4
+
+// The blind king hears it, and hopes. The question is ours; Sanjaya tells him everything, as in the text.
+== royal-chamber | night
+@ sanjaya 66 look-far sad, dhritarashtra 32 listen
+SANJAYA (sad): महाराज… अर्जुन ने धनुष *रख* दिया है।
+DHRITARASHTRA (hopeful): तो… मेरे बेटे *बच* गए?
+SANJAYA (calm): आपके बेटे तो तब बचते, जब *आप* उन्हें रोकते।
+DHRITARASHTRA (thinks, sad): पूछना नहीं था। उत्तर मैं *जानता* हूँ।
+
+# तुम यह नहीं हो | raga-peace
+// CAMERA: Krishna turns round. For the first time both are at the same height. He does not touch the bow.
+== gita-chariot-deck | morning
+@ krishna 36 sit-low sad, arjuna 66 sit-low despair
+// 2.2
+KRISHNA (tender, wait 1): यह अँधेरा… इसी घड़ी *क्यों* आया, अर्जुन?
+// 2.4
+ARJUNA (desperate): जिनके पाँव छूता आया, उन पर बाण *कैसे* चलाऊँ? बताइए!
+// 2.3
+KRISHNA (tender): मैंने तुम्हें हारते देखा है। रोते देखा है। पर अपने आप को *छोड़ते*… कभी नहीं।
+// 2.5
+ARJUNA (sad): भीख माँग लूँगा। कम से कम रोटी पर उनका *लहू* नहीं होगा।
+// 2.6
+ARJUNA (worried): जीतूँ तो बुरा। हारूँ तो बुरा। दोनों रास्ते… *अँधेरे* में जाते हैं।
+KRISHNA (thinks, tender): पूछो, पार्थ। बस एक बार *पूछो*। बिना पूछे दिया हुआ उत्तर… बोझ होता है।
+// 2.7. ACTING: the turn of the whole Gita. A proud man says "I don't know". Leave the silence before it as long as it needs.
+[close arjuna push-in]
+> arjuna look-far crying | 2.8
+ARJUNA (sad, wait 2): मुझे… नहीं *पता*, कृष्ण।
+ARJUNA (sad, namaste): आज तक आप मेरे मित्र थे। आज… मुझे *सिखाइए*।
+// 2.10
+[close krishna push-in]
+> krishna bless tender | 3
+~ और दो सेनाओं के बीच… कृष्ण *मुस्कुराए*।
+
+# जो नहीं जाता | raga-dawn
+== gita-chariot-deck | morning | sunrays
+@ krishna 34 teach tender, arjuna 66 sit-low sad
+// 2.11
+KRISHNA (tender): तुम्हारी बातें समझदार की हैं, और आँसू बच्चे के। *दोनों* सच्चे हैं।
+// 2.13. CAMERA: one person in three ages. The same place, the same light.
+== ganga-ghat | morning
+@ epic-child 50 happy
+KRISHNA (voice, calm): गंगा किनारे धूल में खेलता वह बच्चा… अब *कहाँ* है?
+== gita-chariot-deck | morning | sunrays
+@ krishna 34 listen tender, arjuna 66 think
+ARJUNA (curious): वह? वह तो… मैं *हूँ*।
+KRISHNA (calm): न वह शरीर रहा, न वह आवाज़। फिर भी तुम कहते हो, मैं हूँ। वह कौन है, जो *बदला* नहीं?
+ARJUNA (thinks, surprised): मैंने उस बच्चे के लिए कभी *शोक* नहीं किया…
+// 2.22, 2.20
+KRISHNA (tender, teach): पुराना वस्त्र उतरता है, पहनने वाला नहीं मरता। पितामह को देखो। वे अपने शरीर से बहुत *बड़े* हैं।
+// 2.14. He may cry: the Gita doesn't say that there is no pain. It says that pain comes and goes
+ARJUNA (sad): फिर यह दर्द क्यों नहीं *जाता*?
+KRISHNA (tender, wait 1): दर्द आएगा। सर्दी की तरह आएगा, और *जाएगा*। उससे लड़ो मत। उसे बीत जाने दो।
+// 2.27, 2.28
+KRISHNA (calm): जो आया है, वह जाएगा। जो गया है, वह *लौटेगा*। बीच में जितना साथ मिला… वही अनमोल है।
+> arjuna cry sad, krishna bless tender | 3
+
+// The question that every honest listener has. After 6.32, 12.13 and 13.28: who sees himself in all does not hurt himself in others.
+ARJUNA (angry): अगर आत्मा मरती ही नहीं… तो फिर *किसी* को भी मार दो! इसमें बुरा क्या है?
+KRISHNA (thinks, happy): आख़िर उसने पूछ लिया।
+KRISHNA (calm, wait 1): जिसने यह सच में जाना, अर्जुन, उसका हाथ कठोर नहीं होता। *काँपता* है।
+KRISHNA (tender): क्योंकि सामने वाले में भी उसे… अपना ही *चेहरा* दिखता है।
+== kurukshetra | sunset
+@ kaurava-soldier 32 look-far sad, pandava-soldier 68 look-far sad
+[wide push-in]
+> kaurava-soldier look-far sad, pandava-soldier look-far sad | 3
+ARJUNA (voice, sad): तो मेरे काँपते हाथ… *कमज़ोरी* नहीं थे?
+KRISHNA (voice, tender): वे तुम्हारा सबसे *सच्चा* हिस्सा थे।
+
+# छूटा हुआ तीर | raga-court
+// CAMERA: Krishna speaks to an archer about arrows. The picture goes to the days with his teacher. The example is ours, the thought is 2.47 and 2.48.
+== gita-chariot-deck | morning
+@ krishna 34 listen, arjuna 66 think worried
+ARJUNA (worried): और अगर मैं हार गया? अगर अभिमन्यु को… अगर मेरे कारण *कुछ* हो गया?
+KRISHNA (thinks, sad): इस प्रश्न का उत्तर मैं जानता हूँ। और यह *नहीं* कह सकता।
+== training-ground | morning
+@ drona 28 listen, arjuna 66 draw-bow
+KRISHNA (voice, calm): याद करो। धनुष खींचना *किसके* हाथ में था?
+ARJUNA (voice, calm): मेरे।
+KRISHNA (voice, calm): निशाना देखना? साँस रोकना?
+ARJUNA (voice, calm): मेरे हाथ में।
+! bowstring
+[close arjuna push-in]
+> arjuna draw-bow | 2.4
+KRISHNA (voice, suspense): और जब तीर *छूट* गया?
+== gita-chariot-deck | morning
+@ krishna 34 listen tender, arjuna 66 look-far surprised
+ARJUNA (surprised, wait 1): फिर तो… *हवा* का था।
+// 2.47
+KRISHNA (tender, teach): बस इतना ही मार्ग है। जो हाथ में है, उसे पूरे मन से करो। जो छूट गया… उसे *छूट* जाने दो।
+// 2.48. The Sanskrit is copied from the text
+* palm-leaf-verse | 11 | {"by": "krishna", "caption": "मिले या न मिले, भीतर से *सम* रहो। इसी समता का नाम योग है।", "place": "भगवद्गीता 2.48", "lines": ["सिद्ध्यसिद्ध्योः समो भूत्वा", "समत्वं योग उच्यते॥"]}
+@ krishna 34 listen, arjuna 66 think
+// 3.4, 3.8
+ARJUNA (hopeful): तो मैं कुछ न करूँ… और *बच* जाऊँ?
+KRISHNA (laughing): बैठे रहना भी तो एक काम है, पार्थ। और उसका भी *फल* आता है।
+
+# अपना रास्ता | raga-dawn
+== gita-chariot-deck | day
+@ krishna 34 listen, arjuna 66 look-far
+ARJUNA (sad): वन में रह जाता तो अच्छा था। वहाँ *शांति* थी।
+// Mahabharata, Vana Parva: the years in the forest. The joke is ours
+== forest-ashram | night
+@ arjuna 40 lie sleepy
++ great-bow 66 front
+KRISHNA (voice, laughing): वन में भी तुम धनुष सिरहाने रखकर *सोते* थे।
+== gita-chariot-deck | day
+@ krishna 34 listen happy, arjuna 66 idle
+ARJUNA (laughing): आपने देखा था?
+// 3.35, 18.47
+KRISHNA (tender): किसी और का जीवन, चाहे कितना सुंदर हो… तुम्हें *थका* देगा। अपना जीवन, टूटा-फूटा भी, तुम्हें खड़ा रखेगा।
+ARJUNA (curious): और आप? आपको तो कुछ *पाना* नहीं है। फिर घोड़े क्यों मलते हैं?
+// 3.22 to 3.24
+KRISHNA (happy): क्योंकि घोड़े *थके* थे।
+ARJUNA (thinks, surprised): बस? इतना ही *कारण*?
+// 3.21
+KRISHNA (calm): काम छोटा-बड़ा नहीं होता। मन *पूरा* या अधूरा होता है।
+
+# क्रोध की सीढ़ी | raga-court
+== gita-chariot-deck | sunset
+@ krishna 34 listen, arjuna 66 arms-folded angry
+// 3.36
+ARJUNA (angry): और उन्होंने जो किया? भरी सभा में द्रौपदी का *अपमान*? मैं वह भी भूल जाऊँ?
+KRISHNA (sad): भूलो मत। पर देखो, क्रोध *कहाँ* ले जाता है।
+// 2.62, 2.63. CAMERA: one man, one thought, four steps down. The light gets darker with each step.
+== indraprastha | day
+@ duryodhana 50 look-far
+KRISHNA (voice, calm): उसने एक महल देखा। बार-बार उसी को *सोचा*।
+== hastinapura-court | sunset
+@ duryodhana 50 think
+KRISHNA (voice, calm): सोचते-सोचते वह उसका हो गया। नहीं मिला… तो *क्रोध* आया।
+== dice-hall | night
+@ duryodhana 34 laugh angry, shakuni 68 throw-dice
+KRISHNA (voice, sad): क्रोध ने आँखें बंद कर दीं। भाई, *भाई* नहीं दिखा।
+== royal-chamber | night
+@ duryodhana 50 despair
+KRISHNA (voice, sad, wait 1): और अंत में वह अपने आप को भी *खो* बैठा।
+DURYODHANA (thinks, scared): यह महल इतना बड़ा… और इतना *ख़ाली* क्यों है?
+== gita-chariot-deck | sunset
+@ krishna 34 listen sad, arjuna 66 think sad
+ARJUNA (sad): उस दिन मैं भी जल रहा था। आज भी *जल* रहा हूँ।
+// 2.64, 3.37
+KRISHNA (tender): तो यह युद्ध पहले वहीं जीतो। *भीतर*। जो धनुष क्रोध से उठता है, वह पहले अपने को ही लगता है।
+
+# भागता हुआ मन | raga-peace
+== gita-chariot-deck | sunset
+@ krishna 34 listen tender, arjuna 66 sad
+// 6.34
+ARJUNA (tired): सुनता हूँ तो सब ठीक लगता है। अगले ही पल मन फिर वहीं *भाग* जाता है।
+KRISHNA (happy): सबका भागता है।
+// 6.35, 6.26
+KRISHNA (tender): घोड़ों को देखो। मैं इन्हें मारता नहीं। भटकते हैं, तो धीरे से *लौटा* लाता हूँ। बस। फिर से। और फिर से।
+// Ours: the breath. CAMERA: nobody speaks. The wind gets quiet.
+KRISHNA (secret): अभी। इसी पल। एक *साँस*… मेरे साथ।
+[two arjuna push-in]
+> arjuna meditate, krishna meditate tender | 4.4
+// 6.38, 6.40
+ARJUNA (worried): और अगर मैं कोशिश करके भी *गिर* गया?
+KRISHNA (tender, bless): भलाई की ओर चला एक भी क़दम… कभी *बेकार* नहीं जाता।
+
+# पछतावा | raga-grief
+// Mahabharata, Adi Parva: Ekalavya learned alone in the forest. Drona asked for his thumb, so that nobody would be better than Arjuna. We show no knife and no wound.
+== gita-chariot-deck | sunset
+@ krishna 34 listen, arjuna 66 look-far sad
+ARJUNA (sad, wait 1): एक बात है… जो मैंने किसी से नहीं *कही*।
+== forest-ashram | day
+@ ekalavya 34 draw-bow, drona 70 look-far sad
+ARJUNA (voice, sad): एक लड़का था। एकलव्य। मुझसे *अच्छा* धनुर्धर।
+ARJUNA (voice, crying): गुरुजी ने उसका अँगूठा माँग लिया… ताकि मैं *सबसे* अच्छा रहूँ। और मैं… चुप रहा।
+> ekalavya namaste sad, drona look-far sad | 3
+== gita-chariot-deck | sunset
+@ krishna 34 listen sad, arjuna 66 cry crying
+ARJUNA (crying): ऐसे आदमी को आप *मार्ग* दिखाएँगे?
+// 4.36, 9.30, 9.31
+KRISHNA (tender, wait 1): दीया यह नहीं पूछता, अँधेरा कितना *पुराना* है।
+KRISHNA (tender, bless): जिस पल मुड़े, उसी पल से… तुम *नए* हो। उसे याद रखना। अब किसी और के लिए चुप मत रहना।
+> arjuna namaste crying, krishna bless tender | 3
+
+# रोज़ का जीवन | raga-dawn
+// The person who watches has no war. This chapter is for them. CAMERA: a village, morning, small hands. Nothing great happens, and that is the point.
+== gita-chariot-deck | sunset
+@ krishna 34 listen, arjuna 66 idle
+ARJUNA (curious): यह केवल योद्धाओं के लिए है? जो खेत जोतता है… जो रोटी बनाती है… *उनके* लिए?
+KRISHNA (happy): उनके लिए *पहले*।
+// 6.16, 6.17
+== vrindavan | morning
+@ gopa 34 walk happy, epic-child 66 idle happy
++ sacred-cow 86 back
+KRISHNA (voice, calm): न बहुत खाना, न भूखे रहना। न बहुत सोना, न जागते रहना। जीवन को उसकी *लय* में रखो।
+// 3.13
+== gokul-home | day
+@ epic-mother 36 idle tender, epic-child 66 happy, epic-villager 88 namaste
+KRISHNA (voice, tender): जो केवल अपने लिए पकाता है, उसका पेट भरता है। जो *बाँटकर* खाता है… उसका मन भी।
+// 17.15. CAMERA: two people who don't want to begin
+== hastinapura-court | day
+@ minister 34 angry, charioteer 68 sad
+KRISHNA (voice, calm): सच बोलो। पर ऐसा सच, जो किसी को *तोड़े* नहीं।
+> minister bless tender, charioteer namaste happy | 2.6
+// 6.5
+== forest-ashram | night
+@ epic-villager 50 sit-low sad
+KRISHNA (voice, tender): और जब कोई साथ न हो, तो अपने *मित्र* बनो। अपने शत्रु नहीं।
+> epic-villager sit-low tender | 2.6
+== gita-chariot-deck | sunset
+@ krishna 34 tender, arjuna 66 listen tender
+ARJUNA (hopeful): इतना *सरल*?
+KRISHNA (laughing): सरल है। *आसान* नहीं।
+
+# मित्र | raga-wonder
+// 4.3: "you are my devotee and my friend". CAMERA: the closest two-shot of the film.
+== gita-chariot-deck | sunset
+@ krishna 36 idle tender, arjuna 64 think
+ARJUNA (curious, wait 1): आप कौन हैं, कृष्ण? सच में?
+KRISHNA (sly): आज सुबह तक… तुम्हारा *सारथी*।
+// Chapter 11 is another film: gita-universal-form. Here one look is enough.
+[extreme arjuna push-in]
+> arjuna look-far surprised | 3
+~ फिर अर्जुन ने वह देखा… जो शब्दों में *नहीं* समाता।
+== gita-cosmos | night
+@ krishna 50 bless
+[wide push-in]
+> krishna bless | 4
+== gita-chariot-deck | sunset
+@ krishna 36 idle tender, arjuna 64 namaste crying
+// 11.41, 11.42
+ARJUNA (crying): और मैं आपसे… घोड़ों को पानी *पिलवाता* रहा।
+// 5.29, 9.29
+KRISHNA (laughing): अच्छे घोड़े हैं।
+// 4.3, 18.64
+KRISHNA (tender, wait 1): मैं तुमसे ऊपर से नहीं बोल रहा, अर्जुन। *बग़ल* से बोल रहा हूँ। मित्र की तरह।
+> krishna love tender, arjuna love crying | 3.2
+
+# जैसा तुम चाहो | raga-peace
+// CAMERA: Krishna puts down the reins. That is the most important movement of the film. Both hands are open.
+== gita-chariot-deck | sunset
+@ krishna 34 idle, arjuna 66 idle think
+! wind
+// 18.63
+KRISHNA (calm): जो मैं जानता था, सब कह दिया। अब इस पर *सोचो*। पूरा सोचो।
+KRISHNA (calm, wait 1, reveal): और फिर… जैसा तुम *चाहो*, वैसा करो।
+// The Sanskrit is copied from the text
+* palm-leaf-verse | 9 | {"caption": "विमृश्यैतदशेषेण… यथेच्छसि तथा *कुरु*।", "place": "भगवद्गीता 18.63", "lines": ["विमृश्यैतदशेषेण", "यथेच्छसि तथा कुरु॥"]}
+@ krishna 34 idle, arjuna 66 idle surprised
+ARJUNA (surprised): आप मुझे… *आदेश* नहीं देंगे?
+KRISHNA (tender): आदेश से हाथ उठता है। *मन* नहीं।
+// Ours, after 18.64 and 18.65: "you are very dear to me"
+ARJUNA (worried): और अगर मैं रथ मोड़ने को *कहूँ*?
+KRISHNA (tender, wait 1): तो रथ मुड़ेगा। और तुम तब भी मुझे उतने ही *प्रिय* रहोगे।
+KRISHNA (thinks, tender): अब यह अकेला है। हर मनुष्य को यहाँ *अकेले* ही आना होता है।
+== royal-chamber | night
+@ sanjaya 66 listen, dhritarashtra 32 listen worried
+DHRITARASHTRA (worried): इतना सब कहकर… उसने *आज्ञा* नहीं दी?
+SANJAYA (tender): नहीं, महाराज। उसने अर्जुन को अर्जुन पर *छोड़* दिया।
+DHRITARASHTRA (thinks, sad): मुझसे भी सबने यही कहा था। सोचो। मैंने *सोचा*… और कुछ नहीं किया।
+// CAMERA: Arjuna alone. What he sees goes by without words: the lap, the arrow, the son. Give it time. No narrator.
+== gita-chariot-deck | sunset
+@ krishna 34 look-far, arjuna 66 look-far sad
+[close arjuna push-in]
+> arjuna look-far sad | 3.4
+== hastinapura-court | sunset
+@ bhishma 56 bless tender, epic-child 40 happy
+> epic-child touch-feet happy | 2.4
+== war-camp | night
+@ abhimanyu 50 idle happy
++ campfire 26 front
+> abhimanyu hold-bow proud | 2.4
+== hastinapura-court | night
+@ draupadi 50 look-far sad
+> draupadi look-far sad | 2.4
+== gita-chariot-deck | sunset
+@ krishna 34 look-far, arjuna 66 idle sad
+ARJUNA (thinks, calm): मैं घृणा से नहीं लड़ूँगा। जीत के लिए भी नहीं। जो मेरा है… बस वह *करूँगा*।
+// 18.73
+ARJUNA (calm, wait 2): धुंध हट गई, कृष्ण। मुझे *याद* आ गया, मैं कौन हूँ।
+// He picks up the bow himself. Krishna doesn't hand it to him
+! bowstring
+[full arjuna push-in]
+> arjuna hold-bow, krishna reins tender | 3.6
+KRISHNA (thinks, crying): मैंने नहीं उठाया इसे। यह *स्वयं* उठा है।
+
+# पहला क़दम | raga-dawn
+// Mahabharata, Bhishma Parva, straight after the Gita: Yudhishthira puts down his weapons and walks across to Bhishma and Drona, his brothers and Krishna behind him, to ask for their blessing. No arrow has flown yet.
+// CAMERA: empty hands crossing the field. Our film ends here, before the war.
+== kurukshetra | sunset
+@ yudhishthira 26 walk, arjuna 50 walk, bhishma 80 hold-bow sad
+~ और युद्ध से पहले, पाण्डव एक बार और उस पार गए। *ख़ाली* हाथ।
+> yudhishthira namaste sad, arjuna touch-feet crying | 3
+// In the text Bhishma says that he would have cursed him, had he not come. We soften it.
+BHISHMA (tender, bless): न आते… तो मुझे दुख होता। *विजयी* हो, बेटा।
+ARJUNA (crying): आपके वस्त्र… फिर *मैले* हो गए, पितामह।
+> bhishma love crying, arjuna love crying | 3.6
+// 18.78, only the feeling of it
+== gita-chariot-deck | sunset
+@ krishna 34 reins tender, arjuna 66 hold-bow
+KRISHNA (tender): चलें?
+ARJUNA (calm): आप *साथ* हैं न?
+[close krishna push-in]
+> krishna reins happy | 2.6
+KRISHNA (tender): हमेशा से।
+[wide pull-back]
+~ उन्होंने उसे रास्ता नहीं *चुना* दिया। रास्ता दिखाया। चलना… उसे ख़ुद था।
+> krishna reins, arjuna hold-bow | 3.6

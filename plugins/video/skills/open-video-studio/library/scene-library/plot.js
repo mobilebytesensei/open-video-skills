@@ -31,14 +31,22 @@ const words = (rows) => [...new Set(rows.flatMap((r) => r.toLowerCase().match(/[
 /** The plot as numbers, for the print of a film: `about` (who and what), `all` (every word of it), and `shape` (goal, against, turn and end). */
 export const plotPrint = (v, code) => { const plot = plotOf(v), codes = (rows) => words(rows).map(code).sort((a, b) => a - b); return plot && { about: codes([...plot.who, ...plot.things]), all: codes([...plot.who, ...plot.things, ...plot.real, ...plot.steps]), shape: Object.keys(SHAPE).map((key) => plot[key]) }; };
 
+/**
+ * The words that a channel uses all the time: its people, its bus, its island. They say nothing about a single film.
+ * Gives a function for one of these films: which words do at least two, and a third, of the other films have? The film itself is left out, so that a copy is still found.
+ */
+export const usualIn = (plots) => { const n = new Map(), rows = plots.filter((p) => Array.isArray(p?.all)); for (const p of rows) for (const v of p.all) n.set(v, (n.get(v) || 0) + 1); return (film) => { const own = new Set(film?.all || []), others = rows.length - (rows.includes(film) ? 1 : 0); return (v) => { const times = (n.get(v) || 0) - (rows.includes(film) && own.has(v) ? 1 : 0); return times >= 2 && times / others >= 1 / 3; }; }; };
+
 /** Fewer words than this say nothing. */
 const FEW = 6;
 const part = (a, b) => { const least = Math.min(a.length, b.length), set = new Set(b); return least ? a.filter((v) => set.has(v)).length / least : 0; };
 /**
  * Two plots: { level, words }. The numbers come from a test with real pairs, see tests/plots.json. Films that only share a subject stay clearly under them.
+ * `usual` says which words do not count, see usualIn().
  * A short plot with the same people and things, and the same way to the same end, is close with fewer equal words.
  */
-export const samePlot = (a, b) => {
+export const samePlot = (a, b, usual = null) => {
+  if (usual) [a, b] = [a, b].map((p) => p && Array.isArray(p.all) && { ...p, about: (p.about || []).filter((v) => !usual(v)), all: p.all.filter((v) => !usual(v)) });
   if (!Array.isArray(a?.all) || !Array.isArray(b?.all) || Math.min(a.all.length, b.all.length) < FEW) return { level: "fine", words: 0 };
   const all = part(a.all, b.all), shape = (a.shape || []).filter((v, i) => v && v === b.shape?.[i]).length;
   return { level: all >= 0.65 && shape >= 2 ? "same" : all >= 0.45 || (all >= 0.35 && shape >= 3 && part(a.about, b.about) >= 0.5) ? "close" : "fine", words: all };

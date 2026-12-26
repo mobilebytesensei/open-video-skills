@@ -7,6 +7,7 @@
 // parts      the same for one part: skin, fur, hair, cloth, eye, mouth, metal, glass, wood, leaf, ground, wall, prop, light, sky
 // lamps      lights seen from the camera: from [right, up, towards the camera], colour, power, soft. keep: how much of the scene's own light stays. air: light from all sides
 // boxes      soft boxes that show in shiny things. fog (near and far: 1 is as far as the characters), rain, blur (the lens), bloom, contrast, vivid, warm, exposure, rays (more of them, for glass), mode (cel, engraving, points, twotone), lines, ink, fps (12: moved by hand, and the surface changes a little with each step; without it 15 pictures a second)
+import { FAST_PRINT, newer } from "./version.js";
 const KEY = { from: [-0.6, 0.85, 0.75], colour: "#fff1dc", power: 2.4, soft: 0.16 }, RIM = { from: [0.8, 0.6, -0.8], colour: "#ffe0b8", power: 2.2, soft: 0.1 };
 const WINDOW = [{ from: [-0.8, 0.7, 0.6], wide: 0.38, high: 0.5, power: 7 }, { from: [0.95, 0.35, 0.3], wide: 0.16, high: 0.7, power: 4 }], STUDIO = { sky: "#ffffff", middle: "#d8dcec", ground: "#8a8078", power: 0.5 };
 const hairy = (many, long, wide, curl) => [many, long, wide, curl];
@@ -39,11 +40,13 @@ let print = null, live = null, stage = null, loading;
 /**
  * A page that plays a film cannot wait for the printer, which takes seconds for each picture. So a finish first shows a quick picture (print3d-live.js, WebGL).
  * Whoever saves a film frame by frame sets printing.on = true before the first frame, and gets the real one. render.mjs does.
- * quality: "draft" to look at, "good" for a film, "best" for a poster. unit: how many metres one step of the scene is.
+ * quality: "fast" for a film, "good" for the same film drawn more carefully in more than twice the time, "draft" to look at, "best" for a poster.
+ * "auto" is "fast" for new films, and "good" for films from before 2.37.0, so that they draw the same pictures as ever. unit: how many metres one step of the scene is.
  */
-export const printing = { on: false, quality: "good", unit: 0.0065 };
-/** The finishes as styles, for LOOKS. The 3D stage of real3d builds the scene. Everything is loaded only when a film needs it, and the printer needs no graphics card. */
-export const finishLooks = (real3d) => Object.fromEntries(Object.entries(FINISHES).map(([id, f]) => [id, { ...real3d, label: f.label, about: f.about, tags: ["3d", ...f.tags], fps: f.fps || 15, finish: id,
+export const printing = { on: false, quality: "auto", unit: 0.0065 };
+const chosen = (release) => printing.quality !== "auto" ? printing.quality : release && newer(FAST_PRINT, release) ? "good" : "fast";
+/** The finishes as styles, for LOOKS. The 3D stage of real3d builds the scene. Everything is loaded only when a film needs it, and the printer needs no graphics card. madeWith gives the release that the film was made with. */
+export const finishLooks = (real3d, madeWith) => Object.fromEntries(Object.entries(FINISHES).map(([id, f]) => [id, { ...real3d, label: f.label, about: f.about, tags: ["3d", ...f.tags], fps: f.fps || 15, finish: id,
   load: () => (loading ||= Promise.all([import("./solid-stage.js"), import("./print3d.js"), import("./print3d-live.js")]).then(async ([s, p, l]) => { await p.readyPrinter(); if (s.start({ print: true })) { print = p; live = l; stage = s; } }).catch((e) => { console.warn(`The 3D printer could not start, so the film is drawn flat: ${e.message}`); })), solid: () => stage,
   // A character alone (at) keeps its clear background. Without WebGL the quick picture is a very small print
-  print: (c, scene, camera, W, H, t, at) => { if (!printing.on && live.quickTo(c, W, H, scene, camera, f, at)) return; print.printTo(c, W, H, scene, camera, { finish: f, t, ...printing, ...(!printing.on && { quality: "quick" }), ...at }); } }]));
+  print: (c, scene, camera, W, H, t, at) => { if (!printing.on && live.quickTo(c, W, H, scene, camera, f, at)) return; print.printTo(c, W, H, scene, camera, { finish: f, t, ...printing, quality: printing.on ? chosen(madeWith()) : "quick", ...at }); } }]));
