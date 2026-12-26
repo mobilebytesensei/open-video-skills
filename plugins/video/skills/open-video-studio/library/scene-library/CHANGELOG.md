@@ -9,6 +9,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
+- Fixed: `printing` can be imported from `scene-library.js`, as `HOST.md` says. In 2.35.0 it was missing, so a host could save the 3D styles in a material only as the quick picture.
+- **The types say where each function is.** The first lines of `scene-library.d.ts` name the functions that are not in `scene-library.js`, and a test compares the types with the files of a release. `lineKey` and `openSpoken` were promised but in no file: they are in `voices/scene-voices.js` now.
 
 ## 2.35.0
 
