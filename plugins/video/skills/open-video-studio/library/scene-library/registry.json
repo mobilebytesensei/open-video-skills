@@ -41,7 +41,7 @@
   {
    "id": "three-d",
    "label": "3D film",
-   "about": "Puppets, products and names in 3D. The styles Real 3D and Soft 3D play in the browser, and films in Blender are made in the studio: see plays in each template",
+   "about": "Puppets, products and names in 3D. The styles Real 3D, Soft 3D and the 22 materials such as felt and candy glass play in the browser, and films in Blender are made in the studio: see plays in each template",
    "plays": "studio",
    "skill": "3d-studio",
    "file": "../3d-studio/templates.json",
@@ -40674,6 +40674,292 @@
      "khilaunon-ki-raat",
      "race-around-the-sun"
     ]
+   },
+   {
+    "id": "real-light",
+    "label": "Real light",
+    "about": "The film as it is, with light that bounces, soft shadows and a real lens",
+    "tags": [
+     "3d",
+     "cinema",
+     "premium"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/real-light.webp"
+   },
+   {
+    "id": "clay-3d",
+    "label": "Clay 3D",
+    "about": "Soft clay with thumb prints, moved by hand",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "funny"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/clay-3d.webp"
+   },
+   {
+    "id": "felt-3d",
+    "label": "Felt 3D",
+    "about": "Needle-felted wool with loose fibres, like a puppet film",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "warm"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/felt-3d.webp"
+   },
+   {
+    "id": "porcelain",
+    "label": "Porcelain",
+    "about": "White glazed china with soft colour and gold",
+    "tags": [
+     "3d",
+     "elegant",
+     "premium",
+     "tradition"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/porcelain.webp"
+   },
+   {
+    "id": "brass-toys",
+    "label": "Brass machines",
+    "about": "Everything cast in worn brass and copper",
+    "tags": [
+     "3d",
+     "premium",
+     "history",
+     "mystery"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/brass-toys.webp"
+   },
+   {
+    "id": "wooden-toys",
+    "label": "Wooden toys",
+    "about": "Turned wood with a coat of paint and varnish",
+    "tags": [
+     "3d",
+     "kids",
+     "craft",
+     "warm"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/wooden-toys.webp"
+   },
+   {
+    "id": "liquid-chrome",
+    "label": "Liquid chrome",
+    "about": "Mirrors of melted metal that show the whole place",
+    "tags": [
+     "3d",
+     "music",
+     "technology",
+     "premium"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/liquid-chrome.webp"
+   },
+   {
+    "id": "candy-glass",
+    "label": "Candy glass",
+    "about": "Clear coloured glass with light shining through",
+    "tags": [
+     "3d",
+     "kids",
+     "magic",
+     "music"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/candy-glass.webp"
+   },
+   {
+    "id": "paper-3d",
+    "label": "Folded paper",
+    "about": "Folded from coloured paper, with sharp creases",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "tradition"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/paper-3d.webp"
+   },
+   {
+    "id": "low-poly",
+    "label": "Low poly",
+    "about": "Large flat faces, like an early computer game",
+    "tags": [
+     "3d",
+     "game",
+     "technology"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/low-poly.webp"
+   },
+   {
+    "id": "marble",
+    "label": "Marble statues",
+    "about": "White marble with grey veins, in a quiet museum light",
+    "tags": [
+     "3d",
+     "history",
+     "elegant",
+     "prayer"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/marble.webp"
+   },
+   {
+    "id": "plush-velvet",
+    "label": "Plush toys",
+    "about": "Deep, soft plush that catches the light at its edge",
+    "tags": [
+     "3d",
+     "kids",
+     "warm",
+     "bedtime"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/plush-velvet.webp"
+   },
+   {
+    "id": "knitted",
+    "label": "Knitted wool",
+    "about": "Rows of knitted stitches in thick wool",
+    "tags": [
+     "3d",
+     "craft",
+     "warm",
+     "kids"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/knitted.webp"
+   },
+   {
+    "id": "neon-rain",
+    "label": "Neon rain",
+    "about": "A wet night with pink and blue signs in the puddles",
+    "tags": [
+     "3d",
+     "cinema",
+     "mystery",
+     "action",
+     "city"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/neon-rain.webp"
+   },
+   {
+    "id": "film-noir",
+    "label": "Film noir",
+    "about": "Black and white, one hard lamp and deep shadows",
+    "tags": [
+     "3d",
+     "mystery",
+     "history",
+     "cinema"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/film-noir.webp"
+   },
+   {
+    "id": "moon-mist",
+    "label": "Moonlit mist",
+    "about": "Blue moonlight behind the characters, and mist between the trees",
+    "tags": [
+     "3d",
+     "spooky",
+     "mystery",
+     "bedtime",
+     "nature"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/moon-mist.webp"
+   },
+   {
+    "id": "ink-cel",
+    "label": "Inked 3D",
+    "about": "Flat steps of colour and ink lines around real 3D shapes",
+    "tags": [
+     "3d",
+     "action",
+     "funny",
+     "hero"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/ink-cel.webp"
+   },
+   {
+    "id": "engraving",
+    "label": "Engraving",
+    "about": "Swelling ink lines on old paper, like a banknote",
+    "tags": [
+     "3d",
+     "history",
+     "elegant",
+     "mystery"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/engraving.webp"
+   },
+   {
+    "id": "laser-scan",
+    "label": "Laser scan",
+    "about": "The scene as points of light from a scanner",
+    "tags": [
+     "3d",
+     "technology",
+     "science",
+     "mystery"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/laser-scan.webp"
+   },
+   {
+    "id": "two-inks",
+    "label": "Two inks",
+    "about": "Only two colours, in dots, like the first computers",
+    "tags": [
+     "3d",
+     "game",
+     "mystery",
+     "technology"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/two-inks.webp"
+   },
+   {
+    "id": "sugar-icing",
+    "label": "Sugar and icing",
+    "about": "Glossy icing in pastel colours, good enough to eat",
+    "tags": [
+     "3d",
+     "kids",
+     "food",
+     "birthday"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/sugar-icing.webp"
+   },
+   {
+    "id": "first-frost",
+    "label": "Frost and snow",
+    "about": "Everything under fresh snow that sparkles in low sun",
+    "tags": [
+     "3d",
+     "nature",
+     "festival",
+     "quiet"
+    ],
+    "since": "2.35.0",
+    "preview": "previews/parts/styles/first-frost.webp"
    }
   ],
   "actions": [
@@ -51136,6 +51422,248 @@
      "story",
      "premium",
      "product"
+    ]
+   },
+   {
+    "id": "real-light",
+    "label": "Real light",
+    "about": "The film as it is, with light that bounces, soft shadows and a real lens",
+    "tags": [
+     "3d",
+     "cinema",
+     "premium"
+    ]
+   },
+   {
+    "id": "clay-3d",
+    "label": "Clay 3D",
+    "about": "Soft clay with thumb prints, moved by hand",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "funny"
+    ]
+   },
+   {
+    "id": "felt-3d",
+    "label": "Felt 3D",
+    "about": "Needle-felted wool with loose fibres, like a puppet film",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "warm"
+    ]
+   },
+   {
+    "id": "porcelain",
+    "label": "Porcelain",
+    "about": "White glazed china with soft colour and gold",
+    "tags": [
+     "3d",
+     "elegant",
+     "premium",
+     "tradition"
+    ]
+   },
+   {
+    "id": "brass-toys",
+    "label": "Brass machines",
+    "about": "Everything cast in worn brass and copper",
+    "tags": [
+     "3d",
+     "premium",
+     "history",
+     "mystery"
+    ]
+   },
+   {
+    "id": "wooden-toys",
+    "label": "Wooden toys",
+    "about": "Turned wood with a coat of paint and varnish",
+    "tags": [
+     "3d",
+     "kids",
+     "craft",
+     "warm"
+    ]
+   },
+   {
+    "id": "liquid-chrome",
+    "label": "Liquid chrome",
+    "about": "Mirrors of melted metal that show the whole place",
+    "tags": [
+     "3d",
+     "music",
+     "technology",
+     "premium"
+    ]
+   },
+   {
+    "id": "candy-glass",
+    "label": "Candy glass",
+    "about": "Clear coloured glass with light shining through",
+    "tags": [
+     "3d",
+     "kids",
+     "magic",
+     "music"
+    ]
+   },
+   {
+    "id": "paper-3d",
+    "label": "Folded paper",
+    "about": "Folded from coloured paper, with sharp creases",
+    "tags": [
+     "3d",
+     "craft",
+     "kids",
+     "tradition"
+    ]
+   },
+   {
+    "id": "low-poly",
+    "label": "Low poly",
+    "about": "Large flat faces, like an early computer game",
+    "tags": [
+     "3d",
+     "game",
+     "technology"
+    ]
+   },
+   {
+    "id": "marble",
+    "label": "Marble statues",
+    "about": "White marble with grey veins, in a quiet museum light",
+    "tags": [
+     "3d",
+     "history",
+     "elegant",
+     "prayer"
+    ]
+   },
+   {
+    "id": "plush-velvet",
+    "label": "Plush toys",
+    "about": "Deep, soft plush that catches the light at its edge",
+    "tags": [
+     "3d",
+     "kids",
+     "warm",
+     "bedtime"
+    ]
+   },
+   {
+    "id": "knitted",
+    "label": "Knitted wool",
+    "about": "Rows of knitted stitches in thick wool",
+    "tags": [
+     "3d",
+     "craft",
+     "warm",
+     "kids"
+    ]
+   },
+   {
+    "id": "neon-rain",
+    "label": "Neon rain",
+    "about": "A wet night with pink and blue signs in the puddles",
+    "tags": [
+     "3d",
+     "cinema",
+     "mystery",
+     "action",
+     "city"
+    ]
+   },
+   {
+    "id": "film-noir",
+    "label": "Film noir",
+    "about": "Black and white, one hard lamp and deep shadows",
+    "tags": [
+     "3d",
+     "mystery",
+     "history",
+     "cinema"
+    ]
+   },
+   {
+    "id": "moon-mist",
+    "label": "Moonlit mist",
+    "about": "Blue moonlight behind the characters, and mist between the trees",
+    "tags": [
+     "3d",
+     "spooky",
+     "mystery",
+     "bedtime",
+     "nature"
+    ]
+   },
+   {
+    "id": "ink-cel",
+    "label": "Inked 3D",
+    "about": "Flat steps of colour and ink lines around real 3D shapes",
+    "tags": [
+     "3d",
+     "action",
+     "funny",
+     "hero"
+    ]
+   },
+   {
+    "id": "engraving",
+    "label": "Engraving",
+    "about": "Swelling ink lines on old paper, like a banknote",
+    "tags": [
+     "3d",
+     "history",
+     "elegant",
+     "mystery"
+    ]
+   },
+   {
+    "id": "laser-scan",
+    "label": "Laser scan",
+    "about": "The scene as points of light from a scanner",
+    "tags": [
+     "3d",
+     "technology",
+     "science",
+     "mystery"
+    ]
+   },
+   {
+    "id": "two-inks",
+    "label": "Two inks",
+    "about": "Only two colours, in dots, like the first computers",
+    "tags": [
+     "3d",
+     "game",
+     "mystery",
+     "technology"
+    ]
+   },
+   {
+    "id": "sugar-icing",
+    "label": "Sugar and icing",
+    "about": "Glossy icing in pastel colours, good enough to eat",
+    "tags": [
+     "3d",
+     "kids",
+     "food",
+     "birthday"
+    ]
+   },
+   {
+    "id": "first-frost",
+    "label": "Frost and snow",
+    "about": "Everything under fresh snow that sparkles in low sun",
+    "tags": [
+     "3d",
+     "nature",
+     "festival",
+     "quiet"
     ]
    }
   ],

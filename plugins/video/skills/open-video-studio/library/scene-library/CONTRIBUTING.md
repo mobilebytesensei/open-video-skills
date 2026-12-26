@@ -14,6 +14,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
 | `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; materials and shapes. The last three load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
+| `engine/finishes.js`, `print3d.js`, `print3d-live.js`, `print3d/print.cpp` | The 22 materials of the 3D stage, such as `felt-3d`: the list; the way from the stage to the printer; the quick picture for players; the printer itself, a small path tracer in C++. `print3d/build.sh` turns it into `engine/print3d-code.js` and needs `clang` and `lld` |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
@@ -70,6 +71,7 @@ Websites take each release by themselves, so nobody there reads the change first
 - **Place:** `room()` or `outside()` in `engine/world.js` builds one from a colour, a floor and things that stand in it.
 - **A new body part, coat or detail** of a character: look at it in `real3d` too.
 - **Style** (an art style): an entry in `LOOKS` in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
+- **3D style:** one entry in `FINISHES` in `engine/finishes.js`. It says what each part (`skin`, `hair`, `cloth`, `eye`, `ground` and so on) is made of, which lamps stand around the scene, and how the lens sees it. The top of that file explains the fields. No new code is needed, and it works with every template. Add its Hindi label, and put its name in `only` of the engine `3d` in `taxonomy.json`. To see it: `node render.mjs --template brave-mouse --style your-style --poster 4`.
 - **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
 - **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.
 - **A template that a user made:** see "Propose a user's template" below.
