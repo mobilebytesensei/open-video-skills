@@ -1,0 +1,15 @@
+{
+  "category": "animate",
+  "label": "Cinema Studio",
+  "summary": "Films real-looking 3D people who act, talk and touch, from a written screenplay",
+  "best_for": "Dramas, epics, myths and dialogue scenes, from a 30-second reel to a 30-minute film",
+  "limits": "Slow: about 3 hours for 2 minutes of film. People look like a fine animated film, not like photographs",
+  "needs": "Node, Playwright and ffmpeg; 110 MB for bodies and drawing",
+  "cost": "Free",
+  "actions": [
+    { "label": "Film my story with real-looking people", "do": "Ask for the story, write a screenplay, then follow Make a film. Show the sheet before drawing" },
+    { "label": "Show me one scene first", "do": "Write one short scene with two people and draw only its sheet" },
+    { "label": "Build a new world", "do": "Follow A new world. Start with three people and two places" },
+    { "label": "Film a scene from the Ramayana", "do": "Open ../ramayana-universe/GUIDE.md" }
+  ]
+}

@@ -189,6 +189,23 @@
    ]
   },
   {
+   "name": "cinema-studio",
+   "category": "animate",
+   "label": "Cinema Studio",
+   "summary": "Films real-looking 3D people who act, talk and touch, from a written screenplay",
+   "best_for": "Dramas, epics, myths and dialogue scenes, from a 30-second reel to a 30-minute film",
+   "limits": "Slow: about 3 hours for 2 minutes of film. People look like a fine animated film, not like photographs",
+   "needs": "Node, Playwright and ffmpeg; 110 MB for bodies and drawing",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Film my story with real-looking people",
+    "Show me one scene first",
+    "Build a new world",
+    "Film a scene from the Ramayana"
+   ]
+  },
+  {
    "name": "cinematic-direction",
    "category": "direct",
    "label": "Camera and Look",
@@ -524,6 +541,23 @@
     "Write everything for my video",
     "Give me five titles",
     "Fix my caption"
+   ]
+  },
+  {
+   "name": "ramayana-universe",
+   "category": "style",
+   "label": "Ramayana Universe",
+   "summary": "Cinematic films of the whole Ramayana: over 100 people, animals, armies and 31 places",
+   "best_for": "Reels of 30 seconds to 3 minutes, a series, or a directed film of 15 to 30 minutes, in Hindi or English",
+   "limits": "Slow to draw: about 3 hours for 2 minutes. Follows Valmiki and needs care with a holy text",
+   "needs": "Node, Playwright and ffmpeg; the Cinema Studio",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Make a Ramayana reel",
+    "Film one of the ready scripts",
+    "Plan a Ramayana series",
+    "Tell me about a character"
    ]
   },
   {

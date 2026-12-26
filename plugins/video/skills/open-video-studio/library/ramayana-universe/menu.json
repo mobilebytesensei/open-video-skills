@@ -1,0 +1,15 @@
+{
+  "category": "style",
+  "label": "Ramayana Universe",
+  "summary": "Cinematic films of the whole Ramayana: over 100 people, animals, armies and 31 places",
+  "best_for": "Reels of 30 seconds to 3 minutes, a series, or a directed film of 15 to 30 minutes, in Hindi or English",
+  "limits": "Slow to draw: about 3 hours for 2 minutes. Follows Valmiki and needs care with a holy text",
+  "needs": "Node, Playwright and ffmpeg; the Cinema Studio",
+  "cost": "Free",
+  "actions": [
+    { "label": "Make a Ramayana reel", "do": "Offer three scenes from references/scenes.md, then follow Make your own" },
+    { "label": "Film one of the ready scripts", "do": "Offer the films under Ready films, then draw the chosen one" },
+    { "label": "Plan a Ramayana series", "do": "Start from the first season in references/scenes.md and ask what the channel is for" },
+    { "label": "Tell me about a character", "do": "Read references/characters.json and say what is from the text and what is our design" }
+  ]
+}
