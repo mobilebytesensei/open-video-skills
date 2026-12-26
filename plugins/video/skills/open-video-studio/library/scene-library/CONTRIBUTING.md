@@ -13,6 +13,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
+| `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
