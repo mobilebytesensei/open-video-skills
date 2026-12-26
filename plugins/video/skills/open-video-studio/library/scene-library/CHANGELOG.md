@@ -14,6 +14,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **The whole Sheru family is solid.** All 32 characters, small, tall and wild, are full 3D models in `real3d` and in the 22 new 3D styles: round heads that turn, manes of many locks, legs that walk, hands that hold. Faces, sizes and clothes are those of the drawings. A film whose `made.release` is older than 2.36.0 keeps the bodies it was made with. A film without `made.release` gets the new ones; write `made: { release: "2.35.0" }` in it to keep the old ones.
 - **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
+- Fixed: `printing` can be imported from `scene-library.js`, as `HOST.md` says. In 2.35.0 it was missing, so a host could save the 3D styles in a material only as the quick picture.
+- **The types say where each function is.** The first lines of `scene-library.d.ts` name the functions that are not in `scene-library.js`, and a test compares the types with the files of a release. `lineKey` and `openSpoken` were promised but in no file: they are in `voices/scene-voices.js` now.
 
 ## 2.35.0
 
