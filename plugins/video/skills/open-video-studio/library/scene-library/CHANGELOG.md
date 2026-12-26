@@ -7,6 +7,11 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 - **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
 - **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
 - New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
+- **A film changes after a written note** (#130). `revise(film, "the lion should speak slower", { ask })` changes what the note is about and leaves the rest exactly as it was. It gives a list of the changes, and says what could not be done. It needs no pictures.
+- **How a character talks and moves:** `manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" } })`, with no model. `MANNERS_OF` holds the choices with their names in English and Hindi.
+- **Speaking speed for each character:** the recipe field `paces`, such as `{ lion: 0.8 }`. `plan().lines` has `pace`. A film without it sounds as before.
+- **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
+- A first line that starts with "His" or "Hidden" is no longer taken for a greeting.
 
 ## 2.33.0
 

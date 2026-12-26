@@ -66,10 +66,10 @@ export const putLines = (film, changes, keys) => {
 /**
  * Check a film, and write the lines that break a rule again, in up to `tries` small questions. A film with nothing wrong costs no question.
  * check(made) is a host's own rules: it gets { film, title, lines, language, kind } and gives [{ key, text }] or sentences; [] when all is well. It may be async.
- * accept(film) may refuse a new version. Gives { film, problems, calls }: problems is what could not be put right.
+ * accept(film) may refuse a new version. ignore: faults that may stay, as { key, text }. Gives { film, problems, calls }: problems is what could not be put right.
  */
-export const mend = async (film, { ask, check, language, kind = "", notes = [], tries = 2, fixed = [], names, accept } = {}) => {
-  const look = async (f, said) => [...faultsOf(f, { language, notes: said, names }), ...(check ? fromHost(await check({ film: f, title: f.title, lines: castVoices(f), language: language || f.language, kind })) : [])];
+export const mend = async (film, { ask, check, language, kind = "", notes = [], tries = 2, fixed = [], names, accept, ignore = [] } = {}) => {
+  const known = new Set(ignore.map((v) => `${v.key} ${v.text}`)), look = async (f, said) => [...faultsOf(f, { language, notes: said, names }), ...(check ? fromHost(await check({ film: f, title: f.title, lines: castVoices(f), language: language || f.language, kind })) : [])].filter((v) => !known.has(`${v.key} ${v.text}`));
   let calls = 0, now = film, wrong = await look(film, notes);
   for (let n = 0; n < tries && wrong.length && ask; n++) {
     const q = mendQuestion(now, wrong, { language, kind, fixed }); if (!q.keys.length) break; let next, left;
