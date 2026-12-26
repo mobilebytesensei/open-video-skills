@@ -28,7 +28,7 @@ body:
     id: recipe
     attributes:
       label: "Recipe, if you have one"
-      description: ""
+      description: "For a template of your own, paste what proposeTemplate() gives. This page is public: read every line first, and take out names, numbers and pictures of real people."
       render: json
     validations:
       required: false

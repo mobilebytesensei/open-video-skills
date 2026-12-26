@@ -4,7 +4,20 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Make your own character.** `designCharacter({ description, photo, voice }, { ask })` gives a character that acts, talks and shows every feeling, like those of the library. Words alone need no model. Use it in `series.characters`, or in `change.own`. A photo only guides the hair, the clothes and the colours, and nobody is recognised in it. See "Your own characters" in `HOST.md`.
+- **Anybody can present.** `change.host` gives a film with a presenter to any character, also one of the big cast or your own.
+- **Your own pictures and logo.** `change.pictures` puts photos behind the people, beside them or under the words, in the shots where they fit. `change.logo` puts a mark into a safe corner of every shot. In a recipe, `set.picture` is new.
+- **Your users' own templates.** `checkTemplate()` says whether a saved one is still good, and brings it up to date. `create()` takes `extra`, and `withTemplates()` puts them beside the catalogue for `steps()` and `requestFrom()`. `proposeTemplate()` cleans one, to offer it to everybody.
+- `change.captions` takes a style from `captions` or a box from `captionBoxes`.
+- New choices in `names.json`: presenter, pictures and logo. Their controls `control:picture` and `control:pictures` are in `needs`, so a website shows them when it can take uploads.
+- **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
+- **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
+- **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
+- `code` on every template in `catalogue.json` changes when its film changes.
+- A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
+- `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
 
 ## 2.33.0
 

@@ -90,19 +90,12 @@ const clean = (template, words, given) => Object.fromEntries((template.inputs ||
  * input: prompt, and maybe kind, template, language, format, change, tone, facts (checked ones), words (fixed ones), avoid (subjects already used), series.
  * A story in the user's own words is understood, completed and planned first (story.js), and the film is made from that. This happens by itself for a long request of a type that tells stories. story: true asks for it always, and story: false never. answers: [{ ask, answer }] are the replies to story.questions of an earlier film.
  * library: films (templates.json), kinds (kinds.json), skills (type-skills.json#kinds), and catalogue (catalogue.json) for the limits of each field, or limitsOf(template) => { key: letters }.
-<<<<<<< HEAD
  * extra: the person's own templates. They stand beside the others, so the model can choose one, and template can name one.
- * Gives { kind, template, mode, language, title, why, words, source, film, lines, facts, problems, notes, calls }. problems is empty when every check passed. source is the template with every line open: fill(source, words) makes the film again after a person has changed a word.
+ * Gives { kind, template, mode, language, title, why, words, source, film, lines, facts, problems, notes, story, hook, calls }. story is the plan, or null: show its heard, added and questions to the person. hook is { line, words, event, faults, others }. problems is empty when every check passed. source is the template with every line open: fill(source, words) makes the film again after a person has changed a word.
  */
 export const create = async (input, { ask, films, kinds, skills, catalogue, limitsOf, tries = 2, extra }) => {
   if (extra?.length) { const { good, left } = usable(checkTemplate, extra, films.map((t) => t.id)), wrong = left.find((v) => v.id === input?.template && !films.some((t) => t.id === v.id)); if (wrong) throw new Error(`The template ${wrong.id} cannot be used: ${wrong.text}`); films = [...good, ...films]; kinds = { ...kinds, templates: { ...kinds.templates, ...Object.fromEntries(good.map((t) => [t.id, { kind: kinds.kinds.some((k) => k.id === t.kind) ? t.kind : "story", also: t.also || [] }])) } }; }
-  if (!ask) throw new Error("create() needs `ask`, your own access to the model."); if (!input?.prompt?.trim() && !input?.template) throw new Error("Send a prompt, a template, or both."); let calls = 0, choice; const send = async (q) => { calls++; return read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema, ...(q.effort && { effort: q.effort }) })); };
-=======
- * Gives { kind, template, mode, language, title, why, words, source, film, lines, facts, problems, notes, story, hook, calls }. story is the plan, or null: show its heard, added and questions to the person. hook is { line, words, event, faults, others }. problems is empty when every check passed. source is the template with every line open: fill(source, words) makes the film again after a person has changed a word.
- */
-export const create = async (input, { ask, films, kinds, skills, catalogue, limitsOf, tries = 2 }) => {
   if (!ask) throw new Error("create() needs `ask`, your own access to the model."); if (!input?.prompt?.trim() && !input?.template) throw new Error("Send a prompt, a template, or both."); if (input.prompt) input = fromPaste(input); let calls = 0, choice; const send = async (q) => { calls++; return read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema, ...(q.effort && { effort: q.effort }) })); };
->>>>>>> origin/dev
   if (input.kind && !kinds.kinds.some((k) => k.id === input.kind)) throw new Error(`There is no type called ${input.kind}. Use one of: ${kinds.kinds.map((k) => k.id).join(", ")}.`);
   if (input.template) { const t = films.find((v) => v.id === input.template); if (!t) throw new Error(`There is no template called ${input.template}.`); choice = { kind: input.kind || kinds.templates[t.id]?.kind || "story", template: t, language: codeFor(input.language) || t.language, why: "" }; }
   else if (input.story === true) choice = { kind: input.kind || "story", template: undefined, language: codeFor(input.language) || "en", why: "" };
@@ -136,13 +129,8 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   best.problems = best.problems.filter((v) => v.key !== "hook"); // a weak first line is worth one more question, but it never stops a film
   // A film of the sample's words must never look like an answer to the request.
   const needed = template.inputs.filter((i) => !i.optional && String(i.value).trim() && input.words?.[i.key] === undefined), missing = needed.filter((i) => !best.words[i.key]); if (needed.length && missing.length > needed.length / 2) throw Object.assign(new Error(`The answer had no words for ${missing.length} of ${needed.length} fields, after ${calls} calls.`), { code: "no-words", template: template.id, missing: missing.map((i) => i.key), answer: JSON.stringify(best.answer ?? null).slice(0, 400) });
-<<<<<<< HEAD
   const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes: more } = normalise(recipe), notes = [...(recipe.notes || []), ...more];
-  return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: best.problems, notes, wanted: [], calls };
-=======
-  const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes } = normalise(recipe);
   return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: [...untold, ...best.problems], notes, wanted: [], story: story?.plan || null, hook: opening(film, written.length ? written : (best.answer.hooks || []).map(String)), calls };
->>>>>>> origin/dev
 };
 
 // ---- A look at the pictures ----

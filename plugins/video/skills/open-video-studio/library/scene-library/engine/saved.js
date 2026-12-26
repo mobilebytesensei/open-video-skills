@@ -1,5 +1,5 @@
 // Templates that a person made, for example with toTemplate(): check them, show them beside the catalogue, and propose one to it. See "Your users' own templates" in HOST.md.
-import { castById } from "./people.js"; import { lint } from "./check.js"; import { rowOf } from "./choose.js"; import { createFilm, normalise } from "./film.js"; import { plain } from "./feelings.js"; import { RELEASE, migrate, newer } from "./version.js"; import { languageOf } from "./voices.js"; import { mannerOf } from "./design.js";
+import { castById } from "./people.js"; import { makeNeedsOf } from "./needs.js"; import { lint } from "./check.js"; import { rowOf } from "./choose.js"; import { createFilm, normalise } from "./film.js"; import { plain } from "./feelings.js"; import { RELEASE, migrate, newer } from "./version.js"; import { languageOf } from "./voices.js"; import { mannerOf } from "./design.js";
 /** The kinds of fields that a template can have. */
 export const INPUT_TYPES = ["text", "longtext", "character", "world", "prop", "colour", "voice", "language", "number", "choice", "picture"];
 const slug = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60), text = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
@@ -11,10 +11,11 @@ export const writesOf = (template) => { const said = spokenIn(template.film); re
  *   ok        true when it plays, and nothing in it is broken
  *   template  the template brought up to this release, with every field that a picker needs. Save this one. null when it cannot be played at all
  *   problems  [{ shot, level: "error" | "warning", text }]. An error means that something is broken or missing. shot is 0 for the whole template
+ *   needs     what it asks of an application, as ids of NEEDS. offered() uses them
  *   moved     true when template is not the same as what you gave
  */
 export const makeCheckTemplate = (fill) => (input) => {
-  const problems = [], add = (text, level = "error", shot = 0) => { if (!problems.some((p) => p.text === text && p.shot === shot)) problems.push({ shot, level, text }); }, none = (why) => { add(why); return { ok: false, template: null, problems, moved: false }; };
+  const problems = [], add = (text, level = "error", shot = 0) => { if (!problems.some((p) => p.text === text && p.shot === shot)) problems.push({ shot, level, text }); }, none = (why) => { add(why); return { ok: false, template: null, problems, needs: [], moved: false }; };
   if (!input || typeof input !== "object" || Array.isArray(input)) return none("This is not a template."); if (!Array.isArray(input.film?.shots) || !input.film.shots.length) return none("The template has no film with shots.");
   let t; try { t = JSON.parse(JSON.stringify(input)); } catch { return none("The template cannot be saved as JSON."); } t.film.shots = t.film.shots.filter((s) => s && typeof s === "object"); if (!t.film.shots.length) return none("The template has no film with shots.");
   if (newer(t.release, RELEASE)) add(`It was saved with release ${text(t.release, 20)}, and this is ${RELEASE}, so some parts may be missing.`, "warning");
@@ -24,7 +25,7 @@ export const makeCheckTemplate = (fill) => (input) => {
   try {
     const recipe = fill(t), { film } = normalise(recipe); t.language = text(t.language, 12) || (film.language !== "auto" ? film.language : languageOf(spokenIn(film).join(" ") || film.title, "auto")).slice(0, 2) || "en"; createFilm(recipe); for (const v of lint(recipe)) if (v.level !== "note") add(v.text, v.level, v.shot);
   } catch (e) { return none(`It cannot be drawn: ${text(e.message, 200)}`); }
-  if (!t.kind) t.kind = "story"; t.release = RELEASE; return { ok: !problems.some((p) => p.level === "error"), template: t, problems, moved: JSON.stringify(t) !== JSON.stringify(input) };
+  if (!t.kind) t.kind = "story"; t.release = RELEASE; return { ok: !problems.some((p) => p.level === "error"), template: t, problems, needs: makeNeedsOf(fill)(t), moved: JSON.stringify(t) !== JSON.stringify(input) };
 };
 /** The templates of a person that can stand beside others, and why the rest cannot: { good, left: [{ id, text }] }. taken are the ids that are in use. */
 export const usable = (check, templates, taken) => { const good = [], left = [], ids = new Set(taken); for (const v of Array.isArray(templates) ? templates : []) { const { ok, template, problems } = check(v); if (!ok) { left.push({ id: String(v?.id || ""), text: problems.find((p) => p.level === "error").text }); continue; } if (ids.has(template.id)) { left.push({ id: template.id, text: "Another template has this id. Save yours with an id of its own." }); continue; } ids.add(template.id); good.push(template); } return { good, left }; };
@@ -33,7 +34,7 @@ export const usable = (check, templates, taken) => { const good = [], left = [],
  * Every one is checked first. One that does not play, or has the id of another template, is not in the list, and left says why: [{ id, text }].
  */
 export const makeWithTemplates = (fill) => (catalogue, templates) => {
-  const { good, left } = usable(makeCheckTemplate(fill), templates, catalogue.templates.map((t) => t.id)), kinds = catalogue.kinds.map((k) => k.id), rows = good.map((t) => { const recipe = fill(t), row = rowOf(recipe, catalogue), seconds = Math.round(createFilm(recipe).settings.seconds); return { ...row, id: t.id, own: true, kind: kinds.includes(t.kind) ? t.kind : "story", also: (Array.isArray(t.also) ? t.also : []).filter((k) => kinds.includes(k)), title: { en: t.title, ...(t.language !== "en" && { [t.language]: t.title }) }, idea: t.idea, tags: t.tags, language: t.language, seconds, plays: "browser", versions: { [t.language]: t.id }, writes: writesOf(t), inputs: t.inputs.map((i) => ({ key: i.key, type: i.type, label: { en: i.label }, value: i.value, ...(i.optional && { optional: true }) })), template: t }; });
+  const { good, left } = usable(makeCheckTemplate(fill), templates, catalogue.templates.map((t) => t.id)), kinds = catalogue.kinds.map((k) => k.id), rows = good.map((t) => { const recipe = fill(t), row = rowOf(recipe, catalogue), seconds = Math.round(createFilm(recipe).settings.seconds); return { ...row, id: t.id, own: true, kind: kinds.includes(t.kind) ? t.kind : "story", also: (Array.isArray(t.also) ? t.also : []).filter((k) => kinds.includes(k)), title: { en: t.title, ...(t.language !== "en" && { [t.language]: t.title }) }, idea: t.idea, tags: t.tags, language: t.language, seconds, plays: "browser", versions: { [t.language]: t.id }, writes: writesOf(t), needs: makeNeedsOf(fill)(t), inputs: t.inputs.map((i) => ({ key: i.key, type: i.type, label: { en: i.label }, value: i.value, ...(i.optional && { optional: true }) })), template: t }; });
   return { ...catalogue, templates: [...rows, ...catalogue.templates], left };
 };
 

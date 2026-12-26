@@ -43,7 +43,8 @@ const subject = (catalogue, picked) => {
  *   { way: "template" | "story", kind, language, template, story, words: { key: text }, characters: { role: id }, place, style, voices: { speaker: id }, music, captions, colour, shape, made }
  * A person's own things: own { id: design }, whose ids then fit in characters and presenter; presenter, pictures [address] and logo.
  * made is the answer of create(). It gives { way, steps, next, problems }:
- *   steps     [{ id, label, about, list, options, best, value, from, needed, none, roles, fields }]. A step that has nothing to choose is left out.
+ *   steps     [{ id, label, about, list, key, control, options, best, value, from, needed, none, roles, fields }]. A step that has nothing to choose is left out.
+ *             key is the field of picked that holds the answer. control is how to show it: "one", "roles", "fields", "text" or "colour". With these two, a screen can show a step that it has never seen.
  *             list is the list of catalogue.json that the ids in options belong to. from is "you", "template" or "" when it is still open.
  *             pictures has its addresses in values, and most says how many fit.
  *             A step with roles (character, voice) or fields (words) has a value in each of them.
@@ -74,7 +75,7 @@ export const steps = (catalogue, picked = {}) => {
     colour: () => { const good = HEX.test(picked.colour || ""); if (picked.colour && !good) wrong("colour", picked.colour, "Write a colour as #rrggbb."); return { options: [], value: good ? picked.colour.toLowerCase() : usual.accent || "", from: good ? "you" : usual.accent ? "template" : "" }; },
     shape: () => one("shape", picked.shape, open ? ids("shapes") : row.formats, usual.format),
   };
-  const out = way.steps.filter((s) => (story ? !(s.after === "film" && waiting) : row || ["kind", "language", "template"].includes(s.id))).map((s) => { const name = catalogue.names.find((n) => n.id === s.id), step = make[s.id]?.(); return step && { id: s.id, label: step.roles ? name.plural : name.label, about: name.about, list: name.list || "", needed: !!s.needed, ...(name.none && { none: name.none }), ...step }; }).filter(Boolean);
+  const out = way.steps.filter((s) => (story ? !(s.after === "film" && waiting) : row || ["kind", "language", "template"].includes(s.id))).map((s) => { const name = catalogue.names.find((n) => n.id === s.id), step = make[s.id]?.(); return step && { id: s.id, label: step.roles ? name.plural : name.label, about: name.about, list: name.list || "", key: name.key || s.id, control: name.control || "", needed: !!s.needed, ...(name.none && { none: name.none }), ...step }; }).filter(Boolean);
   return { way: way.id, steps: out, next: out.find((s) => s.needed && !s.value)?.id || "", problems };
 };
 /**

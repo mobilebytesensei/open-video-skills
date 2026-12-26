@@ -99,7 +99,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
 `names.json` is the one place for the names of things and for the order in which a person chooses them. [NAMES.md](NAMES.md) shows it as a page. A release has it in `catalogue.json` as `names` and `ways`. Take every word of a screen from there, in English or Hindi, and write no list or order of your own.
 
-There are two ways to a film. **From a template:** kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
+There are two ways to a film. **From a template:** kind, language, template, words, characters, presenter, place, style, pictures, voices, music, captions, colour, logo, shape. ([NAMES.md](NAMES.md) has the exact order.) **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
 
 ```js
 let picked = { template: "lost-star" };                       // or { story: "A shy umbrella is afraid of rain …" }
@@ -146,6 +146,50 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+
+## Your own characters
+
+The library has one cast: `characters` in `catalogue.json`, and 2,400 more people in `cast`. A person can add somebody of their own, and that character does everything the others do.
+
+```js
+const { id, design, notes } = await designCharacter({ description: "a baker called Asha, curly brown hair, green apron", photo, voice: "af_bella" }, { ask });
+const own = { [id]: design };                                  // save this with the user
+fill(template, words, { own, characters: { star: id } });      // Asha plays a role
+fill(template, words, { own, host: id });                      // Asha presents
+produce({ script, series: { characters: own } });              // in every episode of a series
+```
+
+- `designCharacter` is in `scene-host.js`. `ask` is the same as in `create()`. Without `ask` it reads the description by simple rules, in English and Hindi, so it always gives somebody. A photo needs `ask`: a JPEG, PNG or WebP as `data:image/…` or `{ type, data }`.
+- **Photos:** ask for the permission of the person in the picture, or of a parent for a child. The photo is only a guide for hair, clothes and colours. The question tells the model not to say who it is, and to draw somebody new when a character belongs to someone else. The library keeps no photo. Delete yours when the design is there.
+- `notes` says what could not be used, for example a voice that is not in the library. Your own recorded voice comes in as `speech`.
+- **Presenter:** `defaults.host` in `catalogue.json` is there when somebody presents the template. Then `change.host` takes any id from `characters`, `cast` or `own`. The words stay the same.
+- In `steps()`, put them into `picked.own`. Their ids are then among the options of `character` and `presenter`.
+
+## Your own pictures, logo and captions
+
+```js
+fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3 }], logo: { src: mark, corner: "top-left" }, captions: "karaoke" });
+```
+
+- **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
+- **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
+
+## Your users' own templates
+
+`toTemplate(recipe, …)` makes a template from any film. Keep its JSON with the user, and check it when you load it:
+
+```js
+const { ok, template, problems, moved, needs } = SceneLibrary.checkTemplate(saved);   // save template again when moved is true
+const mine = SceneLibrary.withTemplates(catalogue, [template]);                       // give this to steps() and requestFrom()
+await create(input, { ask, films, kinds, skills, catalogue, extra: [template] });     // the model can choose it, or input.template can name it
+```
+
+- `ok` is false when something is broken or missing, and `problems` says in which shot. An older template is brought up to this release, and draws the same pictures.
+- In `withTemplates()`, `left` names templates that could not be used, such as one with the id of another. Rows of your users have `own: true`, and no `preview`: draw one with `open()`. To use `offered()` as well, call it on the result of `withTemplates()`.
+- `requestFrom()` gives the template itself in `ask.template` when it is one of theirs, so `open()` can take it as it is.
+- **To offer one to everybody,** ask the user first, then call `proposeTemplate(template, { title, idea, kind, purpose, mood })`. It takes personal things out and says what a person still has to read. See "Propose a user's template" in `CONTRIBUTING.md`.
 
 ## Your own voices
 
@@ -234,7 +278,53 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
 - To say what worked, send rows with `template`, `hook`, `look` (the art style), `format`, `seconds`, `views`, `after3s` and `toEnd`. No personal data. Use the issue form "What worked".
 
-## Upgrade
+## Take new releases by itself
+
+New styles, characters, places, templates and choices can reach your users with no change to your code. Three things make that work.
+
+**1. Keep no list of your own.** Read `catalogue.json` and `scene-library.global.js` from the folder of one release, and let `steps()` say what to show. Each step has a `control` and a `key`, and that is enough to show a choice that did not exist when you wrote the screen:
+
+```js
+const { catalogue: mine, hidden } = SceneLibrary.offered(catalogue, can);      // only what your application can do
+for (const s of SceneLibrary.steps(mine, picked).steps) {
+  if (s.control === "one") pickOne(s, (id) => (picked[s.key] = id));            // s.options are ids of catalogue[s.list], with label, preview or sample
+  if (s.control === "roles") for (const r of s.roles) pickOne({ ...s, ...r }, (id) => (picked[s.key] = { ...picked[s.key], [r.id]: id }));
+  if (s.control === "fields") for (const f of s.fields) field(f, (text) => (picked[s.key] = { ...picked[s.key], [f.key]: text }));
+  if (s.control === "text") textArea(s, (text) => (picked[s.key] = text));
+  if (s.control === "colour") colour(s, (hex) => (picked[s.key] = hex));
+  if (s.control === "picture") upload(s, (address) => (picked[s.key] = address));                 // one picture, such as a logo
+  if (s.control === "pictures") uploads(s, s.most, (list) => (picked[s.key] = list));             // up to s.most
+}
+```
+
+**2. Say once what your application can do**, in a file such as `can.json`. The ids and what they mean are in `needs` in `catalogue.json`:
+
+```json
+["play:browser", "input:text", "input:longtext", "input:number", "input:prop", "input:character",
+ "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
+```
+
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+
+**3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
+
+```bash
+repo=mobilebytesensei/open-video-skills; now=$(cat current); tag=$(gh api "repos/$repo/releases/latest" -q .tag_name); next=${tag#scene-library-v}
+[ "$next" = "$now" ] && exit 0
+gh release download "$tag" -R "$repo" -p "$tag.zip" -D new && unzip -q "new/$tag.zip" -d "releases/$next"
+code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" --can can.json --json > answer.json || code=$?
+# 0: put releases/$next on your own address as /scene-library/v$next/, write $next to current, and publish.
+# 1: stay on $now, and send answer.json to a person. `reasons` says why.
+# 2: nothing is newer.
+```
+
+`adopt.mjs` needs only Node. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
+
+- **Use one release at a time.** A page, its `catalogue.json`, its engine and the server's `create()` come from the same version folder. An open page keeps its version until it is loaded again, and a film that is being made finishes with the version it started with. Keep older folders, so that going back is only another value in `current`.
+- **What a release promises:** nothing is taken away while the first number stays the same, and old recipes draw the same pictures. A release that breaks this is not published. `adopt.mjs` never switches to a new first number: that one needs a person.
+- **What you must accept:** new fields, new parts and new values can come at any time. Leave out what you do not know, and do not stop on it.
+
+## Upgrade by hand
 
 1. Read `CHANGELOG.md`. Saved recipes go through `migrate()` by themselves, and `made.release` says where each one came from.
 2. Run `node compare.mjs --from scene-library-v2.0.0 --to scene-library-v2.1.0 your-recipes/`. It draws your films with both releases and shows what changed.
@@ -249,6 +339,7 @@ For episode 11 and later, ask your model with the `prompt` of the template, its 
 | `scene-library.global.js` | The same, as a classic script that defines `SceneLibrary`. For a page that you build as text, with the engine inside a `<script>` |
 | `scene-director.js` | Only the instructions and schemas for the model |
 | `catalogue.json`, `catalogue.schema.json` | Everything the screens show, in one file |
+| `adopt.mjs` | Says whether your application may switch to this release by itself |
 | `NAMES.md` | The names and the order of the choices, to read |
 | `fonts/`, `previews/`, `samples/`, `media/` | Fonts, pictures, sounds and clips. Serve them from your own address |
 | `scene-library.d.ts`, `recipe.schema.json`, `host.schema.json`, `registry.json`, `templates.json` | Types, schemas and data |

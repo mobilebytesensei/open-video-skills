@@ -32,8 +32,9 @@ export { register } from "./packs.js";
 export { speechData, speechFrom } from "./speech-data.js";
 export { RECIPE, RELEASE, codeOf, migrate } from "./version.js";
 export { settle } from "./ready.js";
-import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js"; import { brief, ownOf, placeHost, placeLogo, placePictures } from "./own.js"; import { makeCheckTemplate, makeProposal, makeWithTemplates } from "./saved.js";
+import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js"; import { brief, ownOf, placeHost, placeLogo, placePictures } from "./own.js"; import { makeNeedsOf } from "./needs.js"; import { makeCheckTemplate, makeProposal, makeWithTemplates } from "./saved.js";
 export { requestFrom, rowOf, steps } from "./choose.js"; export { idOf } from "./design.js"; export { INPUT_TYPES, usable, writesOf } from "./saved.js"; export { MOST_PICTURES } from "./own.js";
+export { NEEDS, adopt, offered } from "./adopt.js";
 export { drawCast, ignoredIn, lint, repair, scriptCheck, timing } from "./check.js";
 export { createFilm, normalise };
 
@@ -66,7 +67,7 @@ export const fill = (template, values = {}, change = {}) => {
   for (const k of ["look", "format", "music", "accent", "language", "captions", "closed", "font"]) if (change[k]) film[k === "captions" ? captionKey(change[k]) : k] = change[k]; if (change.pictures) notes.push(...placePictures(film, change.pictures, WORDY)); if (change.logo) notes.push(...placeLogo(film, change.logo)); if (change.voice) film.narrator = change.voice; if (change.voices) { const { narrator, ...own } = change.voices; if (narrator) film.narrator = narrator; film.voices = { ...film.voices, ...own }; } const variant = Object.entries({ ...brief(change), ...(design && { design }) }).filter(([, v]) => v).map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); film.made = { template: template.id || "", variant, ...film.made }; if (notes.length) Object.defineProperty(film, "notes", { value: notes, enumerable: false }); return film; };
 /** A template of a person: see saved.js. */
 export const checkTemplate = makeCheckTemplate(fill), withTemplates = makeWithTemplates(fill), proposeTemplate = makeProposal(fill);
-export const open = makeOpen(fill), linesOf = makeLinesOf(fill);
+export const open = makeOpen(fill), linesOf = makeLinesOf(fill), needsOf = makeNeedsOf(fill);
 /**
  * A narrated film made of layouts alone, from a script that says for each scene what is spoken and what is shown:
  *   layoutFilm({ title, design, format, language, music, scenes: [{ say, layout: "points", title: "...", points: ["...", "..."] }] })
