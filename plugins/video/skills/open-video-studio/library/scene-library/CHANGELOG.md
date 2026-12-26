@@ -10,6 +10,7 @@ Old recipes draw exactly the same pictures.
 - **`speaks`** says whether anybody speaks in a template (#132). It is `false` for `wordless-balloon`, `sheru-mook-film` and `name-in-lights`, so a host can skip the voices. In `registry.json`, `told` is now `none` for these three, and `steps()` offers no voice or spoken language for them.
 - **Shapes and lengths of each template** (#134): `format`, `mode` and `lengths` in `catalogue.json`, and **`shapeFor(template, seconds)`**, which gives `{ format, mode, seconds }`. The rules are in one place, `engine/lengths.js`.
 - The gallery has a button on each studio template that opens the version for the browser.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.33.0
 

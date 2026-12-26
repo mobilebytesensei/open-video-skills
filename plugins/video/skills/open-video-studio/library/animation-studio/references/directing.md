@@ -21,6 +21,8 @@ Someone wants something, meets a problem, tries, and something changes. In the f
 - Leave space in front of the face, in the direction it looks.
 - In vertical video, keep faces between about 15% and 70% of the height, clear of titles and buttons.
 
+For what joins the shots, where to be quiet, and how sound meets the picture, read `motion-rules.md`.
+
 ## The twelve principles in this kit
 
 | Principle | What to do | With |
