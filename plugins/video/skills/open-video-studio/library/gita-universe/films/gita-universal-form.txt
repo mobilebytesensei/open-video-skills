@@ -1,0 +1,28 @@
+title: The Universal Form
+language: en
+music: raga-wonder
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// 11.3, 11.4, 11.8, 11.12, 11.28, 11.32, 11.33, 11.45, 11.50
+== gita-chariot-deck | sunset
+@ arjuna 68 plead, krishna 32 listen
+[close arjuna push-in]
+ARJUNA (curious): Krishna… show me who you *really* are.
+KRISHNA (calm): Your eyes cannot hold it. I give you *other* eyes.
+! riser
+* universal-form | 9 | {"stage": "rise", "caption": "If a *thousand* suns rose together in the sky, it might be like that light."}
+* universal-form | 6 | {"stage": "full", "caption": "Faces without number. Arms without *end*. All the gods in one body."}
+! war-drum
+== gita-cosmos | night
+@ arjuna 50 surprised
+ARJUNA (thinks, scared): I see no end of him. No middle… no *beginning*.
+ARJUNA (scared, plead): Tell me… *who* are you?
+! thunder
+* universal-form | 8 | {"stage": "time", "by": "krishna", "caption": "I am *time*. I end all worlds. Stand up, and be my instrument."}
+== gita-cosmos | night
+@ arjuna 50 namaste
+ARJUNA (desperate): I am *afraid*. Let me see your gentle face again!
+! shimmer
+* universal-form | 8 | {"stage": "gentle", "caption": "And the one who holds all worlds… became his *friend* again."}

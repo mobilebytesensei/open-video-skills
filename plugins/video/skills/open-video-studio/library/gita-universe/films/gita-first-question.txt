@@ -1,0 +1,83 @@
+title: Arjuna's question
+language: en
+music: raga-war
+accent: #f2b63c
+closed: clean
+
+// Bhagavad Gita, chapters 1 and 2. The numbers are the verses that a line follows. Thoughts, and lines without a number, are our own words.
+
+== kurukshetra | sunset
+@ arjuna 50 hold-bow worried
+[close arjuna push-in]
+~ Before the war began… its greatest warrior *trembled*.
+
+# The king who cannot see | raga-court
+== royal-chamber | night
+@ dhritarashtra 34, sanjaya 68 listen
+// 1.1
+DHRITARASHTRA (worried): Sanjaya… on that holy field, what did my sons *do*? And the sons of Pandu?
+SANJAYA (calm): My king, two armies stand face to face.
+DHRITARASHTRA (thinks, sad): My sons… why did I never *stop* them?
+* divine-sight | 5 | {"by": "sanjaya", "listener": "dhritarashtra", "caption": "I see everything, my king. Listen.", "shows": {"world": "kurukshetra", "light": "morning", "cast": [{"who": "duryodhana", "x": 40, "action": "point"}, {"who": "drona", "x": 64, "action": "listen"}]}}
+
+# Two armies | raga-war
+== kurukshetra | morning
+@ drona 68 listen, duryodhana 32
+! war-drum
+// 1.3, 1.11
+DURYODHANA (proud, point): Teacher! See the great army of the Pandavas. Your *own* student has drawn it up.
+DURYODHANA (thinks, worried): Their army is smaller. So why am I *afraid*?
+DURYODHANA (angry): All of you, protect Bhishma. *Only* Bhishma!
+// 1.12
+@ -duryodhana, -drona, bhishma 50
+[medium bhishma push-in]
+> bhishma blow-conch | 3.6
+// 1.14 to 1.16
+! conch
+* conch-call | 7 | {"caption": "From a chariot with white horses came the answer. The sky and the earth *rang*.", "people": [{"who": "krishna", "name": "Panchajanya"}, {"who": "arjuna", "name": "Devadatta"}, {"who": "bhima", "name": "Paundra"}, {"who": "yudhishthira", "name": "Anantavijaya"}]}
+
+== gita-chariot-deck | morning
+@ krishna 33 reins, arjuna 66 hold-bow
+! horses
+// 1.21, 1.22, 1.25
+ARJUNA (proud): Krishna, take my chariot *between* the two armies.
+ARJUNA (proud): Let me see who has come… and *whom* I must fight.
+KRISHNA (calm, look-far): Look, Arjuna. They are all here.
+
+# My own people | raga-grief
+== kurukshetra | morning
+@ bhishma 28 hold-bow, drona 50 hold-bow, kripa 72 hold-bow
+[wide pan-right]
+> bhishma hold-bow | 3
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 hold-bow
+// 1.26 to 1.30
+ARJUNA (thinks, sad): Grandfather Bhishma… I played on his knees.
+ARJUNA (thinks, worried): Drona, my teacher… he put the bow into my *hand*.
+ARJUNA (sad, wait 1): Krishna… my arms are weak. My mouth is *dry*.
+KRISHNA (thinks, tender): Let him speak. The weight must come *out* first.
+// 1.37
+ARJUNA (desperate): If we kill our own people, how can we ever be *happy*?
+// 1.47
+[full arjuna push-in]
+> arjuna drop-bow, krishna listen | 4
+~ And the great bow… slipped from his hand.
+
+# The first answer | raga-peace
+// 2.2, 2.3, 2.7
+KRISHNA (calm, teach): Where does this weakness come from, Arjuna? *Now*, of all hours?
+KRISHNA (proud): It does not suit you. Shake it off, and *stand up*.
+ARJUNA (sad): I no longer know what is right. I am your *student*. Show me the way.
+// 2.10, 2.11
+KRISHNA (tender, wait 1, bless): You grieve for those… who need *no* grief.
+// 2.22, 2.23
+* soul-journey | 11 | {"by": "krishna", "caption": "As a man takes off worn clothes and puts on *new* ones, the soul leaves a worn body, and enters a new one."}
+@ krishna 33 teach, arjuna 66 despair
+KRISHNA (calm, teach): No weapon cuts it. No fire *burns* it.
+ARJUNA (worried): Then what… what must I *do*, Krishna?
+// 2.47
+* palm-leaf-verse | 10 | {"by": "krishna", "caption": "You have a right to the *work*. Never to its fruit.", "place": "Bhagavad Gita 2.47", "lines": ["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।", "मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥"]}
+@ krishna 33 listen, arjuna 66 despair
+ARJUNA (thinks, worried): Let go of the fruit? And this mind… how will it ever *obey*?
+[close krishna push-in]
+~ Krishna smiled. He knew that *this* would be the next question.
