@@ -47,13 +47,15 @@ export const LOOKS = {
 Object.assign(LOOKS, moreLooks({ INK, bright, vivid, pattern, dots, fibres, over, drawing: () => ({ count: ++count, step }) }));
 Object.assign(LOOKS, newLooks({ INK, bright, vivid, pattern, fibres, over, drawing: () => ({ count: ++count, step }) }));
 Object.assign(LOOKS, solidLooks({ INK })); Object.assign(LOOKS, finishLooks(LOOKS.real3d));
-let now = LOOKS.cartoon, near = false;
+let now = LOOKS.cartoon, near = false, from = "";
 /** The 3D stage that takes over a drawing, or nothing. A canvas can have its own (c.solid), and false there keeps everything flat. */
 export const inSolid = (c) => (c.solid === undefined ? now.solid?.() : c.solid) || null;
-/** Choose the look before a picture is drawn. t is the time of the film. */
-export const useLook = (id, t = 0) => { now = LOOKS[id] || LOOKS.cartoon; step = Math.floor(t * (now.fps || 8) + 1e-6); count = 0; near = false; return now; };
+/** Choose the look before a picture is drawn. t is the time of the film, and release is the one that the film was made with. */
+export const useLook = (id, t = 0, release = "") => { from = release; now = LOOKS[id] || LOOKS.cartoon; step = Math.floor(t * (now.fps || 8) + 1e-6); count = 0; near = false; return now; };
 /** The look that is drawn now. */
 export const lookNow = () => now;
+/** The release that the film was made with, or nothing for a new film. A part that got a new shape keeps the old one in films from before it. */
+export const madeWith = () => from;
 export const nearLayer = (v) => { near = v; };
 /** Time in the steps of the look: paper and pixels do not move on every frame. */
 export const stepped = (look, t) => (look.fps ? Math.floor(t * look.fps + 1e-6) / look.fps : t);
