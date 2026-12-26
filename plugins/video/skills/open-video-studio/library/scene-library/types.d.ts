@@ -175,6 +175,8 @@ export interface Recipe {
   version?: number;
   /** The voice of a character through the whole film. */
   voices?: Record<string, string>;
+  /** How fast somebody speaks: 1 is their usual speed, 0.8 is slower. The narrator is narrator. */
+  paces?: Record<string, number>;
   /** Words a voice gets wrong, written as they sound. */
   say?: Record<string, string>;
   /** Packs that the film needs. */
@@ -235,6 +237,24 @@ export type HostCheck = (made: { film: Recipe; title: string; lines: Created["li
 export type HostFault = string | { key?: string; line?: number; text: string };
 /** The lines of a film that break a rule of the library. */
 export function faultsOf(film: Recipe, options?: { language?: string; names?: Record<string, string[]>; notes?: string[] }): { key: string; text: string }[];
+export interface Episode { number: number; title: string; idea: string; kind: string; /** "" when the film is written free. */ template: string }
+export interface SeriesPlan { premise: string; title: string; about: string; /** What a viewer finds in every film. */ same: string; new: string; /** Each episode follows from the one before. */ goesOn: boolean; people: { name: string; who: string; is: string }[]; /** For create(), produce() and directScript(). */ series: NonNullable<Package["series"]>; fixed: { kind: string; template: string }; episodes: Episode[]; problems: { key: string; text: string }[]; calls: number }
+export interface SeriesInput { premise?: string; language?: string; kind?: string; template?: string; /** 10 when it is left out. */ count?: number; style?: string; tone?: string; facts?: unknown; /** An earlier answer: the series stays, and the numbers go on. */ plan?: SeriesPlan; /** Your own series, in place of plan. */ series?: Package["series"]; /** Number of the first episode. */ from?: number; /** Titles or episodes that are used already. */ avoid?: (string | { title: string; idea?: string; number?: number })[]; /** What the channel has already promised to its viewers. */ hooks?: unknown }
+/** Plan a series: what stays the same in every film, and a list of episodes. */
+export function planSeries(input: SeriesInput, library: { ask: Ask; films?: Template[]; kinds?: WriterFiles["kinds"]; tries?: number }): Promise<SeriesPlan>;
+/** The input of create() for one episode. more adds or replaces fields. */
+export function episodeInput(plan: SeriesPlan, number: number, more?: Partial<CreateInput>): CreateInput;
+/** How a character talks and moves, for simple controls. */
+export interface Manner { /** A number is from 0.6 to 1.6. */ pace?: "slow" | "normal" | "fast" | number; energy?: "low" | "normal" | "high"; feeling?: Feeling | "auto"; gestures?: "few" | "normal" | "many" }
+export interface FilmChange { /** 0 is the whole film. */ shot: number; what: string; who: string; from: string; to: string }
+/** The choices of Manner with their names, for a screen. feeling is in feelings of the catalogue. */
+export const MANNERS_OF: { id: "pace" | "energy" | "gestures"; label: { en: string; hi: string }; options: { id: string; label: { en: string; hi: string }; value: string | number }[] }[];
+/** Set how characters talk and move, without a model: manner(film, { lion: { pace: "slow" }, narrator: { energy: "high" } }). */
+export function manner(recipe: Recipe, wishes: Record<string, Manner>, options?: { shots?: number[] }): { film: Recipe; changed: FilmChange[]; notes: string[] };
+/** Change a film after a written note, without pictures. cannot holds sentences about wishes that were not done. The old recipe stays as it is, for "undo". */
+export function revise(recipe: Recipe, note: string, options: { ask: Ask; /** Change only these shots. */ shots?: number[]; check?: HostCheck; language?: string; kind?: string; names?: Record<string, string[]>; /** Shots that may be drawn anew, one question each. */ most?: number; tries?: number }): Promise<{ film: Recipe; changed: FilmChange[]; cannot: string[]; problems: { key: string; text: string }[]; calls: number }>;
+export function reviseQuestion(recipe: Recipe, note: string, options?: { shots?: number[] }): Question;
+export function applyChanges(recipe: Recipe, changes: { do: string; shot: number; line: number; who: string; to: string }[], options?: { shots?: number[] }): { film: Recipe; changed: FilmChange[]; refused: { do: string; shot: number; who: string; to: string; why: string }[]; redo: { shot: number; note: string }[]; gone: number[] };
 /** Write the lines that break a rule again, and touch nothing else. For a film that did not come from create(), such as one from a script. */
 export function mend(film: Recipe, options: { ask: Ask; check?: HostCheck; language?: string; kind?: string; names?: Record<string, string[]>; notes?: string[]; tries?: number; /** Keys that must stay as they are. */ fixed?: string[]; /** Keys that stay unless they break a rule themselves, such as the first line. */ keep?: string[]; /** true: take the new version. A string says why not. */ accept?: (film: Recipe) => boolean | string | Promise<boolean | string> }): Promise<{ film: Recipe; problems: { key: string; text: string }[]; calls: number }>;
 export interface Created { kind: string; template: string; mode: "words" | "whole"; language: string; title: string; why: string; words: Record<string, string>; /** The template with every line open: fill(source, words) makes the film again. null when the film was written whole. */ source: Template | null; change?: Change; film: Recipe; lines: Omit<Line, "seconds" | "at" | "t">[]; facts: { claim: string; sure: "given" | "sure" | "check" }[]; /** Empty when every check passed. */ problems: { key: string; text: string }[]; notes: string[]; wanted: Plan["wanted"]; /** The completed story and its plan, or null when the request was not a story. Show heard, added and questions to the person. */ story: StoryPlan | null; /** The open questions after this film, to send with the next one. null without a series and a story. Holds the answers, so keep it private. */ hooks: Hooks | null; /** How the film opens. faults never stop a film. */ hook: { line: string; words: string; event: string; /** The line after it. */ next: string; /** What six imagined viewers said to this line of a story. A help for the writer, never a forecast. */ viewers: ViewerTest | null; faults: string[]; others: { say: string; words: string; event: string }[] }; calls: number }

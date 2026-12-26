@@ -20,6 +20,9 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `hook-rules.js`, `hook-engine.js` | The one home of the rules for hooks, and the open questions of a series. The prompts and `../hook-engine/references/levels.md` take their rules from here |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
+| `revise.js` | Changes a film after a written note, and sets how a character talks and moves |
+| `series.js` | Plans a series and its episodes from a premise |
+| `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
 | `panel.js` | Six imagined viewers who test the first three seconds of a story |
