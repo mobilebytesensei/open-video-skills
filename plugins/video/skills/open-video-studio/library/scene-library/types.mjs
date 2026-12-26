@@ -62,6 +62,11 @@ export interface StoryPlan { language: string; kind: string; truth: "true" | "in
 export interface StoryHook { line: string; asks: string; big: string; event: string }
 export function understand(input: CreateInput, options: { ask: Ask; kinds?: unknown; tries?: number }): Promise<{ plan: StoryPlan; hook: StoryHook | null; problems: { key: string; text: string }[]; calls: number }>;
 export function storyQuestion(input: CreateInput, options?: { kinds?: unknown }): Question; export function checkStory(plan: StoryPlan, input?: CreateInput): { key: string; text: string }[]; export function storyText(plan: StoryPlan): string; export function isStory(prompt: string): boolean; export const STORY_LETTERS: number;
+/** The prompt that a visitor copies into any AI. It is also in blueprint.json. Every option may be left out. */
+export function blueprint(options?: { screen?: "en" | "hi"; idea?: string; language?: string; seconds?: number; kind?: string; kinds?: unknown }): string;
+/** Read a filled blueprint without a model. null: it is not one, so send the text as it is. */
+export function readBlueprint(text: string): { fields: Record<string, string>; idea: string; story: string; openings: string[]; seconds: number; channel: string; episodes: string[]; /** Needed parts that are empty. */ missing: string[] } | null;
+export function blueprintFile(kinds?: unknown): { about: string; version: number; label: Record<string, string>; hint: Record<string, string>; headings: string[]; needed: string[]; text: Record<string, string> };
 /** What is clearly wrong with a first line. Empty does not mean that it is good. */
 export function hookFaults(line: string, options?: { words?: string; language?: string; kind?: string }): string[];
 export function create(input: CreateInput, library: WriterFiles): Promise<Created>;

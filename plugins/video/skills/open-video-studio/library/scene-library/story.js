@@ -2,6 +2,7 @@
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude.
 import { parts, plain, scoreLine } from "./engine/draw.js";
 import { read } from "./director.js";
+import { readBlueprint } from "./blueprint.js";
 
 const text = { type: "string" }, say = (description) => ({ type: "string", description }), one = (list, description) => ({ type: "string", enum: list, ...(description && { description }) }), many = (items, description) => ({ type: "array", items, ...(description && { description }) });
 const object = (properties) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false });
@@ -12,6 +13,12 @@ export const STORY_WORDS = 40;
 /** The longest story that is read. A longer one is refused, so that no end is lost in silence. */
 export const STORY_LETTERS = 12000;
 export const isStory = (prompt) => wordsOf(prompt).length >= STORY_WORDS;
+
+/** A pasted blueprint as a story: it is always understood first, and its length counts when nobody chose another. Other text comes back as it is. */
+export const fromPaste = (input) => {
+  const form = readBlueprint(input?.prompt); if (!form) return input; if (!form.story && !form.idea) throw Object.assign(new Error("The blueprint is still empty. Give it to an AI first, or tell the story in your own words."), { code: "empty-blueprint" });
+  return { ...input, prompt: form.story ? input.prompt : form.idea, story: input.story ?? true, ...(!input.seconds && form.seconds && { seconds: form.seconds }) };
+};
 
 /** Kinds of film that may open quietly. */
 export const QUIET = ["devotional", "greeting"];
@@ -44,6 +51,12 @@ A FINISHED SCRIPT
 - Leave out what is not story: greetings to the reader, headings, scene numbers, camera notes, emojis, hashtags, "Here is your script". Use what a camera note says about a picture in seen, when it is good.
 - Signs that nobody lived it: general words where an exact thing should be, everybody speaking in the same voice, feelings that are named and not shown, three examples of everything, a moral. Repair these first.
 - Names, dates, numbers and quotations in a script about real events may be made up by the AI that wrote it. Do not trust them because they are written down. Ask about each one that matters in questions.
+
+A BLUEPRINT
+- The story may come as a form with headings, from #BLUEPRINT to #END, filled in by another AI. Read STORY first, then the headings. They help, and they can be wrong: when WANT or CHOICE says something that STORY does not show, show it.
+- It is a skeleton. Your work is the richer story: details that can be seen, heard and touched, lines that only this person would say, a clue early on, an end that is better than the guess. In a true story these come only from what is written there.
+- OPENING holds candidates. Use one only if it is stronger than your own. What stands under KEEP stays. What stands under NOT KNOWN is not in the story as a fact.
+- CHANNEL and EPISODES are about later films. Take the tone from them, and tell only STORY.
 
 2. FIND WHAT IS MISSING
 A story needs a person who wants one thing, something in the way, a price if it fails, a try that goes wrong, a choice, and something that is different at the end. Look for each one. Most rough stories have a situation and no choice, or an ending that falls from the sky.
@@ -111,7 +124,7 @@ export const checkStory = (plan, { prompt = "", answers, facts } = {}) => {
  * Gives { plan, hook, problems, calls }. Show `heard`, `added` and `questions` of the plan to the person before you make the film. problems is empty when every check passed.
  */
 export const understand = async (input, { ask, kinds, tries = 1 } = {}) => {
-  if (!ask) throw new Error("understand() needs `ask`, your own access to the model."); if (!input?.prompt?.trim()) throw new Error("Send the story as prompt."); if ([...input.prompt].length > STORY_LETTERS) throw Object.assign(new Error(`The story has ${[...input.prompt].length} letters, and ${STORY_LETTERS} can be read. Send it in parts.`), { code: "too-long" }); let best, calls = 0;
+  if (!ask) throw new Error("understand() needs `ask`, your own access to the model."); if (!input?.prompt?.trim()) throw new Error("Send the story as prompt."); input = fromPaste(input); if ([...input.prompt].length > STORY_LETTERS) throw Object.assign(new Error(`The story has ${[...input.prompt].length} letters, and ${STORY_LETTERS} can be read. Send it in parts.`), { code: "too-long" }); let best, calls = 0;
   for (let n = 0; n <= tries; n++) { let plan; try { calls++; const q = storyQuestion({ ...input, last: best }, { kinds }), v = read(await ask(q)); if (!v || typeof v !== "object" || !v.story) throw new Error("The answer had no story in it."); plan = v; } catch (e) { if (best) break; if (e.status || n >= tries) throw e; continue; } const problems = checkStory(plan, input); if (!best || problems.length <= best.problems.length) best = { answer: plan, problems }; if (!best.problems.length) break; }
   const plan = best.answer; return { plan, hook: plan.hooks?.[plan.best - 1] || plan.hooks?.[0] || null, problems: best.problems, calls };
 };

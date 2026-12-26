@@ -2,7 +2,7 @@
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
 import { castVoices, createFilm, fill, lint, normalise, parts, plain, repair } from "./engine/draw.js";
 import { FACTS, direct, factsOf, read, redoShot } from "./director.js";
-import { hookFaults, isStory, storyText, understand } from "./story.js";
+import { fromPaste, hookFaults, isStory, storyText, understand } from "./story.js";
 
 /** Types that tell a story, and need room for it. */
 const LONGER = ["story", "kids", "true-story", "devotional"];
@@ -94,7 +94,7 @@ const clean = (template, words, given) => Object.fromEntries((template.inputs ||
  * Gives { kind, template, mode, language, title, why, words, source, film, lines, facts, problems, notes, story, hook, calls }. story is the plan, or null: show its heard, added and questions to the person. hook is { line, words, event, faults, others }. problems is empty when every check passed. source is the template with every line open: fill(source, words) makes the film again after a person has changed a word.
  */
 export const create = async (input, { ask, films, kinds, skills, catalogue, limitsOf, tries = 2 }) => {
-  if (!ask) throw new Error("create() needs `ask`, your own access to the model."); if (!input?.prompt?.trim() && !input?.template) throw new Error("Send a prompt, a template, or both."); let calls = 0, choice; const send = async (q) => { calls++; return read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema, ...(q.effort && { effort: q.effort }) })); };
+  if (!ask) throw new Error("create() needs `ask`, your own access to the model."); if (!input?.prompt?.trim() && !input?.template) throw new Error("Send a prompt, a template, or both."); if (input.prompt) input = fromPaste(input); let calls = 0, choice; const send = async (q) => { calls++; return read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema, ...(q.effort && { effort: q.effort }) })); };
   if (input.kind && !kinds.kinds.some((k) => k.id === input.kind)) throw new Error(`There is no type called ${input.kind}. Use one of: ${kinds.kinds.map((k) => k.id).join(", ")}.`);
   if (input.template) { const t = films.find((v) => v.id === input.template); if (!t) throw new Error(`There is no template called ${input.template}.`); choice = { kind: input.kind || kinds.templates[t.id]?.kind || "story", template: t, language: codeFor(input.language) || t.language, why: "" }; }
   else if (input.story === true) choice = { kind: input.kind || "story", template: undefined, language: codeFor(input.language) || "en", why: "" };

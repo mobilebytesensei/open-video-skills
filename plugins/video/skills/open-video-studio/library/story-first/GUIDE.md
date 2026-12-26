@@ -29,6 +29,8 @@ Then find out:
 
 Say the story back in two or three sentences, with its heart: "So this is about a father who hides what he gave up." If you got it wrong, they can correct you now, when it costs nothing.
 
+**A blueprint,** with headings from `#BLUEPRINT` to `#END`: read STORY first. The other headings help, and can be wrong. It is a skeleton, so the richer story is still your work. EPISODES are for later films.
+
 ## 2. Find what is missing
 
 | A story needs | If it is missing, you hear |
@@ -92,6 +94,10 @@ Send one message, in the user's language:
 Ask: approve, change something, or go back to an earlier step? If the user said "just make it", choose yourself, go on, and still show point 3 with the film.
 
 Then make it: `scene-library` for an animated film, or the next stage of the studio.
+
+## The blueprint
+
+Somebody who wants to write with another AI first, or plans a channel, can get the blueprint: one prompt that makes any AI answer in a form that is easy to read here. Print it with `node -e 'import("../scene-library/blueprint.js").then((m) => console.log(m.blueprint({ screen: "en" })))'` in this folder, and give it as text to copy. `screen: "hi"` gives it in Hindi.
 
 ## Check before you show it
 
