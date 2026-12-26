@@ -6,6 +6,10 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.24.2
+
+- **On the example page the film talks after one click.** The button "Play with voices" is on the picture, and the page remembers the choice: every film that you open after that talks by itself. **Sound on** starts the voices, too. Without the voice files you hear the music and the sounds, and the page says how to get the voices.
+
 ## 2.24.1
 
 - **`create()` never gives back a film of the sample's words.** If more than half of the fields are still empty after all tries, it throws an error with `code: "no-words"`, the names of the empty fields and the start of the answer. Before, it returned the film and named the empty fields in `problems`.
