@@ -67,6 +67,11 @@ export const checkWords = (template, words, { limits = {}, language = "", given 
   if (!out.length) { const film = fill(template, words), seen = new Set(), own = new Set(lint(fill(template)).map((v) => `${v.shot} ${v.problem}`)); for (const v of lint(film)) { if (v.level === "note" || seen.has(v.text) || own.has(`${v.shot} ${v.problem}`)) continue; seen.add(v.text); add("film", `Shot ${v.shot}: ${v.text}${v.fix ? ` ${v.fix}` : ""}`); } } return out;
 };
 
+/** The words of an answer, also when a router or an older model wrapped them: as text, as a list of { key, value }, one level deeper, or next to the title. */
+const wordsIn = (template, answer) => {
+  const keys = (template.inputs || []).map((i) => i.key), hits = (v) => (v && typeof v === "object" ? keys.filter((k) => String(v[k] ?? "").trim()).length : 0), open = (v) => { if (typeof v === "string" && /^\s*[[{]/.test(v)) try { v = JSON.parse(v); } catch { return {}; } return Array.isArray(v) ? Object.fromEntries(v.filter((r) => r?.key).map((r) => [r.key, r.value ?? r.text ?? ""])) : v || {}; };
+  const inner = Object.values(answer || {}).filter((v) => v && typeof v === "object" && !Array.isArray(v)), found = [answer?.words, answer, ...inner.map((v) => v.words), ...inner].map(open); return found.reduce((best, v) => (hits(v) > hits(best) ? v : best), {});
+};
 const clean = (template, words, given) => Object.fromEntries((template.inputs || []).map((i) => { let v = String(given?.[i.key] ?? words?.[i.key] ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, 900); if (i.type === "prop" || i.type === "character") v = v.toLowerCase(); if (i.type === "number") v = v.replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)); return [i.key, v]; }));
 /**
  * One request in, one film out.
@@ -93,8 +98,10 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   }
   const limits = limitsOf ? limitsOf(template) : Object.fromEntries((catalogue?.templates.find((t) => t.id === template.id)?.inputs || []).filter((i) => i.max).map((i) => [i.key, i.max])), other = language.slice(0, 2) !== template.language.slice(0, 2), question = writeQuestion({ ...input, language }, template, { skill, limits }); let best;
   for (let n = 0; n <= tries; n++) {
-    const answer = await send(n ? { ...question, prompt: `${question.prompt}\n\nThis was your last answer:\n<last>${JSON.stringify(best.answer)}</last>\n\nIt cannot be used yet. Correct these points, and keep everything else as it is:\n${best.problems.map((v) => `- ${v.text}`).join("\n")}` } : question), words = clean(template, answer.words, input.words), problems = checkWords(template, words, { limits, language, given: input.words }); if (sameTitle(answer.title)) problems.push({ key: "title", text: "The title is the title of the sample. Write a new one that names this subject." }); if (!best || problems.length <= best.problems.length) best = { answer, words, problems }; if (!best.problems.length) break;
+    const answer = await send(n ? { ...question, prompt: `${question.prompt}\n\nThis was your last answer:\n<last>${JSON.stringify(best.answer)}</last>\n\nIt cannot be used yet. Correct these points, and keep everything else as it is:\n${best.problems.map((v) => `- ${v.text}`).join("\n")}` } : question), words = clean(template, wordsIn(template, answer), input.words), problems = checkWords(template, words, { limits, language, given: input.words }); if (sameTitle(answer.title)) problems.push({ key: "title", text: "The title is the title of the sample. Write a new one that names this subject." }); if (!best || problems.length <= best.problems.length) best = { answer, words, problems }; if (!best.problems.length) break;
   }
+  // A film of the sample's words must never look like an answer to the request.
+  const needed = template.inputs.filter((i) => !i.optional && String(i.value).trim() && input.words?.[i.key] === undefined), missing = needed.filter((i) => !best.words[i.key]); if (needed.length && missing.length > needed.length / 2) throw Object.assign(new Error(`The answer had no words for ${missing.length} of ${needed.length} fields, after ${calls} calls.`), { code: "no-words", template: template.id, missing: missing.map((i) => i.key), answer: JSON.stringify(best.answer ?? null).slice(0, 400) });
   const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes } = normalise(recipe);
   return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: best.problems, notes, wanted: [], calls };
 };

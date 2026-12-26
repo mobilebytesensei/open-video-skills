@@ -62,6 +62,8 @@ made.problems;   // empty when every check passed
 made.facts;      // [{ claim, sure: "given" | "sure" | "check" }]: check these before you publish
 ```
 
+**Always look at `made.problems` before you show a film.** When the model gives no words at all, `create()` throws an error with `code: "no-words"`, so a sample is never published by mistake.
+
 It asks the model twice: once to choose the type, the template and the language, and once for the words. A mistake costs one more call, up to `tries` (2). With `template` there is no first question, and with `kind` only templates of that type are offered.
 
 **Then let Claude look at it.** When `made.mode` is `"whole"`, nobody has seen these pictures yet. Draw the two moments that `lookTimes()` gives for each shot side by side, about 270 by 480 each for a vertical film, and send them:
