@@ -1,7 +1,8 @@
-"""Records Hindi lines with a voice that was made for Indian languages, and that acts: Svara-TTS v1 by Kenpath (Apache-2.0), on an ordinary processor.
+"""Voices that were made for Indian languages, and that act: Svara-TTS v1 by Kenpath (Apache-2.0). It works on an ordinary processor, about a minute for a line, and much faster on a graphics card.
 
     node record.mjs --list lines.json --language hi          every line of the Hindi templates
-    python act/hindi.py lines.json --out acted --part 3/20 --have old
+    python act/svara.py lines.json --out acted --part 3/20 --have old
+    python act/svara.py --serve                              one line of JSON in, one out: host/svara.mjs uses it for any film
 
 Makes several takes of a line, and keeps the one that a listener (Whisper) understands best. For each line: <key>.mp3, and <key>.json with its words in time.
 Needs: pip install torch "optimum[openvino]" transformers snac soundfile faster-whisper, and ffmpeg with rubberband."""
@@ -9,6 +10,8 @@ import argparse, json, os, re, shutil, subprocess, sys, time, unicodedata
 
 MADE = "svara-1"  # raise the number to record everything again
 VOICES = {"hf_alpha": "Hindi (Female)", "hf_beta": "Maithili (Female)", "hm_omega": "Hindi (Male)", "hm_psi": "Maithili (Male)"}
+# Languages of the model: code -> (its name, the language that Whisper listens for)
+LANGUAGES = {"hi": ("Hindi", "hi"), "bn": ("Bengali", "bn"), "mr": ("Marathi", "mr"), "te": ("Telugu", "te"), "kn": ("Kannada", "kn"), "bho": ("Bhojpuri", "hi"), "mag": ("Magahi", "hi"), "hne": ("Chhattisgarhi", "hi"), "mai": ("Maithili", "hi"), "as": ("Assamese", "as"), "gu": ("Gujarati", "gu"), "ml": ("Malayalam", "ml"), "pa": ("Punjabi", "pa"), "ta": ("Tamil", "ta"), "ne": ("Nepali", "ne"), "sa": ("Sanskrit", "sa"), "en-in": ("English", "en")}
 TAGS = {"angry": "anger", "menace": "anger", "worried": "fear", "scared": "fear", "secret": "fear", "suspense": "fear", "sad": "sad", "crying": "sad", "desperate": "sad", "tired": "sad", "happy": "happy", "excited": "happy", "laughing": "happy", "proud": "happy", "hopeful": "happy", "shocked": "surprise", "surprised": "surprise"}
 
 # ---- Numbers and letters as Hindi words ----
@@ -20,14 +23,15 @@ def number(n, year=False):
     if year and 1100 <= n < 2000: return f"{N[n // 100]} सौ" + (f" {N[n % 100]}" if n % 100 else "")
     for size, word in ((10**7, "करोड़"), (10**5, "लाख"), (1000, "हज़ार"), (100, "सौ")):
         if n >= size: return f"{number(n // size)} {word}" + (f" {number(n % size)}" if n % size else "")
-def aloud(text):
+def aloud(text, language="hi"):
+    if language not in ("hi", "bho", "mag", "hne", "mai"): return text
     def one(m):
         raw = m.group(0); whole, _, rest = raw.replace(",", "").partition(".")
         if rest == "5" and int(whole) > 2: return "साढ़े " + number(int(whole))
         return number(int(whole), "," not in raw) + ((" दशमलव " + " ".join(N[int(d)] for d in rest)) if rest else "")
     text = text.replace("₹", "").replace("%", " प्रतिशत"); text = re.sub(r"(?<=\D)-(?=\d)", " ", text); text = re.sub(r"\d[\d,]*(?:\.\d+)?", one, text)
     return re.sub(r"[A-Z]+", lambda m: " " + " ".join(LETTERS[c] for c in m.group(0)) + " ", text).replace("  ", " ").strip()
-plain = lambda s: re.sub(r"[^\u0900-\u097fa-z]", "", unicodedata.normalize("NFD", aloud(s.upper()).lower()).replace("\u093c", "").replace("\u0901", "\u0902").replace("।", ""))
+plain = lambda s: re.sub(r"[^\u0900-\u0963\u0966-\u0d7fa-z0-9]", "", unicodedata.normalize("NFD", aloud(s.upper()).lower()).replace("\u093c", "").replace("\u0901", "\u0902").replace("।", ""))
 def distance(a, b):
     d = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -76,8 +80,60 @@ def mouth(shown, when, seconds):
         p, q = keys[j], keys[j + 1]; k = min(1, max(0, (t - p[0]) / max(.02, q[0] - p[0]))); out.append([round(p[1] + (q[1] - p[1]) * k, 2), round(p[2] + (q[2] - p[2]) * k, 2)])
     return out
 
+class Voice:
+    """The model and its listener. say() gives the best of several takes, tidy and in time."""
+    def __init__(self, takes=4):
+        global np, sf, torch
+        import numpy as np, soundfile as sf, torch
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+        from snac import SNAC
+        from faster_whisper import WhisperModel
+        self.takes, card = takes, torch.cuda.is_available(); self.place = "cuda" if card else "cpu"
+        if card: name = "kenpath/svara-tts-v1"; self.model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda").eval()
+        else:
+            from optimum.intel import OVModelForCausalLM
+            name = "kenpath/svara-tts-v1-openvino-int4"; self.model = OVModelForCausalLM.from_pretrained(name, device="CPU")
+        self.tok, self.snac = AutoTokenizer.from_pretrained(name), SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval(); self.ear = WhisperModel("large-v3-turbo", device=self.place, compute_type="float16" if card else "int8")
+    def take(self, voice, text, seed):
+        torch.manual_seed(seed); ids = [128000, 128259, 156939] + self.tok.encode(f"{voice}: {text}", add_special_tokens=False) + [128260, 128009, 128261, 128257]; given = torch.tensor([ids]).to(self.place)
+        made = self.model.generate(given, attention_mask=torch.ones_like(given), max_new_tokens=min(2400, 250 + len(text) * 14), do_sample=True, temperature=0.75, top_p=0.9, top_k=40, repetition_penalty=1.1, eos_token_id=128258, pad_token_id=128258)[0, len(ids):].tolist()
+        a = [t for t in made if 128266 <= t < 156938]; a = a[: len(a) // 7 * 7]
+        if len(a) < 14: return np.zeros(2400, "float32")
+        f = [[max(0, min(4095, t - 128266 - 4096 * i)) for i, t in enumerate(a[k:k + 7])] for k in range(0, len(a), 7)]
+        with torch.inference_mode(): return self.snac.decode([torch.tensor([[x[0] for x in f]]), torch.tensor([[v for x in f for v in (x[1], x[4])]]), torch.tensor([[v for x in f for v in (x[2], x[3], x[5], x[6])]])])[0, 0].numpy()
+    def tidy(self, x):  # cut the silence, and give every line the same loudness
+        on = np.where(np.abs(x) > 0.012)[0]; x = x[max(0, on[0] - 720): on[-1] + 2400] if len(on) else x; loud = x[np.abs(x) > 0.02]; x = x * (0.13 / max(1e-3, float(np.sqrt(np.mean(loud**2))) if len(loud) else 1)); return np.tanh(x) if np.abs(x).max() > 0.98 else x
+    def hear(self, x, language):
+        x16 = np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype("float32"); return [(w.word.strip(), w.start, w.end) for q in self.ear.transcribe(x16, language=language, beam_size=5, word_timestamps=True)[0] for w in q.words]
+    def say(self, l, base, log=print):
+        code = l["language"].lower(); code = code if code in LANGUAGES else code.split("-")[0]
+        if code not in LANGUAGES: raise ValueError(f"Svara does not speak {l['language']}")
+        name, ear = LANGUAGES[code]; shown = l["text"].split(); text = aloud(l.get("spell") or l["text"], code); tag = TAGS.get(l["feel"]) if l["power"] > 0.35 else None; best = None; seed = int(l["key"], 36) % 100000
+        voice = l.get("name") or (VOICES.get(l["voice"]) if code == "hi" else None) or f"{name} ({'Male' if l.get('sex') == 'man' or str(l.get('voice', ''))[1:2] == 'm' else 'Female'})"
+        for k in range(self.takes + 2):
+            if k >= self.takes and best[0] < 0.2: break
+            t = time.time(); x = self.tidy(self.take(voice, f"{text} <{tag}>" if tag else text, seed + k)); words = self.hear(x, ear); heard = " ".join(w[0] for w in words); w = wrong(text, heard); rate = len(plain(text)) / (len(x) / 24000); w += 0.3 if not 4 < rate < 28 else 0
+            log(l["key"], k, voice, tag or "-", f"{len(x) / 24000:.1f}s in {time.time() - t:.0f}s, wrong {w:.0%}: {heard}")
+            if best is None or w < best[0]: best = (w, x, words, heard)
+            if w <= 0.04: break
+        w, x, words, heard = best; pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); sf.write(base + ".wav", x, 24000)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".wav", "-af", f"rubberband=tempo={pace:.3f}:pitch={pitch:.3f}", "-ar", "24000", "-ac", "1", "-b:a", "96k", base + ".mp3"], check=True); os.remove(base + ".wav")
+        seconds = len(x) / 24000 / pace; when = times(shown, [(q, a / pace, b / pace) for q, a, b in words], seconds)
+        return {"made": MADE, "voice": voice, "tag": tag or "", "text": l["text"], "heard": heard, "wrong": round(w, 3), "seconds": round(seconds, 3), "words": when, "mouth": mouth(shown, when, seconds) if code in ("hi", "mr", "ne", "bho", "mag", "hne", "mai", "sa") else None}
+def serve(takes):
+    """Reads one line of JSON at a time: { id, text, language, feel, power, pitch, pace, sex, name }. Answers { id, audio (mp3 as base64), words, mouth, wrong } or { id, error }."""
+    import base64, tempfile, zlib
+    answer = os.fdopen(os.dup(1), "w"); os.dup2(2, 1); voice = Voice(takes); folder = tempfile.mkdtemp(); print(json.dumps({"ready": True}), file=answer, flush=True)
+    for row in sys.stdin:
+        l = json.loads(row); out = {"id": l.get("id")}
+        try:
+            l = {"feel": "plain", "power": 0, "pitch": 1, "pace": 1, "voice": "", "key": f"k{zlib.crc32(l['text'].encode()):x}", **{k: v for k, v in l.items() if v is not None}}; base = os.path.join(folder, "line"); made = voice.say(l, base, lambda *v: print(*v, file=sys.stderr, flush=True)); out.update(audio=base64.b64encode(open(base + ".mp3", "rb").read()).decode(), wrong=made["wrong"], mouth=made["mouth"], words=[{"text": w, "from": a, "to": b} for w, (a, b) in zip(l["text"].split(), made["words"])])
+        except Exception as e: out["error"] = str(e)
+        print(json.dumps(out), file=answer, flush=True)
+
 if __name__ == "__main__":
-    o = argparse.ArgumentParser(); o.add_argument("lines"); o.add_argument("--out", default="acted"); o.add_argument("--have"); o.add_argument("--part", default="1/1"); o.add_argument("--count", action="store_true"); o.add_argument("--takes", type=int, default=4); o = o.parse_args()
+    o = argparse.ArgumentParser(); o.add_argument("lines", nargs="?"); o.add_argument("--serve", action="store_true"); o.add_argument("--out", default="acted"); o.add_argument("--have"); o.add_argument("--part", default="1/1"); o.add_argument("--count", action="store_true"); o.add_argument("--takes", type=int, default=4); o = o.parse_args()
+    if o.serve: serve(o.takes); sys.exit()
     part, parts = map(int, o.part.split("/")); os.makedirs(o.out, exist_ok=True); lines = json.load(open(o.lines)); todo = []
     for l in lines:
         old = o.have and os.path.join(o.have, l["key"] + ".json")
@@ -87,32 +143,6 @@ if __name__ == "__main__":
     todo.sort(key=lambda l: (-len(l["text"]), l["key"])); todo = todo[part - 1::parts]; print(f"{len(todo)} lines to record in part {part} of {parts}")
     if o.count: print(f"count={len(todo)}", file=open(os.environ["GITHUB_OUTPUT"], "a") if "GITHUB_OUTPUT" in os.environ else sys.stdout)
     if o.count or not todo: sys.exit()
-    import numpy as np, soundfile as sf, torch
-    from optimum.intel import OVModelForCausalLM
-    from transformers import AutoTokenizer
-    from snac import SNAC
-    from faster_whisper import WhisperModel
-    NAME = "kenpath/svara-tts-v1-openvino-int4"; tok, model = AutoTokenizer.from_pretrained(NAME), OVModelForCausalLM.from_pretrained(NAME, device="CPU"); snac, ear = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval(), WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    def say(voice, text, seed):
-        torch.manual_seed(seed); ids = [128000, 128259, 156939] + tok.encode(f"{voice}: {text}", add_special_tokens=False) + [128260, 128009, 128261, 128257]
-        made = model.generate(torch.tensor([ids]), attention_mask=torch.ones(1, len(ids), dtype=torch.long), max_new_tokens=min(2400, 250 + len(text) * 14), do_sample=True, temperature=0.75, top_p=0.9, top_k=40, repetition_penalty=1.1, eos_token_id=128258, pad_token_id=128258)[0, len(ids):].tolist()
-        a = [t for t in made if 128266 <= t < 156938]; a = a[: len(a) // 7 * 7]
-        if len(a) < 14: return np.zeros(2400, "float32")
-        f = [[max(0, min(4095, t - 128266 - 4096 * i)) for i, t in enumerate(a[k:k + 7])] for k in range(0, len(a), 7)]
-        with torch.inference_mode(): return snac.decode([torch.tensor([[x[0] for x in f]]), torch.tensor([[v for x in f for v in (x[1], x[4])]]), torch.tensor([[v for x in f for v in (x[2], x[3], x[5], x[6])]])])[0, 0].numpy()
-    def tidy(x):  # cut the silence, and give every line the same loudness
-        on = np.where(np.abs(x) > 0.012)[0]; x = x[max(0, on[0] - 720): on[-1] + 2400] if len(on) else x; loud = x[np.abs(x) > 0.02]; x = x * (0.13 / max(1e-3, float(np.sqrt(np.mean(loud**2))) if len(loud) else 1)); return np.tanh(x * 1.0) if np.abs(x).max() > 0.98 else x
-    def hear(x):
-        x16 = np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype("float32"); return [(w.word.strip(), w.start, w.end) for s in ear.transcribe(x16, language="hi", beam_size=5, word_timestamps=True)[0] for w in s.words]
+    voice = Voice(o.takes)
     for l in todo:
-        shown = l["text"].split(); text = aloud(l.get("spell") or l["text"]); tag = TAGS.get(l["feel"]) if l["power"] > 0.35 else None; voice = VOICES.get(l["voice"], "Hindi (Female)"); best = None; seed = int(l["key"], 36) % 100000
-        for k in range(o.takes + 2):
-            if k >= o.takes and best[0] < 0.2: break
-            t = time.time(); x = tidy(say(voice, f"{text} <{tag}>" if tag else text, seed + k)); words = hear(x); heard = " ".join(w[0] for w in words); w = wrong(text, heard); rate = len(plain(text)) / (len(x) / 24000); w += 0.3 if not 5 < rate < 26 else 0
-            print(l["key"], k, voice, tag or "-", f"{len(x) / 24000:.1f}s in {time.time() - t:.0f}s, wrong {w:.0%}: {heard}", flush=True)
-            if best is None or w < best[0]: best = (w, x, words, heard)
-            if w <= 0.04: break
-        w, x, words, heard = best; pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); base = os.path.join(o.out, l["key"]); sf.write(base + ".wav", x, 24000)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".wav", "-af", f"rubberband=tempo={pace:.3f}:pitch={pitch:.3f}", "-ar", "24000", "-ac", "1", "-b:a", "96k", base + ".mp3"], check=True); os.remove(base + ".wav")
-        seconds = len(x) / 24000 / pace; when = times(shown, [(q, a / pace, b / pace) for q, a, b in words], seconds)
-        json.dump({"made": MADE, "voice": voice, "tag": tag or "", "text": l["text"], "heard": heard, "wrong": round(w, 3), "seconds": round(seconds, 3), "words": when, "mouth": mouth(shown, when, seconds)}, open(base + ".json", "w"), ensure_ascii=False)
+        base = os.path.join(o.out, l["key"]); made = voice.say(l, base, lambda *v: print(*v, flush=True)); json.dump(made, open(base + ".json", "w"), ensure_ascii=False)

@@ -1,7 +1,7 @@
 name: Record the voices
 
 # Records the voices of every template, so that the gallery plays a film at once. Films whose lines did not change are taken from the last recording.
-# Hindi lines are acted first, by act/hindi.py, and are kept in acted.zip.
+# Hindi lines are acted first, by act/svara.py, and are kept in acted.zip.
 # The files are the asset spoken.zip of the release "film-voices". They are never committed.
 on:
   push:
@@ -48,7 +48,7 @@ jobs:
           if gh release download film-voices --pattern acted.zip; then unzip -q acted.zip -d acted; else echo "There are none yet"; fi
       - run: npm install --global playwright@1.56.1 && node record.mjs --list lines.json --language hi
       - id: count
-        run: python3 act/hindi.py lines.json --out new --have acted --count
+        run: python3 act/svara.py lines.json --out new --have acted --count
       - uses: actions/upload-artifact@v4
         with:
           name: before
@@ -77,7 +77,7 @@ jobs:
           name: before
           path: plugins/video/skills/open-video-studio/library/scene-library
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "optimum[openvino]" transformers snac soundfile faster-whisper sentencepiece
-      - run: mkdir -p acted && python act/hindi.py lines.json --out new --have acted --part ${{ matrix.part }}/19
+      - run: mkdir -p acted && python act/svara.py lines.json --out new --have acted --part ${{ matrix.part }}/19
       - uses: actions/upload-artifact@v4
         if: always()
         with:
