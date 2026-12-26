@@ -27,6 +27,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
+| `plot.js` | What happens in a film, asked for in the answer that writes it, and the comparison of two plots. `tests/plots.json` holds the real pairs behind its numbers |
 | `sameness.js` | Finds a film that is too close to another one, and asks for a channel's own episodes of a starter |
 | `panel.js` | Six imagined viewers who test the first three seconds of a story |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
