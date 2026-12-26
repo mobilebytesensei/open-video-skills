@@ -20,6 +20,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `hook-rules.js`, `hook-engine.js` | The one home of the rules for hooks, and the open questions of a series. The prompts and `../hook-engine/references/levels.md` take their rules from here |
 | `engine/epic-*.js` | The Gita and the Mahabharata: characters, movements, places, things, drawn scenes, and who speaks how |
+| `engine/ramayana-cast.js`, `ramayana-beings.js`, `ramayana-places.js`, `ramayana-props.js`, `ramayana-voices.js` | The Ramayana: people, Vanaras, bears and birds, places, things and how each voice speaks. They stand on the body of `epic-body.js` |
 | `engine/coverage.js` | Cuts a talk like an editor, when a film has `coverage` |
 | `engine/voice-nature.js` | The nature and weight of each speaker, and the direction of each line for a voice that can act |
 | `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |

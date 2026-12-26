@@ -260,7 +260,7 @@ fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3
 ```
 
 - **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
-- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers, and big opening words stay below it. A square PNG with a clear background looks best.
 - An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
 - **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
 
@@ -401,7 +401,7 @@ if (notes.length) sendBack(notes);            // "line 5: there is no action \"h
 const film = SceneHost.createFilm(recipe), numbers = SceneHost.measure(film);      // minutes, cuts, lines of each person
 ```
 
-The format is at the top of `screenplay.js`, and the skill `gita-universe` has 15 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
+The format is at the top of `screenplay.js`, and the skill `gita-universe` has 16 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
 
 ## Start a channel
 
