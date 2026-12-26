@@ -1,6 +1,6 @@
 ---
 name: platform-rules-check
-description: Goes through what can get a video limited, labelled or removed, before it is uploaded. Covers the AI label, the made-for-kids setting, music and picture rights, misleading titles, sensitive topics, paid partnerships, length and shape. Use before publishing, or when the user asks "can I post this", "do I need the AI label", "is this made for kids" or "will I get a strike".
+description: Goes through what can get a video limited, labelled or removed, before it is uploaded. Covers the AI label, the made-for-kids setting, music and picture rights, misleading titles, sensitive topics, paid partnerships, repeated content, several channels, length and shape. Use before publishing, or when the user asks "can I post this", "do I need the AI label", "is this made for kids", "will I get a strike" or "is it safe to run several channels".
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -18,7 +18,7 @@ The film or script, the title, the thumbnail, the platforms and the country. Ask
 
 ## The check
 
-Go through all nine. For each, write **fine**, **change** (and what), or **decide** (and what depends on it).
+Go through all eleven. For each, write **fine**, **change** (and what), or **decide** (and what depends on it).
 
 1. **AI label.** YouTube, TikTok, Instagram and Facebook ask for a label when AI made or changed something that **looks real**: a person, a voice, a place or an event. A drawn cartoon normally does not need it, and an AI voice that sounds like a real, known person does. When it is close, use the label: YouTube says that it does not limit the audience or the income.
    - **India:** since 20 February 2026 the IT Rules ask platforms to label AI pictures, sound and video that look real, and to ask the uploader about it. Answer truthfully.
@@ -30,6 +30,11 @@ Go through all nine. For each, write **fine**, **change** (and what), or **decid
 7. **Facts and people.** Every number and every claim about a person, a company, health, money, law or an election has a source. Nothing bad about a real person that is not proven.
 8. **Sensitive parts.** Death, violence, self-harm, medicine, religion, politics, children. Is it shown softly, and is it needed? Horror for adults is not marked as made for kids.
 9. **Money.** Was it paid for, or a gift? Turn on the paid partnership setting, and say it in the first lines.
+10. **Repeated content.** Is this film truly different from the last ones on this channel, and from films on other channels? YouTube can stop the income of a whole channel for videos that look mass-made from one template, and close a channel that floods it with nearly the same AI videos. Ask for the last ten titles and first lines. **Change** it when the story, the turn or the ending is the same and only the subject, colour, voice or music is new. The same intro and goodbye are fine. For films of the Scene Library, `sameness()` in `../scene-library/sameness.js` compares the words.
+11. **Several channels.** Ask it once, and only when the user has or plans more than one channel.
+   - Several channels are allowed: one Google Account can manage up to 100. YouTube's pages on closed channels and on spam name no limit for an IP address or a device.
+   - A closed channel reaches further than itself: its owner may not use, own or create another one, and YouTube may close those too. If this has happened, the way back is the appeal in YouTube Studio, within one year.
+   - Do not post the same film on two channels. Each channel needs its own subject, voice and stories.
 
 Then the numbers: length, shape, title and caption. `publish-kit` has the limits and a script that counts.
 
@@ -39,5 +44,5 @@ Start with one line: **ready**, **ready after two changes**, or **do not post ye
 
 ## Never
 
-- Help to get around a rule: hiding a label, changing the pitch of a song so that it is not found, or marking a children's film as not for kids to keep the ads.
+- Help to get around a rule: hiding that channels belong together with proxies, separate IP addresses or false device profiles, coming back after a closed channel, hiding a label, changing the pitch of a song so that it is not found, or marking a children's film as not for kids to keep the ads.
 - A promise that a video will not be limited. Say what you checked.

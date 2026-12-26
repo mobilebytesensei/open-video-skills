@@ -29,7 +29,7 @@ The idea, the audience and language, how many episodes a week the user can reall
    - **Rules:** what never happens in this series.
 4. **The arc.** For a long story: the secret, and the five or six episodes in which something changes for good. Episode 3 is the first big turn, because most people decide there. Know the last episode before you write the second one.
 5. **The plan of 30,** as a table: number, title, the question at the start, what happens, the answer, the question at the end. Read only the questions at the end from top to bottom: is each one bigger or different? Mark the five strongest. Those are made first when episodes stand alone.
-6. **Episode 1.** Write it in full with a story skill such as `storycraft` or `story-reel-writer`, or as a template of the Scene Library: `series-midnight-cook`, `series-bottom-drawer`, `series-third-flatmate`, `series-first-day` and the ten `start-...` templates are first episodes. In a recipe, `series` keeps the cast, voices and look the same.
+6. **Episode 1.** Write it in full with a story skill such as `storycraft` or `story-reel-writer`, or as a template of the Scene Library: `series-midnight-cook`, `series-bottom-drawer`, `series-third-flatmate`, `series-first-day` and the ten `start-...` templates are first episodes. They show the shape: write new words, because everybody has the same samples. In a recipe, `series` keeps the cast, voices and look the same.
 7. **After five episodes** look at the results with `results-to-next-episode`, and change the plan from episode 8 on.
 
 Save the bible and the plan as `series.md`. Before each new episode read them, and write down what the viewer knows now.

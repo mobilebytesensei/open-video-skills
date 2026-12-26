@@ -1411,7 +1411,7 @@
   },
   "starters": {
    "type": "array",
-   "description": "Series to start a channel with, one for each niche. The words of the first ten episodes are in files.starters.",
+   "description": "Series to start a channel with, one for each niche. The words of ten sample episodes are in files.starters. Preview them, and do not publish them.",
    "items": {
     "type": "object",
     "required": [

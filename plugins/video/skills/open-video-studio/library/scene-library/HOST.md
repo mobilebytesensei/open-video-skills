@@ -213,15 +213,45 @@ A scene can also have `scene: { draw: "flow", options }` for an explainer drawin
 
 ## Start a channel
 
-`starters.json` has ten series, one for each niche. Show `catalogue.json#starters`, and let the person choose one. Then the first ten films need no model:
+`starters.json` has ten series, one for each niche. Show `catalogue.json#starters`, and let the person choose one. Its ten episodes are **samples**. Play them to show what the series feels like, but do not publish them: everybody who picks this series gets the same ten.
 
 ```js
 const { starters } = await (await fetch(`${assets}starters.json`)).json(), s = starters.find((v) => v.id === "start-history");
 const template = films.find((t) => t.id === s.templates.hi), words = { ...s.episodes.hi[0], episode: "1" };
-const film = await SceneLibrary.open(template, { words, assets, speech });
+const sample = await SceneLibrary.open(template, { words, assets, speech });      // a preview
 ```
 
-For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
+Every episode of the channel is written new, from the first one on. Ask the person for their **angle** first: who they are, what they know or have seen, and whom they talk to. Without it, `starterRequest()` throws an error.
+
+```js
+import { create, starterRequest } from "./scene-host.js";
+const made = await create(starterRequest(s, { language: "hi", angle: "A guide in Jaipur who tells what the old gates have seen", number: 1, used: titlesSoFar }), { ask, films, kinds, skills, catalogue });
+```
+
+It also sends the rules of the niche, and the titles of the samples as subjects to avoid. Check `made.facts` before you publish.
+
+## Before you publish: is it too close to another film?
+
+Video platforms can stop the income of a channel, or close it, when its films look mass-made. Many channels with nearly the same films look like one network. So compare each finished film with those that are already out:
+
+```js
+import { filmPrint, sameness, samplePrints } from "./scene-host.js";
+const samples = samplePrints({ films, starters });                    // once: the sample words of this library
+const print = filmPrint(made.film, { id: filmId, channel: channelId });
+const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel, ...printsOfOtherChannels, ...samples]); // newest first
+```
+
+| Answer | What to do |
+| --- | --- |
+| `level: "same"` | Do not publish it, also not on another channel of the same person |
+| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line or, in a film without words, the pictures |
+| `level: "fine"` | No film in your list is close |
+| `habits` | A template, place or music that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
+
+- Save the print beside the film. It holds numbers and no words, so people never see each other's scripts. It is no secret code, so keep it on your server.
+- The same goodbye in every episode is fine, so a last line alone is no fault.
+- It compares words. It does not find a translation, or the same plot told in other words, and `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- A new colour, voice or song does not make a new film. A new story does.
 
 ## Pickers, labels and results
 

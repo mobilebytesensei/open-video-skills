@@ -15,10 +15,11 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
+| `sameness.js` | Finds a film that is too close to another one, and asks for a channel's own episodes of a starter |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
-| `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
+| `starters.json` | The ten series for new channels, with ten sample episodes in English and Hindi. They are for a preview, and not for publishing |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
 | `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |
 | `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `NAMES.md`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |

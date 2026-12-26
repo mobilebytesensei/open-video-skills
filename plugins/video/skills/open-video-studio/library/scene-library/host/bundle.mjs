@@ -4,4 +4,5 @@ export { chooseTemplates, openings, spokenWords, takes, vary } from "../director
 export * from "../engine/draw.js";
 export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, openTemplate, writeQuestion, writesOf } from "../writer.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
+export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, hookFaults, isStory, storyQuestion, storyText, understand } from "../story.js";
