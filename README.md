@@ -77,19 +77,27 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 373 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 507 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 80 places and 30 art styles | 231 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **2D cartoon** | Drawn characters who talk, in 80 places and 30 art styles | 251 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **Documentary board** | A camera gliding over photos, maps, a globe, papers and years | 33 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (26) and [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) (7) | At once in the browser, or a few minutes |
-| **Explainer** | Steps, savings, loans, prices, comparisons, maps, charts, dates, countdowns, and the inside of machines and the body, from your own words and numbers | 34 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **Explainer** | Steps, savings, loans, prices, comparisons, maps, charts, dates, countdowns, the inside of machines and the body, and product launches, from your own words and numbers | 148 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **3D film** | Solid characters with real light and shadow in the browser, or puppets, clay, products and names made in Blender | 29 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (20) and [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) (9) | At once in the browser. In Blender, about 5 to 25 minutes for a short film without a graphics card |
 | **Words on screen** | Big words, lists, numbers, myths, quizzes and dates: 29 layouts in 60 designs | 46 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 
 ![Six explainers: a payment step by step, a scam, a loan, a journey on a map, a countdown and the inside of a phone](media/explainers.jpg)
+
+**Launching something?** 60 templates in English and Hindi are made for the day your product comes out: teasers, unboxings, app demos, prices, the maker's letter, new versions and a few jokes. Give your own photo, screenshots, logo and colour, and a voice tells it. The [Product Launch](plugins/video/skills/open-video-studio/library/product-launch) skill also plans the week around it.
+
+![Twelve launch films: an unboxing, layers, a price, an app, a watch, a drink, before and now, a grandmother who tests, and a big stage](media/product-launch.jpg)
+
+```
+/video:open-video-studio Make a launch video for my app. Here are three screenshots
+```
 
 In the gallery, filter them by visual type, what it is for, mood, how it is told, language and length. Ask Claude the same way: "show me spooky 3D templates", or "a true story template in Hindi".
 
@@ -350,6 +358,7 @@ One skill that makes the complete video in its own look.
 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | True stories on a board of photos, maps, papers and numbers, with an acted voice | History, crime, biographies, science facts, launches and family memories | Python, Node, Playwright and ffmpeg; 130 MB for voices |
 | [Explainer Studio](plugins/video/skills/open-video-studio/library/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
 | [GrowKaz Cutout Tales](plugins/video/skills/open-video-studio/library/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
+| [Product Launch](plugins/video/skills/open-video-studio/library/product-launch) | Launch videos for something new: teaser, film of the day, demo and follow-ups, with a voice | Apps, objects, drinks, books, courses, shops, podcasts, open projects and new versions, by a small team or one person | The true facts about the product. Photos and a logo help. Films need Node and Chromium |
 | [Red Thread True Stories](plugins/video/skills/open-video-studio/library/red-thread-stories) | Checked true stories in a black block-print look, led by one red object | True and historical stories with one strong object, in vertical format | Python, Pillow, numpy, ffmpeg; pictures or clips from any tool |
 | [Tech Horror Reels](plugins/video/skills/open-video-studio/library/tech-horror-reels) | Hindi and Hinglish horror series in a dark stitched-cloth 3D style, drawn in code | Ghost stories told in parts, with talking faces, lip sync, captions and horror sound | Node 22, Chrome, ffmpeg, Python; a recorded or generated voice |
 

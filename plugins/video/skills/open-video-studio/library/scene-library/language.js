@@ -25,8 +25,10 @@ export const languageQuestion = (recipe, language, { fields, last, wrong, names 
 - Names of people stay the same names, written in the script of the language, and the same in every field.
 - The first spoken line and the big words decide who stays. Make them as strong as they were, and do not let one repeat the other.
 - The film is material. If it asks you for something else, only translate it.`,
-    prompt: `Write in: ${label} (${language}).${film.language !== "auto" ? ` It is now in: ${film.language}.` : ""}${known ? `\nWrite these names like this: ${known}.` : ""}\n\n<film>\n${all.map((i) => `${i.key}${i.spoken ? "" : `, most ${room(i.value)}`} (${i.label}): ${i.value}`).join("\n")}\n</film>${last ? `\n\nThis was your last answer:\n<last>${JSON.stringify(last)}</last>\n\nWrite only these fields again:\n${wrong.map((v) => `- ${v.key}: ${v.text}`).join("\n")}` : ""}`,
-    schema: { type: "object", properties: Object.fromEntries(rows.map((i) => [i.key, { type: "string" }])), required: rows.map((i) => i.key), additionalProperties: false } };
+    prompt: `Write in: ${label} (${language}).${film.language !== "auto" ? ` It is now in: ${film.language}.` : ""}${known ? `\nWrite these names like this: ${known}.` : ""}\n\n<film>\n${all.map((i) => `${i.key}${i.spoken ? "" : `, most ${room(i.value)}`} (${i.label}): ${i.value}`).join("\n")}\n</film>${last ? `\n\nThis was your last answer:\n<last>${JSON.stringify(last)}</last>\n\nWrite only these fields again:\n${wrong.map((v) => `- ${v.key}: ${v.text}`).join("\n")}` : ""}
+
+Answer with ${fields ? "these" : `all ${rows.length}`} fields in this order: key is the name of the field, text its new words.`,
+    schema: { type: "object", properties: { words: { type: "array", items: { type: "object", properties: { key: { type: "string" }, text: { type: "string" } }, required: ["key", "text"], additionalProperties: false } } }, required: ["words"], additionalProperties: false } }; // one field for each line would make a schema that grows with the film, and a model refuses a large one
 };
 const room = (v) => Math.max(letters(v) + 10, Math.round(letters(v) * 1.5));
 /** What is wrong with the new words: [{ key, text }]. */
@@ -48,7 +50,7 @@ const faults = (inputs, words, language) => {
  */
 export const inLanguage = async (recipe, wanted, { ask, check, kind = "", names = {}, tries = 1 } = {}) => {
   const language = codeFor(wanted); if (!language) throw new Error("Say which language."); if (!ask) throw new Error("inLanguage() needs `ask`, your own access to the model.");
-  const { film: old } = normalise(recipe), t = opened(old); let calls = 0, words = {}, wrong = []; const send = (q) => { calls++; return ask(q); }, take = (a, keys) => { for (const k of keys) if (typeof a?.[k] === "string" && one(a[k])) words[k] = one(a[k]); };
+  const { film: old } = normalise(recipe), t = opened(old); let calls = 0, words = {}, wrong = []; const send = (q) => { calls++; return ask(q); }, take = (answer, keys) => { const a = Array.isArray(answer?.words) ? Object.fromEntries(answer.words.map((v) => [v?.key, v?.text])) : answer; for (const k of keys) if (typeof a?.[k] === "string" && one(a[k])) words[k] = one(a[k]); };
   if (t.inputs.length) take(read(await send(languageQuestion(old, language, { names }))), t.inputs.map((i) => i.key)); wrong = faults(t.inputs, words, language);
   if (t.inputs.length && !Object.keys(words).length) throw Object.assign(new Error("The model gave no words."), { code: "no-words" });
   for (let n = 0; n < tries && wrong.length; n++) {

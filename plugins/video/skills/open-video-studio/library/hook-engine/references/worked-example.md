@@ -1,4 +1,4 @@
-# One idea, seven levels
+# One idea, on every level
 
 The user says: "I want a series about a repair shop in a hill town." The series is invented for this page. Its list is in [../examples/repair-shop.json](../examples/repair-shop.json).
 
