@@ -18,6 +18,12 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Every speaker has a nature and a weight.** `node record.mjs --list lines.json` now also writes `by`, `weight`, `how`, `direction` and `after` for each line, for an actor or a voice model that can act. It works for every template.
 - A long template with `coverage` can be up to half an hour long. `lengths` in `catalogue.json` says so.
 - **Verses of the Bhagavad Gita are quoted correctly** (#209). The library has all 701 verses in Sanskrit. A wrong word, a number that belongs to another verse, and a number that does not exist are found and put right in code, without a question to the model. When a request names a verse, the model gets its true words. `node verses.mjs show 2.47` prints a verse, and `node verses.mjs check film.json` checks any film. New in `scene-host.js`: `verse`, `findVerse`, `versesNamed`, `verseFaults`, `mendVerses` and `verseText`.
+## Next
+
+Old recipes draw exactly the same pictures.
+
+- **A template that was made in a 3D style is left out without `webgl`** (#219). `offered()` hid the style, but still offered the template and drew it flat. Films that people already have still play.
+- Fixed: `adopt.mjs` took an application's own files beside the older release, such as `package.json`, for files that the new release dropped (#219).
 
 ## 2.36.0
 

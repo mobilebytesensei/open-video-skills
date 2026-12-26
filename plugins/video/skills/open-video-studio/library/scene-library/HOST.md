@@ -517,7 +517,7 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
  "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
 ```
 
-Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. Without `webgl`, the 3D styles are left out, and so is every template that was made in one, such as `shadow-taller-than-trees`: its film would be flat, and not like its preview. A film that somebody already has still plays, flat. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
 
 **3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
 
@@ -531,7 +531,7 @@ code=0; node "releases/$now/adopt.mjs" "releases/$next" --from "releases/$now" -
 # 2: nothing is newer.
 ```
 
-`adopt.mjs` needs only Node. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
+`adopt.mjs` needs only Node. The folder of `--from` may also hold files of your own: only the files in its `SHA256SUMS` count. The new folder has to be exactly as it was published, with nothing added. It checks every file against `SHA256SUMS` before any new code runs. Then it checks that no part, field, input, file or function that you may use is gone, and that every template you would offer can be chosen. `added` and `changed` in the answer name the parts, for a "New" mark. The first time, when your release has no `adopt.mjs` yet, run the one of the new release with the same words.
 
 - **Use one release at a time.** A page, its `catalogue.json`, its engine and the server's `create()` come from the same version folder. An open page keeps its version until it is loaded again, and a film that is being made finishes with the version it started with. Keep older folders, so that going back is only another value in `current`.
 - **What a release promises:** nothing is taken away while the first number stays the same, and old recipes draw the same pictures. A release that breaks this is not published. `adopt.mjs` never switches to a new first number: that one needs a person.
