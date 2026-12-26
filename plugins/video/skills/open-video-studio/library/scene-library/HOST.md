@@ -212,12 +212,14 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+- **Launch films, adverts and sacred stories** get rules of their own by their `kind`. Send the real prices, dates and claims in `prompt` or `facts`: in a film of the kind `product`, one that is not there is written again. Your own check: `kindFaults(film, { kind, given })`.
+- **Long films:** `made.watch` has `news` (when something new happens), `still` (the longest stretch without it), `chapters` and `faults`. `chapterPlan(seconds)` is the outline for up to an hour, also for a film that you write without `create()`. `watchCheck(film)` reads any recipe. None of these asks a model. They help an editor, and are no forecast.
 - **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
 - **`made.hook.next`** is the second line. It has to pay something back at once.
 
 ## Hooks for a series, a channel or a universe
 
-A hook is a question that the viewer carries. The library finds one on seven levels: universe, channel, series, character, episode, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
+A hook is a question that the viewer carries. The library finds one on eight levels: universe, channel, series, character, episode, chapter, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
 
 ```js
 const { hooks, episodes, problems } = await buildHooks({ premise: "A repair shop in a hill town where everybody lies", total: 12, count: 5, language: "en" }, { ask });

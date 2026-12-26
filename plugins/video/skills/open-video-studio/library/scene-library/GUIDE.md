@@ -14,6 +14,7 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `templates.json`: the full recipes. `previews/`: one picture for each template.
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
 - `hook-rules.js` and `hook-engine.js`: the rules for hooks on every level, and the list of open questions of a series. The skill for people is `../hook-engine`.
+- `watch.js`: the chapters of a long film, and a check that finds where nothing new happens. It is code only, and asks no model.
 - `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
 - `skills.json`: every skill in the studio, for websites. It is generated.
 - `NAMES.md`: what each thing is called in English and Hindi, and the order in which a person chooses. **Use these words with the user.**
@@ -233,7 +234,7 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `panel.js`, `hook-rules.js`, `hook-engine.js`, `blueprint.js`, `mend.js`, `revise.js`, `series.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `texts.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `panel.js`, `hook-rules.js`, `hook-engine.js`, `watch.js`, `blueprint.js`, `mend.js`, `revise.js`, `series.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `texts.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
