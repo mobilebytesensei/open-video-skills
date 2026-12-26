@@ -73,7 +73,7 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 321 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 331 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
