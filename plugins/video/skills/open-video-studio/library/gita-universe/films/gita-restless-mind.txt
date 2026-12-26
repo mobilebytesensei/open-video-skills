@@ -1,0 +1,21 @@
+title: The mind is like the wind
+language: en
+music: raga-dawn
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// 6.34, 6.35, 6.26
+== gita-chariot-deck | sunset
+@ arjuna 68 despair worried, krishna 32 listen
+[close arjuna push-in]
+ARJUNA (desperate): My own mind will *not* obey me, Krishna!
+ARJUNA (worried): It is restless and strong. Holding it is like holding the *wind*.
+KRISHNA (thinks, tender): He thinks that he is the only one.
+KRISHNA (calm, teach): You are right. The mind is *hard* to hold.
+ARJUNA (sad): Then I have already lost?
+KRISHNA (tender, teach): No. It can be held. By *practice*… and by letting go.
+* palm-leaf-verse | 8 | {"by": "krishna", "caption": "Each time it runs away, bring it *back*. Gently.", "place": "Bhagavad Gita 6.35", "lines": ["अभ्यासेन तु कौन्तेय", "वैराग्येण च गृह्यते॥"]}
+@ arjuna 68 idle, krishna 32 bless
+ARJUNA (hopeful): Again… and *again*?
+KRISHNA (tender, bless): Again. *Today*, too.

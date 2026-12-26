@@ -1,0 +1,21 @@
+title: One family, two armies
+language: en
+music: raga-court
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// Mahabharata, Adi Parva and Udyoga Parva; Bhagavad Gita, chapter 1
+== kurukshetra | sunset
+@ bhishma 50 idle sad
+[close bhishma push-in]
+~ This old man loved *both* armies. That was the war.
+* epic-family | 12 | {"title": "The house of the Kurus", "caption": "Two brothers. The elder was *blind*, so the younger became king. Their sons shared one house… and one throne.", "rows": [["vyasa"], [{"who": "dhritarashtra"}, {"who": "pandu"}], [{"who": "duryodhana", "of": ["dhritarashtra"]}, {"who": "dushasana", "of": ["dhritarashtra"]}, {"who": "yudhishthira", "of": ["pandu"]}, {"who": "bhima", "of": ["pandu"]}], [{"who": "arjuna", "of": ["pandu"]}, {"who": "nakula", "of": ["pandu"]}, {"who": "sahadeva", "of": ["pandu"]}]], "mark": ["duryodhana", "arjuna"]}
+* two-sides | 11 | {"caption": "Seven divisions for the Pandavas. Eleven for the Kauravas. And *one* man who would not fight at all.", "left": {"title": "Pandavas", "people": ["yudhishthira", "bhima", "arjuna", "drupada", "satyaki", "abhimanyu"], "note": "7 divisions"}, "right": {"title": "Kauravas", "people": ["duryodhana", "bhishma", "drona", "karna", "kripa", "shalya"], "note": "11 divisions"}}
+== dwarka | sunset
+@ krishna 50 bless, duryodhana 18 proud, arjuna 82 namaste
+KRISHNA (calm): My whole army on one side. On the other, *I* alone, without a weapon.
+DURYODHANA (excited, proud): I take the *army*!
+ARJUNA (tender, namaste): I choose… *you*.
+[close krishna push-in]
+~ That choice *became* the Gita.
