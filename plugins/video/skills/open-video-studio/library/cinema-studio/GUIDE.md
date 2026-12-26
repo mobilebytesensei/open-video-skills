@@ -26,7 +26,7 @@ node captions.mjs plan.json drawn.mp4 film.mp4 --title "Title"
 
 It needs Node, Playwright with Chromium, and ffmpeg. It draws on the processor, so it is slow: **about 4 seconds for one picture of 720 x 1280 on 4 cores, so 2 minutes of film take about 3 hours.** Tell the user before you start. Finished shots are kept: if it stops, the same command goes on. `--shots 4,7` draws only those again. `--scale 0.4` is good for a trial.
 
-1. **Story.** Take the first seconds from `../hook-engine/GUIDE.md` and the shape of the story from the Scene Library guide. Write the screenplay (below).
+1. **Story.** Take the first seconds from `../hook-engine/GUIDE.md`, the rules for acting, camera, light and cuts from `../film-craft/GUIDE.md`, and the shape of the story from the Scene Library guide. Write the screenplay (below).
 2. **Voices.** One recording for every line. The person must hear weight, breath and feeling, because the face can only follow the voice. Use `voice-studio` or an actor; the plain voices are for trials.
 3. **Sheet.** Look at every picture of the sheet before you draw the film. Look for a hand in front of a face, a person who hides another, two pictures that look the same, a face that does not fit the words.
 4. **Draw, mix, write the words.** Then watch the whole film once with sound.

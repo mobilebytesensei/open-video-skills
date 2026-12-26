@@ -47,7 +47,7 @@ node check.mjs     # checks every person, place and screenplay in a second, with
 1. **Choose the scene** in `references/scenes.md`. For a reel, take one turn of one feeling, not a summary. For 15 to 30 minutes, take one person's question and follow it through 25 to 35 scenes.
 2. **Read the scene in `references/story.md`,** and look up the verses. Write each fact with its number as a `//` comment, and mark what you made up with `ours`.
 3. **Say which telling it is.** This study follows Valmiki. Many people know Tulsidas better; the table in `respect.md` shows where they differ.
-4. **Open with a hook** from `../hook-engine/GUIDE.md`. Here the best ones are an object and a silence: an empty throne, a ring, a chariot that comes back alone.
+4. **Open with a hook** from `../hook-engine/GUIDE.md`, and take the rules for acting, camera, light and cuts from `../film-craft/GUIDE.md`. Here the best ones are an object and a silence: an empty throne, a ring, a chariot that comes back alone.
 5. **Write the screenplay.** Short lines. Nobody explains what the picture shows. Let people think (`thinks`), and give the silence its seconds.
 6. **Voices.** Rama is low, warm and never in a hurry. Sita is clear, and stronger when she is quieter. Hanuman is full of breath and joy, and small in front of Sita. Ravana is slow and sure of himself, a scholar. Lakshmana is quick. Dasharatha breaks. A different person has a different voice, not another pitch.
 7. **Sheet, check, draw, mix, captions,** as in the Cinema Studio.

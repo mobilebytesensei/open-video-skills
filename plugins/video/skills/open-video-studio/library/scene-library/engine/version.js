@@ -8,6 +8,8 @@ export const STEADY_3D = "2.39.0";
 export const FAST_PRINT = "";
 /** From this release on, the sky of a film's own place is dark at night, whatever its colour by day. A film that was made before it keeps the pale one. */
 export const DARK_NIGHT = "2.39.0";
+/** From this release on, a tall animal of the film's own keeps its head in a close shot of somebody beside it. A film that was made before it keeps its picture. */
+export const TALL_HEADS = "2.39.0";
 /** Old names that still work. A part that gets a better name keeps its old one here for ever: { kind: { old: "new" } }. */
 export const ALIASES = { worlds: {}, characters: {}, props: {}, actions: {}, effects: {}, cameras: {}, looks: {}, music: {}, sounds: {} };
 const swap = (kind, v) => ALIASES[kind][v] || v;

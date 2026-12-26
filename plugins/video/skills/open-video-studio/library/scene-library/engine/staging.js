@@ -1,6 +1,7 @@
 // Acting and camera inside one shot: beats, pairs, framings and cuts. Everything is worked out from the time alone.
 import { clamp, ease, lerp, noise, seg } from "./stage.js";
 import { bodyOf, poseOf } from "./cast.js";
+import { TALL_HEADS, newer } from "./version.js";
 
 export const FRAMINGS = ["auto", "wide", "full", "medium", "close", "extreme", "two", "over", "lying"];
 export const PAIRS = ["handshake", "hug", "highfive", "give", "chase", "argue", "comfort"];
@@ -64,7 +65,7 @@ const framed = (f, people, s, film, e, speaker) => {
  * The change begins a little before the body is seen and grows with it, so that the camera glides when somebody walks in.
  */
 const withHeads = (view, f, people, film, e, speaker) => {
-  if (!["medium", "close", "over", "extreme", "two"].includes(f.framing) || /^prop/.test(f.focus || "")) return view; const chosen = people[(+f.focus || (speaker >= 0 ? speaker + 1 : 1)) - 1] || people[0], floor = e.G + 52, split = film.style === "storyteller" && e.H > e.W && film.teller && !people.some((q) => q.a.who === film.teller), hidden = split ? 0.155 : 0 /* the storyteller sits below, and hides the top and the bottom of the picture */; let { x, y, zoom } = view;
+  if (!["medium", "close", "over", "extreme", "two"].includes(f.framing) || /^prop/.test(f.focus || "")) return view; if (film.made?.release && newer(TALL_HEADS, film.made.release)) return view; const chosen = people[(+f.focus || (speaker >= 0 ? speaker + 1 : 1)) - 1] || people[0], floor = e.G + 52, split = film.style === "storyteller" && e.H > e.W && film.teller && !people.some((q) => q.a.who === film.teller), hidden = split ? 0.155 : 0 /* the storyteller sits below, and hides the top and the bottom of the picture */; let { x, y, zoom } = view;
   const faceOf = (q) => { const b = bodyOf(film, q.a.who), s = q.p.scale, h = b.head, r = h ? 122 * h[2] * s : Math.min(110, b.height * 0.42) * s, cy = floor + q.p.y + (q.p.near || 0) - (h ? h[1] * s : b.height * s - r); return { left: q.p.x + (h ? h[0] * s * (q.p.dir || 1) : 0) - r, right: q.p.x + (h ? h[0] * s * (q.p.dir || 1) : 0) + r, top: cy - r, bottom: cy + r }; };
   for (const q of people) { const b = bodyOf(film, q.a.who); if (q === chosen || !b?.head || !b.wide || !chosen) continue; const half = e.W / 2 / zoom, high = e.H * (0.5 - hidden) / zoom, own = faceOf(q), w = b.wide / 2 * q.p.scale, seen = Math.min(x + half, q.p.x + w) - Math.max(x - half, q.p.x - w), cut = y - high - own.top, k = ease.sine(Math.min(clamp((seen / q.p.scale + 60) / 90), clamp((cut / q.p.scale + 30) / 60))); if (!k) continue;
     const faces = [own, ...[chosen, f.framing === "two" && people.find((v) => v !== chosen && v !== q)].filter(Boolean).map(faceOf)], left = Math.min(...faces.map((v) => v.left)), right = Math.max(...faces.map((v) => v.right)), top = Math.min(...faces.map((v) => v.top)), bottom = Math.max(...faces.map((v) => v.bottom)), z = Math.max(0.9, Math.min(zoom, (e.W * 0.84) / (right - left), (e.H * (split ? 0.44 : 0.52)) / (bottom - top))); // both faces fill the upper half, above the captions
