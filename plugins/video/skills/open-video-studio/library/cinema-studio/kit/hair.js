@@ -76,6 +76,7 @@ const grow = (field, root, { long, steps, lift, pull, gap = 0.004, stiff = 0.55,
  *   part     long, parted in the middle and drawn behind the ears
  *   jata     the matted hair of the forest: wound up into a knot on the crown, a few locks free
  *   bun      drawn back smoothly into a low knot at the neck
+ *   braid    drawn back, in one long plait
  *   short    short and thick
  */
 export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.38, wave = 0.5, count = 2600, high = 0, wide = 0.0075, seed = 3, shine = 1, knot = 1, free = 0.1, tone } = {}) => {
@@ -86,7 +87,7 @@ export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.
   for (const r of list) {
     const side = Math.sign(r.p.x || 1), a = Math.abs(Math.atan2(r.p.x, r.p.z - middle.z)) / Math.PI, front = smooth(0.55, 0.1, a), bend = noise(r.p.x * 30 + r.p.y * 40, 1) * 0.5 + (r.s - 0.5) * 0.4, phase = r.r * 1.5 + Math.round(r.p.x * 45) * 2.1;
     if (style === "short") { add(r, grow(field, r, { long: long * (0.8 + r.r * 0.4), steps: 5, hug: 0.012, above: 0, lift: 0.7, stiff: 0.5, gap: 0.003 + 0.012 * r.s, pull: () => V(r.p.x * 3 + bend * 0.5, 0.05 - (1 - front) * 0.8, front * 0.25 - 0.55) })); continue; }
-    if ((style === "jata" || style === "bun") && r.r > free * 0.35) { // along the skull to the knot
+    if ((style === "jata" || style === "bun" || style === "braid") && r.r > free * 0.35) { // along the skull to the knot
       const far = r.p.distanceTo(up), steps = 9; add(r, grow(field, r, { long: far * 1.12, steps, lift: 0.1, stiff: 0.15, gap: 0.002 + 0.006 * r.s, pull: (p) => up.clone().sub(p).normalize().add(V(noise(p.x * 60 + r.s * 9, 2) * 0.12, 0, 0)) }), { fade: 0.75 }); continue; }
     const L = long * (0.75 + 0.35 * r.r), steps = Math.max(9, Math.round(L / 0.028)), parted = style === "part", amp = 0.55 * wave;
     add(r, grow(field, r, { long: L + (r.p.y - h.chin) * 0.6, steps, lift: parted ? 0.25 : 0.5, stiff: 0.45, hug: parted ? 0.006 : 0.014, above: eye.y - H * 0.35, gap: 0.004 + (parted ? 0.012 : 0.02) * r.s, pull: (p, i, u) => {
@@ -99,15 +100,21 @@ export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.
       for (let j = 0; j <= n0; j++) { const u = j / n0, t = t0 + u * turn, y = -1 + 2 * ((k + u * 0.12) % 1.0001), q = Math.sqrt(Math.max(0.02, 1 - y * y)), ridge = 1 + 0.09 * Math.cos((y * 7 + t * 1.2) + rope); const n = style === "jata" ? V(Math.cos(t) * q, y * tall, Math.sin(t) * q) : V(Math.cos(t) * q, Math.sin(t) * q, y * tall * 0.8); normals.push(n.clone().normalize()); points.push(base.clone().addScaledVector(n, R * ridge)); }
       out.push({ points, normals, wide: wide * 1.3, dark: 0.5 + 0.5 * rnd(), u: rnd() * 0.5, span: 0.5, seed: k * 100 }); }
   }
-  const s = new Strands(out, strandMaterial(colour, { shine, ...(tone && { tone }) })); s.head = h; s.knot = up; return s;
+  if (style === "braid") { // one long plait down the back: three ropes that cross
+    const L = long, n = 30, R = H * 0.15 * knot, path = [], q = [0, 0, 0]; for (let j = 0; j <= n; j++) { const u = j / n, y = up.y - 0.01 - L * u; q[0] = 0.012 * Math.sin(u * 4); q[1] = y; q[2] = up.z - 0.012 - 0.035 * Math.sin(Math.min(1, u * 2) * Math.PI / 2); field.out(q, R * 1.1, 0.14); path.push(V(...q)); } for (let r = 0; r < 6; r++) for (let j = 1; j < n; j++) path[j].lerp(path[j - 1].clone().add(path[j + 1]).multiplyScalar(0.5), 0.5);
+    for (let i = 0; i < 540; i++) { const rope = i % 3, a = rnd() * 6.283, b = Math.sqrt(rnd()) * R * 0.62, points = [], normals = []; for (let j = 0; j <= n; j++) { const u = j / n, t = u * L * 42 + rope * 2.094, thin = (1 - 0.55 * u) * (u > 0.93 ? 0.6 + (u - 0.93) * 9 * rnd() : 1), x = Math.sin(t) * R * 0.75 + Math.cos(a) * b, z = Math.sin(t * 2) * R * 0.32 + Math.sin(a) * b; points.push(path[j].clone().add(V(x * thin, 0, z * thin))); normals.push(V(Math.cos(a) + Math.sin(t) * 0.7, 0.1, Math.sin(a) - 0.25).normalize()); } out.push({ points, normals, wide: wide * 0.9, dark: 0.5 + 0.5 * rnd(), u: rnd() * 0.5, span: 0.5, seed: 7, loose: 0.35, hold: (u) => 1 - smooth(0.02, 0.22, u) }); } }
+  // No strand hangs over the face
+  const clear = out.filter((q) => !q.points.some((v) => v.z > eye.z - 0.035 && v.y < eye.y + H * 0.5 && v.y > h.chin - H * 0.5 && Math.abs(v.x) < H * 0.6));
+  const s = new Strands(clear, strandMaterial(colour, { shine, ...(tone && { tone }) })); s.head = h; s.knot = up; s.scalp = list; return s;
 };
 
 /** A beard: full, long (a sage), short, or only a moustache. */
 export const growBeard = (person, { style = "full", colour = "#120c0a", long = 0.05, count = 900, seed = 9, wide = 0.006, wave = 0.4 } = {}) => {
   const body = person.parts.body, { eye, H, chin, middle } = headOf(person), field = new Field(body.position, body.normal), mouth = eye.y - H * 0.62, nose = eye.y - H * 0.42, out = [];
   const where = (x, y, z, n) => { if (z < middle.z + H * 0.1 || y > eye.y - H * 0.02 || y < chin - H * 0.34) return 0; const a = Math.abs(x) / H, lip = y > mouth + H * 0.05 && y < nose + H * 0.0 && a < 0.36 && z > middle.z + H * 0.6; if (style === "moustache") return lip ? 1 : 0; if (lip) return 1; const mouthHole = Math.hypot(a / 0.36, (y - mouth) / (H * 0.17)) < 1; if (mouthHole) return 0; const low = nose - H * 0.1 - 0.0 * a, cheek = a > 0.36 ? low + (a - 0.36) * H * 1.1 : low - (0.36 - a) * H * 0.6; return y < cheek && n.y < 0.5 ? (y < chin - H * 0.12 ? 0.5 : 1) : 0; };
-  for (const r of roots(body, count, where, seed)) { const lip = r.p.y > mouth + H * 0.04 && Math.abs(r.p.x) < H * 0.36, side = Math.sign(r.p.x || 1), centre = 1 - clamp(Math.abs(r.p.x) / (H * 0.6)), L = lip ? Math.min(long, 0.026) * (0.7 + r.r * 0.5) : long * (0.45 + 0.75 * centre) * (0.75 + r.r * 0.5), steps = Math.max(4, Math.round(L / 0.02)); const ph = r.s * 6;
+  const list = roots(body, count, where, seed); for (const r of list) { const lip = r.p.y > mouth + H * 0.04 && Math.abs(r.p.x) < H * 0.36, side = Math.sign(r.p.x || 1), centre = 1 - clamp(Math.abs(r.p.x) / (H * 0.6)), L = lip ? Math.min(long, 0.026) * (0.7 + r.r * 0.5) : long * (0.45 + 0.75 * centre) * (0.75 + r.r * 0.5), steps = Math.max(4, Math.round(L / 0.02)); const ph = r.s * 6;
     out.push({ ...grow(field, r, { long: L, steps, lift: 0.45, stiff: 0.45, gap: 0.0015 + 0.004 * r.s, pull: (p, i, u) => (lip ? V(side * 1.1, -0.65, 0.12) : V(-r.p.x * (long > 0.12 ? 3 * u : 0) + Math.sin(u * L * 60 + ph) * wave * 0.5, -1, 0.22 * (1 - u) + 0.1)) }), wide: wide * (0.7 + 0.6 * r.r), dark: 0.6 + 0.4 * r.s, u: r.r * 0.6, span: 0.35, seed: ph, hold: long > 0.12 ? (u) => 1 - 0.4 * u : undefined, loose: long > 0.12 ? 0.5 : 0, lip }); }
-  return new Strands(out, strandMaterial(colour, { cut: 0.3, shine: 0.6 }));
+  if (style === "moustache") for (const q of out) for (const v of q.points) if (Math.abs(v.x) < H * 0.5) v.y = Math.max(v.y, mouth - H * 0.02 - 0.25 * Math.max(0, Math.abs(v.x) - H * 0.3)); else v.y += (Math.abs(v.x) - H * 0.5) * 1.3;
+  return Object.assign(new Strands(out, strandMaterial(colour, { cut: 0.3, shine: 0.6 })), { scalp: list });
 };
 export { CHEST, HEAD, NECK };

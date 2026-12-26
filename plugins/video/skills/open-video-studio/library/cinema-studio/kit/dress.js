@@ -1,5 +1,5 @@
 // Dresses a figure from a short description, so that a character is a few lines of data.
-import * as THREE from "three"; import { fabric, pathOf, skirt, strip } from "./cloth.js"; import { clamp, Field, mix, smooth } from "./field.js"; import { BONE_NAMES } from "./people.js"; import { crown, Forge, hide, JEWELS, shell, shellMaterial, wearMaterials } from "./wear.js";
+import * as THREE from "three"; import { fabric, pathOf, skirt, strip } from "./cloth.js"; import { clamp, Field, mix, smooth } from "./field.js"; import { Arms, Heads } from "./beings.js"; import { BONE_NAMES } from "./people.js"; import { crown, Forge, hide, JEWELS, shell, shellMaterial, wearMaterials } from "./wear.js";
 const V = (...a) => new THREE.Vector3(...a);
 
 /** Measures of a resting body that clothes are cut to. */
@@ -55,6 +55,8 @@ export const dress = (figure, given = {}) => {
   if (wear.belt) { const { colour = "#d9a441", metal = 1, trim = "#f0c860", ...cut } = wear.belt, f = CUTS.belt(m, cut); lay("belt", f, 0.02, new THREE.MeshStandardMaterial({ color: colour, metalness: metal, roughness: metal ? 0.33 : 0.75 }), { trim, hem: 0.009 }); }
   for (const d of wear.drapes || []) { const { way, colour, border, second, kind, edge = 0.05, side = 0.08, motif, heavy, gap, folds, ...o } = d, { path, pin } = DRAPES[way](m, person, o), [w, h] = SIZE[way]; const material = fabric({ colour, border, second, kind, edge, side: way === "veil" || way === "sari" || way === "cape" ? side * 0.6 : side, motif, folds: { sari: 7, veil: 9, cape: 10, sash: 4 }[way] ?? 5 }); if (d.sheer) Object.assign(material, { transparent: true, opacity: d.sheer, depthWrite: true }); cloths.push(Object.assign(strip(person, material, { path, pin, w, h, heavy: heavy ?? 1, gap: gap ?? (way === "veil" ? 0.02 : 0.013), folds: folds ?? (way === "sari" ? 0.009 : 0.007), waves: way === "sari" ? 4 : 3 }), { way })); }
   void woman; person.whole ||= person.parts.body.index; covered.forEach((f) => hide(person, f));
+  // More heads and arms wear what the first ones wear
+  const { heads, arms } = figure.spec; if (heads) figure.more("heads", new Heads(figure, heads === true ? {} : heads)); if (arms) figure.more("arms", new Arms(figure, arms === true ? {} : arms));
   figure.bent.body.geometry.setIndex(new THREE.BufferAttribute(person.parts.body.index, 1)); figure.bent.body.tri = figure.bent.body.soft = undefined; for (const c of cloths) figure.group.add(c.mesh); return figure;
 };
 /** The points of the body that cloth can lie on: not the fingers, and not the inside of the mouth. */

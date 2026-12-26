@@ -1,6 +1,6 @@
 // A person you can see and move: takes the parts from people.js, gives them surfaces, and bends them with the skeleton.
 // Bending happens here and not on the graphics card, so that cloth, hair and jewels know where the body is.
-import * as THREE from "three"; import { BONE_NAMES, buildPerson, FACE_NAMES } from "./people.js"; import { corneaMaterial, eyeMaterial, hairMaterial, picture, skinMaterial, skinPicture } from "./surface.js"; import { growBeard, growHair } from "./hair.js";
+import * as THREE from "three"; import { BONE_NAMES, buildPerson, FACE_NAMES } from "./people.js"; import { corneaMaterial, eyeMaterial, hairMaterial, picture, skinMaterial, skinPicture } from "./surface.js"; import { growBeard, growHair } from "./hair.js"; import { Arms, Heads, mould, Tail, Tears, vanaraFur } from "./beings.js";
 const B = Object.fromEntries(BONE_NAMES.map((n, i) => [n, i])); export { B as BONE };
 const v = new THREE.Vector3(), q = new THREE.Quaternion();
 
@@ -38,10 +38,12 @@ export class Figure {
   constructor(person, spec) {
     Object.assign(this, { person, spec, group: new THREE.Group(), bent: {}, face: new Float32Array(FACE_NAMES.length), height: person.height, at: new THREE.Vector3(), turn: 0 });
     const n = BONE_NAMES.length; this.bones = person.bones.map((b) => ({ ...b, rest: new THREE.Vector3(...b.at), end: new THREE.Vector3(...b.tail), rot: new THREE.Quaternion(), world: new THREE.Quaternion(), pos: new THREE.Vector3() })); this.M = new Float32Array(n * 12);
-    this.shift = new THREE.Vector3(); this.tips = {};
+    this.shift = new THREE.Vector3(); this.extra = {}; this.wet = 0;
   }
   add(name, part, material) { const b = (this.bent[name] = new Bent(part, material)); b.mesh.name = name; this.group.add(b.mesh); return b; }
   grow(name, strands) { (this.strands ||= {})[name] = strands; this.group.add(strands.mesh); return strands; }
+  /** Something that is worked out after the skin: fur, a tail, more heads. It has mesh or group, and bend(figure, time). */
+  more(name, part) { this.extra[name] = part; this.group.add(part.mesh || part.group); return part; }
   reset() { for (const b of this.bones) b.rot.identity(); this.shift.set(0, 0, 0); this.face.fill(0); }
   /** Work out where every bone is. The turn of a bone is written in the frame of its parent, and at rest all frames are those of the room. */
   solve() {
@@ -49,9 +51,9 @@ export class Figure {
     for (const b of this.bones) { if (b.parent < 0) { b.world.copy(q).multiply(b.rot); b.pos.copy(b.rest).add(this.shift).applyQuaternion(q).add(this.at); } else { const p = this.bones[b.parent]; b.world.copy(p.world).multiply(b.rot); b.pos.copy(b.rest).sub(p.rest).applyQuaternion(p.world).add(p.pos); } }
   }
   /** Bend the skin after solve(). */
-  update() {
+  update(t = 0) {
     const m = new THREE.Matrix4(), M = this.M; this.bones.forEach((b, i) => { const e = m.makeRotationFromQuaternion(b.world).elements, r = b.rest, o = i * 12; M[o] = e[0]; M[o + 1] = e[4]; M[o + 2] = e[8]; M[o + 4] = e[1]; M[o + 5] = e[5]; M[o + 6] = e[9]; M[o + 8] = e[2]; M[o + 9] = e[6]; M[o + 10] = e[10]; for (let j = 0; j < 3; j++) M[o + j * 4 + 3] = b.pos.getComponent(j) - (M[o + j * 4] * r.x + M[o + j * 4 + 1] * r.y + M[o + j * 4 + 2] * r.z); });
-    for (const b of Object.values(this.bent)) b.bend(M, this.face); for (const s of Object.values(this.strands || {})) s.bend(M, this.sway);
+    for (const b of Object.values(this.bent)) b.bend(M, this.face); for (const s of Object.values(this.strands || {})) s.bend(M, this.sway); for (const [n, e] of Object.entries(this.extra)) if (e.mesh?.visible !== false || n === "tears") e.bend(this, t, this.wet);
   }
   bone(name) { return this.bones[B[name]]; }
   /** Where a point of the resting body is now, when it hangs on one bone. */
@@ -60,16 +62,18 @@ export class Figure {
 
 /** Build a figure. spec: { body, skin: { picture, tint, ... }, eyes, brows, lashes, hair, hairColour } */
 export const makeFigure = async (people, spec) => {
-  const person = await buildPerson(people, spec.body, { brows: spec.brows, lashes: spec.lashes, hair: spec.hair, teeth: spec.teeth }), f = new Figure(person, spec), { parts } = person;
-  f.add("body", parts.body, skinMaterial(await skinPicture(person, spec.skin), spec.skin));
+  const person = await buildPerson(people, spec.body, { brows: spec.brows, lashes: spec.lashes, hair: spec.hair, teeth: spec.teeth }), f = new Figure(person, spec), { parts } = person; if (spec.mould) mould(person, spec.mould);
+  if (spec.locks) f.grow("locks", growHair(person, spec.locks)); if (spec.beard) f.grow("beard", growBeard(person, spec.beard)); if (spec.fur) f.more("fur", vanaraFur(person, spec.fur === true ? {} : spec.fur));
+  const shades = [[f.strands?.locks, spec.locks, 0.4, 16], [f.strands?.beard, spec.beard, 0.22, 11], [f.extra.fur, spec.fur, 0.3, 13]].filter((q) => q[0]).map(([g, q, alpha, size]) => ({ list: g.scalp, colour: g.where ? q.under || "#8a5a26" : q.colour || "#1a120e", alpha, size, fill: g.where }));
+  f.add("body", parts.body, skinMaterial(await skinPicture(person, { ...spec.skin, shades }), spec.skin));
   f.add("eyes", parts.eyes, await eyeMaterial(spec.eyes || "darkbrown")); f.add("cornea", parts.eyes, corneaMaterial());
   const mouth = async (part, colour, rough) => new THREE.MeshStandardMaterial({ map: await picture(part.material.diffuse), color: colour, roughness: rough, alphaTest: 0.3 });
-  f.add("teeth", parts.teeth, await mouth(parts.teeth, "#d8d0c4", 0.35)); f.add("tongue", parts.tongue, await mouth(parts.tongue, "#c07a78", 0.5));
+  f.add("teeth", parts.teeth, await mouth(parts.teeth, "#e6d6bc", 0.4)); f.add("tongue", parts.tongue, await mouth(parts.tongue, "#c07a78", 0.5));
   const strands = async (part, colour, cut) => hairMaterial(await picture(part.material.dye || part.material.diffuse), colour, cut);
   if (parts.brows) f.add("brows", parts.brows, await strands(parts.brows, spec.browColour || spec.hairColour || "#17110e", 0.35));
   if (parts.lashes) f.add("lashes", parts.lashes, await strands(parts.lashes, "#0c0808", 0.3));
-  if (spec.locks) f.grow("locks", growHair(person, spec.locks)); if (spec.beard) f.grow("beard", growBeard(person, spec.beard));
   if (parts.hair) f.add("hair", parts.hair, await strands(parts.hair, spec.hairColour || "#17110e", 0.42));
   for (const n of ["eyes", "cornea", "teeth", "tongue", "brows", "lashes"]) if (f.bent[n]) f.bent[n].mesh.castShadow = false;
+  if (spec.tail) f.more("tail", new Tail(spec.tail === true ? {} : spec.tail)); f.more("tears", new Tears(f));
   f.reset(); f.solve(); f.update(); return f;
 };
