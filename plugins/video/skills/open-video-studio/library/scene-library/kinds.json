@@ -375,6 +375,8 @@
   "you-choose-the-call": {"kind": "story", "also": ["comedy"], "title": {"hi": "आपका ही नंबर आपको फ़ोन कर रहा है"}},
   "you-choose-the-call-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "Your Own Number Is Calling"}},
   "sing-the-rain-song": {"kind": "kids", "title": {"hi": "छत पर कौन?"}},
-  "sing-the-rain-song-hi": {"kind": "kids", "title": {"en": "Who Is Knocking on the Roof?"}}
+  "sing-the-rain-song-hi": {"kind": "kids", "title": {"en": "Who Is Knocking on the Roof?"}},
+  "chat-the-neighbour-below": {"kind": "story", "title": {"hi": "नीचे वाला पड़ोसी"}},
+  "chat-the-neighbour-below-hi": {"kind": "story", "title": {"en": "The Neighbour Below"}}
  }
 }

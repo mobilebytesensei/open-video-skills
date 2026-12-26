@@ -4,7 +4,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+- **A story told in a phone chat.** The new scene `phone` draws a phone of our own design: messages pop in one by one, three dots move while somebody writes, and older messages go up. Two templates use it, `chat-the-neighbour-below` in English and Hindi, and both people have a voice.
 
 ## 2.33.0
 
