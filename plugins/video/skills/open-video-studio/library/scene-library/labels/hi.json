@@ -80,7 +80,11 @@
   "sheru-adda": "शेरू का अड्डा",
   "lotus-pond": "कमल तालाब",
   "chai-tapri": "बंटी चाय टपरी",
-  "kaala-pahad": "काला पहाड़"
+  "kaala-pahad": "काला पहाड़",
+  "sheru-ghar": "शेरू का घर",
+  "hirani-ghar": "हिरनी का घर और पाठशाला",
+  "jhoola-bagh": "झूले वाला बाग़",
+  "mishti-bhandar": "मिष्टी मिठाई घर"
  },
  "looks": {
   "cartoon": "कार्टून",
@@ -225,7 +229,22 @@
   "hirani-wild": "असली हिरनी",
   "chinki": "चिंकी गिलहरी",
   "dadi": "दादी कछुआ",
-  "barasingha": "बाबा बारहसिंगा"
+  "barasingha": "बाबा बारहसिंगा",
+  "tall-sheru": "लंबा शेरू",
+  "tall-sheru-classic": "लंबा शेरू, चश्मे वाला",
+  "tall-hirani": "लंबी हिरनी",
+  "tall-shamsher": "लंबा शमशेर",
+  "tall-golu": "लंबा गोलू",
+  "tall-shera": "लंबा शेरा",
+  "tall-kaalu": "लंबा कालू",
+  "tall-bunty": "लंबा बंटी",
+  "tall-kesari": "लंबे राजा केसरी",
+  "tall-rani": "लंबी रानी माँ",
+  "tall-chinki": "लंबी चिंकी",
+  "tall-dadi": "लंबी दादी कछुआ",
+  "tall-barasingha": "लंबे बाबा बारहसिंगा",
+  "tall-mishti": "मिष्टी, मिठाई वाली",
+  "tall-bijli": "बिजली, मैकेनिक"
  },
  "lights": {
   "day": "दिन",

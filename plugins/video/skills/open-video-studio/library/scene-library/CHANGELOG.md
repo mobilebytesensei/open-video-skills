@@ -4,7 +4,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **The tall family of Sheru Bhai.** Fourteen characters on one scale, with grown-up bodies and real heights: `tall-sheru` (205 cm), `tall-hirani` (184), `tall-shamsher`, `tall-golu`, `tall-shera`, `tall-kaalu`, `tall-bunty`, `tall-kesari`, `tall-rani`, `tall-chinki`, `tall-dadi`, `tall-barasingha`, and two new ones: `tall-mishti` (a bear who makes sweets) and `tall-bijli` (a leopard who mends engines). They stand beside the first family, which is unchanged. Use one family in a film, not both.
+- `tall-sheru` wears a red gamcha and a brass bell. `tall-sheru-classic` is the same body with the sunglasses and chain of the first Sheru. Change one for the other with `--role tall-sheru=tall-sheru-classic`.
+- **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
+- **Four Hindi love stories:** `sheru-bina-naam-ki-chitthi`, `sheru-maa-ko-sab-pata-hai`, `golu-chalis-dibbe-laddoo` and `shamsher-sau-rupaye`.
+- `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
 
 ## 2.33.0
 
