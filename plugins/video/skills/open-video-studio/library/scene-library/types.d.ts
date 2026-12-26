@@ -160,7 +160,7 @@ export interface Recipe {
   mode?: "short" | "long";
   /** The film's own cast: a name, and how it looks. Use the name in who. */
   characters?: Record<string, Design>;
-  brand?: { name?: string; handle?: string; logo?: string; colour?: string; corner?: "none" | "top-left" | "top-right" | "bottom-left" | "bottom-right"; end?: string };
+  brand?: { name?: string; handle?: string; logo?: string; colour?: string; corner?: "none" | "top-left" | "top-right" | "bottom-left" | "bottom-right"; end?: string; clear?: boolean };
   chapters?: Array<{ shot?: number; title?: string; music?: Music | "" | "none" }>;
   host?: Character | "auto" | (string & {});
   closed?: Closed | "none";
