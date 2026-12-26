@@ -12,7 +12,7 @@ A hook is not only a first line. **It is a question that the viewer carries.** A
 
 Every skill of this studio takes its hooks from here. Do not ask the user whether they want this. Do it, and show the result with the work.
 
-## The seven levels
+## The eight levels
 
 | Level | The question | Answered |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ Every skill of this studio takes its hooks from here. Do not ask the user whethe
 | Series | What is the big secret? | In the last episode |
 | Character | What do they hide, and what do they want? | Over several episodes |
 | Episode | What happened here? | At the end of the film |
+| Chapter, in a long film | What does this part find out, and what does it cost? | At the end of the part, which opens the next one |
 | Scene | What will go wrong now? | In the next scene, with a bigger question |
 | Camera, light and sound | What is just outside the picture? | In the next shot |
 
@@ -31,6 +32,7 @@ Every skill of this studio takes its hooks from here. Do not ask the user whethe
 | The job | Work on |
 | --- | --- |
 | One film | Episode, character, scene, camera |
+| A film over two and a half minutes | The same, and chapter |
 | A film of a series | The same, after reading `hooks.json` |
 | A new series or micro-drama | Series, character, episode, then the first film |
 | A new channel or universe | All, from the top |
@@ -38,6 +40,19 @@ Every skill of this studio takes its hooks from here. Do not ask the user whethe
 | Only the shots | Scene, camera |
 
 A fact film, a quiz, an advert or the news has no secret people. It still has an episode, scenes and a camera. Prayers, lullabies and grief may open quietly.
+
+## Launch films, sacred stories and long films
+
+[references/kinds-of-film.md](references/kinds-of-film.md) has ways in for each, in English and Hindi, and what they never say. Read it when the job is a product launch or an advert, a story that is holy to people, or a film over two and a half minutes. Let the code do what it can before you spend words on it:
+
+```bash
+node scripts/hooks.mjs open launch                         # ways to open. For a story from scripture: open devotional
+node scripts/hooks.mjs line "Nine tabs. One bill." --kind launch   # what is clearly wrong with a first line
+node scripts/hooks.mjs plan 900                            # the chapters of a film of 15 minutes, and what each is for
+node scripts/hooks.mjs watch film.json --kind devotional   # chapters without a question, and where nothing new happens
+```
+
+Run `plan` before a long film is written, and `watch` on the finished recipe of every film. Repair what it finds, or say why it stays: a quiet picture may be meant. It cannot say whether a line is good or a scripture is quoted correctly. A person who knows the text has to check that.
 
 ## The method, the same on every level
 
