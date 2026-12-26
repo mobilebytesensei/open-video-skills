@@ -13,6 +13,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Only something made up has the key `story`** in `made.problems`. Smaller faults of a story plan now have the key `plan`, so a host that holds films back for `story` lets these through.
 - **The library says when it shows something else.** A story about a camel that is played by a dog now has a problem with the key `missing`, and `planSeries()` has `wanted` too. A person of a series whose character is unknown gets the nearest one, and is no longer left out.
 - **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
+- Fixed: `printing` can be imported from `scene-library.js`, as `HOST.md` says. In 2.35.0 it was missing, so a host could save the 3D styles in a material only as the quick picture.
+- **The types say where each function is.** The first lines of `scene-library.d.ts` name the functions that are not in `scene-library.js`, and a test compares the types with the files of a release. `lineKey` and `openSpoken` were promised but in no file: they are in `voices/scene-voices.js` now.
 
 ## 2.35.0
 
