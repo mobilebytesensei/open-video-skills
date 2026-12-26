@@ -1,0 +1,21 @@
+title: एक परिवार, दो सेनाएँ
+language: hi
+music: raga-court
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// महाभारत, आदि पर्व और उद्योग पर्व; भगवद्गीता, अध्याय 1
+== kurukshetra | sunset
+@ bhishma 50 idle sad
+[close bhishma push-in]
+~ ये वृद्ध *दोनों* सेनाओं से प्रेम करते थे। यही इस युद्ध का दुख था।
+* epic-family | 12 | {"title": "कुरुओं का घर", "caption": "दो भाई। बड़े भाई देख *नहीं* सकते थे, इसलिए छोटे राजा बने। उनके पुत्रों का घर एक था… और सिंहासन भी एक।", "rows": [[{"who": "vyasa", "name": "व्यास"}], [{"who": "dhritarashtra", "name": "धृतराष्ट्र"}, {"who": "pandu", "name": "पाण्डु"}], [{"who": "duryodhana", "name": "दुर्योधन", "of": ["dhritarashtra"]}, {"who": "dushasana", "name": "दुःशासन", "of": ["dhritarashtra"]}, {"who": "yudhishthira", "name": "युधिष्ठिर", "of": ["pandu"]}, {"who": "bhima", "name": "भीम", "of": ["pandu"]}], [{"who": "arjuna", "name": "अर्जुन", "of": ["pandu"]}, {"who": "nakula", "name": "नकुल", "of": ["pandu"]}, {"who": "sahadeva", "name": "सहदेव", "of": ["pandu"]}]], "mark": ["duryodhana", "arjuna"]}
+* two-sides | 11 | {"caption": "पाण्डवों की सात अक्षौहिणी। कौरवों की ग्यारह। और *एक* पुरुष, जो शस्त्र नहीं उठाएगा।", "left": {"title": "पाण्डव", "people": [{"who": "yudhishthira", "name": "युधिष्ठिर"}, {"who": "bhima", "name": "भीम"}, {"who": "arjuna", "name": "अर्जुन"}, {"who": "drupada", "name": "द्रुपद"}, {"who": "satyaki", "name": "सात्यकि"}, {"who": "abhimanyu", "name": "अभिमन्यु"}], "note": "7 अक्षौहिणी"}, "right": {"title": "कौरव", "people": [{"who": "duryodhana", "name": "दुर्योधन"}, {"who": "bhishma", "name": "भीष्म"}, {"who": "drona", "name": "द्रोण"}, {"who": "karna", "name": "कर्ण"}, {"who": "kripa", "name": "कृप"}, {"who": "shalya", "name": "शल्य"}], "note": "11 अक्षौहिणी"}}
+== dwarka | sunset
+@ krishna 50 bless, duryodhana 18 proud, arjuna 82 namaste
+KRISHNA (calm): एक ओर मेरी पूरी सेना। दूसरी ओर, *मैं* अकेला, बिना शस्त्र के।
+DURYODHANA (excited, proud): मुझे *सेना* चाहिए!
+ARJUNA (tender, namaste): मुझे… *आप* चाहिए।
+[close krishna push-in]
+~ यही चुनाव एक दिन *गीता* बना।
