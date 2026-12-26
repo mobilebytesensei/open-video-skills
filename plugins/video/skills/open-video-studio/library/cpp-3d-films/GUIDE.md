@@ -61,7 +61,7 @@ bash run.sh                              # six seconds, 1024 x 576, without soun
 Read `README.md` and `recipe.json` in the new folder. They name the functions to keep and those to change.
 
 1. Read the build script and the source before you run them.
-2. Write the shot in one sentence: who does what, where, and what changes.
+2. Write the shot in one sentence: who does what, where, and what changes. Take the opening and the question that the shot leaves open from `../hook-engine/GUIDE.md`.
 3. Keep the material, the light and the lens of the look. **Replace the subject, the place and the action with the user's own.** Do not hand over the example scene as the user's film.
 4. Build the hardest moment first and look at three frames of it.
 5. For another length or a vertical film, write one own C++ file and use `run.sh --solo`. It gets the width, the height, the first frame and the number of frames.
