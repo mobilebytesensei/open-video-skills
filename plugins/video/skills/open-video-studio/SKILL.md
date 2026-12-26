@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 47 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
+description: One studio for videos and stories, with 49 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -27,6 +27,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **A finished script, a series with the same cast, another art style, or close-ups and charts in a cartoon:** open `scene-library` and follow Direct it like a film.
 - **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
 - **A finished video:** go to stage 6. Offer the words and the cover for posting, a check of the platform rules, another language, or a series.
+- **A hook, an opening, a cliffhanger, or a secret for a character, a series or a whole universe:** open `hook-engine`.
 - **Numbers of published videos,** or "why did this get no views": open `results-to-next-episode`.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
@@ -105,7 +106,8 @@ For each stage:
 
 Rules that never change:
 
-- **Every video earns its first three seconds.** Whichever skill writes the script, check the opening against `library/story-first/references/first-three-seconds.md` before the story is approved. Rewrite it until each answer is yes. When the first shot is planned, and again on the finished video, check that the picture, the line and the big words of the opening are still there.
+- **All hooks come from one place.** `library/hook-engine/` is the home of every hook: universe, channel, series, character, episode, scene and shot. Whichever skill does the work, read its `GUIDE.md` first and use the levels that the job needs, without asking the user. Skills of other makers may bring ideas, and what they write passes the same checks.
+- **Every video earns its first three seconds.** Check the opening against `library/hook-engine/references/first-three-seconds.md` before the story is approved. Rewrite it until each answer is yes. When the first shot is planned, and again on the finished video, check that the picture, the line and the big words of the opening are still there.
 - **Approval first.** The story is approved before the voice, the voice before the shots, and the shots before anything is generated.
 - **Ask before spending.** Before any paid step, give the number of items and the cost or credits, and wait for a yes. "Use all recommendations" does not cover spending.
 - **Test small.** Make one or two clips and check them before making the rest.
@@ -120,6 +122,7 @@ With file access, make one folder for each video and keep `project.md` up to dat
 ```
 my-video/
 ├── project.md      idea, choices, approved stages, next step
+├── hooks.json      for a series: the open questions and their answers
 ├── 1-story/        story, script, facts and sources
 ├── 2-voice/        voice.wav, captions.json
 ├── 3-direction/    characters, shot list, style

@@ -1,5 +1,6 @@
 [
 { "id": "liminal-lift",
+  "browser": "floor-thirteen",
   "title": "Floor 13",
   "idea": "A child steps out of a lift on a floor that the hotel does not have.",
   "prompt": "Tell a quiet horror story in an empty corridor that should not exist.",
@@ -15,6 +16,7 @@
       {"world": "corridor", "light": "horror", "camera": "speaker", "cast": [{"who": "girl", "at": [-0.5, 0], "face": "scared"}, {"who": "girl", "at": [0.85, 1.5], "front": true, "face": "sly"}], "say": [{"by": 1, "text": "[gasps] Who are you?", "feel": "scared", "power": 100}, {"by": 2, "text": "I took the stairs.", "feel": "menace", "power": 95}], "sounds": ["creak"]}
     ] } },
 { "id": "clay-cookie",
+  "browser": "the-last-cookie",
   "title": "The Last Cookie",
   "idea": "Two clay friends, one empty plate, and a very bad liar.",
   "prompt": "Make a short stop-motion comedy where two clay friends argue about something tiny.",
@@ -30,6 +32,7 @@
       {"world": "studio", "light": "studio", "camera": "push", "cast": [{"who": "bear"}, {"who": "cat"}], "say": [{"by": 2, "text": "It was *me*. It was so soft.", "feel": "crying", "power": 90}, {"by": 1, "text": "I know. I ate the first one.", "feel": "tender", "power": 95}], "colour": "#f7b56a", "sounds": ["boing"]}
     ] } },
 { "id": "product-turntable",
+  "browser": "one-turn-one-line",
   "title": "Product Turntable",
   "idea": "One product, one slow turn, and a line people remember.",
   "prompt": "Show one product in 3D, turning on a stand, with one honest line about it.",
@@ -44,6 +47,7 @@
       {"world": "pedestal", "light": "studio", "camera": "push", "cast": [], "say": [], "product": {"shape": "bottle", "name": "{{product}}", "colour": "{{colour}}"}, "colour": "#f6d9c8", "seconds": 2.6, "effect": "confetti", "sounds": ["tada"]}
     ] } },
 { "id": "logo-3d",
+  "browser": "name-in-lights",
   "title": "3D Name Reveal",
   "idea": "Your name lands in thick letters, with light running over it.",
   "prompt": "Reveal a name or a logo word in 3D for the start or end of a video.",
@@ -57,6 +61,7 @@
       {"world": "stage", "light": "studio", "camera": "crane", "cast": [], "say": [], "title": {"text": "{{name}}\n{{under}}", "size": 1.5, "metal": 1, "colour": "#ffc93c", "z": 1.5}, "seconds": 4, "effect": "dust", "sounds": ["riser", "impact", "shimmer"]}
     ] } },
 { "id": "last-robot-moon",
+  "browser": "four-thousand-days",
   "title": "The Last Message",
   "idea": "A robot on the Moon waits for an answer from Earth.",
   "prompt": "Tell a tender science fiction story about someone who keeps a promise after everybody has forgotten.",
@@ -72,6 +77,7 @@
       {"world": "moon", "light": "golden", "camera": "push", "cast": [{"who": "robot", "at": [-0.55, 0], "do": "cheer"}, {"who": "astronaut", "at": [0.65, 0.3], "size": 0.95}], "say": [{"by": 2, "text": "Sorry I am late. There was *traffic*.", "feel": "tender", "power": 95}, {"by": 1, "text": "[gasps] You are only four thousand days late!", "feel": "excited", "power": 100}], "sounds": ["shimmer"]}
     ] } },
 { "id": "snow-knock",
+  "browser": "two-sets-of-footprints",
   "title": "Who Knocked?",
   "idea": "An owl tells what came out of the forest on the coldest night.",
   "prompt": "Let a storyteller by a campfire tell a short winter tale with a twist.",
@@ -88,6 +94,7 @@
       {"world": "campfire", "light": "night", "camera": "speaker", "cast": [{"who": "owl", "at": [0, 0.25], "size": 1.25, "front": true}], "say": [{"by": 1, "text": "The boy took his hand. And tonight, there are *two* sets of footprints…", "feel": "suspense", "power": 95}, {"by": 1, "text": "behind *you*.", "feel": "menace", "power": 90}], "effect": "embers", "sounds": ["creak"]}
     ] } },
 { "id": "neon-cat-case",
+  "browser": "case-of-the-quiet-city",
   "title": "The Case of the Quiet City",
   "idea": "A cat detective finds a clue that nobody else could hear.",
   "prompt": "Make a noir detective short in a wet neon street, with a dry joke at the end.",
@@ -103,6 +110,7 @@
       {"world": "street", "light": "neon", "camera": "speaker", "cast": [{"who": "detective"}, {"who": "cat"}], "say": [{"by": 2, "text": "Take the cotton out of your *ears*.", "feel": "secret", "power": 100}, {"by": 1, "text": "Oh.", "feel": "shocked", "power": 90}], "effect": "rain", "sounds": ["scratch"]}
     ] } },
 { "id": "island-quote",
+  "browser": "your-own-tide",
   "title": "One Small Island",
   "idea": "A calm thought on a tiny island as the day ends.",
   "prompt": "Put one honest line on a calm little island, for a morning or evening post.",
@@ -117,6 +125,7 @@
       {"world": "island", "light": "golden", "camera": "orbit", "cast": [{"who": "{{who}}", "at": [0, 0.6, 0.4], "face": "happy", "do": "wave"}], "say": [], "seconds": 3.2, "sounds": ["shimmer"]}
     ] } },
 { "id": "chand-chori",
+  "browser": "chaand-kisne-churaya",
   "title": "चाँद की चोरी",
   "idea": "छत पर एक बच्ची देखती है कि किसी ने चाँद चुरा लिया है।",
   "prompt": "हिंदी में छत पर दादी और पोती की एक प्यारी, जादुई कहानी सुनाओ, जिसका अंत दिल छू ले।",

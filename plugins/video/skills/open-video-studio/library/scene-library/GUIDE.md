@@ -13,6 +13,7 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `registry.json`: every template with its prompt, fields and preview, and every part by name. Search this first.
 - `templates.json`: the full recipes. `previews/`: one picture for each template.
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
+- `hook-rules.js` and `hook-engine.js`: the rules for hooks on every level, and the list of open questions of a series. The skill for people is `../hook-engine`.
 - `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
 - `skills.json`: every skill in the studio, for websites. It is generated.
 - `NAMES.md`: what each thing is called in English and Hindi, and the order in which a person chooses. **Use these words with the user.**
@@ -89,7 +90,8 @@ Every field here is optional. Use them where they help the story.
 | **Words on the screen** | `scene: { draw: "layout", options: { layout: "points", design: "mint-code", title, points: ["…", "…"] } }`, with the spoken words in `caption`. 29 layouts and 60 designs: `parts().layouts` lists the slots of each and how many letters fit, and `parts().designs` the looks. `layoutFilm({ title, design, scenes: [{ say, layout, … }] })` makes the whole film. Keep one design in a film, and run `lint` |
 | **A chat on a phone** | `scene: { draw: "phone", options: { contact, status, writing, clock, messages: [{ from: "them", text }, { from: "me", text }], at: 1 } }`. Give every shot the same messages and a higher `at`. A shot with `typing: "them"` and no words is a pause with three moving dots, and the next shot has `typed: true`. To hear both people, put them in `cast` and the message in `talk`, with style `characters` and `closed: "none"` |
 | **A person from a big cast** | `who: "cast-0042"`: 2,400 people who do not exist, always the same by number. Find one with `browseCast({ region: "india", role: "teacher", sex: "f" })` in `engine/people.js`, or in `cast.json` |
-| **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`, `soft3d` (like small vinyl toys), `ink`, `spotlight`, `popup`, `blocky`, `candy`, `glass`, `madhubani`, `warli`, `miniature`, `inkwash`, `woodblock`, `blueprint`, `anime`, `watercolour`, `chalk`, `neon`, `riso`, `truckart`, `embroidery`, `silentfilm`, `filmposter`. `suits` in the registry names six templates for each. Any recipe plays in any style. Only the recipe calls this field `look`; everywhere else, such as `--style clay` and `change.style`, the word is style |
+| **Another art style** | `look` in the film: `cartoon`, `paper`, `doodle`, `pixel`, `shadow`, `clay`, `comic`, `soft3d` (like small vinyl toys), `real3d` (solid characters, places and props with real light and shadow, drawn with three.js), `ink`, `spotlight`, `popup`, `blocky`, `candy`, `glass`, `madhubani`, `warli`, `miniature`, `inkwash`, `woodblock`, `blueprint`, `anime`, `watercolour`, `chalk`, `neon`, `riso`, `truckart`, `embroidery`, `silentfilm`, `filmposter`. `suits` in the registry names six templates for each. Any recipe plays in any style. Only the recipe calls this field `look`; everywhere else, such as `--style clay` and `change.style`, the word is style |
+| **Real 3D** | `look: "real3d"` on any recipe, or `--style real3d` on any template. All characters, props and trees become solid by themselves, and the lights of the film cast shadows. It needs WebGL; without a graphics card a frame takes about a second, so check a `--sheet` first and save with `quality: 0.5` for a draft. For your own 3D model of a character or a prop, or another kind of shape, read `../three-studio/GUIDE.md`. For films in Blender, use `../3d-studio/GUIDE.md` |
 | **The family of Sheru Bhai** | Grown-up animals of the jungle Sundarvan, for a Hindi series. Upright and talking: `sheru` (lion, the hero), `hirani` (deer, fearless), `bunty` (monkey, bad ideas), `shamsher` (tiger, teases), `golu` (bear, cries), `kesari` (old lion, strict uncle), `rani` (lioness, mother), `shera` (black panther, rival), `kaalu` (hyena, villain), `chinki` (squirrel, reports the news), `dadi` (old tortoise, riddles and tales), `barasingha` (wise stag). On four legs: `sheru-wild`, `rani-wild`, `shamsher-wild`, `shera-wild`, `hirani-wild`; in a tall picture show one, or two with `size: small`. Places: `sheru-adda`, `lotus-pond`, `chai-tapri`, `kaala-pahad`. Real 3D: the scene `sheru-3d` with any of the first nine. Silent film cards: `sheru-card`. Templates that start with `sheru-` show each kind of film. Sheru is loud with everyone and shy with Hirani; nobody is hunted or hurt on screen |
 | **Cuts like a real film** | `camera: "scene"`: everyone first, then closer on each speaker, and the listener's face after a strong line |
 | **A chosen picture** | `framing`: `wide`, `full`, `medium`, `close`, `extreme`, `two`, `over`. `focus`: `"2"` for the second person, `"prop1"` for a prop. `cuts`: `[{ "at": 2, "framing": "close", "focus": "2" }]` changes it inside the shot |
@@ -126,21 +128,19 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 
 ## Hook people in the first three seconds
 
-The test for a hook: would a stranger think "I have to know what happens next"? An ordinary event fails it. "You are five minutes late" happens to everyone. "Tomorrow's newspaper says I vanish at 9:14. It is 9:09" does not.
+All hooks come from [`hook-engine`](../hook-engine/GUIDE.md): the opening, what people hide, the question at the end of each scene, and how the camera keeps it open. Read its [first three seconds](../hook-engine/references/first-three-seconds.md) before you write a first line. Every kind of film gets such an opening, an explainer, a quiz and the news too. In this library it is built like this:
 
-Every kind of film gets such an opening: an explainer, a quiz, the news and a comparison too. Do not name the subject first. Weak: "What happens when you pay by phone". Strong: "The money left your phone. The shop does not have it yet. So where is it?"
-
-1. Write six first lines, each a different kind from `HOOKS` in `engine/hooks.js`. Start from the strangest true thing in the story, not from its beginning.
-2. Drop every line that could happen to anyone on an ordinary day. Keep the one with the most of these: something impossible or forbidden, something to lose, one exact detail, a question with no answer yet.
-3. Build the first shot from three things at once, in `open`:
+1. Write six first lines, each a different kind from `HOOKS` in `engine/hooks.js`, and keep the one that passes the check on that page.
+2. Build the first shot from three things at once, in `open`:
    - `event`: what happens on the screen before a word is understood. There are 14, such as `peek` (the worst moment first, then a rewind), `eyes`, `freeze`, `giant` and `crack`. For `peek`, `shot` is the number of the shot to show.
    - the spoken line, said with a strong feeling
    - `words`: two to five big words that work without sound and do not repeat the line
    - `clear`: true when the first shot has a heading, a chart or other words. It darkens the picture behind the big words. `lint` finds this as `words-on-words`, and `repair` sets it.
-4. Save three other ways to open it in `openings`, each `{ "say", "words", "event" }`.
-5. Run `hookCheck(createFilm(recipe))`, which gives a score out of 100 and says how to fix each weak point. Then judge the line yourself, because a score cannot hear whether a line is good.
-6. Give enough for a guess, and hold back one part. "You will not believe this" is fog, and "How Papa sold his bicycle for my fees" is a summary. "Papa said the bicycle was stolen. Four years later I found the thief" is between them. The reasons and the full check are in `../story-first/references/first-three-seconds.md`.
-7. Keep the promise. The end must answer the first line, with something better than the viewer's guess.
+3. Save three other ways to open it in `openings`, each `{ "say", "words", "event" }`.
+4. Run `hookCheck(createFilm(recipe))`, which gives a score out of 100 and says how to fix each weak point. Then judge the line yourself, because a score cannot hear whether a line is good.
+5. Keep the promise. The end must answer the first line, with something better than the viewer's guess.
+
+In the later shots, use three or four of the ways to shoot a question in `../hook-engine/references/levels.md`. It names the fields of a recipe for each.
 
 For a whole script or a flop, use the skills made for it: `virality` (what happens on the screen), `viral-hooks` (100 formulas), `storytelling` and `retention-story-scripting`.
 
@@ -212,6 +212,12 @@ Every kind has a skill in `type-skills/`: story, kids, explainer, documentary, t
 
 An app does the same with one call: see "One sentence in, a film out" in `HOST.md`.
 
+## Use the person's own characters and pictures
+
+When somebody wants to be in the film, or has a mascot, a shop photo or a logo, do not search the library for the nearest thing. Make their character with `characterFrom("a baker called Asha, curly brown hair, green apron")` in `character.js`, change what is not right yet, and look at it with `drawCast`. Put it in the recipe's `characters`, or in `change.own`. A photo is only a guide for hair, clothes and colours: ask first if the person in it agrees. Do not draw a known character or a public person.
+
+`fill(template, words, { own, host, pictures, logo })` puts them in: `host` is who presents, `pictures` go behind or beside the people, and `logo` sits in a corner of every shot. See "Your own characters" and the two parts after it in `HOST.md`.
+
 ## Use it on a website
 
 The website's server asks Claude for a recipe. The page plays it. Ask what the website is built with, then adapt `server.mjs` and the snippet below to it. For current API details, check the Claude API documentation, because models and limits change.
@@ -225,7 +231,7 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `blueprint.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `panel.js`, `hook-rules.js`, `hook-engine.js`, `blueprint.js`, `mend.js`, `revise.js`, `series.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `texts.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 

@@ -78,6 +78,13 @@ better.faults;   // [{ shot, seen }]: what a viewer would notice
 better.changed;  // the shots that changed. 0 stands for a person who looks different in the whole film
 ```
 
+On a server, `stills.mjs` of the release draws them in a page of your own browser (Playwright or Puppeteer):
+
+```js
+import { stills } from "./stills.mjs";
+const images = await stills(made.film, { page, assets: "https://your.site/scene-library/<version>" });
+```
+
 Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 5). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
 
 | Send | What it does |
@@ -93,13 +100,53 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 - **Two ways to write.** `mode: "words"`: the pictures stay, and every word is new. `made.words` and `made.source` fill your form: after a person changes a word, `fill(made.source, made.words)` makes the film again. `mode: "whole"`: the template's lines were its story, so the film is written new, in the way of `direct()`. `catalogue.json` says which one a template is, in `writes`.
 - **The skills** are plain text in `type-skills/<kind>.md`, and together in `type-skills.json`. Put one in your own system prompt when you write scripts yourself. `chooseQuestion()`, `writeQuestion()` and `checkWords()` are the steps of `create()`, for a host that wants its own order.
 - The system prompt is the same for all requests of one type, so prompt caching works.
-- A film with `problems` still plays. Show it with the list, or call `create()` again.
+- **Lines that break a rule are repaired before the film comes back.** The library finds a character who is told about instead of speaking ("Golu said…"), a line that is too long or was cut, a wrong script, and too many big words at the start. Only those lines are written again, with one small question, or two when the first did not help. A film with nothing wrong costs none.
+- **Your own rules go into `check`,** and are repaired in the same way:
+
+  ```js
+  const check = ({ title, lines }) => [
+    ...(title.split(" ").length > 10 ? [{ key: "title", text: "The title has more than 10 words" }] : []),
+    ...lines.flatMap((l, i) => (l.who < 0 ? [{ key: `line ${i + 1}`, text: "This is a dialogue. Let a character say it" }] : [])),
+  ];
+  const made = await create(input, { ask, films, kinds, skills, catalogue, check });
+  ```
+
+  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
+- A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
+
+## Change a film after a note
+
+Somebody watches the film and writes what should be different: "the lion should speak slower", "make the deer angrier in the third shot", "another place for the ending".
+
+```js
+import { revise } from "./scene-host.js";
+const next = await revise(made.film, "शेर धीरे बोले, और अंत में कोई दूसरी जगह", { ask });
+next.film;       // the film with that change. Keep made.film for "undo"
+next.changed;    // [{ shot: 0, what: "pace", who: "lion", from: "1", to: "0.8" }, …]. Shot 0 is the whole film
+next.cannot;     // sentences for the person: what the library cannot do, or what was not in the film
+next.problems;   // as in create(), when words changed
+```
+
+- It needs no pictures, and usually one question to the model. New words that break a rule cost one more, and so does each shot that is made again (`most`, 4).
+- **Everything that the note is not about stays exactly as it was.** The model only names changes from a fixed list, and code makes them. To protect more, send `shots: [3]`: then no other shot can change.
+- It can change words, title, opening words, feeling, energy, speed, gestures, actions, faces, characters, places, light, weather, camera, length, music, style, captions and the accent colour, take a shot out, or make one again.
+- Show `changed` and `cannot` under the film. An empty `changed` means that the film is the same as before.
+- Send your `check` here too, as for `create()`. Give `revise()` the film from `made.film`, or from `open()`. After it, make the voices again for the lines of `plan()` that are different.
+
+**Controls instead of a note.** `manner()` sets how a character talks and moves, with no model and no cost:
+
+```js
+import { MANNERS_OF, manner } from "./scene-host.js";
+manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" }, narrator: { pace: "fast" } }).film;
+```
+
+`MANNERS_OF` has the choices with their names in English and Hindi. `feeling` is an id of `feelings` in `catalogue.json`. `pace` also takes a number from 0.6 to 1.6, and is kept in the film as `paces`. `plan().lines` gives the `pace` of each line, already multiplied, for a host with its own voices.
 
 ## Choose, in one order
 
 `names.json` is the one place for the names of things and for the order in which a person chooses them. [NAMES.md](NAMES.md) shows it as a page. A release has it in `catalogue.json` as `names` and `ways`. Take every word of a screen from there, in English or Hindi, and write no list or order of your own.
 
-There are two ways to a film. **From a template:** kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
+There are two ways to a film. **From a template:** kind, language, template, words, characters, presenter, place, style, pictures, voices, music, captions, colour, logo, shape. ([NAMES.md](NAMES.md) has the exact order.) **From a story:** the person's own story comes first, and every other choice may stay empty. Two functions do the work for both:
 
 ```js
 let picked = { template: "lost-star" };                       // or { story: "A shy umbrella is afraid of rain …" }
@@ -146,6 +193,109 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+- **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
+- **`made.hook.next`** is the second line. It has to pay something back at once.
+
+## Hooks for a series, a channel or a universe
+
+A hook is a question that the viewer carries. The library finds one on seven levels: universe, channel, series, character, episode, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
+
+```js
+const { hooks, episodes, problems } = await buildHooks({ premise: "A repair shop in a hill town where everybody lies", total: 12, count: 5, language: "en" }, { ask });
+
+const made = await create({ prompt: episodes[0].line, story: true, series: { ...series, hooks }, episode: 1 }, library);
+save(made.hooks);   // send this with episode 2
+```
+
+- `buildHooks` is one question to the model, and one more if something is broken. Each hook has the question, its answer, the episode that opens it and the one that answers it. Send `hooks` instead of `premise` to get the next episodes only.
+- `create()` and `direct()` read `series.hooks` by themselves. The writer learns what this film answers, what it opens, and what it must not give away. A story is checked against it, and `made.problems` names what is still wrong.
+- `made.hooks` is the list after this film. With a story, it holds what was answered, the new secrets and the question that is left open. Without a story, it comes back unchanged. Save it only when the person keeps the film. The same `episode` made again takes the place of the old one.
+- `episode` left out means the one after `hooks.episode`.
+- `checkHooks(hooks)` finds a question with no answer, a promise that is late, and too many open questions. `openHooks(hooks, 4)` sorts what episode 4 has to do, which is good for a screen.
+- **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
+- For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
+
+## Your own characters
+
+The library has one cast: `characters` in `catalogue.json`, and 2,400 more people in `cast`. A person can add somebody of their own, and that character does everything the others do.
+
+```js
+const { id, design, notes } = await designCharacter({ description: "a baker called Asha, curly brown hair, green apron", photo, voice: "af_bella" }, { ask });
+const own = { [id]: design };                                  // save this with the user
+fill(template, words, { own, characters: { star: id } });      // Asha plays a role
+fill(template, words, { own, host: id });                      // Asha presents
+produce({ script, series: { characters: own } });              // in every episode of a series
+```
+
+- `designCharacter` is in `scene-host.js`. `ask` is the same as in `create()`. Without `ask` it reads the description by simple rules, in English and Hindi, so it always gives somebody. A photo needs `ask`: a JPEG, PNG or WebP as `data:image/…` or `{ type, data }`.
+- **Photos:** ask for the permission of the person in the picture, or of a parent for a child. The photo is only a guide for hair, clothes and colours. The question tells the model not to say who it is, and to draw somebody new when a character belongs to someone else. The library keeps no photo. Delete yours when the design is there.
+- `notes` says what could not be used, for example a voice that is not in the library. Your own recorded voice comes in as `speech`.
+- **Presenter:** `defaults.host` in `catalogue.json` is there when somebody presents the template. Then `change.host` takes any id from `characters`, `cast` or `own`. The words stay the same.
+- In `steps()`, put them into `picked.own`. Their ids are then among the options of `character` and `presenter`.
+
+## Your own pictures, logo and captions
+
+```js
+fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3 }], logo: { src: mark, corner: "top-left" }, captions: "karaoke" });
+```
+
+- **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
+- **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
+
+## Your users' own templates
+
+`toTemplate(recipe, …)` makes a template from any film. Keep its JSON with the user, and check it when you load it:
+
+```js
+const { ok, template, problems, moved, needs } = SceneLibrary.checkTemplate(saved);   // save template again when moved is true
+const mine = SceneLibrary.withTemplates(catalogue, [template]);                       // give this to steps() and requestFrom()
+await create(input, { ask, films, kinds, skills, catalogue, extra: [template] });     // the model can choose it, or input.template can name it
+```
+
+- `ok` is false when something is broken or missing, and `problems` says in which shot. An older template is brought up to this release, and draws the same pictures.
+- In `withTemplates()`, `left` names templates that could not be used, such as one with the id of another. Rows of your users have `own: true`, and no `preview`: draw one with `open()`. To use `offered()` as well, call it on the result of `withTemplates()`. `shapeFor()` works for their rows too.
+- `requestFrom()` gives the template itself in `ask.template` when it is one of theirs, so `open()` can take it as it is.
+- **To offer one to everybody,** ask the user first, then call `proposeTemplate(template, { title, idea, kind, purpose, mood })`. It takes personal things out and says what a person still has to read. See "Propose a user's template" in `CONTRIBUTING.md`.
+
+## The shape and the length
+
+Do not write a rule of your own, such as "over 75 seconds is a wide film". Ask the library:
+
+```js
+const row = catalogue.templates.find((t) => t.id === "lost-star");
+SceneLibrary.shapeFor(row);        // { format: "vertical", mode: "short", seconds: 20 }     as the template is
+SceneLibrary.shapeFor(row, 300);   // { format: "vertical", mode: "long", seconds: 300 }     a length that you want
+```
+
+- **The shape does not depend on the length.** `format` is the shape that the template is made for, and `formats` has every shape that it can be made in. If a person picks another one from `formats`, use that.
+- **`lengths`** has whole seconds for each mode that fits: `{ short: { least, usual, most }, long: { … } }`. A wanted length that does not fit becomes the nearest one that does. A short film has at most 90 seconds. A film that is written new can also be a long one, from 151 to 600 seconds.
+- **The words make the length.** `open()` never stretches a film: a shot lasts until its last line is over. With `writes: "words"`, the pictures stay, so the range is small, and `seconds` tells you how much to say. With `writes: "whole"`, give `seconds` to `create()`, and the film is written for that length.
+
+## A template without a voice
+
+`speaks` in `catalogue.json` is `false` when nobody says a word, as in `wordless-balloon` and `name-in-lights`. Skip the voices, and do not treat the empty list as an error: `linesOf()` gives `[]`, `open()` needs no `speech`, and `cues` and the music are the whole sound. `steps()` shows no voice, captions or language of the voice for it. Such a template also has `silent` in its `needs`, so `offered()` leaves it out until you say that you can do that.
+
+## The templates that are made in the studio
+
+A template with `plays: "studio"` is not drawn by this engine. **Its field `browser` names the template that tells the same film in the browser**, so a website that offers every template with `plays: "browser"` already offers all of these stories. The pictures are not the same: the browser draws them in its own styles.
+
+To make the studio's own picture, run it as a job on a computer of yours. It does not work in a visitor's browser, and it is not part of a release: take the folder `plugins/video/skills/open-video-studio/library` from the repository, at the tag of the release that you use.
+
+| | Documentary board | 3D film |
+| --- | --- | --- |
+| Command | `python3 documentary-studio/board.py --template eiffel-conman --out film.mp4` | `python3 3d-studio/film3d.py --template clay-cookie --out film.mp4` |
+| Words | `--set key="text"` for each of its `inputs`, or your own recipe as a file | The same |
+| Pictures | `--photos folder`, with files named as in the recipe, such as `one.jpg` | None |
+| Look first | `--stills sheet.jpg` | `--stills sheet.jpg`, which also prints the seconds for each picture |
+| Other options | `--size 1080x1920`, `--work folder`, `--no-voice`, `--no-captions` | The same, and `--quality draft`, `fast`, `good` or `best` |
+| Out | One MP4 with voice, music and captions in the picture. 1080 x 1920 without `--size` | The same, 720 x 1280 without `--size` |
+| Time | About 3 to 6 minutes for 40 seconds of film | 10 seconds at 360 x 640 took 6 to 15 minutes on two processor cores. Four times the pixels take about four times as long. A graphics card is much faster |
+| Needs | Python with `skia-python`, `numpy` and `pillow`, Node, Playwright, ffmpeg | Python with `bpy`, or Blender 4.4 or newer, Node, Playwright, ffmpeg |
+| Network | The first film downloads the voices, fonts and coastlines | The first film downloads the voices and a font |
+
+**Licences.** The code of both skills is under MIT. The fonts are under open font licences, and the coastlines are public domain. Blender and `bpy` are under the GPL, which covers the program and not the films that you make with it. The voices are Kokoro (Apache-2.0) with eSpeak NG (GPL-3.0): this matters if you ship them with a product, not for the film. If the command ends with an error, there is no film, and the last lines say why.
 
 ## Your own voices
 
@@ -171,7 +321,7 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **Before the first frame**, call `await loadFonts(fontsFor(film.film))`, `await loadPictures(film.film)` and `await settle(film)`, in that order. A browser that has just started can draw the first frames a little differently. `settle` draws until the picture stays the same, and tells you in `changed` what was different. `render.mjs` does this by itself.
 
-**3D scenes.** `sheru-3d` is drawn with WebGL. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
+**3D scenes.** The style `real3d` and the scene `sheru-3d` are drawn with WebGL. `loadPictures` fetches the 3D part for them, about 0.7 MB more to read in a page that has the engine as files, so do not skip it. Without WebGL, `real3d` draws the same film flat. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
 
 ## Record it yourself
 
@@ -223,9 +373,34 @@ const film = await SceneLibrary.open(template, { words, assets, speech });
 
 For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
 
+## Plan a series from a premise
+
+One sentence about a channel goes in. What stays the same in every film, and a list of episodes, come out:
+
+```js
+import { create, episodeInput, planSeries } from "./scene-host.js";
+const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
+plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
+plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
+plan.problems;   // empty when every episode was found
+
+const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
+const more = await planSeries({ plan, count: 25 }, { ask, films, kinds });   // numbers 26 to 50, with the same people
+plan.episodes.push(...more.episodes);
+```
+
+- **Everything is plain data.** Store the plan with the channel, and let the person change a title or an idea before the film is made.
+- It asks the model once for each 25 episodes, one after the other, because each batch has to know the earlier ones. For a channel with hundreds of episodes, plan 25 or 50 at a time, when they are needed. If the model fails later on, the episodes that are ready come back, with a problem.
+- `kind` or `template` fixes that for every episode. `style`, `tone` and `facts` are as for `create()`.
+- **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
+- `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
+- **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
+- Every person keeps one look and one voice, chosen when the series is planned.
+
 ## Pickers, labels and results
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. Let `steps()` choose what to show: see "Choose, in one order". Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
+- **Words for a public page.** Each style and each template has `text`: `about` is one sentence and `long` is two or three, both as `{ en, hi }`. Show them as they are, and write no description of your own. A style may also have `text.good_for`, a few topics that are tags of templates, so each one can be a link. For a template, use its `tags`.
 
 - **Natural Indian voices in your own renderer.** `act/svara.py --serve` stays open and answers one line of JSON with one line of JSON: `{ id, text, language, sex, feel, power, pitch, pace }` in, `{ id, audio, words, mouth }` out, where `audio` is an mp3 as base64. `host/svara.mjs` is the same as a `provider` for `speak()`. It needs a processor with patience, about a minute for each line, or a graphics card. The model is Svara-TTS v1 by Kenpath, Apache-2.0.
 - **Several speakers.** `defaults.speakers` lists everybody who speaks in a template, in the order they start: `id`, `label`, a library `voice` that suits them, `sex`, `age`, `pitch`, `pace` and `lines`. With your own voices, choose one for each `id` by `sex` and `age`, and give each line of `linesOf()` the voice of its `by`. With the voices of the library, use `change: { voices: { narrator: "am_adam", owl: "bm_george" } }`, and name every speaker: the voices of the others are chosen again around it. A language with few voices repeats one with another `pitch`, so use the pitch too. After a change of the `hero` or the words, read the speakers from `linesOf()`.
@@ -248,6 +423,8 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
   if (s.control === "fields") for (const f of s.fields) field(f, (text) => (picked[s.key] = { ...picked[s.key], [f.key]: text }));
   if (s.control === "text") textArea(s, (text) => (picked[s.key] = text));
   if (s.control === "colour") colour(s, (hex) => (picked[s.key] = hex));
+  if (s.control === "picture") upload(s, (address) => (picked[s.key] = address));                 // one picture, such as a logo
+  if (s.control === "pictures") uploads(s, s.most, (list) => (picked[s.key] = list));             // up to s.most
 }
 ```
 
@@ -258,7 +435,7 @@ for (const s of SceneLibrary.steps(mine, picked).steps) {
  "control:one", "control:roles", "control:fields", "control:text", "control:colour"]
 ```
 
-Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
+Whatever needs more is left out, and `hidden` says what is missing for it. Add `silent` when you can make a film that has no voice, `webgl` when your renderer can draw 3D in the time you have, and `input:picture`, `control:picture` and `control:pictures` when people can upload one. Do not add an id before your code can do it. On a server, give `create()` the same `mine` as its `catalogue`, and only the `films` whose ids are in `mine.templates`.
 
 **3. Let a job look for a new release**, for example every hour. The release that you have checks the next one:
 

@@ -29,7 +29,7 @@ It also needs Node, Playwright and ffmpeg.
 | `fast` | The usual one. Good without a graphics card |
 | `good`, `best` | Softer light. Use a graphics card; it is found by itself |
 
-1. Pick the nearest template in `templates.json`. Use the hook method and a story shape from the Scene Library guide.
+1. Pick the nearest template in `templates.json`. Take the opening, what the characters hide and the question of each shot from `../hook-engine/GUIDE.md`, and a story shape from the Scene Library guide.
 2. Write the recipe, and keep it short: 2 to 4 shots, 8 to 20 seconds.
 3. Draw `--stills` and look at every picture: faces lit, nobody cut off, nobody hidden behind another.
 4. Show them with the script. After a yes, make the film. Listen to it.
