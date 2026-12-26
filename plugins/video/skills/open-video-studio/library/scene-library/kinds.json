@@ -365,6 +365,12 @@
   "sheru-shubhkamna": {"kind": "greeting", "title": {"en": "A Wish from Sheru"}},
   "sheru-vs-shera": {"kind": "story", "title": {"en": "Sheru versus Shera"}},
   "sheru-kaalu-ki-chaal": {"kind": "story", "title": {"en": "Kaalu's Trick"}},
-  "sheru-ki-baat": {"kind": "motivation", "title": {"en": "One Line from Sheru"}}
+  "sheru-ki-baat": {"kind": "motivation", "title": {"en": "One Line from Sheru"}},
+  "sheru-mulaqat-3d": {"kind": "story", "title": {"en": "Meeting Hirani, in 3D"}},
+  "sheru-kaalu-3d": {"kind": "story", "title": {"en": "Kaalu's Threat, in 3D"}},
+  "sheru-jungle-samachar": {"kind": "news", "title": {"en": "Jungle News with Chinki"}},
+  "sheru-dadi-ki-paheli": {"kind": "quiz", "also": ["kids"], "title": {"en": "Dadi's Riddle"}},
+  "sheru-baba-ki-seekh": {"kind": "motivation", "title": {"en": "Baba Barasingha's Lesson"}},
+  "sheru-episode-1": {"kind": "story", "title": {"en": "Episode 1: The Day the Bell Did Not Ring"}}
  }
 }
