@@ -8,7 +8,7 @@ jobs:
   listen:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { set: [film, ta, te, bn, mr, gu, kn, ml, pa] } }
+    strategy: { fail-fast: false, matrix: { set: [film, ta, gu, te, bn, mr, kn, ml, pa] } }
     env: { GH_TOKEN: "${{ github.token }}" }
     defaults: { run: { working-directory: plugins/video/skills/open-video-studio/library/scene-library } }
     steps:
