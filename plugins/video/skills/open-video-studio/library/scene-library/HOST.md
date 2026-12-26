@@ -291,7 +291,7 @@ plan.episodes.push(...more.episodes);
 - `kind` or `template` fixes that for every episode. `style`, `tone` and `facts` are as for `create()`.
 - **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
 - `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
-- `hooks` takes what the channel has already promised to its viewers, as text or data.
+- `hooks` takes what the channel has already promised to its viewers, as text or data. The episodes keep it, and it goes on with `plan.series` to every film.
 - Every person keeps one look and one voice, chosen when the series is planned.
 
 ## Pickers, labels and results
