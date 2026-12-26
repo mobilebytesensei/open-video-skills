@@ -7,6 +7,17 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 80 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
+
+## 2.33.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Tell your own story.** `create({ prompt, story: true })` understands a rough story, completes and repairs it, and designs the film from it, with no template. The plan comes back as `story`, with what was added and what only the teller knows. A true story gets no made-up facts. A request of 40 words or more that tells a story gets this by itself, with one more question to the model; `story: false` switches it off. A finished script, also one from another AI, is read and repaired in the same way: good lines stay word for word, and `story.changed` lists the others. See "Somebody's own story" in `HOST.md`.
+- **A blueprint to copy.** `blueprint.json` in the release holds one short prompt, in English and Hindi, that a visitor gives to any AI. The answer comes back in a form that `create()` reads by itself. `readBlueprint()` checks a paste without a model, and gives the channel and its episodes. A story without the blueprint works as before.
+- **Every film says how it opens.** `create()` gives `hook`: the first line, what is plainly wrong with it, and other openings. A broken first line is sent back to the model once.
+- The rules for writing have a clearer method for the first line: enough for a guess, and one part held back.
+- New in `scene-host.js`: `understand`, `storyQuestion`, `checkStory`, `storyText`, `isStory` and `hookFaults`.
 
 ## 2.32.0
 
