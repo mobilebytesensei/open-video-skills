@@ -12,6 +12,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - `code` on every template in `catalogue.json` changes when its film changes.
 - A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
 - `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.33.0
 
