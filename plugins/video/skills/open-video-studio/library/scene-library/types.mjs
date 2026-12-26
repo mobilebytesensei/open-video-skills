@@ -177,6 +177,8 @@ export function together<T>(jobs: ((ask: Ask) => Promise<T>)[], sendAll: (questi
 /** The same film in another language: the shots stay, and only the words are new. */
 export function inLanguage(recipe: Recipe, language: string, options: { ask: Ask; check?: HostCheck; kind?: string; names?: Record<string, string>; tries?: number }): Promise<{ film: Recipe; language: string; words: Record<string, string>; problems: { key: string; text: string }[]; calls: number }>;
 export function languageQuestion(recipe: Recipe, language: string, options?: { names?: Record<string, string> }): Question;
+/** The same JSON schema, with each long list of names written once, in $defs. Use it in your own ask when your model access knows $ref. */
+export function once(schema: unknown, least?: number): unknown;
 export function meter(ask: Ask): Metered; export function lettersOf(question: Question): { system: number; prompt: number; schema: number; shared: number; sent: number };
 export function chooseQuestion(input: CreateInput, library: Pick<WriterFiles, "films" | "kinds" | "skills">): Question & { list: { key: string; kind: string; also: string[]; ids: Record<string, string>; idea: string; title: string }[] };
 export function writeQuestion(input: CreateInput, template: Template, options?: { skill?: string; limits?: Record<string, number> }): Question;
