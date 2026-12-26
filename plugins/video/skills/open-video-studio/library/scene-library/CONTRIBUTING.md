@@ -42,7 +42,7 @@ These are a contract. Add to them, but never rename or remove without a new firs
 ## Rules for drawings
 
 - Draw from the time you are given and nothing else: no `Math.random`, no `Date`, no memory of the frame before. `hash(n)` gives a fixed "random" number.
-- Pass every colour through `k()`, and draw solid shapes with `solid()`, so that light and looks work.
+- Pass every colour through `k()`, and draw solid shapes with `solid()`, so that light and styles work.
 - Characters stand on y 0 and are about 260 high. Props stand on y 0. Nothing that belongs to somebody else.
 - `engine/stage.js` is the source. `build.mjs` copies it to `animation-studio/kit/stage.js`.
 
@@ -50,7 +50,7 @@ These are a contract. Add to them, but never rename or remove without a new firs
 
 - **Prop:** one line in `engine/more-props.js`. The top of that file explains the letters.
 - **Place:** `room()` or `outside()` in `engine/world.js` builds one from a colour, a floor and things that stand in it.
-- **Look:** an entry in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
+- **Style** (an art style): an entry in `LOOKS` in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
 - **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
 - **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.
 - **Labels in a language:** a file in `labels/`, such as `ta.json`.

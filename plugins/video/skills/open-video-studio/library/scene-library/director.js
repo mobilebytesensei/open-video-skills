@@ -1,5 +1,5 @@
 // Turns a request in any language into a film recipe. Works in a browser and on a server: you give it `ask`, which sends the text to Claude.
-import { codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair } from "./engine/draw.js";
+import { codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair, styled } from "./engine/draw.js";
 import { castById } from "./engine/people.js";
 import { doing, goesOn, nearest, reading } from "./reading.js";
 import { readScript, scenesOf } from "./engine/check.js";
@@ -123,7 +123,7 @@ export const request = ({ prompt = "", template, format, language, words, style,
   template && `${free ? "This template shows a way of telling, a look and a pace. Write a new film for the request, with its own places, people and shots, and as many shots as it needs. Take over no line, joke, sound mark or title from it." : "Use this template. Keep its structure, number of shots, look and pace. Change the places, characters, captions and details so that the film is about the request."}\n<template>${JSON.stringify(template.film)}</template>`,
   words && Object.keys(words).length && `Details to use exactly as written:\n<details>${JSON.stringify(words)}</details>`,
   style && `Style: ${style}. Keep to it even if the template uses another one.`,
-  look && `Look: ${look}`, wishes({ ...change, look: "" }), series && `This film belongs to a series. Keep these exactly:\n<series>${JSON.stringify({ cast: series.cast, characters: series.characters && Object.keys(series.characters), homes: series.homes, tone: series.tone }).slice(0, 3000)}</series>`,
+  look && `Look: ${look}`, wishes({ ...styled(change), look: "" }), series && `This film belongs to a series. Keep these exactly:\n<series>${JSON.stringify({ cast: series.cast, characters: series.characters && Object.keys(series.characters), homes: series.homes, tone: series.tone }).slice(0, 3000)}</series>`,
   format && `Format: ${format}`, language && `Language for every caption and bubble: ${String(language).slice(0, 60)}`,
   brief && String(brief).slice(0, 6000),
   `<request>${String(prompt).trim().slice(0, 2000) || template?.prompt || "Surprise me with a small, warm story."}</request>`,
@@ -150,15 +150,15 @@ const wantedOf = (r) => (Array.isArray(r?.wanted) ? r.wanted : []).slice(0, 40).
 
 // ---- A finished script ----
 /**
- * What stays the same in every episode: { characters, cast: { "Name in the script": "who" }, voices: { who: "voice id" }, homes: ["world"], look, captions, closed, font, music, accent, narrator, language, tone, brand, say }.
+ * What stays the same in every episode: { characters, cast: { "Name in the script": "who" }, voices: { who: "voice id" }, homes: ["world"], style, captions, closed, font, music, accent, narrator, language, tone, brand, say }.
  */
-export const applySeries = (recipe, series) => { if (!series) return recipe; const out = structuredClone(recipe); if (series.characters) out.characters = { ...(Array.isArray(out.characters) ? Object.fromEntries(out.characters.map((c) => [c.id, c])) : out.characters), ...series.characters }; if (series.voices) out.voices = { ...out.voices, ...series.voices }; for (const k of ["look", "captions", "closed", "font", "music", "accent", "narrator", "language", "brand", "say", "transition"]) if (series[k]) out[k] = series[k]; if (series.voices) for (const s of out.shots || []) for (const a of s.cast || []) if (series.voices[a.who]) a.voice = series.voices[a.who]; return out; };
+export const applySeries = (recipe, series) => { if (!series) return recipe; series = styled(series); const out = structuredClone(recipe); if (series.characters) out.characters = { ...(Array.isArray(out.characters) ? Object.fromEntries(out.characters.map((c) => [c.id, c])) : out.characters), ...series.characters }; if (series.voices) out.voices = { ...out.voices, ...series.voices }; for (const k of ["look", "captions", "closed", "font", "music", "accent", "narrator", "language", "brand", "say", "transition"]) if (series[k]) out[k] = series[k]; if (series.voices) for (const s of out.shots || []) for (const a of s.cast || []) if (series.voices[a.who]) a.voice = series.voices[a.who]; return out; };
 /**
- * What a viewer picked for a film that is already staged: { hero, place, look, music, accent, closed, captions, font, voice, ... }. The words, and who says them, stay the same.
+ * What a viewer picked for a film that is already staged: { hero, place, style, music, accent, closed, captions, font, voice, ... }. The words, and who says them, stay the same.
  * place is used by stageScript, and is only checked here. Gives { recipe, notes }: a change that could not be used has a note.
  */
 export const applyChange = (recipe, change) => {
-  const notes = [], wish = Object.entries(change && typeof change === "object" ? change : {}).filter(([, v]) => v), out = structuredClone(recipe); if (!wish.length) return { recipe: out, notes };
+  const notes = [], wish = Object.entries(change && typeof change === "object" ? styled(change) : {}).filter(([, v]) => v), out = structuredClone(recipe); if (!wish.length) return { recipe: out, notes };
   for (const [k, v] of wish) {
     if (["look", "format", "music", "accent", "language", "captions", "closed", "font", "transition"].includes(k)) out[k] = v; else if (k === "voice") out.narrator = v;
     else if (k === "place") { if (!out.shots.some((s) => s.world === v)) notes.push(`change: the place "${v}" was not used, because the script names a place for every scene`); }
@@ -168,7 +168,7 @@ export const applyChange = (recipe, change) => {
   const variant = wish.map(([k, v]) => `${k}=${v}`).join(","); out.made = { ...out.made, variant: [out.made?.variant, variant].filter(Boolean).join(",") }; return { recipe: out, notes };
 };
 /** The same wishes for a model, so that it stages the film with them. */
-const wishes = (change) => { const c = change || {}; return [c.hero && `The main character is played by ${c.hero}.`, c.place && `The main place is ${c.place}. Use it in every scene where the words do not name another place.`, c.look && `Look: ${c.look}`, c.music && `Music: ${c.music}`, c.accent && `Accent: ${c.accent}`].filter(Boolean).join("\n"); };
+const wishes = (change) => { const c = styled(change) || {}; return [c.hero && `The main character is played by ${c.hero}.`, c.place && `The main place is ${c.place}. Use it in every scene where the words do not name another place.`, c.look && `Look: ${c.look}`, c.music && `Music: ${c.music}`, c.accent && `Accent: ${c.accent}`].filter(Boolean).join("\n"); };
 const GUESS = [[/grand(?:ma|mother)|dadi|nani|दादी|नानी|abuela/i, "grandma"], [/grand(?:pa|father)|dada|nana|दादा|नाना|abuelo/i, "grandpa"], [/mom|mum|mother|maa|माँ|मम्मी|mamá/i, "mother"], [/dad|father|papa|पापा|papá/i, "father"], [/teacher|sir|madam/i, "teacher"], [/doctor|doc\b|dr\b/i, "doctor"], [/boss|manager/i, "businessman"], [/robot|\bai\b/i, "robot"], [/ghost|भूत/i, "ghost"], [/king|राजा/i, "king"], [/queen|रानी/i, "queen"], [/cat|बिल्ली/i, "cat"], [/dog|कुत्ता/i, "dog"], [/girl|sister|लड़की|बहन/i, "girl"], [/boy|brother|लड़का|भाई/i, "boy"], [/phone/i, "phone"], [/battery/i, "battery"], [/chef|cook/i, "chef"], [/farmer|किसान/i, "farmer"]], SPARE = ["woman", "man", "girl", "boy", "businesswoman", "coder", "artist", "villager", "courier", "student"];
 /** Who plays whom: the series decides, then the name itself, then the next free person. Always the same for the same script. */
 export const castOf = (names, series = {}) => { const p = new Set(parts().characters.map((c) => c.id)), own = series.characters || {}, taken = new Set(Object.values(series.cast || {})), out = {}; for (const n of names) { const low = n.toLowerCase(), fixed = series.cast?.[n] || Object.entries(series.cast || {}).find(([k]) => k.toLowerCase() === low)?.[1]; if (fixed) { out[n] = own[fixed] || p.has(fixed) || castById(fixed) ? fixed : nearest("character", fixed, taken); taken.add(out[n]); continue; } if (own[low] || castById(low)) { out[n] = low; taken.add(low); continue; } const guess = (p.has(low) && low) || GUESS.find(([t]) => t.test(n))?.[1]; const who = guess && !taken.has(guess) ? guess : SPARE.find((w) => !taken.has(w)) || "star"; out[n] = who; taken.add(who); } return out; };

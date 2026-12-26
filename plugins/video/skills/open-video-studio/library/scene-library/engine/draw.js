@@ -42,11 +42,17 @@ export const parts = () => ({ worlds: Object.entries(WORLDS).map(([id, w]) => ({
 /** The mark of a part that is left out. */
 const GONE = "\u0001";
 /**
+ * "style" is the word for the art style everywhere outside a recipe. Inside a recipe the field is `look`, because `style` there says how the story is told.
+ * This gives a change or a series with `style` as the recipe needs it. `look` is the older name in both, and always works. The name of a way of telling is no art style, so it is left as it is.
+ */
+export const styled = (v) => { if (!v || typeof v !== "object" || typeof v.style !== "string" || TELLING[v.style]) return v; const { style, ...rest } = v; return style ? { ...rest, look: style } : rest; };
+/**
  * Put the user's words into a template: every {{name}} is replaced.
  * {{sip(monthly, rate, years)}} and the other sums of money.js are worked out. The value "-" leaves out every shot, step and row that uses that input.
- * change can also swap parts of any template: { hero, place, look, format, music, voice, language, accent }. hero and place replace the character and the world that are there most.
+ * change can also swap parts of any template: { hero, place, style, format, music, voice, language, accent }. hero and place replace the character and the world that are there most.
  */
 export const fill = (template, values = {}, change = {}) => {
+  change = styled(change);
   const all = Object.fromEntries((template.inputs || []).map((i) => [i.key, i.key === "big" && Object.keys(values).some((k) => k !== "big") && ["", "-"].includes(String(values.big ?? "").trim()) ? "" : String(values[i.key] ?? "").trim() || i.value])), number = (v) => { const text = all[v] ?? v, n = parseFloat(String(text).replace(/,/g, "")); return Number.isFinite(n) ? n : 0; }, sum = (_, name, list) => (SUMS[name] ? (name === "show" ? short : spoken)(SUMS[name](...list.split(",").map((v) => number(v.trim()))), all.unit || "₹", template.language) : ""), put = (v) => v.replace(/\{\{(\w+)\(([^)]*)\)\}\}/g, sum).replace(/\{\{(\w+)\}\}/g, (_, k) => (all[k] === "-" ? GONE : all[k] ?? "")), left = (v) => !(typeof v === "string" ? v.includes(GONE) : v && typeof v === "object" && !Array.isArray(v) && Object.values(v).some((q) => typeof q === "string" && q.includes(GONE))), walk = (v) => (typeof v === "string" ? put(v) : Array.isArray(v) ? v.map(walk).filter(left) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, walk(q)])) : v), film = walk(template.film); const top = (list) => { const n = {}; for (const v of list) n[v] = (n[v] || 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a])[0]; };
   if (change.hero) { const old = film.host && film.host !== "auto" ? film.host : top(film.shots.flatMap((s) => (s.cast || []).map((a) => a.who))); if (film.host === old) film.host = change.hero; for (const s of film.shots) for (const a of s.cast || []) if (a.who === old) a.who = change.hero; else if (a.who === change.hero) a.who = old; } if (change.place) { const old = top(film.shots.map((s) => s.world)); for (const s of film.shots) if (s.world === old) s.world = change.place; }
   const design = DESIGNS[change.design] ? change.design : DESIGNS[change.look] ? change.look : ""; if (design) { change = { ...change, look: "", design: "" }; for (const s of film.shots) if (s.scene && (s.scene.draw === "layout" || EXPLAINERS[s.scene.draw])) s.scene.options = { ...s.scene.options, design }; }
