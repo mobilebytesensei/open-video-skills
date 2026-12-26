@@ -2,6 +2,14 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## Next
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **22 more 3D styles**, for any recipe and any template: `real-light`, `clay-3d`, `felt-3d`, `porcelain`, `brass-toys`, `wooden-toys`, `liquid-chrome`, `candy-glass`, `paper-3d`, `low-poly`, `marble`, `plush-velvet`, `knitted`, `neon-rain`, `film-noir`, `moon-mist`, `ink-cel`, `engraving`, `laser-scan`, `two-inks`, `sugar-icing` and `first-frost`. A player shows a quick picture. A saved film is drawn by our own small program with real reflections, soft shadows and fibres. It needs no graphics card and nothing to install.
+- `render.mjs --print draft|good|best|off` says how carefully these styles are drawn. In your own renderer, set `printing.on = true` before you save. See "3D scenes" in `HOST.md`.
+- The new skill C++ 3D Films searches the 630 looks of the open project C++ 3D Styles.
+
 ## 2.34.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
@@ -9,9 +17,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Real 3D.** A new style, `real3d`. Characters, props and trees become solid, places get depth, and every light of a film casts real shadows. Any recipe and any template plays in it: set `"look": "real3d"`, or choose Real 3D as the style. It is drawn with three.js in the browser, on a server and in one file, and always gives the same picture for the same time. Call `loadPictures` before the first frame, as before. Where there is no WebGL the film is drawn flat.
 - **Your own 3D models.** A character or a prop in a pack can have `solid(kit)`, which builds its model from three.js shapes. It moves, talks and casts shadows with the others. The new skill Three.js Studio shows how.
 - **Two templates.** "The Shadow Taller Than the Trees", in English and Hindi.
-- **22 more 3D styles**, for any recipe and any template: `real-light`, `clay-3d`, `felt-3d`, `porcelain`, `brass-toys`, `wooden-toys`, `liquid-chrome`, `candy-glass`, `paper-3d`, `low-poly`, `marble`, `plush-velvet`, `knitted`, `neon-rain`, `film-noir`, `moon-mist`, `ink-cel`, `engraving`, `laser-scan`, `two-inks`, `sugar-icing` and `first-frost`. A player shows a quick picture. A saved film is drawn by our own small program with real reflections, soft shadows and fibres. It needs no graphics card and nothing to install.
-- `render.mjs --print draft|good|best|off` says how carefully these styles are drawn. In your own renderer, set `printing.on = true` before you save. See "3D scenes" in `HOST.md`.
-- The new skill C++ 3D Films searches the 630 looks of the open project C++ 3D Styles.
 - **Make your own character.** `designCharacter({ description, photo, voice }, { ask })` gives a character that acts, talks and shows every feeling, like those of the library. Words alone need no model. Use it in `series.characters`, or in `change.own`. A photo only guides the hair, the clothes and the colours, and nobody is recognised in it. See "Your own characters" in `HOST.md`.
 - **Anybody can present.** `change.host` gives a film with a presenter to any character, also one of the big cast or your own.
 - **Your own pictures and logo.** `change.pictures` puts photos behind the people, beside them or under the words, in the shots where they fit. `change.logo` puts a mark into a safe corner of every shot. In a recipe, `set.picture` is new.
