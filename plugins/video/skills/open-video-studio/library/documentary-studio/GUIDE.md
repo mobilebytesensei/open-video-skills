@@ -24,7 +24,7 @@ It also needs Node, Playwright and ffmpeg. The first film downloads the voices, 
 
 1. Pick the nearest template in `templates.json`, or start from nothing.
 2. **Check the facts first.** For a true story, search for each date, name, number and quote, and keep the source in `sources`. Leave out what you cannot confirm, or say in the narration that it is told differently. Never invent a quote. A paper on the board is a drawing, so say so in the description, and quote only words that were really written.
-3. Write the recipe. Use the hook method and a story shape from the Scene Library guide.
+3. Write the recipe. Take the opening and the question of each beat from `../hook-engine/GUIDE.md`, and a story shape from the Scene Library guide.
 4. Draw `--stills`, look at every picture, and fix words that are cut off or a board that is empty.
 5. Show the script, the sources and the stills. After a yes, make the film. Listen to it.
 

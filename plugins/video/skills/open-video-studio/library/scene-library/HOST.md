@@ -111,7 +111,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
   const made = await create(input, { ask, films, kinds, skills, catalogue, check });
   ```
 
-  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`.
+  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
 
 ## Change a film after a note
@@ -193,6 +193,27 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+- **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
+- **`made.hook.next`** is the second line. It has to pay something back at once.
+
+## Hooks for a series, a channel or a universe
+
+A hook is a question that the viewer carries. The library finds one on seven levels: universe, channel, series, character, episode, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
+
+```js
+const { hooks, episodes, problems } = await buildHooks({ premise: "A repair shop in a hill town where everybody lies", total: 12, count: 5, language: "en" }, { ask });
+
+const made = await create({ prompt: episodes[0].line, story: true, series: { ...series, hooks }, episode: 1 }, library);
+save(made.hooks);   // send this with episode 2
+```
+
+- `buildHooks` is one question to the model, and one more if something is broken. Each hook has the question, its answer, the episode that opens it and the one that answers it. Send `hooks` instead of `premise` to get the next episodes only.
+- `create()` and `direct()` read `series.hooks` by themselves. The writer learns what this film answers, what it opens, and what it must not give away. A story is checked against it, and `made.problems` names what is still wrong.
+- `made.hooks` is the list after this film. With a story, it holds what was answered, the new secrets and the question that is left open. Without a story, it comes back unchanged. Save it only when the person keeps the film. The same `episode` made again takes the place of the old one.
+- `episode` left out means the one after `hooks.episode`.
+- `checkHooks(hooks)` finds a question with no answer, a promise that is late, and too many open questions. `openHooks(hooks, 4)` sorts what episode 4 has to do, which is good for a screen.
+- **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
+- For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
 
 ## Your own characters
 
