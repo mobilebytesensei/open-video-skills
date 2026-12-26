@@ -16,7 +16,7 @@ import { ADS, DELIVERIES, PRESENTERS, REELS, SUITS } from "./formats.js";
 import { PLAYBOOKS, STRUCTURE } from "./playbook.js";
 import { DESIGNS } from "./designs.js"; import { EXPLAINERS } from "./explain.js"; import { LAYOUTS, WORDS } from "./layouts.js"; import { LAUNCH } from "./launch.js"; import { SUMS, short, spoken } from "./money.js";
 import { FRAMINGS, PAIRS } from "./staging.js";
-import { RECIPE, RELEASE } from "./version.js";
+import { RECIPE, RELEASE } from "./version.js"; import { shoot } from "./coverage.js";
 import { SONGS, SOUNDS, soundtrack } from "./sound.js";
 export { captionFile } from "./captions.js";
 export { allFontsFor, everyFont, fontFile, fontsFor, loadFonts } from "./fonts.js";
@@ -59,6 +59,7 @@ export const styled = (v) => { if (!v || typeof v !== "object" || typeof v.style
  * Put the user's words into a template: every {{name}} is replaced.
  * {{sip(monthly, rate, years)}} and the other sums of money.js are worked out. The value "-" leaves out every shot, step and row that uses that input.
  * change can also swap parts of any template: { hero, characters, place, style, format, music, voice, voices, language, accent, closed }. hero and place replace the character and the world that are there most. characters gives any role to somebody else: { owl: "panda" }. The words stay the same.
+ * coverage films the talks like a crew: "auto", "cinema", "reel" or "action". See shoot() in coverage.js. create() asks for "auto".
  * And it can bring a person's own things: { own: { asha: design }, host, pictures, logo }. Then asha is a name like any other in hero, characters and host. What could not be used is in the notes of the film, which are not part of the recipe.
  */
 export const fill = (template, values = {}, change = {}) => {
@@ -67,7 +68,7 @@ export const fill = (template, values = {}, change = {}) => {
   const notes = []; if (change.own) { change = { ...change, own: ownOf(change.own) }; film.characters = { ...film.characters, ...change.own }; }
   if (change.hero) { const old = leadOf(film); if (film.host === old) film.host = change.hero; for (const s of film.shots) for (const a of s.cast || []) if (a.who === old) a.who = change.hero; else if (a.who === change.hero) a.who = old; } if (change.characters) recast(film, change.characters); if (change.place) { const old = homeOf(film); for (const s of film.shots) if (s.world === old) s.world = change.place; } if (change.host) notes.push(...placeHost(film, change.host));
   const design = DESIGNS[change.design] ? change.design : DESIGNS[change.look] ? change.look : ""; if (design) { change = { ...change, look: "", design: "" }; for (const s of film.shots) if (s.scene && WORDY[s.scene.draw]) s.scene.options = { ...s.scene.options, design }; }
-  for (const k of ["look", "format", "music", "accent", "language", "captions", "closed", "font"]) if (change[k]) film[k === "captions" ? captionKey(change[k]) : k] = change[k]; if (change.format) keepWhole(film); if (change.accent) placeAccent(film, change.accent); if (change.pictures) notes.push(...placePictures(film, change.pictures, WORDY)); if (change.logo) notes.push(...placeLogo(film, change.logo)); if (change.voice) film.narrator = change.voice; if (change.voices) { const { narrator, ...own } = change.voices; if (narrator) film.narrator = narrator; film.voices = { ...film.voices, ...own }; } const variant = Object.entries({ ...brief(change), ...(design && { design }) }).filter(([, v]) => v).map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); film.made = { template: template.id || "", variant, ...film.made }; if (notes.length) Object.defineProperty(film, "notes", { value: notes, enumerable: false }); return film; };
+  for (const k of ["look", "format", "music", "accent", "language", "captions", "closed", "font"]) if (change[k]) film[k === "captions" ? captionKey(change[k]) : k] = change[k]; if (change.format) keepWhole(film); if (change.accent) placeAccent(film, change.accent); if (change.pictures) notes.push(...placePictures(film, change.pictures, WORDY)); if (change.logo) notes.push(...placeLogo(film, change.logo)); if (change.voice) film.narrator = change.voice; if (change.voices) { const { narrator, ...own } = change.voices; if (narrator) film.narrator = narrator; film.voices = { ...film.voices, ...own }; } if (change.coverage) Object.assign(film, shoot(film, change.coverage)); const variant = Object.entries({ ...brief(change), ...(design && { design }) }).filter(([, v]) => v).map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); film.made = { template: template.id || "", variant, ...film.made }; if (notes.length) Object.defineProperty(film, "notes", { value: notes, enumerable: false }); return film; };
 /** A template of a person: see saved.js. */
 export const checkTemplate = makeCheckTemplate(fill), withTemplates = makeWithTemplates(fill), proposeTemplate = makeProposal(fill);
 export const open = makeOpen(fill), linesOf = makeLinesOf(fill), needsOf = makeNeedsOf(fill);
