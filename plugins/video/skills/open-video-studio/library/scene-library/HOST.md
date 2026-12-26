@@ -78,6 +78,13 @@ better.faults;   // [{ shot, seen }]: what a viewer would notice
 better.changed;  // the shots that changed. 0 stands for a person who looks different in the whole film
 ```
 
+On a server, `stills.mjs` of the release draws them in a page of your own browser (Playwright or Puppeteer):
+
+```js
+import { stills } from "./stills.mjs";
+const images = await stills(made.film, { page, assets: "https://your.site/scene-library/<version>" });
+```
+
 Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 5). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
 
 | Send | What it does |
@@ -106,6 +113,34 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
+
+## Change a film after a note
+
+Somebody watches the film and writes what should be different: "the lion should speak slower", "make the deer angrier in the third shot", "another place for the ending".
+
+```js
+import { revise } from "./scene-host.js";
+const next = await revise(made.film, "शेर धीरे बोले, और अंत में कोई दूसरी जगह", { ask });
+next.film;       // the film with that change. Keep made.film for "undo"
+next.changed;    // [{ shot: 0, what: "pace", who: "lion", from: "1", to: "0.8" }, …]. Shot 0 is the whole film
+next.cannot;     // sentences for the person: what the library cannot do, or what was not in the film
+next.problems;   // as in create(), when words changed
+```
+
+- It needs no pictures, and usually one question to the model. New words that break a rule cost one more, and so does each shot that is made again (`most`, 4).
+- **Everything that the note is not about stays exactly as it was.** The model only names changes from a fixed list, and code makes them. To protect more, send `shots: [3]`: then no other shot can change.
+- It can change words, title, opening words, feeling, energy, speed, gestures, actions, faces, characters, places, light, weather, camera, length, music, style, captions and the accent colour, take a shot out, or make one again.
+- Show `changed` and `cannot` under the film. An empty `changed` means that the film is the same as before.
+- Send your `check` here too, as for `create()`. Give `revise()` the film from `made.film`, or from `open()`. After it, make the voices again for the lines of `plan()` that are different.
+
+**Controls instead of a note.** `manner()` sets how a character talks and moves, with no model and no cost:
+
+```js
+import { MANNERS_OF, manner } from "./scene-host.js";
+manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" }, narrator: { pace: "fast" } }).film;
+```
+
+`MANNERS_OF` has the choices with their names in English and Hindi. `feeling` is an id of `feelings` in `catalogue.json`. `pace` also takes a number from 0.6 to 1.6, and is kept in the film as `paces`. `plan().lines` gives the `pace` of each line, already multiplied, for a host with its own voices.
 
 ## Choose, in one order
 
