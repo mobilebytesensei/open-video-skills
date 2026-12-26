@@ -13,7 +13,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/sheru-tall*.js`, `heights.mjs` | The tall family: one body for all (`sheru-tall-body.js`, four units for a centimetre), the characters, their places, and the height chart |
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
-| `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; materials and shapes. The last three load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
+| `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-sheru.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; the Sheru family as bodies, made from the `model` in `sheru-bodies.js` and `sheru-tall-body.js`; materials and shapes. The last four load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
 | `engine/finishes.js`, `print3d.js`, `print3d-live.js`, `print3d/print.cpp` | The 22 materials of the 3D stage, such as `felt-3d`: the list; the way from the stage to the printer; the quick picture for players; the printer itself, a small path tracer in C++. `print3d/build.sh` turns it into `engine/print3d-code.js` and needs `clang` and `lld` |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
@@ -29,6 +29,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
+| `plot.js` | What happens in a film, asked for in the answer that writes it, and the comparison of two plots. `tests/plots.json` holds the real pairs behind its numbers |
 | `sameness.js` | Finds a film that is too close to another one, and asks for a channel's own episodes of a starter |
 | `panel.js` | Six imagined viewers who test the first three seconds of a story |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |

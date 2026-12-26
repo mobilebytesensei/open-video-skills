@@ -2,4 +2,3 @@
 export * from "./draw.js";
 export { openActed, recorded, sayLine, speak, useVoices } from "./speak.js";
 export { lineKey, openSpoken } from "./spoken.js";
-export { printing } from "./finishes.js";
