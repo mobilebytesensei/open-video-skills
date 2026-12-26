@@ -50,12 +50,12 @@ const DO = {
   music: "to is a MUSIC", style: "the art style of the whole film. to is a STYLE", captions: "how the spoken words look. to is a CAPTION STYLE or none", colour: "the accent colour, as #rrggbb",
   remove: "take a shot out", redo: "make the picture of one shot again, for a wish that nothing above can do. to says what should be different. It costs more, so use it last",
 };
-const lists = (p = parts()) => { const ids = (v) => v.map((q) => q.id ?? q); return { feeling: ids(p.feelings), action: p.actions, face: p.faces, character: ids(p.characters), place: ids(p.worlds), light: p.lights, effect: p.effects, camera: p.cameras, framing: p.framings, music: p.music, style: ids(p.looks), captions: [...ids(p.closed), "none"] }; };
+const lists = (film, p = parts()) => { const own = (k) => Object.keys(film?.[k] || {}), ids = (v) => v.map((q) => q.id ?? q); return { feeling: ids(p.feelings), action: [...own("actions"), ...p.actions], face: p.faces, character: ids(p.characters), place: [...own("places"), ...ids(p.worlds)], light: p.lights, effect: p.effects, camera: p.cameras, framing: p.framings, music: p.music, style: ids(p.looks), captions: [...ids(p.closed), "none"] }; };
 const WHOLE = ["title", "opening", "pace", "character", "music", "style", "captions", "colour"];
 
 /** The question that turns a note into changes. */
 export const reviseQuestion = (recipe, note, { shots } = {}) => {
-  const { film } = normalise(recipe), l = lists(partsFor({ text: [note, film.title], uses: [film] })), lines = linesIn(film);
+  const { film } = normalise(recipe), l = lists(film, partsFor({ text: [note, film.title], uses: [film] })), lines = linesIn(film);
   return { task: "change", system: `You carry out the wish of somebody who watched a short animated film. You name the changes, and a program makes them.
 
 - Do what the note asks, all of it, and nothing else. Do not improve other things.
@@ -88,7 +88,7 @@ CAPTION STYLE: ${l.captions.join(", ")}`,
 
 /** Make the changes that need no model. Gives { film, changed, refused, redo }. */
 export const applyChanges = (recipe, changes, { shots } = {}) => {
-  let film = structuredClone(normalise(recipe).film); const l = lists(), changed = [], refused = [], redo = [], gone = new Set(), count = linesIn(film).length, people = peopleIn(film);
+  let film = structuredClone(normalise(recipe).film); const l = lists(film), changed = [], refused = [], redo = [], gone = new Set(), count = linesIn(film).length, people = peopleIn(film);
   for (const c of (Array.isArray(changes) ? changes : []).slice(0, 60)) {
     const what = c?.do, to = String(c?.to ?? "").trim(), n = Number(c?.shot) || 0, who = String(c?.who || "").trim(), s = film.shots[n - 1], line = linesIn(film)[Number(c?.line) - 1], at = line ? line.shot + 1 : n, no = (why) => refused.push({ do: what, shot: at, who, to, why }), ok = (from, now = to, on = at) => { if (String(from) !== String(now)) changed.push({ shot: on, what, who: who || line?.who || "", from: String(from ?? ""), to: String(now) }); };
     if (!DO[what]) { no("There is no such change."); continue; } if (shots?.length && (WHOLE.includes(what) || !shots.includes(at))) { no("It is outside the shots that may change."); continue; } if (l[what] && !l[what].includes(to)) { no(`"${to}" is not in the library.`); continue; }

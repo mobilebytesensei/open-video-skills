@@ -324,9 +324,11 @@ export const bodyOf = (film, who) => (film?.characters?.[who] ? design(film.char
 
 const mix2 = (a, b, k) => a + (b - a) * k;
 /** Draw a character. `aim` puts the hands on two points of the scene, `holds` and `wears` are props, drawn by `prop`. */
+/** The actions of the film that is drawn now: see engine/own-moves.js. */
+let moves = {}; export const setMoves = (v) => { moves = v; };
 /** How a character stands at this moment: the pose, and where its middle, its feet and its size are. The flat drawing and the 3D figure both use it. */
 export const poseOf = (def, { action = "idle", t = 0, seed = 1, level, mood, flip = 1, scale = 1, x = 0, y = 0, voice, look, round = 0, change = 1, from, beat: hit = 0, much = 1, aim, lean = 0, seated = false }) => {
-  const a = (ACTIONS[action] || ACTIONS.idle)(t + seed * 0.37, seed), p = { ...REST, ...a, time: t + seed * 1.7, seed, level };
+  const a = (moves[action] || ACTIONS[action] || ACTIONS.idle)(t + seed * 0.37, seed), p = { ...REST, ...a, time: t + seed * 1.7, seed, level };
   const wear = (id, k) => { const v = EXPRESSIONS[id]; if (v) for (const [part, n] of Object.entries(v)) p[part] = mix2(p[part] || 0, id === "happy" && part === "smile" ? Math.max(p.smile, n) : n, k); }; if (change < 1) wear(from, (1 - change) * much); wear(mood, change * much); // one face melts into the next
   if (look) p.look = look; p.lean += lean;
   if (voice > 0 || (voice === 0 && !["laugh", "cheer", "scared", "surprised"].includes(action))) { p.open = voice * 0.78; p.round = round; if (voice > 0) p.lean += Math.sin(p.time * 5) * 0.012; } // the mouth follows the real voice

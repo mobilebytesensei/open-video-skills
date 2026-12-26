@@ -4,7 +4,7 @@ import { castVoices, normalise, parts, plain } from "./engine/draw.js";
 import { VOICES, languageInfo, languageOf, mannerFor } from "./engine/voices.js"; import { personOf } from "./engine/own-voices.js"; import { cleanCharacters } from "./engine/design.js";
 import { WANTED, read, replaced, wantedOf } from "./director.js";
 import { nearest } from "./reading.js";
-import { makeSeriesParts } from "./make-parts.js";
+import { inLibrary, makeSeriesParts } from "./make-parts.js";
 import { levelRules } from "./hook-engine.js";
 import { partsFor } from "./story-world.js";
 import { choices, codeFor } from "./writer.js";
@@ -32,6 +32,7 @@ THE SERIES
 - Give each one a character of the library that suits them. For a human being also fill in looks, which is how they are drawn in every film: what the premise says about them first, such as a moustache, white hair or a school uniform, and then what suits their age, work and place. Colours are #rrggbb, "" when they have none. For an animal or a thing, age is "". Two people never look the same, so give each one an own colour.
 - homes suit where the story plays: a village has no town street.
 - When nobody or no place of the library is what the premise says, such as a camel, take the nearest one and list it in wanted: kind, its simple name, what you used instead, and 0 as the shot. Otherwise wanted is empty.
+- Also list in wanted, as prop, up to four things that this story cannot do without and that come back in several episodes, such as a water tanker, with nothing used instead. They are then drawn once, for all films.
 - style, music, captions and accent carry the feeling of the whole channel, so choose what suits it and not what is usual.
 - same: what a viewer finds in every film, such as a running question, a saying or a last line. new: what changes each time.
 
@@ -79,7 +80,7 @@ const drawnAs = (looks, of, label) => {
 
 /** The `series` block for create(), produce() and directScript(), from the answer of the model. */
 const bibleOf = (a, input, language) => {
-  const p = partsFor({ kind: input.kind, text: [input.premise, input.tone, JSON.stringify(input.facts || "")] }), library = new Set(p.characters.map((c) => c.id)), has = (list, v) => list.some((q) => q.id === v), characters = {}, cast = {}, people = [], wanted = wantedOf(a), taken = new Set(), instead = (kind, name) => { const used = kind === "character" ? nearest(kind, name, taken) : "", low = String(name).toLowerCase().slice(0, 40); if (!wanted.some((w) => w.kind === kind && w.name === low)) wanted.push({ kind, name: low, usedInstead: used, shot: 0 }); return used; };
+  const p = partsFor({ kind: input.kind, text: [input.premise, input.tone, JSON.stringify(input.facts || "")] }), library = new Set(p.characters.map((c) => c.id)), has = (list, v) => list.some((q) => q.id === v), characters = {}, cast = {}, people = [], wanted = wantedOf(a).filter((w) => w.kind === "character" || !inLibrary(w)), taken = new Set(), instead = (kind, name) => { const used = kind === "character" ? nearest(kind, name, taken) : "", low = String(name).toLowerCase().slice(0, 40); if (!wanted.some((w) => w.kind === kind && w.name === low)) wanted.push({ kind, name: low, usedInstead: used, shot: 0 }); return used; };
   for (const c of (Array.isArray(a.cast) ? a.cast : []).slice(0, 6)) { const name = String(c?.name || "").trim().slice(0, 40); if (!name || !c.character || cast[name]) continue; const near = library.has(c.character) ? c.character : instead("character", c.character), of = taken.has(near) ? nearest("character", String(c.is || ""), taken) : near; /* two people of a series never look the same */ taken.add(of); const id = `${of}-${people.length + 1}`; characters[id] = drawnAs(c.looks, of, name); cast[name] = id; people.push({ name, who: id, is: String(c.is || "").slice(0, 400) }); }
   // Everybody keeps one voice. It is chosen once here, with the whole cast in one film, so that two people of a series do not sound the same.
   const voices = people.length ? Object.fromEntries(castVoices(normalise({ language, style: "story", characters, shots: people.map((c) => ({ cast: [{ who: c.who }], talk: [{ by: 1, say: c.name }] })) }).film).map((l) => [l.by, l.voice])) : {};
@@ -140,11 +141,11 @@ const CAST = 12;
  */
 export const remember = (plan, number, made) => {
   const next = structuredClone(plan), series = next.series, film = made?.film, e = next.episodes.find((v) => v.number === number); if (!film) return next; if (e && made.plot) e.plot = { turn: made.plot.turn, end: made.plot.end }; if (made.hooks && series.hooks) series.hooks = made.hooks;
-  for (const key of ["characters", "places", "things"]) for (const [id, v] of Object.entries(made.parts?.[key] || {})) if (key !== "characters" || series.characters?.[id]) (series[key] ||= {})[id] ||= structuredClone(v);
+  for (const key of ["characters", "places", "things", "actions"]) for (const [id, v] of Object.entries(made.parts?.[key] || {})) if (key !== "characters" || series.characters?.[id]) (series[key] ||= {})[id] ||= structuredClone(v);
   const names = new Set(Object.keys(series.cast || {}).map(flat)), lines = castVoices(film), told = lines.find((l) => l.source === "caption" && !l.by); if (told?.voice && !series.narrator) series.narrator = told.voice; // one storyteller in every film
   if (!e?.template) for (const k of ["font", "captions", "transition"]) if (film[k] && film[k] !== "auto") series[k] ||= film[k]; // and one hand on the screen
   for (const [id, c] of Object.entries(film.characters || {})) {
-    const name = String(c.label || "").trim().slice(0, 40), said = lines.find((l) => l.by === id); if (!name || series.characters?.[id] || names.has(flat(name)) || Object.keys(series.cast || {}).length >= CAST || !(said || film.shots.filter((s) => (s.cast || []).some((a) => a.who === id)).length > 1)) continue;
+    const name = String(c.label || "").trim().slice(0, 40), said = lines.find((l) => l.by === id); if (!name || series.characters?.[id] || names.has(flat(name)) || Object.keys(series.cast || {}).length >= CAST || !(said || made.parts?.characters?.[id] || film.shots.filter((s) => (s.cast || []).some((a) => a.who === id)).length > 1)) continue;
     names.add(flat(name)); (series.characters ||= {})[id] = structuredClone(c); (series.cast ||= {})[name] = id; if (said?.voice) (series.voices ||= {})[id] = said.voice; (next.people ||= []).push({ name, who: id, is: "" });
   }
   return next;

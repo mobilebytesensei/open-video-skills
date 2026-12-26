@@ -92,4 +92,4 @@ export const meter = (ask) => {
 };
 
 /** The most letters that a usual question of each task may send. tests/questions.test.mjs holds us to it. Raise a number only when the films become better for it, and say so in the pull request. */
-export const LIMITS = { choose: 75000, words: 20500, film: 75000, shot: 17500, script: 51000, story: 26500, viewers: 4000, change: 9000, series: 80000, hooks: 9500, look: 8000 };
+export const LIMITS = { choose: 75000, words: 20500, film: 75000, shot: 17500, script: 51000, story: 26500, viewers: 4000, change: 9000, series: 80000, hooks: 9500, look: 8000, parts: 9000 };
