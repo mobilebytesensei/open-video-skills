@@ -1,6 +1,7 @@
 // Acting and camera inside one shot: beats, pairs, framings and cuts. Everything is worked out from the time alone.
 import { clamp, ease, lerp, noise, seg } from "./stage.js";
 import { bodyOf, poseOf } from "./cast.js";
+import { TALL_HEADS, newer } from "./version.js";
 
 export const FRAMINGS = ["auto", "wide", "full", "medium", "close", "extreme", "two", "over", "lying"];
 export const PAIRS = ["handshake", "hug", "highfive", "give", "chase", "argue", "comfort"];
@@ -59,6 +60,18 @@ const framed = (f, people, s, film, e, speaker) => {
   if (f.framing === "lying") return { x: x + (chosen?.p.action === "lie" ? (chosen.p.dir || 1) * h * 0.27 : 0), y: foot - h * 0.2, zoom: Math.min((e.W * 0.8) / (h * 0.6), 5) }; // the head of somebody who lies down is beside them, near the ground
   if (f.framing === "over") cx += e.W * 0.1 / zoom * -(chosen.p.dir || 1); return { x: cx, y: Math.min(foot - h * own[2] + sunk * (["full", "two"].includes(f.framing) ? 0.5 : 1) + (f.framing === "two" ? -20 : 0), e.H - e.H / 2 / zoom + 90), zoom };
 };
+/**
+ * A tall animal of the film's own beside the one in the picture: when its body is seen but its head is above the picture, the picture gets wider and higher until both faces are in it.
+ * The change begins a little before the body is seen and grows with it, so that the camera glides when somebody walks in.
+ */
+const withHeads = (view, f, people, film, e, speaker) => {
+  if (!["medium", "close", "over", "extreme", "two"].includes(f.framing) || /^prop/.test(f.focus || "")) return view; if (film.made?.release && newer(TALL_HEADS, film.made.release)) return view; const chosen = people[(+f.focus || (speaker >= 0 ? speaker + 1 : 1)) - 1] || people[0], floor = e.G + 52, split = film.style === "storyteller" && e.H > e.W && film.teller && !people.some((q) => q.a.who === film.teller), hidden = split ? 0.155 : 0 /* the storyteller sits below, and hides the top and the bottom of the picture */; let { x, y, zoom } = view;
+  const faceOf = (q) => { const b = bodyOf(film, q.a.who), s = q.p.scale, h = b.head, r = h ? 122 * h[2] * s : Math.min(110, b.height * 0.42) * s, cy = floor + q.p.y + (q.p.near || 0) - (h ? h[1] * s : b.height * s - r); return { left: q.p.x + (h ? h[0] * s * (q.p.dir || 1) : 0) - r, right: q.p.x + (h ? h[0] * s * (q.p.dir || 1) : 0) + r, top: cy - r, bottom: cy + r }; };
+  for (const q of people) { const b = bodyOf(film, q.a.who); if (q === chosen || !b?.head || !b.wide || !chosen) continue; const half = e.W / 2 / zoom, high = e.H * (0.5 - hidden) / zoom, own = faceOf(q), w = b.wide / 2 * q.p.scale, seen = Math.min(x + half, q.p.x + w) - Math.max(x - half, q.p.x - w), cut = y - high - own.top, k = ease.sine(Math.min(clamp((seen / q.p.scale + 60) / 90), clamp((cut / q.p.scale + 30) / 60))); if (!k) continue;
+    const faces = [own, ...[chosen, f.framing === "two" && people.find((v) => v !== chosen && v !== q)].filter(Boolean).map(faceOf)], left = Math.min(...faces.map((v) => v.left)), right = Math.max(...faces.map((v) => v.right)), top = Math.min(...faces.map((v) => v.top)), bottom = Math.max(...faces.map((v) => v.bottom)), z = Math.max(0.9, Math.min(zoom, (e.W * 0.84) / (right - left), (e.H * (split ? 0.44 : 0.52)) / (bottom - top))); // both faces fill the upper half, above the captions
+    const n = lerp(zoom, z, k); x = lerp(x, (left + right) / 2, k); y = lerp(y, Math.min(top - (e.H * (0.1 - hidden * 0.4)) / z + e.H * (0.5 - hidden) / z, e.H - e.H / 2 / z + 90), k); zoom = n; }
+  return { x, y, zoom };
+};
 /** The framing that is on at second t: the shot's own, a cut, or the automatic cuts of the camera "scene". */
 export const cutAt = (s, t, lines) => {
   if (s.camera === "scene" && !s.cuts.length) { const talk = lines?.filter((l) => l.who >= 0) || []; const now = talk.findLast((l) => t >= l.at - 0.08), n = talk.indexOf(now); if (!now || (n === 0 && t < now.at + Math.min(1.1, now.seconds * 0.4))) return { framing: s.cast.length > 1 ? "two" : "full", focus: "1", camera: "push-in", from: 0, to: talk[0]?.at + 1 || s.seconds };
@@ -66,7 +79,7 @@ export const cutAt = (s, t, lines) => {
   const list = [{ framing: s.framing, focus: s.focus, camera: s.camera, from: 0 }]; for (const q of s.cuts) list.push({ framing: q.framing, focus: q.focus, camera: q.camera || "hold", from: startOf(q, s, lines) }); list.sort((a, b) => a.from - b.from); let i = list.findLastIndex((q) => t >= q.from); if (i < 0) i = 0; return { ...list[i], to: list[i + 1]?.from ?? s.seconds };
 };
 export const direct = (now, people, s, t, film, e, lines) => {
-  const line = lines?.findLast((l) => t >= l.at && l.who >= 0), base = framed(now, people, s, film, e, line ? line.who : -1); if (!base) return null; const k = ease.sine(clamp(((t - now.from) / Math.max(0.5, now.to - now.from)) * (s.speed || 1))), room = e.W / 2 / base.zoom; let { x, y, zoom } = base;
+  const line = lines?.findLast((l) => t >= l.at && l.who >= 0), by = line ? line.who : -1, plain = framed(now, people, s, film, e, by); if (!plain) return null; const base = withHeads(plain, now, people, film, e, by); const k = ease.sine(clamp(((t - now.from) / Math.max(0.5, now.to - now.from)) * (s.speed || 1))), room = e.W / 2 / base.zoom; let { x, y, zoom } = base;
   if (now.camera === "push-in") zoom *= lerp(1, 1.12, k); if (now.camera === "pull-back") zoom *= lerp(1.14, 1, k); if (now.camera === "pan-left") x += lerp(room * 0.22, -room * 0.22, k); if (now.camera === "pan-right") x += lerp(-room * 0.22, room * 0.22, k); if (now.camera === "crane-down") y -= lerp(room * 0.5, 0, k); if (now.camera === "crane-up") y -= lerp(0, room * 0.4, k); if (now.camera === "shake") { x += noise(t * 17, 1) * 13; y += noise(t * 17, 2) * 11; }
   return { x: clamp(x, -e.W * 0.35, e.W * 1.35) + noise(t * 0.4, 3) * 4 / zoom, y: y + noise(t * 0.36, 4) * 4 / zoom, zoom, roll: noise(t * 0.3, 5) * 0.004 };
 };

@@ -24,7 +24,7 @@ node screenplay.mjs --names karna                                               
 
 1. **Choose the film.** The table below says what fits which length. For a channel, start with [references/channel-plan.md](references/channel-plan.md).
 2. **Read the source.** [references/chapters.md](references/chapters.md) has each chapter: the question, the answer, the verse to quote, what to show. Look up the verse itself in a text from [references/sources.md](references/sources.md). Write its number as a note above the line.
-3. **Find the opening** and the question of each scene with `../hook-engine/GUIDE.md`. This skill has no hook rules of its own.
+3. **Find the opening** and the question of each scene with `../hook-engine/GUIDE.md`. This skill has no hook rules of its own. Light, sound and cuts come from `../film-craft/GUIDE.md`.
 4. **Write the screenplay** with [references/directing.md](references/directing.md). Start from the nearest film in `films/`, in the language of the viewer. Write Hindi as Hindi, not as a translation.
 5. **Turn it into a film.** The command names each line that has a mistake, and says how many minutes, cuts and seconds each person has.
 6. **Look at the sheet, every picture.** Does the face fit the words? Is a head cut off? Is one place on screen for too long? Fix the screenplay, never the JSON.

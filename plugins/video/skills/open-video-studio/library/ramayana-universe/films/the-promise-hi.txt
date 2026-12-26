@@ -1,0 +1,488 @@
+title: वचन
+language: hi
+music: raga-court
+accent: #f2b63c
+closed: clean
+
+// THE PROMISE. Valmiki Ramayana, Book 2 (Ayodhya Kanda), chapters 7 to 115. About fifteen minutes.
+// The numbers are the verses that a line follows. "ours" is a line that we made up. All thoughts are ours, unless a verse is given.
+// Read references/respect.md first.
+//
+// THE QUESTION OF THE FILM: what is a promise worth, when it breaks everyone who keeps it?
+// THE SHAPE: one family, one night, and then fourteen years. Every chapter has one person at its centre:
+//   1 Kaikeyi, 2 Dasharatha, 3 Rama, 4 Sita, 5 Sumantra, 6 Lakshmana, 7 Dasharatha again, 8 Bharata, 9 the brothers, 10 everyone.
+// ACTING: nobody is a villain. Manthara is afraid, Kaikeyi is a mother, Dasharatha is bound by his own good word. Let people think before they speak.
+// THINGS THAT COME BACK: the garlands of the first night, the empty chariot, the bed of grass, and the sandals.
+
+// CAMERA: start on the wheels. The chariot stops. Nobody gets down from it.
+== ayodhya | sunset | leaves
+@ sumantra 60 sad, epic-villager 30 look-far, epic-mother 14 look-far
++ war-chariot 78 back big
+[wide push-in]
+~ एक रथ लौटा था… पर उसमें *कोई* नहीं था।
+// 2.57.9
+EPIC MOTHER (worried): राम *कहाँ* हैं?
+[close sumantra push-in]
+> sumantra sad crying | 2.6
+
+# कल राम राजा होंगे | raga-dawn
+// Five days earlier. CAMERA: let the city be truly happy. The film is sad only if this is beautiful.
+== ayodhya | night | petals
+@ epic-villager 24 cheer, palace-maid 48 dance, epic-mother 72 clap
+! bell
+~ कुछ ही दिन पहले, इसी सड़क पर *फूल* बिछे थे।
+EPIC VILLAGER (excited): कल सुबह! कल *राम* हमारे राजा होंगे!
+== ayodhya-palace | night
+@ dasharatha 34 proud, vasishtha 68 listen
+// 2.3 and 2.4
+DASHARATHA (happy): गुरुदेव, बाल सफ़ेद हो गए। अब यह भार राम के *कंधों* पर अच्छा लगेगा।
+VASISHTHA (calm, bless): सारा नगर यही चाहता है, महाराज।
+DASHARATHA (thinks, worried): फिर मन इतना *घबरा* क्यों रहा है? बस… कल सुबह हो जाए।
+
+// 2.4.23, 2.6. The last happy hour of the two. They fast and sit beside the lamp.
+== ayodhya-palace | night
+@ rama 34 pray happy, sita 66 pray happy
++ diya 50 front
+SITA (curious, whisper): डर लग रहा है? कल से आप सबके *पिता* होंगे।
+RAMA (tender): राजा होना आसान है, सीते। दिया हुआ वचन *निभाना* कठिन है।
+SITA (thinks, happy): आज की रात कितनी *शांत* है।
+
+== kaikeyi-chamber | night
+@ manthara 24 scared, kaikeyi 66 idle happy
+// 2.7.14 to 36
+MANTHARA (scared): उठो, रानी! तुम सो रही हो, और तुम्हारा भाग्य *डूब* रहा है। कल राम का राजतिलक है!
+KAIKEYI (happy, laugh): यही ख़बर लाई हो? यह लो, मेरा *हार*। राम और भरत में मैंने कभी भेद नहीं किया।
+> manthara throw angry, kaikeyi surprised | 2.4
+// 2.8.10, 2.8.22 to 27
+MANTHARA (desperate): भोली हो तुम! राम के बाद राम का पुत्र राजा होगा। भरत का नाम भी *नहीं* बचेगा।
+KAIKEYI (proud): राम उसे पिता की तरह रखेगा।
+MANTHARA (secret, whisper): और कौसल्या? जिनका तुमने *अपमान* किया… कल वे राजमाता होंगी।
+KAIKEYI (thinks, worried): भरत यहाँ नहीं है। उसे बताया *भी* नहीं गया। क्यों?
+// ACTING: this is the second in which the whole Ramayana turns. She stops smiling. Nothing else moves.
+[extreme kaikeyi push-in]
+> kaikeyi think scared, manthara listen | 2.8
+// 2.9.9 to 17
+KAIKEYI (worried): मैं… मैं क्या कर सकती हूँ?
+MANTHARA (secret, whisper): युद्ध में तुमने महाराज के *प्राण* बचाए थे। उन्होंने दो वरदान दिए थे। याद है?
+
+# दो वरदान | raga-grief
+// 2.10.6: her jewels lie on the floor like stars in the sky
+// CAMERA: the drums of the city go on outside through this whole chapter. He comes in with flowers in his hands.
+== kaikeyi-chamber | night
+@ kaikeyi 68 lie sad
++ thrown-jewels 44 front, diya 14
+[wide crane-down]
+> kaikeyi lie sad | 2.6
+@ dasharatha 28 walk happy
+// 2.10.28 to 39
+DASHARATHA (worried): कैकेयी? ज़मीन पर? किसने दुख दिया तुम्हें? *नाम* लो उसका।
+KAIKEYI (sad): किसी ने नहीं। मेरी एक इच्छा है। पहले *वचन* दीजिए।
+// 2.11.5 to 8
+DASHARATHA (tender, sit-low): राम से प्यारा मुझे कोई नहीं। उसी *राम* की सौगंध। जो माँगोगी, दूँगा।
+KAIKEYI (thinks, scared): उसी का नाम ले लिया। अब मैं *लौट* नहीं सकती।
+// 2.11.18 to 28
+KAIKEYI (calm, idle): वे दो वरदान आज दीजिए। पहला… राज्य *भरत* को मिले।
+DASHARATHA (worried): भरत को? और… दूसरा?
+KAIKEYI (calm, wait 1): राम चौदह वर्ष के लिए… *वन* जाए।
+! thunder
+[extreme dasharatha push-in]
+> dasharatha despair surprised, kaikeyi look-far | 3
+// 2.12.2, 2.12.13
+DASHARATHA (desperate): यह सपना है। कह दो, यह *सपना* है! सूरज के बिना दुनिया जी लेगी। मैं राम के बिना नहीं।
+// 2.12.8, 2.12.21 and 25
+DASHARATHA (sad, plead): वह तुम्हें माँ कहता है। तुम ही तो कहती थीं, राम मुझे भरत *जैसा* है।
+KAIKEYI (thinks, crying): कहती थी। और यह *सच* था।
+// 2.12.36
+DASHARATHA (crying, touch-feet): मैं तुम्हारे पाँव पड़ता हूँ।
+// 2.12.39 to 42
+KAIKEYI (angry): रघुकुल के राजा वचन देकर *मुकरते* हैं?
+> dasharatha despair crying, kaikeyi sad | 3
+~ बाहर नगाड़े बजते रहे। *भीतर* एक राजा टूट रहा था।
+
+# बस इतनी सी बात? | raga-peace
+// CAMERA: morning light, garlands, and Rama walking in, dressed for a crown. From here on he gets calmer each time that somebody else breaks.
+// In the text this happens in Kaikeyi's rooms (2.18.1). We play it before the throne that he was to have today, so that he gives it up while he looks at it.
+== ayodhya-palace | morning
+@ dasharatha 74 sit-low crying, kaikeyi 50 arms-folded, rama 20 namaste
+// 2.18.3: he can say only one word
+DASHARATHA (crying): राम…
+// 2.18.11 to 18
+RAMA (worried): माँ, पिताजी मुझसे बोलते क्यों नहीं? मुझसे कोई *भूल* हुई?
+// 2.18.20 to 37
+KAIKEYI (calm): भूल नहीं। एक वचन है। वे कह *नहीं* पा रहे।
+KAIKEYI (calm, look-far): राज्य भरत का। और तुम्हारे लिए… चौदह वर्ष का वन। *आज* से।
+// ACTING: everyone waits for his face to change. It does not. That is the greatest moment of the film.
+[close rama push-in]
+> rama idle normal, kaikeyi listen | 3
+// 2.19.2 to 8
+RAMA (calm, namaste): बस इतनी सी बात, माँ? भरत के लिए तो मैं सब कुछ *ख़ुशी* से दे देता।
+RAMA (tender): एक ही दुख है। पिताजी ने मुझसे *स्वयं* क्यों नहीं कहा?
+KAIKEYI (thinks, sad): चिल्लाओ। मुझे कोसो। कुछ तो *कहो*, राम…
+> rama touch-feet, kaikeyi sad crying, dasharatha cry crying | 3
+
+== ayodhya-palace | morning
+@ kausalya 34 pray happy, rama 78 walk
++ diya 14, fire-altar 52 front
+// 2.20: she is praying for him when he comes in
+KAUSALYA (happy): आ गए! आज तो मेरे राम के माथे पर *मुकुट* होगा।
+RAMA (tender, namaste): माँ… मुकुट भरत का है। मुझे वन का *राज्य* मिला है।
+[close kausalya push-in]
+> kausalya despair surprised, rama sad | 2.8
+KAUSALYA (desperate): नहीं! तो मैं भी चलूँगी। गाय अपने बछड़े के *पीछे* जाती है।
+@ lakshmana 56 stomp angry
+// 2.21.2 to 12
+LAKSHMANA (angry): यह अन्याय है! भैया, आदेश दीजिए। मेरे धनुष के आगे *कौन* टिकेगा?
+RAMA (calm, bless): लक्ष्मण। धनुष से राज्य मिलता है। पिता का *सत्य* नहीं मिलता।
+LAKSHMANA (thinks, crying): ये इतने शांत कैसे हैं? मेरा तो *ख़ून* खौल रहा है।
+// 2.24.32 to 37
+KAUSALYA (crying, bless): जाओ, बेटा। रोक नहीं सकती। बस… *लौट* आना।
+
+# मैं भी चलूँगी | raga-dawn
+// CAMERA: one room, two people. She takes one step into his half of the picture with each answer.
+== ayodhya-palace | day
+@ rama 28 idle sad, sita 72 idle happy
+SITA (curious): आपके साथ छत्र नहीं, सेवक नहीं। और चेहरे पर… क्या *छिपा* रहे हैं?
+// 2.26 to 2.28
+RAMA (sad): सीते, मुझे चौदह साल वन में रहना है। तुम यहीं *रहना*। माँ का ध्यान रखना।
+SITA (calm): मेरे लिए भी आसन *बिछा* रहे हैं वहाँ? या भूल गए?
+RAMA (worried): वहाँ काँटे हैं। शेर हैं। सोने को *ज़मीन* है।
+// 2.30.12 to 15
+SITA (tender): काँटे रेशम लगेंगे। धूल चंदन लगेगी। बस आप आगे-आगे *चलिए*।
+RAMA (sad, look-far): मैं तुम्हें दुख में नहीं देख *सकता*।
+// 2.30.3 to 5
+SITA (angry): तो क्या मुझे छोड़कर *सुख* में देखेंगे? मेरे पिता ने किसे चुना था? इतना डरने वाला?
+RAMA (thinks, surprised): यह मुझे डाँट रही है। चौदह साल का वन… और मैं *मुस्कुराना* चाहता हूँ।
+// 2.30.19 to 25
+SITA (crying): आपके साथ वन भी *स्वर्ग* है। आपके बिना यह महल… कुछ भी नहीं।
+> rama love tender, sita love crying | 2.8
+// 2.30.27 to 41
+RAMA (tender): तुम्हारे बिना मुझे स्वर्ग भी *नहीं* चाहिए। चलो।
+@ lakshmana 50 kneel
+// 2.31.2 to 25
+LAKSHMANA (desperate, plead): और मैं? आगे-आगे मैं चलूँगा। रास्ता मैं *बनाऊँगा*। जब आप सोएँगे, मैं जागूँगा।
+RAMA (tender): माताओं को किसके भरोसे *छोड़ूँ*?
+LAKSHMANA (tender): भरत के। वह हम *सबसे* अच्छा है।
+RAMA (happy, bless): तो उठाओ धनुष, मेरे भाई।
+
+// 2.34.17 to 47. CAMERA: a full hall and a wide, empty floor between father and son. The king runs, and falls before he reaches him.
+== ayodhya-palace | day
+@ dasharatha 24 plead crying, rama 72 namaste, kaikeyi 90 arms-folded
+// 2.34.26
+DASHARATHA (desperate): मुझे क़ैद कर लो, राम! मुझे हटाकर राजा *बन जाओ*!
+// 2.34.28 to 34
+RAMA (tender): आप हज़ार साल राज कीजिए। मैं आपको *झूठा* नहीं बनने दूँगा।
+DASHARATHA (crying): तो बस एक रात। आज की रात *रुक* जाओ।
+// 2.34.40
+RAMA (sad): आज रुका तो कल और कठिन *होगा*, पिताजी।
+DASHARATHA (thinks, crying): मैंने इसे सच बोलना सिखाया था। आज वही सच इसे *ले* जा रहा है।
+// 2.37.13 and 14. She has never worn bark and does not know how. The women who see it begin to cry
+@ -dasharatha, -kaikeyi, rama-forest 40 idle, -rama, sita 60 hold sad
+[two sita push-in]
+SITA (worried, whisper): सुनिए… इसे *बाँधते* कैसे हैं?
+> rama-forest reveal tender, sita idle happy | 3
+
+// 2.40.4 to 8. Sumitra has the shortest and the strongest farewell of the film.
+== ayodhya-palace | sunset
+@ sumitra 34 bless sad, lakshmana-forest 64 touch-feet
+SUMITRA (tender): राम को पिता समझना। सीता को *माँ*। और वन को… अयोध्या।
+SUMITRA (thinks, crying): एक बेटा जा रहा है। रोऊँगी *नहीं*। अभी नहीं।
+
+# रथ | raga-grief
+// 2.40.13 to 48. CAMERA: Sumantra is at the centre. Behind him the king, before him Rama. He is the only one who hears both.
+== ayodhya | sunset | leaves
+@ sumantra 50 reins sad, rama-forest 74 look-far, sita-forest 88 idle, dasharatha 12 walk crying, kausalya 26 plead crying
++ war-chariot 70 back big
+! horses
+DASHARATHA (desperate, loud 90): रुको! सुमंत्र, रथ *रोको*!
+RAMA FOREST (sad): चलो, सुमंत्र। तेज़ *चलो*।
+SUMANTRA (thinks, desperate): एक मेरे राजा हैं। एक मेरे *राम*। मैं किसकी सुनूँ?
+KAUSALYA (crying): राम! सीता! लक्ष्मण!
+// 2.40.40 to 47
+RAMA FOREST (thinks, crying): पीछे मुड़कर देखूँगा… तो जा *नहीं* पाऊँगा।
+> dasharatha fall crying, kausalya cry crying, sumantra reins sad | 3.2
+~ कुछ फूल अब भी सड़क पर थे। अब उन पर पहियों के *निशान* थे।
+
+// 2.46.18 to 25. CAMERA: hundreds sleeping under the trees. Three people walk through them on their toes.
+== sarayu | night | fireflies
+@ epic-villager 12 lie sleepy, epic-mother 34 lie sleepy, rama-forest 60 look-far tender, lakshmana-forest 82 hold-bow
+~ सारा नगर पीछे-पीछे आया था। रात को सब थककर *सो* गए।
+RAMA FOREST (secret, whisper): इन्हें देखो। हमारे लिए अपने घर *भूल* गए।
+LAKSHMANA FOREST (secret, whisper): जगा दें? आपसे मिले बिना ये *टूट* जाएँगे।
+RAMA FOREST (sad): नहीं। दुख मेरा है। इन्हें उसमें *क्यों* खींचूँ?
+[wide pull-back]
+> rama-forest bless sad, lakshmana-forest sneak | 2.8
+
+# नदी के उस पार | raga-peace
+// 2.50, 2.51 and 2.87.16. Guha is a king and an old friend, and he is played as one.
+== shringaverapura | sunset
+@ guha 32 idle happy, rama-forest 66 idle happy
+GUHA (happy): राम! मेरे मित्र! यह सारा वन आपका है। यहीं *राज* कीजिए।
+> guha love crying, rama-forest love happy | 2.6
+RAMA FOREST (tender): तुम आ गए, गुह। बस… आज यही मेरा *उत्सव* है।
+GUHA (worried): भोजन है, बिछौना है। आप कुछ *लेते* क्यों नहीं?
+RAMA FOREST (calm): आज से मेरा बिछौना *घास* है, मित्र। वचन अभी शुरू हुआ है।
+
+// 2.51. CAMERA: one small fire. Two men who do not know each other, and the river in the dark behind them.
+== shringaverapura | night | fireflies
+@ lakshmana-forest 32 hold-bow sad, guha 68 sit-low
++ campfire 50 front
+GUHA (tender): आप भी सो जाइए, राजकुमार। पहरा मैं *दूँगा*।
+LAKSHMANA FOREST (sad): जो रेशम पर सोते थे, वे *घास* पर सो रहे हैं। मुझे नींद कैसे आएगी?
+LAKSHMANA FOREST (sad, look-far): इस समय अयोध्या में सब रोकर *थक* गए होंगे। पिताजी… जाग रहे होंगे।
+GUHA (thinks, crying): लोग कहते हैं, राजमहल में *प्रेम* नहीं होता।
+LAKSHMANA FOREST (worried): क्या हम कभी… सब *साथ* लौटेंगे?
+> guha cry crying, lakshmana-forest look-far sad | 3
+
+== shringaverapura | morning | sunrays
+@ sumantra 22 sad crying, rama-forest 52 idle, sita-forest 72 idle, lakshmana-forest 88 idle
++ ferry-boat 76 back big
+// 2.52.37 to 52
+SUMANTRA (desperate): मैं ख़ाली रथ लेकर *कैसे* जाऊँ? घोड़े भी आपके बिना नहीं चलेंगे!
+// 2.52.22 to 36
+RAMA FOREST (tender, bless): तुमसे अच्छा मित्र हमारे कुल का कोई नहीं। पिताजी को *सँभालना*।
+RAMA FOREST (calm): और भरत से कहना, तीनों माताओं को *एक* जैसा माने।
+SUMANTRA (thinks, crying): तीनों को। *उन्हें* भी, जिन्होंने इन्हें यहाँ भेजा।
+> sumantra namaste crying, rama-forest look-far | 2.8
+~ नाव दूर होती गई। सुमंत्र तब तक खड़े रहे, जब तक वह *बिंदु* न बन गई।
+
+# आवाज़ पर चला तीर | raga-grief
+// CAMERA: the same street as in the first picture, at the same angle. Now we know who is missing.
+== ayodhya | sunset | leaves
+@ sumantra 60 sad, epic-villager 30 look-far, epic-mother 14 look-far
++ war-chariot 78 back big
+> sumantra sad crying, epic-villager cry, epic-mother cry | 3
+== ayodhya-palace | night
+@ dasharatha 34 sit-low sad, kausalya 60 sit-low, sumantra 86 sad
++ diya 12
+// 2.58.5 to 12
+DASHARATHA (sad): सुमंत्र… वह कहाँ सोया? क्या *खाया* उसने? कुछ कहा?
+SUMANTRA (crying): कहा… पिताजी से कहना, हम *दुखी* नहीं हैं।
+// 2.61: she blames him. 2.62: she is sorry
+KAUSALYA (angry): आपने वचन *बचा* लिया, महाराज। और मेरा बेटा खो दिया।
+KAUSALYA (thinks, crying): यह मैंने क्या कह दिया। वे तो *पहले* ही टूटे हुए हैं।
+// 2.63.5 to 11
+DASHARATHA (sad): सच कहती हो। आज याद आया… यह *कर्ज़* बहुत पुराना है।
+
+// 2.63.12 to 52. A memory. CAMERA: only sounds and his young face. The arrow is never seen to land, and there is no wound.
+== sarayu | night
+@ young-hermit 78 kneel
++ waterpot 88 front
+! splash
+[wide pan-right]
+~ मैं जवान था। घमंडी था। केवल *आवाज़* सुनकर तीर चला सकता था।
+~ अँधेरे में पानी की आवाज़ आई। मैंने समझा… कोई *हाथी* है।
+! bowstring
+@ -young-hermit
++ waterpot 60 front
+[close hold]
+~ वह एक बेटा था। अपने अंधे माता-पिता के लिए *पानी* भर रहा था।
+// 2.64.7 to 12
+@ blind-father 34 sit-low, blind-mother 62 sit-low worried
++ none
+BLIND FATHER (happy): बेटा, इतनी देर? लाओ, माँ को *पानी* दो।
+BLIND MOTHER (worried): बोलते क्यों नहीं? *नाराज़* हो?
+> blind-father sad crying, blind-mother cry crying | 3
+// 2.64.54
+BLIND FATHER (sad): राजन्… तुम भी एक दिन अपने पुत्र के लिए ऐसे ही *तरसोगे*।
+
+== ayodhya-palace | night
+@ dasharatha 36 sit-low sad, kausalya 64 sit-low crying
++ diya 12
+DASHARATHA (sad): आज समझ आया, उन्होंने *शाप* नहीं दिया था। सच कहा था।
+// 2.64.66 and 74
+DASHARATHA (sad, wait 1): कौसल्या… मुझे कुछ दिखता नहीं। मेरा हाथ *छुओ*।
+KAUSALYA (crying): मैं यहीं हूँ।
+// 2.64.69 to 72
+DASHARATHA (hopeful): चौदह साल बाद… जो उसका चेहरा देखेंगे… वे *देवता* होंगे।
+// 2.64.76
+DASHARATHA (tender): राम…
+// CAMERA: his hand in hers, then the lamp. The lamp goes out by itself. Nothing else is shown.
+@ -dasharatha, kausalya 50 cry crying
+[wide pull-back]
+> kausalya cry crying | 3.4
+
+# भरत | raga-court
+// 2.71, 2.72. CAMERA: he comes home happy, with presents. The street is empty, and nobody will look at him.
+== ayodhya | morning
+@ bharata 34 walk happy, shatrughna 62 walk happy
+BHARATA (happy): सात रातें चले हैं। पिताजी *गले* लगा लेंगे।
+SHATRUGHNA (worried): भैया… बाज़ार बंद हैं। कोई *गा* नहीं रहा।
+BHARATA (thinks, worried): सब मुझे ऐसे क्यों देख रहे हैं… जैसे मैंने कुछ *छीना* हो?
+== ayodhya-palace | day
+@ kaikeyi 66 idle happy, bharata 30 namaste
+// 2.72.4 to 13
+KAIKEYI (happy): भरत! मेरे लाल! आ गए!
+BHARATA (curious): माँ, पिताजी कहाँ हैं? उनका आसन *ख़ाली* है।
+// 2.72.15
+KAIKEYI (sad): जहाँ एक दिन सबको जाना है। वे *चले* गए, बेटा।
+> bharata fall crying, kaikeyi sad | 3
+// 2.72.31 to 33
+BHARATA (crying): तो मुझे भैया राम के पास ले चलो। अब वही मेरे *पिता* हैं।
+KAIKEYI (thinks, scared): अब बताना होगा। वह ख़ुश होगा। उसे *ख़ुश* होना ही होगा।
+// 2.72.49 to 54
+KAIKEYI (hopeful): राम वन में हैं। चौदह साल के लिए। यह राज्य… मैंने *तुम्हारे* लिए माँगा है।
+// ACTING: he steps back, once. It is the smallest move in the film, and it hurts her the most.
+[close bharata push-in]
+> bharata shiver surprised, kaikeyi reveal happy | 3
+// 2.73.2, 2.73.13 to 17
+BHARATA (angry): मेरे लिए? पिता चले गए, भाई चला गया… और यह *मेरे* लिए?
+KAIKEYI (desperate): मैं तुम्हारी *माँ* हूँ!
+// 2.73.9 to 27
+BHARATA (crying): वे भी आपको माँ कहते थे। मैं उन्हें *वापस* लाऊँगा। और उनका सेवक बनूँगा।
+@ -bharata, kaikeyi 50 idle sad
+KAIKEYI (thinks, crying): जिसके लिए सब कुछ जीता… वही मुझे *हार* गया।
+
+// 2.78.5 to 25. Manthara comes in the jewels that she was given. Nobody touches her in our film: Bharata stands between them.
+== ayodhya | day
+@ manthara 16 scared, bharata 48 idle, shatrughna 82 stomp angry
+SHATRUGHNA (angry): यही है! इसी की बातों से घर *जला* है!
+MANTHARA (scared, plead): मैंने… मैंने तो अपनी रानी का *भला* चाहा था।
+// 2.78.21 to 23
+BHARATA (calm): छोड़ दो, शत्रुघ्न। भैया राम को पता चला… तो वे हमसे *बात* नहीं करेंगे।
+SHATRUGHNA (thinks, crying): वे यहाँ नहीं हैं। फिर भी… यहाँ उन्हीं का *राज* है।
+
+== ayodhya-palace | night
+@ kausalya 66 sit-low sad, bharata 32 touch-feet crying
++ diya 12
+// 2.75.11
+KAUSALYA (sad): लो, भरत। तुम्हारा राज्य। अब कोई *काँटा* नहीं बचा।
+// 2.75.20
+BHARATA (desperate): माँ, मुझे कुछ पता *नहीं* था! मेरे लिए राम से बढ़कर कुछ भी नहीं।
+KAUSALYA (thinks, sad): यह राम की तरह *रोता* है।
+// 2.75.61 to 63: she takes him on her lap
+KAUSALYA (tender, bless): आओ, बेटा। तुम्हारा *मन* साफ़ है। यही मेरा सहारा है।
+
+// 2.79.3 to 12
+== ayodhya-palace | morning
+@ minister 24 bow, bharata 60 idle, vasishtha 86 listen
++ throne 44 back big, royal-crown 40 front
+MINISTER (calm): राजकुमार, सब तैयार है। सिंहासन पर *बैठिए*। देश बिना राजा के है।
+BHARATA (proud): देश का राजा है। वह *वन* में है। यह मुकुट उठाइए, हम वहीं चलते हैं।
+VASISHTHA (thinks, tender): दशरथ… तुम्हारा *एक* पुत्र नहीं गया। तुम्हारे चारों यहीं हैं।
+
+# घास का बिछौना | raga-peace
+// 2.84 to 2.88. Guha has blocked the river. He takes the army for an attack, as Lakshmana will do later.
+== shringaverapura | sunset
+@ guha 28 hold-bow angry, bharata 70 namaste
+! war-drum
+// 2.85.7
+GUHA (angry): इतनी बड़ी सेना! तुम राम का *बुरा* करने तो नहीं जा रहे?
+// 2.85.9 and 10
+BHARATA (sad): ऐसा दिन कभी न आए। मैं उन्हें *घर* लाने जा रहा हूँ।
+// 2.85.12
+GUHA (surprised, bow): बिना माँगे मिला राज्य… और आप *लौटाने* चले हैं? आप जैसा कोई नहीं।
+// 2.87.12, 2.87.21
+BHARATA (tender): उस रात भैया कहाँ *सोए* थे?
+GUHA (sad, point): यहीं। इसी पेड़ के नीचे। यह *घास* अब भी वैसी ही है।
+// 2.88.13 to 17. Grains of gold from Sita's jewels are still in the grass
+[close bharata push-in]
+> bharata kneel crying, guha sad | 3
+BHARATA (crying): यह देखो… घास में *सोने* के कण। भाभी यहाँ सोई थीं।
+// 2.88.26
+BHARATA (sad): आज से मैं भी *ज़मीन* पर सोऊँगा। मैं भी छाल पहनूँगा।
+
+# चित्रकूट | raga-grief
+// 2.94, 2.95.12 to 17. CAMERA: water, light, laughing. Nobody has been this happy since the first evening.
+== chitrakuta | day | petals
+@ rama-forest 34 sit-low happy, sita-forest 62 sit-low happy, lakshmana-forest 88 carry
+RAMA FOREST (happy): यह नदी हमारी सरयू। यह पहाड़ हमारी *अयोध्या*। और ये हिरन… हमारी प्रजा।
+SITA FOREST (laughing): तो महाराज, आपकी प्रजा ने आज फिर मेरे फूल *खा* लिए।
+LAKSHMANA FOREST (thinks, tender): ये हँस रहे हैं। बस। मुझे और कुछ *नहीं* चाहिए।
+RAMA FOREST (tender): यहाँ सब कुछ है, सीते। बस… कभी-कभी पिताजी की *आवाज़* याद आती है।
+
+== chitrakuta | morning | leaves
+@ lakshmana-forest 70 look-far angry, rama-forest 30 sit-low, sita-forest 14 listen
+// 2.96.17 to 22
+LAKSHMANA FOREST (angry): हाथी, घोड़े, झंडे! भरत हमें वन में भी *जीने* नहीं देगा!
+// 2.97.13 to 15
+RAMA FOREST (calm): उसने कभी तुम्हारा बुरा किया? उसे कड़वा कहोगे… तो *मुझे* लगेगा।
+// 2.97.19
+LAKSHMANA FOREST (thinks, sad): भैया को क्रोध क्यों नहीं *आता*? या आता है… और वे दिखाते नहीं?
+@ -lakshmana-forest, -sita-forest, rama-forest 34 idle, bharata-ascetic 78 walk crying
+// 2.99.31 to 39
+BHARATA ASCETIC (crying, touch-feet): भैया…
+RAMA FOREST (tender): भरत? ये जटाएँ… यह छाल… यह *क्या* कर लिया तुमने?
+> rama-forest love crying, bharata-ascetic love crying | 3
+// 2.100.4
+RAMA FOREST (worried): तुम यहाँ हो… तो पिताजी के पास *कौन* है?
+// 2.101.5 to 9
+BHARATA ASCETIC (sad, wait 1): अब उन्हें किसी की ज़रूरत *नहीं* है, भैया।
+// 2.102: Rama falls to the ground and Sita and his brothers hold him
+[close rama-forest push-in]
+> rama-forest despair crying, bharata-ascetic sad | 3.4
+RAMA FOREST (crying): मैंने सोचा था… चौदह साल बाद सबसे पहले *उनके* पाँव छुऊँगा।
+
+// 2.103. The mothers come. A cake of wild nuts on the grass is all that Rama could offer to his father.
+== chitrakuta | sunset
+@ kausalya 30 sad crying, sita-forest 54 touch-feet, kaikeyi 86 sad
+// 2.103.24 to 26
+KAUSALYA (crying): सीता… मेरी बेटी। धूप ने तुम्हें *कितना* जला दिया।
+SITA FOREST (tender): माँ, यहाँ फूल हैं, नदी है। और हम तीनों *साथ* हैं।
+KAIKEYI (thinks, sad): कोई मुझसे कुछ *नहीं* कहता। यही मेरा वन है।
+// ours. In the text Rama only tells Bharata to honour her (2.112.19). We let him go to her.
+@ -kausalya, -sita-forest, kaikeyi 66 sad, rama-forest 34 walk
+RAMA FOREST (tender, touch-feet): माँ। आप *कैसी* हैं?
+[close kaikeyi push-in]
+> kaikeyi cry crying, rama-forest bless tender | 3.2
+
+# राज्य किसका? | raga-court
+// CAMERA: a court without a roof. The crown lies on a stone between two brothers, and each one pushes it to the other.
+== chitrakuta | morning | sunrays
+@ rama-forest 30 sit-low, bharata-ascetic 56 namaste, vasishtha 78 listen, lakshmana-forest 14 listen, shatrughna 92 listen
++ royal-crown 43 front
+// 2.104.8 to 10, 2.105.4
+BHARATA ASCETIC (hopeful): सारी अयोध्या साथ आई है। माँ का माँगा राज्य मैं *आपको* देता हूँ। चलिए, भैया।
+// 2.105.16 to 26
+RAMA FOREST (calm): सागर में दो लकड़ियाँ मिलती हैं, फिर *बिछड़* जाती हैं। मिलना हमारे हाथ में नहीं, भरत। वचन है।
+// 2.106
+BHARATA ASCETIC (desperate): वह वचन एक *भूल* थी! क्या बेटा पिता की भूल नहीं सुधार सकता?
+LAKSHMANA FOREST (thinks, hopeful): बोलो, भरत। *और* बोलो। शायद वे मान जाएँ।
+// 2.111.4 to 7
+VASISHTHA (calm, teach): राम, जो भरत कहता है, वह भी *धर्म* है।
+// 2.111.20: the people say that both are right
+SHATRUGHNA (thinks, worried): दोनों सही हैं। फिर कोई *जीत* क्यों नहीं रहा?
+// 2.109, 2.111.11
+RAMA FOREST (proud): राजा जैसा करता है, प्रजा वैसा ही सीखती है। मैं वचन तोड़ूँ… तो वचन का *मोल* क्या रहेगा?
+BHARATA ASCETIC (thinks, sad): ये मेरे लिए नहीं रुक रहे। ये उन *सबके* लिए रुक रहे हैं, जो कभी वचन देंगे।
+// 2.111.25 and 26
+BHARATA ASCETIC (desperate, plead): तो अदला-बदली कर लें। वन *मुझे* दे दीजिए!
+// 2.111.28 to 31
+RAMA FOREST (tender): तुमने मुझे राज्य से बड़ी चीज़ दे दी, भरत। पर यह कर्ज़ मुझे *ही* चुकाना है।
+// 2.112.18
+RAMA FOREST (proud, wait 1): चाँद अपनी चमक छोड़ दे। सागर अपना किनारा। मैं *नहीं* छोड़ूँगा।
+> bharata-ascetic despair crying, rama-forest sad, vasishtha sad, lakshmana-forest sad, shatrughna cry | 3
+
+# पादुका | raga-peace
+== chitrakuta | sunset
+@ rama-forest 36 idle, bharata-ascetic 64 kneel sad
+[close bharata-ascetic push-in]
+> bharata-ascetic look-far | 2.6
+// 2.112.21
+BHARATA ASCETIC (hopeful): आप नहीं आएँगे। तो अपनी *पादुकाएँ* दे दीजिए।
+RAMA FOREST (surprised): पादुकाएँ?
+// 2.112.21, 2.115.14
+BHARATA ASCETIC (tender): सिंहासन पर ये रहेंगी। मैं केवल इनका *सेवक* रहूँगा।
+// ACTING: Rama steps out of them, Bharata takes them up with both hands. Nobody hurries.
++ rama-sandals 50 front
+[wide push-in]
+> rama-forest reveal tender, bharata-ascetic kneel crying | 3.4
+// 2.112.24
+BHARATA ASCETIC (crying): चौदह साल, भैया। एक दिन भी *ज़्यादा* नहीं।
+// 2.112.19
+RAMA FOREST (tender, bless): नहीं होगा। और माँ का *ध्यान* रखना। तीनों का।
+// ours, after 2.112.19 and 2.104.17: he will not hear a word against her. 2.112.31: the mothers cannot say one word for tears
+@ -bharata-ascetic, kausalya 78 cry crying, kaikeyi 56 sad crying
+KAIKEYI (crying): राम… मैंने तुमसे चौदह साल *माँग* लिए।
+RAMA FOREST (tender, touch-feet): माँ ने माँगे थे। बेटे ने *दिए*। इसमें दुख कैसा?
+RAMA FOREST (thinks, crying): पिताजी, आपके दोनों वचन *पूरे* हुए।
+
+// 2.115. CAMERA: the throne, the white umbrella, two sandals. Then find the man on the floor. End on his open eyes.
+== nandigrama | night | fireflies
+@ bharata-ascetic 20 sit-low
++ diya 10
+~ जिस राज्य के लिए सब कुछ टूटा… उसे दो भाइयों में से किसी ने *नहीं* लिया।
+// 2.115.17 and 18
+BHARATA ASCETIC (calm): यह *धरोहर* है। एक दिन ये पादुकाएँ मैं अपने हाथों से उनके पाँवों में पहनाऊँगा।
+[wide pull-back]
+> bharata-ascetic sit-low tender | 3
+~ और अयोध्या ने दिन *गिनना* शुरू किया।

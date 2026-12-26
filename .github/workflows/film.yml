@@ -1,0 +1,114 @@
+name: Save a film
+
+# Draws one film on several computers at once and joins it. It is for long films of this collection in the 3D styles, where one computer needs hours.
+# A maintainer opens this workflow on the Actions page and presses "Run workflow". The film is a file of the finished run, and is kept for 14 days. Nothing is published.
+# The checks of pull requests use the same free computers, so do not start several films together.
+on:
+  workflow_dispatch:
+    inputs:
+      template:
+        description: "The film: the id of a template"
+        required: true
+      style:
+        description: "A style, such as felt-3d. Empty: the style of the template"
+        default: ""
+      computers:
+        description: "How many computers draw together"
+        type: choice
+        options: ["4", "8", "12"]
+        default: "8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: film
+
+defaults:
+  run:
+    working-directory: plugins/video/skills/open-video-studio/library/scene-library
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      parts: ${{ steps.parts.outputs.parts }}
+    env:
+      TEMPLATE: ${{ inputs.template }}
+      STYLE: ${{ inputs.style }}
+      COMPUTERS: ${{ inputs.computers }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+      - name: Make the voices and the sound once
+        run: node render.mjs --template "$TEMPLATE" ${STYLE:+--style "$STYLE"} --voices --prepare film
+      - id: parts
+        run: |
+          echo "parts=[$(seq -s, "$COMPUTERS")]" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-prepared
+          path: plugins/video/skills/open-video-studio/library/scene-library/film
+          retention-days: 3
+  draw:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      matrix:
+        part: ${{ fromJSON(needs.prepare.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-prepared
+          path: plugins/video/skills/open-video-studio/library/scene-library/film
+      - run: npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+      - run: node render.mjs film --part "${{ matrix.part }}/${{ strategy.job-total }}" --workers 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: plugins/video/skills/open-video-studio/library/scene-library/film/frames
+          retention-days: 3
+          compression-level: 0
+  join:
+    needs: draw
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: film-prepared
+          path: plugins/video/skills/open-video-studio/library/scene-library/film
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: plugins/video/skills/open-video-studio/library/scene-library/film/frames
+      - run: npm install --global playwright@1.56.1 && playwright install --with-deps chromium && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: node render.mjs film --join film/frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: |
+            plugins/video/skills/open-video-studio/library/scene-library/film.mp4
+            plugins/video/skills/open-video-studio/library/scene-library/film.srt
+            plugins/video/skills/open-video-studio/library/scene-library/film.vtt
+          retention-days: 14

@@ -264,6 +264,20 @@ Open: `library/cinematic-director/GUIDE.md`. A full director: beats, blocking, s
 | Write the picture and video prompts | Use modes E and F for the approved shot list |
 | Fix a shot that went wrong | Ask what went wrong, then use mode J |
 
+### Film Craft
+
+Open: `library/film-craft/GUIDE.md`. Decides story turns, acting, camera, light, place, sound and cuts for any kind of film.
+
+- **Best for:** Planning scenes and shots, and finding out why a film looks flat.
+- **Limits:** It plans and checks. Other skills draw, film or generate the pictures.
+- **Needs:** An idea, a script, a shot list, or frames of a finished film. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Direct my scene | Ask for the scene or script, then follow 'For every scene, in this order' and give one line for each shot |
+| Why does my film look flat? | Ask for one frame of each shot or the shot list, run the check, and name the weakest shot with one change, before and after |
+| Turn a feeling into a picture | Ask which moment and which feeling, then use the table in references/craft.md and offer two pictures, one that agrees with the feeling and one that works against it |
+
 ### Story and Shots
 
 Open: `library/story-and-shots/GUIDE.md`. Quick beats, shot list and storyboard with review points.
@@ -568,6 +582,21 @@ Open: `library/charai/GUIDE.md`. Side-view people and animals who walk, talk, hu
 | Animate people from my script | Copy this folder into the project and run its commands there, never in the installed plugin, then follow the skill |
 | Design a person | Work in a project copy of this folder, then design a skin and show its sheet |
 
+### Cinema Studio
+
+Open: `library/cinema-studio/GUIDE.md`. Films real-looking 3D people who act, talk and touch, from a written screenplay.
+
+- **Best for:** Dramas, epics, myths and dialogue scenes, from a 30-second reel to a 30-minute film.
+- **Limits:** Slow: about 3 hours for 2 minutes of film. People look like a fine animated film, not like photographs.
+- **Needs:** Node, Playwright and ffmpeg; 110 MB for bodies and drawing. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Film my story with real-looking people | Ask for the story, write a screenplay, then follow Make a film. Show the sheet before drawing |
+| Show me one scene first | Write one short scene with two people and draw only its sheet |
+| Build a new world | Follow A new world. Start with three people and two places |
+| Film a scene from the Ramayana | Open ../ramayana-universe/GUIDE.md |
+
 ### Ten Looks in Code
 
 Open: `library/code-animation/GUIDE.md`. Ten rich looks such as clay, paper, woodblock and oil paint, by krisuuu2.
@@ -735,6 +764,21 @@ Open: `library/product-launch/GUIDE.md`. Launch videos for something new: teaser
 | Show my app or website | Ask for three screenshots or the three taps that matter, then make a demo as references/formats.md describes |
 | Announce a new version | Ask for the list of changes, choose the one that people waited for, and use a template for new versions |
 | Check my launch script | Go through the checks of GUIDE.md and give at most five changes, each with before and after |
+
+### Ramayana Universe
+
+Open: `library/ramayana-universe/GUIDE.md`. Cinematic films of the whole Ramayana: over 150 people, animals, armies and 32 places.
+
+- **Best for:** Reels of 30 seconds to 3 minutes, a series, or a directed film of 15 to 30 minutes, in Hindi or English.
+- **Limits:** Slow to draw: about 3 hours for 2 minutes. Follows Valmiki and needs care with a holy text.
+- **Needs:** Node, Playwright and ffmpeg; the Cinema Studio. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a Ramayana reel | Offer three scenes from references/scenes.md, then follow Make your own |
+| Film one of the ready scripts | Offer the films under Ready films, then draw the chosen one |
+| Plan a Ramayana series | Start from the first season in references/scenes.md and ask what the channel is for |
+| Tell me about a character | Read references/characters.json and say what is from the text and what is our design |
 
 ### Red Thread True Stories
 

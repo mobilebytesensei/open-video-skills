@@ -21,6 +21,8 @@ MENU = STUDIO / "references" / "menu.md"
 CATALOG = STUDIO / "references" / "catalog.md"
 SCENES = LIBRARY / "scene-library"
 HOOKS = LIBRARY / "hook-engine"
+CRAFT = LIBRARY / "film-craft"
+CRAFTED = {"story", "direct", "footage", "finish", "animate", "style"}
 HOOKED = {"story", "direct", "animate", "style", "publish"}
 KIT = LIBRARY / "animation-studio" / "kit" / "stage.js"
 README = ROOT / "README.md"
@@ -197,13 +199,16 @@ def check_files():
         check(not text.startswith("version https://git-lfs"), where, "is a Git LFS pointer")
 
 
-def check_hooks(skills):
-    """Our own skills that tell stories take their hooks from the one home of hooks. Copied skills may not be edited, so the studio checks what they write."""
+def check_homes(skills):
+    """Our own skills take their hooks and the craft of a film from one home each. Copied skills may not be edited, so the studio checks what they write."""
     copied = {item["skill"] for item in load_json(ROOT / "upstreams.json").get("copied", [])}
     for item in skills:
         if item["category"] in HOOKED and item["name"] not in copied | {HOOKS.name}:
             text = (LIBRARY / item["name"] / GUIDE).read_text(encoding="utf-8")
             check(HOOKS.name in text, item["name"], f"take hooks from library/{HOOKS.name}: link to its {GUIDE}, and do not write hook rules of your own")
+        if item["category"] in CRAFTED and item["name"] not in copied | {CRAFT.name}:
+            text = (LIBRARY / item["name"] / GUIDE).read_text(encoding="utf-8")
+            check(CRAFT.name in text, item["name"], f"take rules for story, acting, camera, light, sound and cuts from library/{CRAFT.name}: link to its {GUIDE}")
 
 
 def check_upstreams():
@@ -228,7 +233,7 @@ def main():
     categories = load_json(STUDIO / "categories.json")
     ids = [c["id"] for c in categories]
     skills = [item for folder in folders if (item := check_skill(folder, ids))]
-    check_hooks(skills)
+    check_homes(skills)
     companions = load_json(STUDIO / "companions.json")
     for item in companions:
         where = f"companions.json: {item.get('name')}"

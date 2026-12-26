@@ -46,4 +46,4 @@ export const placeHost = (film, who) => { if (!presents(film)) return [`change: 
 /** A person's own characters, with names that a recipe can use: { asha: design }. */
 export const ownOf = (own) => Object.fromEntries(Object.entries(own && typeof own === "object" ? own : {}).map(([k, v]) => [idOf(k), v]).filter(([k, v]) => k && v && typeof v === "object"));
 /** The choices without the pictures themselves, for the short note about where a film came from. */
-export const brief = (change) => Object.fromEntries(Object.entries(change).map(([k, v]) => [k, k === "own" ? Object.keys(v || {}).join("+") : k === "pictures" ? list(v).length : k === "logo" ? "own" : v]));
+export const brief = (change) => Object.fromEntries(Object.entries(change).filter(([k, v]) => k !== "coverage" || v !== "auto").map(([k, v]) => [k, k === "own" ? Object.keys(v || {}).join("+") : k === "pictures" ? list(v).length : k === "logo" ? "own" : v]));

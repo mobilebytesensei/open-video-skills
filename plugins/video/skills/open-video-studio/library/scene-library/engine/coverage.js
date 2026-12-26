@@ -38,3 +38,21 @@ export const covered = (film) => {
 };
 /** Is the change into shot i a new place? Inside one place a covered film cuts hard, like a real one. */
 export const newPlace = (film, i) => !film.coverage || film.coverage === "none" || film.shots[i].world !== film.shots[i - 1].world || film.shots[i].light !== film.shots[i - 1].light || !!film.shots[i].scene || !!film.shots[i - 1].scene;
+const QUIET = new Set(["calm", "lullaby", "sad", "romantic", "devotional", "suspense", "horror", "spooky", "detective", "desert", "raga-dawn", "raga-peace", "raga-grief", "raga-court", "raga-wonder"]), CHASE = new Set(["run", "throw", "jump", "fight", "chase"]);
+/** The coverage that suits a film: "action" when most of it is a chase, "cinema" for a wide or a quiet one, and "reel" for the rest. */
+export const coverageFor = (film) => {
+  const shots = (film?.shots || []).filter((s) => s?.cast?.length), fast = shots.filter((s) => s.cast.some((a) => CHASE.has(a?.action)) || (s.pairs || []).some((q) => CHASE.has(q?.kind)));
+  return shots.length && fast.length * 2 > shots.length ? "action" : film?.format === "wide" || QUIET.has(film?.music) ? "cinema" : "reel";
+};
+/**
+ * The same film, filmed by the crew above, with the framings and cuts written into its shots. For new films, so that nobody has to ask for it.
+ * Only shots that leave it open are filmed, and only where a close picture hides nothing: a talk, or one person alone, who gets one step closer. A shot with something to read, with two people who do something together, or with silent people whom the narrator speaks about stays as it is.
+ * An upright film keeps its first picture of each shot, because a wide one makes people small on a phone. wanted is "auto" or one of COVERAGES. A film that has its own coverage stays as it is.
+ */
+export const shoot = (film, wanted = "auto") => {
+  const kind = wanted === "auto" ? coverageFor(film) : wanted; if (!Array.isArray(film?.shots) || has(film.coverage) || !COVERAGES.includes(kind) || kind === "none") return film; const made = covered({ ...film, coverage: kind }), hosted = has(film.host) && !["auto", "none"].includes(film.host);
+  return { ...film, shots: film.shots.map((s, i) => {
+    const m = made.shots[i], talks = (s?.talk || []).some((l) => has(l?.say)), alone = s?.cast?.length === 1 && !s.props?.length && !has(s.cast[0]?.say) && !hosted; if (!s?.cast?.length || s.elements?.length || s.pairs?.length || !(talks || alone) || (has(s.framing) && s.framing !== "auto") || s.cuts?.length || ["speaker", "scene"].includes(s.camera)) return s;
+    const open = film.format !== "wide" && m.framing === "wide" ? { framing: "auto", focus: s.focus || "", camera: s.camera || m.camera } : {}; return { ...m, ...open, cuts: talks ? m.cuts : m.cuts.slice(0, 1) };
+  }) };
+};

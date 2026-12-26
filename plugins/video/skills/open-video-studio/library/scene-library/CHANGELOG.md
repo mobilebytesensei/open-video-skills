@@ -2,6 +2,24 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.39.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **One film can be drawn on several computers at once.** `render.mjs --prepare film/` makes the voices and the sound once, `film/ --part 3/8` draws an even share, and `film/ --join film/frames` puts the film together. The picture is the same as from one computer.
+- Fixed: in the 3D styles, somebody who speaks angrily in a close shot no longer jerks from picture to picture. The camera shakes less, and nobody stamps when the feet are not in the picture. This starts with films made with 2.39.0. A film that was saved before keeps its pictures.
+- **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
+- **Ask once, and pay less for what can wait** (#188). `keepAnswers(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
+- Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
+- **The Ramayana as a series of twelve films.** Ten new parts, each in English and Hindi, join `ramayana-sandals` (part 3) and `ramayana-who-will-jump` (part 7): `ramayana-two-promises`, `ramayana-forest-is-home`, `ramayana-golden-deer`, `ramayana-jatayu`, `ramayana-friendship`, `ramayana-burning-tail`, `ramayana-shelter`, `ramayana-mountain`, `ramayana-last-arrow` and `ramayana-homecoming`. They follow Valmiki, tell one feeling each, and show nobody hurt. The first words of `idea` say which part a film is.
+- **Actions that the library does not have** are drawn new too: juggling, fishing, climbing. A recipe has them in `actions`, as a few poses, and every figure can do them, also in 3D. A thing can move beside the figure on a way of its own, such as a juggled ball.
+- **A channel keeps what was drawn for it.** `planSeries()` also draws up to four things that a story needs again and again, such as a rope or a water tanker. `remember()` keeps every new animal, place, thing and action of a film, and a later film that asks for "old rope" gets the same rope, without a question to the model.
+- **A new thing gets its place.** When nothing stood for it, or only an emoji, the model says who holds it or where it stands, and the emoji goes away. An action or a place can bring a thing of its own, such as the rope to climb.
+- **Night is dark in a place of the film's own.** A place with a pale sky by day looked like fog at night. A film that was made before 2.39.0 keeps its picture.
+- **A tall animal keeps its head.** In a close shot of somebody beside a camel or a giraffe, the picture gets wider until both faces are in it. A film that was made before 2.39.0 keeps its picture.
+- **One home for the craft of a film** (#189). The rules for story, acting, camera, light, place, sound and cuts are in `film-craft.js`. The new skill `film-craft` and the questions to the model use the same ones, and `craftRules(["camera", "light"])` gives them for a question of your own. The questions of the library did not change.
+- **Every new film is filmed like a real one** (#186). `create()`, `direct()` and `directScript()` now cut each talk: closer on a strong line, and to the face that listens. One person alone gets one step closer. Shots with something to read, and shots with a framing of their own, stay as they are. `change.coverage` chooses `"cinema"`, `"reel"` or `"action"`, and `"none"` leaves the pictures as before. Saved films and templates do not change.
+
 ## 2.38.0
 
 Old recipes draw exactly the same pictures, and every older name still works.

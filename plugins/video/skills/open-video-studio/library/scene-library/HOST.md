@@ -43,6 +43,38 @@ If a model still refuses a schema, send the same question again without one: `as
 
 `meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
 
+**Craft rules for your own questions.** `craftRules(["acting", "camera", "light"])` gives short rules as text, for a question that you send yourself, such as one about a trailer. `CRAFT` and `MOMENTS` have them as data. The questions of the library have theirs already.
+
+**The camera of a new film.** `create()` films each talk like a crew: closer on a strong line, and on the face that listens. `change: { coverage: "none" }` leaves that out, and `"cinema"`, `"reel"` or `"action"` choose the way. Pass `made.change` on when you fill the template again yourself, so that the pictures stay the same.
+
+**Keep answers.** `keepAnswers(ask, store)` gives back an `ask` that looks in your store first. `store` has `get(key)` and `set(key, answer)`: a `Map`, or a table in your database.
+
+```js
+const ask = keepAnswers(mine, store, { more: "claude-sonnet-5-6" });                          // the model's name is part of each key
+const own = keepAnswers(mine, store, { more: `${model} ${user}`, tasks: ["story", "language"] }); // answers for one person
+```
+
+It keeps only the simple choices (`choose`, `templates`, `job`) unless you name other `tasks`. Do not keep `film` or `words` for everybody: two people with the same wish would get the same film. The key is a hash of the whole question, so a new release or a changed prompt never finds an old answer. `keyOf(question, more)` gives the key alone.
+
+**Many films at once, for less.** For work that can wait, `together(jobs, sendAll)` runs many films side by side and gathers their questions, so that each round is one batch. Anthropic sells message batches at half the price, and most are ready within an hour. A film needs two to five rounds.
+
+```js
+const made = await together(episodes.map((e) => (ask) => create(e, { ask, films, kinds, skills, catalogue })), sendAll);
+made[0].value;   // what create() gives, or made[0].error for that film alone
+
+const sendAll = async (questions) => {                       // with @anthropic-ai/sdk
+  let batch = await client.messages.batches.create({ requests: questions.map((q, i) => ({ custom_id: `q${i}`, params: { model, max_tokens: 48000,
+    system: q.system, messages: [{ role: "user", content: q.prompt }], output_config: { format: { type: "json_schema", schema: q.schema }, ...(q.effort && { effort: q.effort }) } } })) });
+  while (batch.processing_status !== "ended") { await new Promise((r) => setTimeout(r, 60000)); batch = await client.messages.batches.retrieve(batch.id); }
+  const answers = questions.map(() => new Error("no answer"));
+  for await (const { custom_id, result } of await client.messages.batches.results(batch.id))
+    if (result.type === "succeeded" && result.message.stop_reason === "end_turn") answers[custom_id.slice(1)] = result.message.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  return answers;
+};
+```
+
+The rounds live in the memory of your program. If it stops, the films that were not ready start again.
+
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 
 - `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
@@ -130,7 +162,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
-- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Animals, places and things are drawn new first, so this is only for the rest. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
+- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Animals, places, things and actions are drawn new first, so this is only for the rest. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
 
 ## Change a film after a note
 
@@ -159,6 +191,19 @@ manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: 
 ```
 
 `MANNERS_OF` has the choices with their names in English and Hindi. `feeling` is an id of `feelings` in `catalogue.json`. `pace` also takes a number from 0.6 to 1.6, and is kept in the film as `paces`. `plan().lines` gives the `pace` of each line, already multiplied, for a host with its own voices.
+
+## The same film in another language
+
+```js
+import { inLanguage } from "./scene-host.js";
+const hindi = await inLanguage(made.film, "hi", { ask, names: { Pip: "पिप" } });
+hindi.film;       // the same shots, acting, camera and sounds, with new words
+hindi.problems;   // empty when every check passed
+```
+
+This is one small question, about 3,000 letters for a short film, and one more when something is wrong. Only the words are sent. It takes everything that is spoken or read: lines, titles, lists, signs, chapters and the names of characters. It checks that no field is empty, that the numbers on the screen are the same, that the words fit and that the script is right. `check` and `kind` work as for `create()`. `names` keeps the names of a series the same in every episode.
+
+Voices are chosen again for the language. A voice that you picked stays only when it speaks that language. Make the voices again, because the lines have a new length. A brand name stays as it is. Before you publish both versions, let somebody who speaks the language watch the film.
 
 ## Choose, in one order
 
@@ -255,19 +300,23 @@ save(made.hooks);   // send this with episode 2
 - **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
 - For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
 
-## Animals, places and things that the library does not have
+## Animals, places, things and actions that the library does not have
 
-A story about a camel in a salt desert gets both, drawn by the engine. `create()`, `produce()` and `planSeries()` ask your model once, only when something is missing: a question of about 4,000 letters, with `effort: "low"` and `task: "parts"`. The answer is a few short lines for each part. `parts: false` in the input switches it off.
+A story about a camel in a salt desert gets both, drawn by the engine. `create()`, `produce()` and `planSeries()` ask your model once, only when something is missing: a question of up to 4,500 letters, with `effort: "low"` and `task: "parts"`. The answer is a few short lines for each part. `parts: false` in the input switches it off.
 
 ```js
 const made = await create({ prompt: story, story: true, series }, { ask, films, kinds, skills });
-made.parts;      // { characters, places, things }: what is new in this film, or {}
-made.wanted;     // what is still missing, such as an action
-for (const k of ["characters", "places", "things"]) if (made.parts[k]) series[k] = { ...series[k], ...made.parts[k] };   // the next episode uses them again
+made.parts;      // { characters, places, things, actions }: what is new in this film, or {}
+made.wanted;     // what is still missing, such as an art style
+for (const k of ["characters", "places", "things", "actions"]) if (made.parts[k]) series[k] = { ...series[k], ...made.parts[k] };   // the next episode uses them again. remember(plan, number, made) does this for a planned series
 ```
+
+- **The same in every film:** a wish that the series has a drawing for ("tanker" for "Water tanker") uses that drawing. The model is not asked to draw it again. `planSeries()` draws the places, animals and up to four things that come back at the start, so films that are made at the same time share them too.
+- **Where a new thing goes:** in place of what stood for it, or into a hand, or onto a spot in the picture. An emoji that stood for it goes away.
 
 - The new parts are plain data inside `made.film`, so a saved film always draws the same. Nothing is loaded from outside.
 - **By hand:** `places: { salt: { label: "Salt desert", sky: ["#6aa8d8", "#f6e2c8"], ground: "#f1ebe0", layers: [{ what: "dunes", colour: "#e6dccd", far: 60, size: 25, many: 50 }] } }` is used as `world: "salt"`. `things: { drum: { label: "Drum", parts: [{ shape: "box", x: 0, y: 40, w: 90, h: 80, colour: "#c62f3b" }] } }` is used in `props`, `holds` and `wears`. `recipe.schema.json` has all the fields. Anything unsafe is left out, with a note.
+- **An action:** `actions: { juggle: { seconds: 1.2, poses: [{ at: 0, right: [0.45, -0.1], left: [-0.45, 0.1] }, { at: 0.5, right: [0.45, 0.1], left: [-0.45, -0.1] }], beside: [{ what: "ball", size: 40, path: [[70, 140], [45, 330], [-70, 140]] }] } }` is used in `action`, `then` and `react`. The figure moves smoothly from pose to pose.
 - **Riding:** `on: "prop1"` in a cast member rides the first thing of the shot, and `on: "2"` the second one of the cast. `seat: [x, height]` in a thing of your own says where, and `inside: true` that its side hides the legs.
 
 ## Your own characters
@@ -370,6 +419,9 @@ node render.mjs film.json --speech lines.json --music-only --tracks sound/   # t
 node render.mjs film.json --speech lines.json --shot 3                       # one shot, for review
 node render.mjs film.json --speech lines.json --frames f --from 0 --to 449   # part of the frames, on any machine
 node render.mjs film.json --speech lines.json --join f                       # put them together
+node render.mjs film.json --speech lines.json --prepare film/                # a long film: the recipe, the lines and the finished sound in one folder
+node render.mjs film/ --part 3/8 --workers 4                                 # each of eight computers draws its part into film/frames
+node render.mjs film/ --join film/frames                                     # put them together, with the sound of --prepare
 node render.mjs film.json --fonts fonts/                                     # fill the font folder once, then work without a network
 ```
 

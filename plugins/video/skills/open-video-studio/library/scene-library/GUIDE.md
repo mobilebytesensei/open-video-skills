@@ -15,6 +15,7 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
 - `hook-rules.js` and `hook-engine.js`: the rules for hooks on every level, and the list of open questions of a series. The skill for people is `../hook-engine`.
 - `screenplay.js`: a film with people who talk, written as plain text like a film script. `coverage` in a film lets the camera direct itself. For the Gita, Krishna and the Mahabharata use the skill `../gita-universe`.
+- `film-craft.js`: the rules for story, acting, camera, light, place, sound and cuts. The skill for people is `../film-craft`.
 - `watch.js`: the chapters of a long film, and a check that finds where nothing new happens. It is code only, and asks no model.
 - `verses.js` and `verses-gita.js`: all 701 verses of the Bhagavad Gita in Sanskrit, and a check of quotes and verse numbers. **Never write a verse from memory:** `node verses.mjs show 2.47` prints it, and `node verses.mjs check film.json` finds a wrong word or number in a film.
 - `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
@@ -126,6 +127,8 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 **Any template can change** its hero, place, style, shape, colour, music and voice: `node render.mjs --template lost-star --hero panda --place beach --style clay`. Any other role too: `--role moon=owl`. `toTemplate(recipe)` turns a finished film into a template.
 
 **Before you show it,** run `node render.mjs film.json --lint`. It finds people who overlap or are cut off, words that are too fast or too long, missing speakers and more, and says how to fix each. `repair(recipe)` fixes the simple ones without changing a word. Still look at the sheet.
+
+**A long film on several computers:** `node render.mjs --template NAME --voices --prepare film/` makes the voices and the sound once. Copy the folder to each computer, draw a part there with `node render.mjs film/ --part 1/4 --workers 4`, copy every `film/frames` together, and join them with `node render.mjs film/ --join film/frames`. The picture is the same as from one computer, and slow shots are shared evenly. For films of this collection, a maintainer can start the workflow "Save a film" on GitHub.
 
 **Quicker work:** `--preview` is small and fast, `--shot 3` makes one shot, `--workers 2` uses more of the computer, `--fast` lets the browser compress the film itself, `--poster` makes a cover, and `--tracks folder` saves voice, music and effects apart. On two processor cores without a graphics card, one second of film takes about 2.8 seconds to draw in vertical, 2.6 in wide and 1.5 in square, with one worker. Two workers need about 40% less.
 
@@ -240,7 +243,7 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `panel.js`, `hook-rules.js`, `hook-engine.js`, `watch.js`, `verses.js`, `verses-gita.js`, `questions.js`, `blueprint.js`, `mend.js`, `revise.js`, `series.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `texts.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `story.js`, `panel.js`, `hook-rules.js`, `hook-engine.js`, `watch.js`, `film-craft.js`, `verses.js`, `verses-gita.js`, `questions.js`, `answers.js`, `language.js`, `blueprint.js`, `mend.js`, `revise.js`, `series.js`, `character.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `texts.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
@@ -248,6 +251,7 @@ Visitor picks a template and writes an idea
 | --- | --- | --- |
 | `POST /api/create` | `prompt`, and maybe `type` (a kind of video), `template`, `format`, `language`, `words`, `facts`, `avoid`, `tone` | Chooses the job, the type and the template itself. `{ kind: "film", type, template, film, words, facts, problems }` or `{ kind: "text", skill, text }` |
 | `POST /api/film` | The same | Always a film |
+| `POST /api/language` | `film`, `language`, and maybe `names` | `{ film, words, problems }`: the same shots with new words |
 
 5. Play it, let the visitor edit words, and save a video with `record()` in the browser or `render.mjs` on a server.
 

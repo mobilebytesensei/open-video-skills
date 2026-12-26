@@ -1,6 +1,6 @@
 // What is true for every question to the model: its name, the part of it that never changes, how large it is, and what it cost.
 // A question is { task, system, prompt, schema } and maybe effort, size, shared and images. A host may ignore everything after schema.
-//   task    what the question does, for a log: "choose", "words", "film", "shot", "script", "story", "viewers", "openings", "mend", "change", "look", "series", "hooks", "character", "templates"
+//   task    what the question does, for a log: "choose", "words", "film", "shot", "script", "story", "viewers", "openings", "mend", "change", "language", "look", "series", "hooks", "character", "templates"
 //   size    "small" for a simple choice. A small, cheap model may answer it, after you have tested that model
 //   shared  how system begins, word for word the same in every question of this task. Let the model remember that part (prompt caching), and the rest of system apart from it. Without it, treat system as one piece
 
@@ -92,4 +92,4 @@ export const meter = (ask) => {
 };
 
 /** The most letters that a usual question of each task may send. tests/questions.test.mjs holds us to it. Raise a number only when the films become better for it, and say so in the pull request. */
-export const LIMITS = { choose: 75000, words: 20500, film: 75000, shot: 17500, script: 51000, story: 26500, viewers: 4000, change: 9000, series: 80000, hooks: 9500, look: 8000 };
+export const LIMITS = { choose: 75000, words: 20500, film: 75000, shot: 17500, script: 51000, story: 26500, viewers: 4000, change: 9000, language: 14000, series: 80000, hooks: 9500, look: 8000, parts: 9000 };

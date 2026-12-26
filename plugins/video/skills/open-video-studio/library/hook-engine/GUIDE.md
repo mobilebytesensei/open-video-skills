@@ -10,7 +10,7 @@ metadata:
 
 A hook is not only a first line. **It is a question that the viewer carries.** A universe has one, and so has a channel, a person in the story and a shot. Big questions live for a season and small ones for seconds, and each small one feeds a bigger one.
 
-Every skill of this studio takes its hooks from here. Do not ask the user whether they want this. Do it, and show the result with the work.
+Every skill of this studio takes its hooks from here, and its rules for acting, camera, light, sound and cuts from `../film-craft/GUIDE.md`. Do not ask the user whether they want this. Do it, and show the result with the work.
 
 ## The eight levels
 

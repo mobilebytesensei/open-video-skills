@@ -1,0 +1,58 @@
+// A spotted deer of the Indian forest, and the golden deer that shines like a jewel.
+import { clamp, mix, smooth } from "../field.js"; import { cloud, hideMaterial, spotAt, tone } from "./body.js"; import { GAITS, makeFour } from "./four.js";
+const LOOKS = {
+  forest: { back: "#8a5228", side: "#a8683a", belly: "#efe4d0", face: "#8a5c38", dark: "#2c1a10", spot: "#f4e8d2", horn: "#6a5238", tip: "#cdb892", metal: 0, rough: 0.72, sheen: 0.35, glow: "#ffd9a8" },
+  /** The deer that Maricha became: gold, with silver spots and horns set with stones. */
+  golden: { back: "#c87a14", side: "#eaa52c", belly: "#fff0c4", face: "#d8901e", dark: "#4a2408", spot: "#f4f6fa", horn: "#e0a838", tip: "#fff2c0", metal: 0.22, rough: 0.5, sheen: 0.9, glow: "#ffe49a", stones: 1 },
+};
+const NOSE = tone("#0e0908"), DOTS = { gap: 0.062, size: 0.19, soft: 0.05 };
+export const makeDeer = ({ look = "golden", antlers = true, scale = 1, seed = 2, colours = {} } = {}) => {
+  const K = { ...LOOKS[look], ...colours }, C = Object.fromEntries(["back", "side", "belly", "face", "dark", "horn", "tip", "spot"].map((k) => [k, tone(K[k])]));
+  const coat = hideMaterial({ rough: K.rough, metal: K.metal, grain: 0.0032, along: 2.4, relief: 0.35, vary: 0.2, sheen: K.sheen, sheenColour: K.glow, shine: 0.5, spots: { ...DOTS, colour: K.spot } });
+  const paint = (x, y, z, n) => {
+    const face = z > 0.6 && y > 1.2, low = y < 0.6, c = C.side.clone().lerp(C.back, smooth(0.86, 0.99, y - (z > 0.35 ? (z - 0.35) * 0.9 : 0)) * 0.9);
+    if (!low && !face) c.lerp(C.belly, smooth(-0.35, -0.85, n[1]) * 0.95 * smooth(1.0, 0.85, y));
+    if (low) c.lerp(C.belly, 0.35 * smooth(0.02, 0.09, 0.12 - Math.abs(x))).lerp(C.dark, 0.3 * smooth(0.3, 0.1, y)); if (y < 0.052) c.copy(C.dark).multiplyScalar(0.55);
+    if (z < -0.5 && y > 0.6 && Math.abs(x) < 0.1) c.lerp(C.belly, 0.9 * smooth(-0.52, -0.58, z)); // The white behind
+    if (face) { c.copy(C.face); const eye = Math.hypot(Math.abs(x) - 0.05, y - 1.386, z - 0.717); c.lerp(C.belly, 0.75 * smooth(0.055, 0.028, eye)).lerp(C.dark, 0.95 * smooth(0.0265, 0.0205, eye)); c.lerp(C.belly, 0.85 * smooth(1.318, 1.288, y + (0.8 - z) * 0.3)); c.lerp(NOSE, 0.98 * smooth(0.874, 0.882, z + (y - 1.294) * 0.5)); c.lerp(C.dark, 0.5 * smooth(0.03, 0.0, Math.abs(z - 0.835)) * smooth(1.33, 1.3, y) * smooth(1.27, 1.29, y)); c.lerp(C.dark, 0.4 * smooth(0.02, 0.0, Math.abs(x)) * smooth(1.36, 1.4, y)); const lip = Math.abs(y - (1.274 + (0.905 - z) * 0.32)); if (z > 0.8) c.lerp(C.dark, 0.9 * smooth(0.0045, 0.0015, lip)); }
+    if (z > 0.3 && y > 0.85) c.lerp(C.belly, 0.9 * smooth(0.25, 0.8, n[2] * 0.8 - n[1] * 0.7) * smooth(0.9, 1.12, y) * smooth(0.87, 0.8, z)); // The throat
+    return c.multiplyScalar(0.92 + 0.16 * cloud(x * 14, y * 14, z * 14));
+  };
+  const mark = (x, y, z) => (y > 0.6 && z < 0.5 && y < 1.1 ? smooth(0.66, 0.75, y) * smooth(0.46, 0.34, z) * smooth(-0.56, -0.48, z) * (1 - smooth(0.03, 0.0, Math.abs(x)) * 0.5) : 0);
+  const deer = makeFour({
+    key: `deer ${JSON.stringify([look, !!antlers, colours])}`, height: 0.98, tall: antlers ? 1.95 : 1.5, breath: 1.9, paint, mark, material: coat, neck: ["neck1", "neck2", "neck3"], tail: ["tail1", "tail2"], gaits: GAITS,
+    joints: [["hips", null, [0, 0.87, -0.4]], ["loin", "hips", [0, 0.9, -0.14]], ["chest", "loin", [0, 0.88, 0.16]], ["neck1", "chest", [0, 0.97, 0.38]], ["neck2", "neck1", [0, 1.11, 0.505]], ["neck3", "neck2", [0, 1.26, 0.59]], ["head", "neck3", [0, 1.375, 0.645]], ["jaw", "head", [0, 1.345, 0.69]], ["earL", "head", [0.046, 1.425, 0.63]],
+      ["bladeL", "chest", [0.05, 0.97, 0.22]], ["armL", "bladeL", [0.1, 0.765, 0.34]], ["foreL", "armL", [0.105, 0.625, 0.235]], ["cannonL", "foreL", [0.095, 0.365, 0.265]], ["hoofL", "cannonL", [0.095, 0.115, 0.25]], ["thighL", "hips", [0.085, 0.84, -0.41]], ["shankL", "thighL", [0.12, 0.625, -0.285]], ["hockL", "shankL", [0.095, 0.445, -0.555]], ["footL", "hockL", [0.095, 0.12, -0.53]], ["tail1", "hips", [0, 0.94, -0.545]], ["tail2", "tail1", [0, 0.85, -0.6]]],
+    legs: { fore: { bones: ["arm", "fore", "cannon", "hoof"], blade: "blade", sole: [0.095, 0, 0.29] }, hind: { bones: ["thigh", "shank", "hock", "foot"], sole: [0.095, 0, -0.49] } },
+    detail: (x, y, z, d) => Math.max(d, -y),
+    flesh: [{ bone: "chest", a: [0, 0.825, 0.24], b: [0, 0.83, 0.02], ra: 0.15, rb: 0.168, wide: [0.84, 1.12, 1] }, { bone: "loin", a: [0, 0.83, 0.02], b: [0, 0.865, -0.26], ra: 0.166, rb: 0.128, k: 0.08, wide: [0.86, 1.05, 1] }, { bone: "hips", a: [0, 0.87, -0.26], b: [0, 0.868, -0.42], ra: 0.128, rb: 0.132, k: 0.08, wide: [0.92, 1, 1] }, { bone: "chest", a: [0, 0.955, 0.24], b: [0, 0.952, 0], ra: 0.058, rb: 0.05, k: 0.12 }, { bone: "loin", a: [0, 0.952, 0], b: [0, 0.95, -0.4], ra: 0.05, rb: 0.05, k: 0.12 }, { bone: "chest", a: [0, 0.79, 0.3], b: [0, 0.88, 0.36], ra: 0.095, rb: 0.09, k: 0.1, wide: [0.9, 1, 1] },
+      { bone: "neck1", a: [0, 0.9, 0.33], b: [0, 1.1, 0.5], ra: 0.125, rb: 0.083, k: 0.1, wide: [0.74, 1, 1] }, { bone: "neck2", a: [0, 1.1, 0.5], b: [0, 1.26, 0.59], ra: 0.083, rb: 0.062, k: 0.05, wide: [0.8, 1, 1] }, { bone: "neck3", a: [0, 1.26, 0.59], b: [0, 1.36, 0.635], ra: 0.062, rb: 0.056, k: 0.04, wide: [0.86, 1, 1] },
+      { bone: "head", a: [0, 1.386, 0.65], b: [0, 1.38, 0.705], ra: 0.06, rb: 0.053, k: 0.04, wide: [0.86, 1, 1] }, { bone: "head", a: [0, 1.365, 0.72], b: [0, 1.315, 0.83], ra: 0.046, rb: 0.03, k: 0.035, wide: [0.76, 1, 1] }, { bone: "head", a: [0, 1.312, 0.83], b: [0, 1.294, 0.882], ra: 0.029, rb: 0.0225, k: 0.02, wide: [0.92, 1, 1] }, { bone: "jaw", a: [0, 1.34, 0.69], b: [0, 1.275, 0.85], ra: 0.036, rb: 0.018, k: 0.02, wide: [0.8, 1, 1] }, { bone: "head", twin: 1, a: [0.036, 1.407, 0.715], b: [0.03, 1.4, 0.75], ra: 0.016, rb: 0.01, k: 0.02 }, { bone: "head", twin: 1, cut: 1, a: [0.0545, 1.386, 0.717], ra: 0.0185, k: 0.012 }, { bone: "head", twin: 1, cut: 1, a: [0.0135, 1.303, 0.908], b: [0.021, 1.308, 0.894], ra: 0.0055, rb: 0.0042, k: 0.004 },
+      { bone: "bladeL", a: [0.055, 0.95, 0.21], b: [0.088, 0.785, 0.31], ra: 0.045, rb: 0.058, k: 0.1 }, { bone: "armL", a: [0.095, 0.775, 0.32], b: [0.102, 0.64, 0.245], ra: 0.053, rb: 0.049, k: 0.1 }, { bone: "foreL", a: [0.105, 0.635, 0.245], b: [0.096, 0.385, 0.264], ra: 0.046, rb: 0.022, k: 0.035 }, { bone: "cannonL", a: [0.095, 0.372, 0.267], ra: 0.0255, k: 0.02 }, { bone: "cannonL", a: [0.095, 0.36, 0.264], b: [0.095, 0.13, 0.25], ra: 0.0175, rb: 0.0155, k: 0.015 }, { bone: "hoofL", a: [0.095, 0.115, 0.248], ra: 0.021, k: 0.014 }, { bone: "hoofL", a: [0.095, 0.105, 0.253], b: [0.095, 0.05, 0.276], ra: 0.0165, rb: 0.0185, k: 0.012 }, ...[-0.0125, 0.0125].map((o) => ({ bone: "hoofL", a: [0.095 + o, 0.045, 0.276], b: [0.095 + o * 0.8, 0.008, 0.302], ra: 0.0165, rb: 0.0165, k: 0.004 })), { bone: "hoofL", twin: 0, a: [0.095, 0.088, 0.228], ra: 0.0085, k: 0.008 },
+      { bone: "thighL", a: [0.075, 0.85, -0.41], b: [0.108, 0.67, -0.315], ra: 0.115, rb: 0.068, k: 0.1, wide: [0.8, 1, 1.15] }, { bone: "shankL", a: [0.118, 0.635, -0.3], b: [0.097, 0.465, -0.535], ra: 0.054, rb: 0.025, k: 0.08 }, { bone: "hockL", a: [0.095, 0.45, -0.553], b: [0.095, 0.482, -0.582], ra: 0.026, rb: 0.015, k: 0.02 }, { bone: "hockL", a: [0.095, 0.44, -0.553], b: [0.095, 0.135, -0.532], ra: 0.0195, rb: 0.0165, k: 0.015 }, { bone: "footL", a: [0.095, 0.12, -0.532], ra: 0.0215, k: 0.014 }, { bone: "footL", a: [0.095, 0.108, -0.528], b: [0.095, 0.05, -0.503], ra: 0.0165, rb: 0.0185, k: 0.012 }, ...[-0.0125, 0.0125].map((o) => ({ bone: "footL", a: [0.095 + o, 0.045, -0.503], b: [0.095 + o * 0.8, 0.008, -0.478], ra: 0.0165, rb: 0.0165, k: 0.004 })),
+      { bone: "tail1", a: [0, 0.94, -0.53], b: [0, 0.85, -0.6], ra: 0.03, rb: 0.026, k: 0.04 }, { bone: "tail2", a: [0, 0.85, -0.6], b: [0, 0.73, -0.625], ra: 0.026, rb: 0.012, k: 0.02 }],
+    cells: [{ cell: 0.0115, keep: (x, y, z) => !(y > 1.24) && y > 0.17 }, { cell: 0.0052, soft: 0.018, keep: (x, y, z) => y > 1.225 }, { cell: 0.0062, soft: 0.014, keep: (x, y) => y < 0.185 }],
+    fur: { count: [22000, 9000, 6000], rough: K.rough, metal: K.metal * 0.5, sheen: K.sheen, glow: K.glow, lift: 0.12, wide: 0.55, where: (x, y, z) => (y < 0.055 || (y > 1.25 && z > 0.868) || Math.hypot(Math.abs(x) - 0.05, y - 1.386, z - 0.717) < 0.021 ? 0 : 1),
+      long: (x, y, z) => (y > 1.2 && z > 0.6 ? 0.011 : y < 0.6 ? 0.014 : z > 0.25 && y > 0.85 ? 0.026 : z < -0.5 ? 0.035 : 0.021), comb: (x, y, z) => (y > 1.27 && z > 0.6 ? [0, 0.45, -1] : y < 0.62 ? [0, -1, -0.12] : z > 0.3 && y > 0.85 ? [0, -0.75, -0.6] : [0, -0.3, -1]), paint: (x, y, z, n) => { const c = paint(x, y, z, n), m = mark(x, y, z); return m > 0 ? c.lerp(C.spot, m * spotAt(DOTS, x, y, z)) : c; } },
+    eyes: { at: [0.0435, 1.386, 0.716], out: [0.92, 0.06, 0.36], r: 0.0165, iris: "#2a160a", rim: "#080402", white: "#1a100a", size: 0.95, pupil: 0.55, skin: K.dark, open: 0.92 },
+    ears: { at: [0.045, 1.425, 0.632], tilt: [-0.15, 0.55, 0.95], long: 0.155, wide: 0.036, out: K.side, into: K.belly, edge: K.dark },
+    spots: { eyes: ["head", 0, 1.386, 0.74], head: ["head", 0, 1.4, 0.66], nose: ["head", 0, 1.295, 0.91], neck: ["neck2", 0, 1.13, 0.5], back: ["loin", 0, 1.0, 0], chest: ["chest", 0, 0.8, 0.4], side: ["chest", 0.14, 0.85, 0.15] },
+    poses: {
+      /** Head down in the grass. */
+      graze: (t) => ({ neck: 0.98 + 0.03 * Math.sin(t * 0.8), head: -0.42, chew: 1, lift: -0.012, legs: { foreL: { go: 0.1 }, foreR: { go: -0.06 } } }),
+      /** Stops and looks up, one foot raised. */
+      listen: (t) => ({ neck: -0.2, head: 0.05, legs: { foreL: { go: 0.05, high: 0.14, bend: 1.0, tip: 1.2 } }, tail: -0.5 }),
+      /** Looks back over the shoulder. look turns it further. */
+      back: () => ({ neck: -0.12, yaw: 0, legs: { foreR: { go: 0.08 }, hindL: { go: -0.1 } } }),
+      /** Lies with the legs folded under it. */
+      rest: () => ({ lift: -0.6, neck: -0.05, legs: { foreL: { go: -0.12, high: 0.035, bend: 1.5, tip: 1.6, wide: 0.02 }, foreR: { go: -0.06, high: 0.035, bend: 1.42, tip: 1.6, wide: 0.02 }, hindL: { go: 0.3, high: 0.03, bend: -1.42, tip: -1.1, wide: 0.08 }, hindR: { go: 0.24, high: 0.03, bend: -1.42, tip: -1.1, wide: 0.06 } } }),
+    },
+    extra: ({ hard }) => {
+      if (!antlers) return {}; const horn = hideMaterial({ rough: look === "golden" ? 0.28 : 0.6, metal: look === "golden" ? 0.75 : 0, grain: 0.006, along: 5, relief: 1.1, vary: 0.35, shine: 0.6 }), pts = [[0.03, 1.435, 0.655], [0.055, 1.5, 0.625], [0.115, 1.6, 0.575], [0.175, 1.72, 0.565], [0.2, 1.84, 0.61], [0.19, 1.93, 0.67]], r = [0.0165, 0.0145, 0.013, 0.0115, 0.009, 0.003], list = [{ a: pts[0], ra: 0.021, k: 0.01 }]; for (let i = 0; i < 5; i++) list.push({ a: pts[i], b: pts[i + 1], ra: r[i], rb: r[i + 1], k: 0.012 });
+      list.push({ a: [0.05, 1.475, 0.64], b: [0.07, 1.53, 0.735], ra: 0.012, rb: 0.009, k: 0.014 }, { a: [0.07, 1.53, 0.735], b: [0.075, 1.62, 0.775], ra: 0.009, rb: 0.0025, k: 0.01 }, { a: [0.165, 1.7, 0.566], b: [0.155, 1.79, 0.49], ra: 0.0105, rb: 0.007, k: 0.014 }, { a: [0.155, 1.79, 0.49], b: [0.14, 1.86, 0.475], ra: 0.007, rb: 0.0025, k: 0.01 });
+      hard("head", list.map((q) => ({ ...q, twin: 1 })), 0.0058, (x, y, z) => C.horn.clone().lerp(C.tip, 0.8 * smooth(1.72, 1.9, y) + 0.6 * smooth(0.74, 0.775, z)).multiplyScalar(0.75 + 0.5 * cloud(x * 60, y * 20, z * 60)), horn);
+      if (K.stones) for (const [c, at] of [["#d01838", 0], ["#1878d8", 1], ["#18a050", 2]]) { const m = hideMaterial({ rough: 0.05, grain: 0.02, vary: 0, relief: 0, shine: 1, coat: 1 }), q = [pts[1], pts[2], pts[3]][at]; hard("head", [{ twin: 1, a: [q[0] + 0.004, q[1], q[2] + 0.0105], ra: 0.0075 }], 0.0026, () => tone(c), m); }
+      return {};
+    },
+  }, { scale, seed }); void clamp; void mix; return deer;
+};

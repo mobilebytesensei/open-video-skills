@@ -19,7 +19,7 @@ The Scene Library has a 3D stage. The style **Real 3D** (`"look": "real3d"`) pla
 
 ## Make a film in Real 3D
 
-Work in the folder `scene-library`. Take the opening, what the characters hide and the question of each shot from `../hook-engine/GUIDE.md`, and follow the `GUIDE.md` of the Scene Library for the story and the recipe. Then:
+Work in the folder `scene-library`. Take the opening, what the characters hide and the question of each shot from `../hook-engine/GUIDE.md`, the acting, camera and light from `../film-craft/GUIDE.md`, and follow the `GUIDE.md` of the Scene Library for the story and the recipe. Then:
 
 ```bash
 node render.mjs --template lost-star --style real3d --sheet          # look at every shot first

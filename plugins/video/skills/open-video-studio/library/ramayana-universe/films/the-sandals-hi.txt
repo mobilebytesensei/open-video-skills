@@ -1,0 +1,110 @@
+title: पादुका
+language: hi
+music: raga-grief
+accent: #f2b63c
+closed: clean
+
+// THE SANDALS. Valmiki Ramayana, Book 2 (Ayodhya Kanda), chapters 97 to 115. Two and a half to three minutes.
+// The numbers are the verses that a line follows. "ours" is a line or a thought that we made up. Read references/respect.md first.
+// In the forest Rama, Sita and Lakshmana wear bark and matted hair. Bharata has put on the same clothes (2.88.26, 2.104.2).
+// The film turns on one thing: nobody here wants to win. Play every refusal as love.
+
+// The place "nandigrama" already shows the throne with the sandals and the white umbrella.
+// CAMERA: an empty throne, and light on two small sandals. No face. Hold it a little too long.
+== nandigrama | night
++ diya 24, diya 76
+[close crane-down]
+~ एक राज्य था, जहाँ चौदह साल… सिंहासन पर कोई राजा नहीं *बैठा*।
+
+# सेना | raga-war
+// CAMERA: Lakshmana is up in a tree and sees dust. Rama does not even stand up. The difference between the two is the scene.
+== chitrakuta | morning | leaves
+@ rama-forest 34 sit-low, lakshmana-forest 68 look-far, sita-forest 16 listen
+! war-drum
+// 2.96.13 to 25
+LAKSHMANA FOREST (angry, hold-bow): भैया! भरत आया है। पूरी *सेना* लेकर!
+SITA FOREST (thinks, worried): इतनी धूल… इतने हाथी। वह *लड़ने* आया है?
+// 2.97.2, 2.97.13
+RAMA FOREST (calm): धनुष रख दो, लक्ष्मण। भरत मुझसे *लड़ने* नहीं आया।
+// 2.97.17 and 18
+RAMA FOREST (tender): मैं कहूँ, "राज्य लक्ष्मण को दे दो", तो वह *हाँ* कह देगा।
+LAKSHMANA FOREST (thinks, sad): मैंने अपने ही भाई पर धनुष *उठाया*।
+
+# भाई | raga-grief
+// CAMERA: Bharata comes from very far, alone, and gets smaller as he comes nearer, because he bends more with every step.
+@ -sita-forest, -lakshmana-forest, rama-forest 34 look-far, bharata-ascetic 80 walk
+[wide push-in]
+> bharata-ascetic despair crying, rama-forest surprised | 3
+// 2.99.36: it is for me that he suffers. 2.99.38: he can only say one word
+BHARATA ASCETIC (thinks, crying): मेरे कारण। यह छाल, यह जटा… सब *मेरे* कारण।
+BHARATA ASCETIC (crying, touch-feet): भैया…
+// 2.100.4 to 8
+RAMA FOREST (tender, bless): भरत! इतनी दूर? पिताजी *कुशल* तो हैं?
+// ACTING: Bharata looks up, then away. Give the silence its full time. Rama understands before he hears it.
+[close bharata-ascetic push-in]
+> bharata-ascetic sad crying, rama-forest listen | 2.4
+// 2.101.5 to 9
+BHARATA ASCETIC (sad): वे आपको पुकारते रहे। और फिर… *चुप* हो गए।
+[close rama-forest push-in]
+> rama-forest sad crying, bharata-ascetic sad | 3
+
+# राज्य किसका? | raga-court
+// CAMERA: the next morning. Everyone has come. Put the crown between the brothers, and let it stay there untouched.
+== chitrakuta | sunset
+@ rama-forest 32 sit-low, bharata-ascetic 62 namaste, vasishtha 84 listen, kaikeyi 12 sad
++ royal-crown 47 front
+// 2.105.4
+BHARATA ASCETIC (hopeful, plead): माँ ने यह राज्य मुझे दिलाया। मैं इसे आपको *लौटाता* हूँ। घर चलिए।
+// 2.105.42 and 43, 2.107.9
+RAMA FOREST (calm): पिता ने दो वचन दिए थे। एक मेरे लिए है, एक *तुम्हारे* लिए।
+// 2.105.5 and 6
+BHARATA ASCETIC (desperate): छोटा पंछी गरुड़ की उड़ान *नहीं* उड़ सकता, भैया। यह मुझसे नहीं होगा!
+// 2.111.4 to 7
+VASISHTHA (calm, teach): राम, मैं तुम्हारा भी गुरु हूँ, तुम्हारे पिता का भी। *लौट* चलो।
+// 2.111.11
+RAMA FOREST (sad, namaste): गुरुदेव, आपकी बात टालना कठिन है। पर पिता का सत्य मैं *झूठा* कैसे कर दूँ?
+KAIKEYI (thinks, sad): मैंने इसके लिए सब कुछ माँगा। और यह… सब कुछ *लौटा* रहा है।
+// 2.112.18
+RAMA FOREST (proud, wait 1): चाँद अपनी चमक छोड़ दे… हिमालय अपनी बर्फ़। मैं पिता का वचन *नहीं* छोड़ूँगा।
+// 2.112.19
+RAMA FOREST (tender): और भरत… माँ से *नाराज़* मत रहना।
+> kaikeyi cry crying, rama-forest listen, bharata-ascetic sad | 2.6
+
+# ज़िद | raga-court
+// 2.111.12 to 20. Bharata lies down on the grass in front of the hut and will not move. It is almost funny, and then it is not.
+// CAMERA: from the ground, beside his cheek. Rama's feet come into the picture, and then his knees, because he sits down with him.
+@ -kaikeyi, -vasishtha, rama-forest 34 idle, bharata-ascetic 62 lie, shatrughna 86 sad
++ none
+BHARATA ASCETIC (sad, lie): जब तक आप *नहीं* चलेंगे, मैं यहाँ से नहीं उठूँगा।
+SHATRUGHNA (thinks, worried): दोनों मेरे भाई हैं। दोनों *सही* हैं। मैं किसके लिए प्रार्थना करूँ?
+RAMA FOREST (tender, sit-low): मैंने तुम्हारा क्या बिगाड़ा है, भरत… कि तुम मेरे सामने *ऐसे* लेटे हो?
+// 2.111.26
+BHARATA ASCETIC (desperate, kneel): तो आपके बदले मैं वन में *रहूँगा*। चौदह साल। आप जाइए!
+// 2.111.28 to 31
+RAMA FOREST (calm, wait 1): वचन किसी और से *नहीं* चुकाया जाता, मेरे भाई।
+
+# पादुका | raga-peace
+// CAMERA: Bharata has nothing left to say. He looks at the ground, and sees the sandals. The whole film is in that look.
+@ -shatrughna, rama-forest 36 idle, bharata-ascetic 64 sad
+[close bharata-ascetic push-in]
+> bharata-ascetic look-far | 2.4
+// 2.112.21
+BHARATA ASCETIC (hopeful, plead): तो अपनी *पादुकाएँ* दे दीजिए। राज वही करेंगी।
++ rama-sandals 50 front
+[wide push-in]
+> rama-forest reveal tender, bharata-ascetic kneel crying | 3
+// 2.112.24
+BHARATA ASCETIC (tender): चौदह साल… मैं भी छाल पहनूँगा। मैं भी *बाहर* ही रहूँगा।
+RAMA FOREST (thinks, tender): लोग कहेंगे, राम ने राज्य छोड़ा। छोड़ा तो *तुमने* है, भरत।
+// 2.112.29: he carries them home on the head of an elephant. 2.113.1: and on his own head
+[full bharata-ascetic pull-back]
+> bharata-ascetic namaste crying, rama-forest look-far | 3.4
+
+// CAMERA: the first picture again, and now we know what it means. This time Bharata is in it, on the floor.
+== nandigrama | night | fireflies
+@ bharata-ascetic 26 sit-low
++ diya 14
+// 2.115.14 to 19
+BHARATA ASCETIC (calm): यह राज्य मेरे पास *धरोहर* है। जिनका है, वे आएँगे।
+[wide pull-back]
+~ और हर रात, राजा का भाई… ज़मीन पर *सोया*।

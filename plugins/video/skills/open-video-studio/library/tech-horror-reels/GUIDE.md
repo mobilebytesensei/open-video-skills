@@ -42,7 +42,7 @@ If Open Video Studio already chose the story, script or voice, start at the step
 If the user says "just make it", do step 3 for yourself and go on to step 4 without waiting. If they bring their own story or script, start at step 2 with it.
 
 ### 1. Stories
-Read `references/story-format.md` first; it holds the shape of a good series and the list of what each idea must show. The first line, the secret of each person and the question at the end of each part come from `../hook-engine/GUIDE.md`. Use 60 s per part and 3 parts unless the user says otherwise; mention that they can choose 30, 60 or 90 s.
+Read `references/story-format.md` first; it holds the shape of a good series and the list of what each idea must show. The first line, the secret of each person and the question at the end of each part come from `../hook-engine/GUIDE.md`, and the light, sound and cuts from `../film-craft/GUIDE.md`. Use 60 s per part and 3 parts unless the user says otherwise; mention that they can choose 30, 60 or 90 s.
 
 ### 2. Script and voice
 ```bash

@@ -23,7 +23,7 @@ The pictures are drawn by [`scene-library`](../scene-library/GUIDE.md), free and
 1. **Fill the brief.** Use [`references/brief.md`](references/brief.md). Take what the user has said already, read their page or readme if they gave one, and ask for the rest in one message, with your guess beside each question. Mark what is missing as missing. **Never fill a gap with an invented fact.**
 2. **Say it in one sentence:** "For [who], who [pain], [name] does [one job], so that [what changes]." Show it to the user. If they do not agree with it, no film will help.
 3. **Choose the format.** Use [`references/formats.md`](references/formats.md). Recommend one template and name two others, each with half a line why. Look at the pictures of the three in `../scene-library/previews/`.
-4. **Find the opening.** Take it from [`hook-engine`](../hook-engine/GUIDE.md), on the level of an episode. The first line is about the viewer, and the product or its shape is in the picture within five seconds.
+4. **Find the opening.** Take it from [`hook-engine`](../hook-engine/GUIDE.md), on the level of an episode. The first line is about the viewer, and the product or its shape is in the picture within five seconds. Light, sound and cuts come from [`film-craft`](../film-craft/GUIDE.md).
 5. **Write the script** as the launch page says: 60 to 80 words for 20 to 35 seconds. Read it aloud once. Show it to the user with the list of claims, and mark each claim as given by the user, checked, or left out.
 6. **Fill the template.** Write every field new, in a file. The keys and the sample of each are in `inputs` of the template in `templates.json`. A line that says the name is in two fields, before and after the name. Then put in the user's own things:
 

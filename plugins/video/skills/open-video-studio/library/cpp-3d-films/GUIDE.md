@@ -43,7 +43,7 @@ node render.mjs --template brave-mouse --style felt-3d --sheet          # a quic
 node render.mjs --template brave-mouse --style felt-3d --workers 4 --voices
 ```
 
-A saved film is drawn with real light, and that takes time: about 25 minutes for 20 seconds with `--workers 4` on four processor cores. Tell the user first. `--print fast` takes about 12 minutes, but faces that are close to the camera can get rough edges. `--print off` saves the quick picture.
+A saved film is drawn with real light, and that takes time: about 25 minutes for 20 seconds with `--workers 4` on four processor cores. Tell the user first. `--print fast` takes about 12 minutes, but faces that are close to the camera can get rough edges. `--print off` saves the quick picture. A film of several minutes takes hours on one computer, so share it between several: see "A long film on several computers" in the Scene Library's `GUIDE.md`.
 
 If no style fits but the user makes many films, a new style is one entry in `engine/finishes.js`. See "Add a 3D style" in the Scene Library's `CONTRIBUTING.md`.
 
@@ -61,7 +61,7 @@ bash run.sh                              # six seconds, 1024 x 576, without soun
 Read `README.md` and `recipe.json` in the new folder. They name the functions to keep and those to change.
 
 1. Read the build script and the source before you run them.
-2. Write the shot in one sentence: who does what, where, and what changes. Take the opening and the question that the shot leaves open from `../hook-engine/GUIDE.md`.
+2. Write the shot in one sentence: who does what, where, and what changes. Take the opening and the question that the shot leaves open from `../hook-engine/GUIDE.md`, and the camera, light and acting from `../film-craft/GUIDE.md`.
 3. Keep the material, the light and the lens of the look. **Replace the subject, the place and the action with the user's own.** Do not hand over the example scene as the user's film.
 4. Build the hardest moment first and look at three frames of it.
 5. For another length or a vertical film, write one own C++ file and use `run.sh --solo`. It gets the width, the height, the first frame and the number of frames.
