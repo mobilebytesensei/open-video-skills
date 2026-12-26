@@ -719,6 +719,23 @@ Open: `library/growkaz-cutout-tales/GUIDE.md`. Narrated 2D cutout story scenes, 
 | Turn my voiceover into a video | Ask for the voiceover file and its script, then follow the pipeline for a narrated video |
 | Show me a preview first | Ask for the idea, then plan the shots and stop after the QC contact sheet |
 
+### Product Launch
+
+Open: `library/product-launch/GUIDE.md`. Launch videos for something new: teaser, film of the day, demo and follow-ups, with a voice.
+
+- **Best for:** Apps, objects, drinks, books, courses, shops, podcasts, open projects and new versions, by a small team or one person.
+- **Limits:** It draws and animates. For a filmed look, bring your own photos, screenshots or clips. It cannot promise sales or views.
+- **Needs:** The true facts about the product. Photos and a logo help. Films need Node and Chromium. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make my launch video | Follow the workflow of GUIDE.md from the brief to the finished film with a voice |
+| Plan my whole launch | Fill the brief, then follow references/launch-week.md: which film goes out on which day, and what each one must do |
+| Tease it before the day | Ask for the date and three true hints, then choose a teaser from references/formats.md and make it |
+| Show my app or website | Ask for three screenshots or the three taps that matter, then make a demo as references/formats.md describes |
+| Announce a new version | Ask for the list of changes, choose the one that people waited for, and use a template for new versions |
+| Check my launch script | Go through the checks of GUIDE.md and give at most five changes, each with before and after |
+
 ### Red Thread True Stories
 
 Open: `library/red-thread-stories/GUIDE.md`. Checked true stories in a black block-print look, led by one red object.

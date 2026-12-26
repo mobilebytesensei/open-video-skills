@@ -9,6 +9,7 @@ Made by `build.mjs` from `scene-library/hook-rules.js`. Do not edit it by hand.
 | Series | What is the big secret? | Until the last episode. It gets bigger or changes its meaning in every one |
 | Character | What do they hide, and what do they want? | Over several episodes, one small crack at a time |
 | Episode | What happened here? | From the first three seconds to the end of the film. The end answers it, and leaves a new one if there is a next film |
+| Chapter | What does this part find out, and what does it cost? | One part of a long film, one to three minutes. Its last seconds open the next part |
 | Scene | What will go wrong now? | Until the next scene, which answers it with a bigger question |
 | Camera, light and sound | What is just outside the picture? | One shot. The next one shows it |
 
@@ -79,6 +80,20 @@ Made by `build.mjs` from `scene-library/hook-rules.js`. Do not edit it by hand.
 - **Strong:** Papa said the bicycle was stolen. Four years later I found the thief.
 - **It holds when:** A stranger who has seen no other film understands the question, and can almost guess the answer.
 - **Never:** An answer that is kept back for part 2 when this film promised it.
+
+## Chapter
+
+- **Look for:** The one thing that is different when this part is over.
+- **Ways in:**
+  - The answer of the last part turns out to be only half of it
+  - Somebody new who wants the opposite
+  - The plan works, and that is the problem
+  - The film stops at a small thing from its first minute, which now means something else
+  - The viewer learns it before the person in the film does
+- **Weak:** Chapter 2: More about the river.
+- **Strong:** The river has a name on every map. On the oldest one, somebody has scratched it out.
+- **It holds when:** Its last line makes a viewer want the next part, and its first line makes sense to somebody who looked away for a minute.
+- **Never:** A summary of what was just shown, or a part that could be left out and nobody would miss it.
 
 ## Scene
 
