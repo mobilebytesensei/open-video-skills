@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.23.0
+
+Old recipes draw exactly the same pictures.
+
+- **`improve()` makes up to five weak shots again** (it was three), and all at the same time, so it takes less time.
+- **An answer that cannot be read is asked for once more** in films that are written whole. The example server says what went wrong instead of "Something went wrong", and on your own computer it adds the `reason`.
+- Things that you design can have a crack: `extras: ["crack"]`.
+
 ## 2.22.0
 
 Old recipes draw exactly the same pictures.

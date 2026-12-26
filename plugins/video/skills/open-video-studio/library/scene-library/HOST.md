@@ -75,7 +75,7 @@ better.faults;   // [{ shot, seen }]: what a viewer would notice
 better.changed;  // the shots that changed. 0 stands for a person who looks different in the whole film
 ```
 
-Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 3). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
+Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 5). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
 
 | Send | What it does |
 | --- | --- |
