@@ -10,9 +10,11 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/cast.js`, `world.js`, `more-props.js` | Characters and actions, places and effects, props as short drawings |
 | `engine/staging.js`, `info.js`, `look.js` | Acting and camera inside a shot, information on the screen, art styles |
 | `engine/new-looks.js`, `engine/sheru-*.js` | Eight more art styles; the family of Sheru Bhai with its places and its 3D scene (`engine/three.js` is a cut-down copy of three.js 0.188.0, MIT, loaded only when a film needs it) |
+| `engine/sheru-tall*.js`, `heights.mjs` | The tall family: one body for all (`sheru-tall-body.js`, four units for a centimetre), the characters, their places, and the height chart |
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
 | `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; materials and shapes. The last three load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
+| `engine/finishes.js`, `print3d.js`, `print3d-live.js`, `print3d/print.cpp` | The 22 materials of the 3D stage, such as `felt-3d`: the list; the way from the stage to the printer; the quick picture for players; the printer itself, a small path tracer in C++. `print3d/build.sh` turns it into `engine/print3d-code.js` and needs `clang` and `lld` |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
@@ -24,11 +26,12 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
+| `sameness.js` | Finds a film that is too close to another one, and asks for a channel's own episodes of a starter |
 | `panel.js` | Six imagined viewers who test the first three seconds of a story |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
-| `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
+| `starters.json` | The ten series for new channels, with ten sample episodes in English and Hindi. They are for a preview, and not for publishing |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
 | `texts.json` | The words of each style and template for a public page, in English and Hindi. Every new style, and every new template without its language ending, needs a row, or the release stops |
 | `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |
@@ -68,6 +71,7 @@ Websites take each release by themselves, so nobody there reads the change first
 - **Place:** `room()` or `outside()` in `engine/world.js` builds one from a colour, a floor and things that stand in it.
 - **A new body part, coat or detail** of a character: look at it in `real3d` too.
 - **Style** (an art style): an entry in `LOOKS` in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
+- **3D style:** one entry in `FINISHES` in `engine/finishes.js`. It says what each part (`skin`, `hair`, `cloth`, `eye`, `ground` and so on) is made of, which lamps stand around the scene, and how the lens sees it. The top of that file explains the fields. No new code is needed, and it works with every template. Add its Hindi label, and put its name in `only` of the engine `3d` in `taxonomy.json`. To see it: `node render.mjs --template brave-mouse --style your-style --poster 4`.
 - **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
 - **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.
 - **A template that a user made:** see "Propose a user's template" below.

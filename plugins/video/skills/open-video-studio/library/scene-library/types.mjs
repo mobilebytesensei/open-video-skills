@@ -50,6 +50,8 @@ export interface ActedLine { key: string; /** An mp3 as base64. */ sound: string
 export function speechFrom(film: Recipe, data: SpeechLine[]): Line[]; export function speechData(speech: unknown[]): SpeechLine[];
 export function fontsFor(film: Recipe): { family: string; weight: number; part: string; range: string; text: string }[]; export function loadFonts(list: unknown[], wait?: number): Promise<unknown>;
 export function captionFile(film: Film, kind?: "srt" | "vtt"): string; export function drawCast(canvas: HTMLCanvasElement, recipe: Recipe): { width: number; height: number; characters: string[] };
+/** How 3D styles in a material, such as felt-3d, are drawn. Set on to true in a program that saves a film frame by frame: see "3D scenes" in HOST.md. */
+export const printing: { on: boolean; quality: "draft" | "good" | "best" | (string & {}) | number; unit: number };
 export function settle(film: Film, options?: { wait?: number; moments?: number; pause?: number }): Promise<{ ready: boolean; rounds: number; changed: string[] }>;
 /** The handoff of HOST.md. In a release, these are in scene-host.js. */
 export interface Package { script?: { scenes: { narration?: string; seconds?: number; shows?: string; screen?: string; lines?: { by?: string; say: string; seconds?: number; feel?: Feeling }[] }[] }; prompt?: string; template?: string; words?: Record<string, string>; change?: Change; series?: { characters?: Record<string, Design>; cast?: Record<string, string>; voices?: Record<string, string>; homes?: string[]; style?: string; /** @deprecated The older name of style. It still works. */ look?: string; /** The open questions of the series, from buildHooks() or from the film before. */ hooks?: Hooks; [more: string]: unknown }; /** Which film of the series this is. Left out: the one after series.hooks.episode. */ episode?: number; format?: Shape; language?: string; seconds?: number; take?: number; speech?: (number | SpeechLine)[]; empty?: boolean; meta?: unknown; /** "long" allows more and longer shots. */ mode?: "short" | "long"; title?: string }
@@ -114,6 +116,16 @@ export function hooksQuestion(input: HooksInput): Question & { first: number; to
 /** What a film has to do with each open question. */
 export function openHooks(hooks: Hooks, episode?: number): { episode: number; answer: OpenQuestion[]; start: OpenQuestion[]; keep: OpenQuestion[]; every: OpenQuestion[] }; export function carried(hooks: Hooks | null | undefined, episode?: number): string; export function addFilm(hooks: Hooks | null | undefined, plan: StoryPlan, options?: { episode?: number }): Hooks;
 export function create(input: CreateInput, library: WriterFiles): Promise<Created>;
+/** The print of a film: numbers in place of its words. Save it beside the film. */
+export interface FilmPrint { version: number; id: string; channel: string; template: string; place: string; music: string; pictures: number; first: number; last: number; words: number[] }
+export function filmPrint(recipe: Recipe, options?: { id?: string; channel?: string }): FilmPrint;
+/** Is a film too close to others? "same": do not publish it. "close": change it first. Give the prints of its own channel with the newest first. */
+export interface Sameness { level: "fine" | "close" | "same"; nearest: { id: string; channel: string; level: "close" | "same"; /** 0 to 1 */ words: number; why: ("words" | "first line" | "last line" | "pictures")[] }[]; /** What more than half of the last films of the channel share. */ habits: { what: "template" | "place" | "music"; name: string; films: number; of: number }[]; tips: string[] }
+export function sameness(film: Recipe | FilmPrint, others?: FilmPrint[], options?: { channel?: string; /** Films of the channel to look at for habits. 10 when left out. */ latest?: number }): Sameness;
+/** Prints of everything that the library gives to everybody. */
+export function samplePrints(library: { films?: Template[]; starters?: unknown[] }): FilmPrint[];
+/** The input of create() for a channel's own episode of a starter. Throws without an angle. */
+export function starterRequest(starter: unknown, options: { angle: string; language?: string; subject?: string; number?: number; used?: string[] } & CreateInput): CreateInput;
 /** What a person has chosen until now. The words are the names of names.json. */
 export interface Picked { way?: "template" | "story"; kind?: string; language?: string; template?: string; /** The person's own idea, story or script. */ story?: string; words?: Record<string, string>; /** { role: character }. Before a story is written, the only role is main. */ characters?: Record<string, string>; place?: string; style?: string; /** { speaker: voice } */ voices?: Record<string, string>; music?: string; captions?: string; colour?: string; shape?: Shape; /** The person's own characters. Their ids then fit in characters and presenter. */ own?: Record<string, Design>; presenter?: string; pictures?: (string | OwnPicture)[]; logo?: Change["logo"]; /** The answer of create(). */ made?: Pick<Created, "film" | "source" | "words"> & Partial<Created> }
 export type Label = { en: string; [language: string]: string };
