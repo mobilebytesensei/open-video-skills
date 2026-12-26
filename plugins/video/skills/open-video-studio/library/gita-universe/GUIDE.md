@@ -37,7 +37,7 @@ node screenplay.mjs --names karna                                               
 | 30 to 50 seconds | `reel`, `vertical` | One person, one doubt, one answer | `gita-restless-mind`, `krishna-butter` |
 | 40 to 90 seconds | `reel` or `action`, `vertical` | One meeting, or one brave act | `mahabharata-karna`, `mahabharata-abhimanyu` |
 | 2 to 3 minutes | `cinema`, `wide` or `vertical` | One scene of the book, with silence in it | `gita-first-question` |
-| 15 to 30 minutes | `cinema`, `wide` | Chapters, each with its own place, light and music | `gita-whole`: all 18 chapters |
+| 15 to 30 minutes | `cinema`, `wide` | Chapters, each with its own place, light and music | `gita-whole`: all 18 chapters, in English. `gita-arjuna-despair-hi`: the question and the way, 12 minutes in Hindi |
 
 `cinema` holds shots longer and shows the place first. `reel` begins close and cuts fast. `action` is for fights. Each film in `films/` that ends in `-hi` is Hindi. Seven of them are also templates of the Scene Library, where a user changes only the words.
 

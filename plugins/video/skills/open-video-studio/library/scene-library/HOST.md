@@ -401,7 +401,7 @@ if (notes.length) sendBack(notes);            // "line 5: there is no action \"h
 const film = SceneHost.createFilm(recipe), numbers = SceneHost.measure(film);      // minutes, cuts, lines of each person
 ```
 
-The format is at the top of `screenplay.js`, and the skill `gita-universe` has 15 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
+The format is at the top of `screenplay.js`, and the skill `gita-universe` has 16 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
 
 ## Start a channel
 
