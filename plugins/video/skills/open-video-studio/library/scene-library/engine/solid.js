@@ -12,5 +12,5 @@ export const solidLooks = ({ INK }) => {
     load: () => (loading ||= import("./solid-stage.js").then((m) => { if (m.start()) stage = m; }).catch((e) => { stage = null; console.warn(`Real 3D could not start, so the film is drawn flat: ${e.message}`); })),
     solid: () => stage,
   };
-  return { real3d: { ...soft, label: "Real 3D", about: "Solid characters, places and props with real light, shadow and depth. Slower to save without a graphics card", tags: ["3d", "kids", "story", "premium", "product"] } };
+  return { real3d: { ...soft, needs: ["webgl"], label: "Real 3D", about: "Solid characters, places and props with real light, shadow and depth. Slower to save without a graphics card", tags: ["3d", "kids", "story", "premium", "product"] } };
 };

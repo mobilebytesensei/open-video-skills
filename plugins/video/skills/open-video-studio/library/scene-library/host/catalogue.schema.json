@@ -299,7 +299,7 @@
      },
      "format": {
       "type": "string",
-       "examples": [
+      "examples": [
        "vertical",
        "wide",
        "square"
@@ -308,7 +308,7 @@
      },
      "mode": {
       "type": "string",
-       "examples": [
+      "examples": [
        "short",
        "long"
       ],
@@ -716,6 +716,13 @@
        "type": "string"
       },
       "description": "Top and bottom of the background, and two accents."
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
      }
     }
    }
@@ -932,7 +939,14 @@
      "pack": {
       "type": "string"
      },
-     "fields": {}
+     "fields": {},
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
+     }
     }
    }
   },
