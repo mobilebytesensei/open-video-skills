@@ -11,13 +11,16 @@ Made by `build.mjs` from `names.json`. Do not edit this page. A host reads the s
 3. Template (needed)
 4. Words
 5. Characters
-6. Place
-7. Style
-8. Voices
-9. Music
-10. Captions
-11. Colour
-12. Shape
+6. Presenter
+7. Place
+8. Style
+9. Your pictures
+10. Voices
+11. Music
+12. Captions
+13. Colour
+14. Logo
+15. Shape
 
 **Start from your story** (अपनी कहानी से शुरू करें). Tell us your story. The film is written for it, and everything you leave empty is chosen for you.
 
@@ -27,13 +30,16 @@ Made by `build.mjs` from `names.json`. Do not edit this page. A host reads the s
 4. Template
 5. Words (after the film is written)
 6. Characters
-7. Place
-8. Style
-9. Voices (after the film is written)
-10. Music
-11. Captions
-12. Colour
-13. Shape
+7. Presenter (after the film is written)
+8. Place
+9. Style
+10. Your pictures
+11. Voices (after the film is written)
+12. Music
+13. Captions
+14. Colour
+15. Logo
+16. Shape
 
 ## What a person chooses
 
@@ -45,12 +51,15 @@ Made by `build.mjs` from `names.json`. Do not edit this page. A host reads the s
 | **Template** | टेम्पलेट | A finished film whose words and parts you can change | `templates` |  |  |
 | **Words** | शब्द | The names, lines and numbers that you fill into the template |  |  | fields, inputs |
 | **Character** | किरदार | Who plays each role: a person, an animal or a thing | `characters` | `characters` | hero, who |
+| **Presenter** | प्रस्तुतकर्ता | Who talks to the viewer: anybody of the cast, or your own character | `characters` | `host` | host, teller |
 | **Place** | जगह | Where most of the film happens | `places` | `place` | world |
 | **Style** | स्टाइल | How everything is drawn: cartoon, clay, paper, Madhubani | `styles` | `style` | look, art style, design |
+| **Your pictures** | आपकी तस्वीरें | Your own photos, behind the people or beside them, in the shots where they fit |  | `pictures` | photos, images |
 | **Voice** | आवाज़ | Who you hear, for the narrator and for each character | `voices` | `voices` | narrator |
 | **Music** | संगीत | The music under the whole film | `music` | `music` | song |
 | **Captions** | कैप्शन | The spoken words on the screen, in time with the voice | `captions` | `closed` | closed, closed captions, subtitles |
 | **Colour** | रंग | The one strong colour of titles and marks, as #rrggbb |  | `accent` | accent |
+| **Logo** | लोगो | Your own mark, small in a corner of every shot |  | `logo` | brand picture |
 | **Shape** | आकार | Tall, wide or square, for the place where you post it | `shapes` | `format` | format |
 
 ## Other names

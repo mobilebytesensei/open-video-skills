@@ -2,10 +2,28 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## Next
+## 2.35.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **A story told in a phone chat.** The new scene `phone` draws a phone of our own design: messages pop in one by one, three dots move while somebody writes, and older messages go up. Two templates use it, `chat-the-neighbour-below` in English and Hindi, and both people have a voice.
+- **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
+- `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
+- The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
+- **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
+- **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
+- **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
+- **The second line is checked too:** `made.hook.next`. A greeting or an explanation straight after the first line is sent back once.
+- New in `scene-host.js`: `nextFaults`, `buildHooks`, `hooksQuestion`, `checkHooks`, `openHooks`, `carried`, `addFilm`, `levelRules`, `LEVELS`, `SHOTS`, `VIEWERS`, `panelQuestion`, `countPanel` and `testOpenings`.
+- **A line that is written again cannot spoil the opening.** The first line that the six viewers chose stays, also when other lines are repaired, unless it breaks a rule itself. A new first line has to pass the hook rules too.
+- **A film changes after a written note** (#130). `revise(film, "the lion should speak slower", { ask })` changes what the note is about and leaves the rest exactly as it was. It gives a list of the changes, and says what could not be done. It needs no pictures.
+- **How a character talks and moves:** `manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" } })`, with no model. `MANNERS_OF` holds the choices with their names in English and Hindi.
+- **Speaking speed for each character:** the recipe field `paces`, such as `{ lion: 0.8 }`. `plan().lines` has `pace`. A film without it sounds as before.
+- **Plan a series from a premise** (#131). `planSeries({ premise, language, count }, { ask, films, kinds })` gives the `series` block (cast, voices, places, style, music) and a list of episodes, each with a title, an idea, a kind and a template. Send the plan again for the next episodes. `episodeInput(plan, 3)` is the input of `create()` for one of them.
+- **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
+- A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
+- **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
+- Fixed: `adopt.mjs` could not read `--can` with a full path.
 - **The tall family of Sheru Bhai.** Fourteen characters on one scale, with grown-up bodies and real heights: `tall-sheru` (205 cm), `tall-hirani` (184), `tall-shamsher`, `tall-golu`, `tall-shera`, `tall-kaalu`, `tall-bunty`, `tall-kesari`, `tall-rani`, `tall-chinki`, `tall-dadi`, `tall-barasingha`, and two new ones: `tall-mishti` (a bear who makes sweets) and `tall-bijli` (a leopard who mends engines). They stand beside the first family, which is unchanged. Use one family in a film, not both.
 - `tall-sheru` wears a red gamcha and a brass bell. `tall-sheru-classic` is the same body with the sunglasses and chain of the first Sheru. Change one for the other with `--role tall-sheru=tall-sheru-classic`.
 - **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
@@ -16,6 +34,15 @@ Old recipes draw exactly the same pictures, and every older name still works.
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Real 3D.** A new style, `real3d`. Characters, props and trees become solid, places get depth, and every light of a film casts real shadows. Any recipe and any template plays in it: set `"look": "real3d"`, or choose Real 3D as the style. It is drawn with three.js in the browser, on a server and in one file, and always gives the same picture for the same time. Call `loadPictures` before the first frame, as before. Where there is no WebGL the film is drawn flat.
+- **Your own 3D models.** A character or a prop in a pack can have `solid(kit)`, which builds its model from three.js shapes. It moves, talks and casts shadows with the others. The new skill Three.js Studio shows how.
+- **Two templates.** "The Shadow Taller Than the Trees", in English and Hindi.
+- **Make your own character.** `designCharacter({ description, photo, voice }, { ask })` gives a character that acts, talks and shows every feeling, like those of the library. Words alone need no model. Use it in `series.characters`, or in `change.own`. A photo only guides the hair, the clothes and the colours, and nobody is recognised in it. See "Your own characters" in `HOST.md`.
+- **Anybody can present.** `change.host` gives a film with a presenter to any character, also one of the big cast or your own.
+- **Your own pictures and logo.** `change.pictures` puts photos behind the people, beside them or under the words, in the shots where they fit. `change.logo` puts a mark into a safe corner of every shot. In a recipe, `set.picture` is new.
+- **Your users' own templates.** `checkTemplate()` says whether a saved one is still good, and brings it up to date. `create()` takes `extra`, and `withTemplates()` puts them beside the catalogue for `steps()` and `requestFrom()`. `proposeTemplate()` cleans one, to offer it to everybody.
+- `change.captions` takes a style from `captions` or a box from `captionBoxes`.
+- New choices in `names.json`: presenter, pictures and logo. Their controls `control:picture` and `control:pictures` are in `needs`, so a website shows them when it can take uploads.
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.

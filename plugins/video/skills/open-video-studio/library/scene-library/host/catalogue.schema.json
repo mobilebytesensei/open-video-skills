@@ -33,6 +33,39 @@
      "pattern": "^[0-9a-f]{64}$"
     }
    }
+  },
+  "text": {
+   "type": "object",
+   "description": "The words for a public page, in English and Hindi. Show them as they are. The source is texts.json of the library.",
+   "required": [
+    "about",
+    "long"
+   ],
+   "properties": {
+    "about": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "One sentence that a viewer understands."
+    },
+    "long": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/label"
+      }
+     ],
+     "description": "Two or three sentences: what it looks like and what it is good for."
+    },
+    "good_for": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "On a style: a few topics, each one also a tag of some template. Missing when there is none. For a template use its tags."
+    }
+   }
   }
  },
  "type": "object",
@@ -299,7 +332,7 @@
      },
      "format": {
       "type": "string",
-       "examples": [
+      "examples": [
        "vertical",
        "wide",
        "square"
@@ -308,7 +341,7 @@
      },
      "mode": {
       "type": "string",
-       "examples": [
+      "examples": [
        "short",
        "long"
       ],
@@ -577,6 +610,14 @@
        "place": {
         "type": "string",
         "description": "The main place, which change.place replaces."
+       },
+       "host": {
+        "type": "string",
+        "description": "Who presents it. Only there when somebody does. Then change.host takes any character."
+       },
+       "pictures": {
+        "type": "integer",
+        "description": "How many pictures of a person's own find a place in it."
        }
       }
      },
@@ -632,6 +673,9 @@
      "code": {
       "type": "string",
       "description": "Changes when the film of the template changes."
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }
@@ -656,7 +700,8 @@
       "$ref": "#/$defs/label"
      },
      "about": {
-      "type": "string"
+      "type": "string",
+      "description": "The same sentence as text.about.en. For Hindi, read text."
      },
      "tags": {
       "type": "array",
@@ -708,6 +753,16 @@
        "type": "string"
       },
       "description": "Top and bottom of the background, and two accents."
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
+     },
+     "text": {
+      "$ref": "#/$defs/text"
      }
     }
    }
@@ -924,7 +979,14 @@
      "pack": {
       "type": "string"
      },
-     "fields": {}
+     "fields": {},
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What an application has to be able to do for it. Ids of needs."
+     }
     }
    }
   },
@@ -1654,7 +1716,9 @@
        "roles",
        "fields",
        "text",
-       "colour"
+       "colour",
+       "picture",
+       "pictures"
       ],
       "description": "How to show the choice. More may be added."
      }

@@ -348,6 +348,25 @@
    ]
   },
   {
+   "name": "hook-engine",
+   "category": "story",
+   "label": "Hook Engine",
+   "summary": "Finds the question that holds viewers, from a whole universe down to one shot, and remembers it",
+   "best_for": "Any opening, and channels, series and universes where every film, person and scene should pull the viewer on",
+   "limits": "It cannot promise views, and its six viewers are imagined. The list of questions is kept only where files can be saved",
+   "needs": "An idea, a story, a script or a series, in any language",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Find the hooks of my series or channel",
+    "Give my video a strong opening",
+    "Why do people leave my video?",
+    "Give my characters secrets",
+    "What must my next episode answer?",
+    "Learn from videos that worked"
+   ]
+  },
+  {
    "name": "hook-master",
    "category": "story",
    "label": "Hook Master",
@@ -694,6 +713,23 @@
     "Turn my story into a reel",
     "Make a reel from my voice",
     "Make the next part"
+   ]
+  },
+  {
+   "name": "three-studio",
+   "category": "animate",
+   "label": "Three.js Studio",
+   "summary": "Real 3D films in the browser, with light, shadow and your own 3D models in code",
+   "best_for": "Any story or template in 3D without Blender, and a product, a toy or a hero of your own as a 3D model",
+   "limits": "Toy-like shapes, not real people. Slower to save without a graphics card",
+   "needs": "Node, Playwright and ffmpeg for a video file. A browser is enough to watch",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Make a film in Real 3D",
+    "Turn my old film into 3D",
+    "Build my own 3D model",
+    "Help me with Three.js"
    ]
   },
   {

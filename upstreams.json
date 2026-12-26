@@ -395,6 +395,26 @@
         "styles/INDEX.md"
       ],
       "commit": "2bb84a407dbe7786ad60a839d05f4fae7e08519c"
+    },
+    {
+      "skill": "three-studio",
+      "repo": "cloudai-x/threejs-skills",
+      "branch": "main",
+      "paths": [
+        "LICENSE",
+        "skills/threejs-animation/SKILL.md",
+        "skills/threejs-asset-pipeline/SKILL.md",
+        "skills/threejs-fundamentals/SKILL.md",
+        "skills/threejs-geometry/SKILL.md",
+        "skills/threejs-lighting/SKILL.md",
+        "skills/threejs-loaders/SKILL.md",
+        "skills/threejs-materials/SKILL.md",
+        "skills/threejs-performance/SKILL.md",
+        "skills/threejs-postprocessing/SKILL.md",
+        "skills/threejs-shaders/SKILL.md",
+        "skills/threejs-textures/SKILL.md"
+      ],
+      "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6"
     }
   ]
 }

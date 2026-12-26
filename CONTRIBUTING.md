@@ -75,6 +75,7 @@ To see what has changed at any time, run `python3 scripts/sync_upstreams.py`.
 ## Rules for skill files
 
 - Lowercase names with hyphens, at most 64 characters, without the words `claude` or `anthropic`.
+- **Hooks have one home:** `library/hook-engine`. A skill that tells, directs, animates or publishes stories links to it, and has no hook rules of its own. A better rule goes into `scene-library/hook-rules.js`, so that every skill and every app gets it.
 - Keep `GUIDE.md` short. Put long material in `references/` and code in `scripts/`.
 - No file over 5 MB, and no Git LFS.
 - No API keys, passwords, email addresses or paths from your own computer.
