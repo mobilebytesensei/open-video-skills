@@ -136,7 +136,29 @@
     "embroidery",
     "silentfilm",
     "filmposter",
-    "real3d"
+    "real3d",
+    "real-light",
+    "clay-3d",
+    "felt-3d",
+    "porcelain",
+    "brass-toys",
+    "wooden-toys",
+    "liquid-chrome",
+    "candy-glass",
+    "paper-3d",
+    "low-poly",
+    "marble",
+    "plush-velvet",
+    "knitted",
+    "neon-rain",
+    "film-noir",
+    "moon-mist",
+    "ink-cel",
+    "engraving",
+    "laser-scan",
+    "two-inks",
+    "sugar-icing",
+    "first-frost"
    ]
   },
   "wanted": {
@@ -267,7 +289,22 @@
     "rani-wild",
     "shamsher-wild",
     "shera-wild",
-    "hirani-wild"
+    "hirani-wild",
+    "tall-sheru-classic",
+    "tall-sheru",
+    "tall-hirani",
+    "tall-shamsher",
+    "tall-golu",
+    "tall-shera",
+    "tall-kaalu",
+    "tall-bunty",
+    "tall-kesari",
+    "tall-rani",
+    "tall-chinki",
+    "tall-dadi",
+    "tall-barasingha",
+    "tall-mishti",
+    "tall-bijli"
    ]
   },
   "closed": {
@@ -701,7 +738,11 @@
        "sheru-adda",
        "lotus-pond",
        "chai-tapri",
-       "kaala-pahad"
+       "kaala-pahad",
+       "sheru-ghar",
+       "hirani-ghar",
+       "jhoola-bagh",
+       "mishti-bhandar"
       ]
      },
      "light": {
@@ -885,7 +926,22 @@
           "rani-wild",
           "shamsher-wild",
           "shera-wild",
-          "hirani-wild"
+          "hirani-wild",
+          "tall-sheru-classic",
+          "tall-sheru",
+          "tall-hirani",
+          "tall-shamsher",
+          "tall-golu",
+          "tall-shera",
+          "tall-kaalu",
+          "tall-bunty",
+          "tall-kesari",
+          "tall-rani",
+          "tall-chinki",
+          "tall-dadi",
+          "tall-barasingha",
+          "tall-mishti",
+          "tall-bijli"
          ]
         },
         "x": {

@@ -413,7 +413,7 @@ Open: `library/localise-a-film/GUIDE.md`. The same film in another language, wit
 
 ### Before You Post
 
-Open: `library/platform-rules-check/GUIDE.md`. Checks the AI label, made-for-kids, music rights, claims and settings before the upload.
+Open: `library/platform-rules-check/GUIDE.md`. Checks AI label, made-for-kids, music rights, claims and repeated content before the upload.
 
 - **Best for:** Videos with AI voices or pictures, films for children, facts and adverts.
 - **Limits:** A careful reading and no legal advice. Rules change, so it looks again when it can search.
@@ -421,9 +421,10 @@ Open: `library/platform-rules-check/GUIDE.md`. Checks the AI label, made-for-kid
 
 | Action | What to do |
 | --- | --- |
-| Check my video before I post it | Ask for the film, title, platforms and country, then go through all nine points |
+| Check my video before I post it | Ask for the film, title, platforms and country, then go through all eleven points |
 | Do I need the AI label? | Do point 1 only, for each platform |
 | Is my video made for kids? | Do point 2 only |
+| Is it safe to run several channels? | Do points 10 and 11 only |
 
 ### Publish Kit
 
@@ -643,6 +644,20 @@ Open: `library/cinematic-film/GUIDE.md`. One camera glides over a board of photo
 | Make a cinematic documentary | Follow every step. For the voice, use Documentary Studio, step Voices |
 | Find free archive photos | Follow references/archive.md, and record the licence of every picture |
 | Review a board film | Follow the Review loop in references/film.md |
+
+### C++ 3D Films
+
+Open: `library/cpp-3d-films/GUIDE.md`. Find a 3D look among 630, use the closest ready 3D style, or build your own shot in C++.
+
+- **Best for:** Rare 3D looks: wet neon streets, felt, glass, engraving, puppets, liquid metal, and 3D without a graphics card.
+- **Limits:** An own C++ shot needs programming, has no sound and is about six seconds. The looks are single scenes, not templates.
+- **Needs:** Python to search. For an own shot: a C++20 compiler, ffmpeg and a 55 MB download. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Find a 3D look for my idea | Do steps 1 and 2, and offer three looks with the closest ready style for each |
+| Make my film in a ready 3D style | Do steps 1 to 3 and 5 |
+| Build my own 3D shot in C++ | Follow every step, and use step 4 for the shot |
 
 ### Documentary Studio
 

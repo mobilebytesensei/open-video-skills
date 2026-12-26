@@ -252,6 +252,22 @@
    ]
   },
   {
+   "name": "cpp-3d-films",
+   "category": "style",
+   "label": "C++ 3D Films",
+   "summary": "Find a 3D look among 630, use the closest ready 3D style, or build your own shot in C++",
+   "best_for": "Rare 3D looks: wet neon streets, felt, glass, engraving, puppets, liquid metal, and 3D without a graphics card",
+   "limits": "An own C++ shot needs programming, has no sound and is about six seconds. The looks are single scenes, not templates",
+   "needs": "Python to search. For an own shot: a C++20 compiler, ffmpeg and a 55 MB download",
+   "cost": "Free",
+   "website": "computer",
+   "actions": [
+    "Find a 3D look for my idea",
+    "Make my film in a ready 3D style",
+    "Build my own 3D shot in C++"
+   ]
+  },
+  {
    "name": "dialogue-and-audio",
    "category": "voice",
    "label": "Dialogue and Mix",
@@ -462,7 +478,7 @@
    "name": "platform-rules-check",
    "category": "publish",
    "label": "Before You Post",
-   "summary": "Checks the AI label, made-for-kids, music rights, claims and settings before the upload",
+   "summary": "Checks AI label, made-for-kids, music rights, claims and repeated content before the upload",
    "best_for": "Videos with AI voices or pictures, films for children, facts and adverts",
    "limits": "A careful reading and no legal advice. Rules change, so it looks again when it can search",
    "needs": "The film or script. Web search helps",
@@ -471,7 +487,8 @@
    "actions": [
     "Check my video before I post it",
     "Do I need the AI label?",
-    "Is my video made for kids?"
+    "Is my video made for kids?",
+    "Is it safe to run several channels?"
    ]
   },
   {

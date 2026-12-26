@@ -8,6 +8,7 @@ export { faultsOf, mend } from "../mend.js";
 export { MANNERS_OF, applyChanges, manner, revise, reviseQuestion } from "../revise.js";
 export { episodeInput, planSeries, seriesQuestion } from "../series.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
+export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
 export { VIEWERS, countPanel, panelQuestion } from "../panel.js";
 export { LEVELS, SHOTS, hookFaults, nextFaults } from "../hook-rules.js";

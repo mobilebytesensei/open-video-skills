@@ -167,7 +167,26 @@ if (ask.use === "create") {                                   // a story: your s
 - `picked` uses the names of `names.json`. `requestFrom()` translates them to the older keys of `change`, such as `closed` for captions and `accent` for colour, so your code never needs those.
 - **`next`** is the step that is still needed. Only a template or a story ever is. **`problems`** names the picks that do not fit any more, for example after another template was chosen. They are left out.
 - When a character who is already in the film takes another role, the two change places. The spoken words stay the same, so change a name in the words too.
+- **Voices of your own.** See "Offer your own voices" below.
 - When the language changes, the same template in that language is used, if there is one (`versions`).
+
+### Offer your own voices
+
+Does your application speak every line with its own voices? Give both functions your list, and the voice step offers those:
+
+```js
+const use = { voices: [{ id: "asha-2", label: { en: "Asha", hi: "आशा" }, sex: "woman", age: "adult", languages: ["hi", "en"] }] };
+const { steps } = SceneLibrary.steps(catalogue, picked, use);        // the step "voice" now has rows: your list
+picked = { ...picked, voices: { narrator: "asha-2" } };
+const ask = SceneLibrary.requestFrom(catalogue, picked, use);
+const voiceOf = (line) => ask.hostVoices[line.by || "narrator"];     // for each line of linesOf()
+```
+
+- `sex` is `woman` or `man`, and `age` is `child`, `adult` or `old`. Leave out what you do not know. A voice without `languages` speaks all of them. Any other field of a row, such as a `sample`, comes back in `rows`.
+- `options` has your voices that speak the language of the film. When none does, it has all of them. `list` is empty, because these ids are not in `catalogue.json`: take the labels from `rows`.
+- Each of the `roles` has `sex`, `age` and `best`, the voices that suit it most. Its `value` is one of those until the person picks another. Two speakers get different voices while enough voices suit them. When a role goes to another character, the voice follows. Without `sex` and `age` in your list, `best` and `value` stay empty.
+- **`hostVoices`** has the voice of each speaker who has one, also those that nobody picked. `change` has no `voices` then, because the library does not know your ids. For a speaker who is not in it, use your usual voice.
+- An empty list takes the voice step away. Before a story is written, nobody knows who speaks, so the step comes after `create()`, with `made`.
 
 ## Somebody's own story
 
@@ -323,6 +342,8 @@ Frames depend on the time alone, so frames drawn apart are the same as frames dr
 
 **3D scenes.** The style `real3d` and the scene `sheru-3d` are drawn with WebGL. `loadPictures` fetches the 3D part for them, about 0.7 MB more to read in a page that has the engine as files, so do not skip it. Without WebGL, `real3d` draws the same film flat. In a visitor's browser the graphics card does it. A server without one needs about a second for each full-size picture on two processor cores, so a film of 20 seconds takes about five to ten minutes. Use a machine with a graphics card, share the shots among several machines (`shot`), or draw a draft at `quality: 0.5` in less than half the time.
 
+**3D styles in a material**, such as `felt-3d` and `candy-glass`, have two ways to draw. A player gets a quick picture from WebGL. For a saved film, draw with real light: `import { printing } from "./scene-library.js"; printing.on = true; printing.quality = "good";`. Set it after `loadPictures` and `settle`, and only in a program that saves frame by frame, because one full-size picture takes 10 to 25 seconds on one processor core. `quality` is `draft`, `good` or `best`. It needs no graphics card, and the same time always gives the same picture. A person who saves a film in their browser while it plays gets the quick picture. `render.mjs` does all this by itself. These styles are ordinary values of `look`, so a list that you fill from `parts().looks` shows new ones without a change in your code.
+
 ## Record it yourself
 
 If your application records a page frame by frame, use `open()`. It works the same for every template with `plays: "browser"`, whatever engine draws it.
@@ -363,15 +384,45 @@ A scene can also have `scene: { draw: "flow", options }` for an explainer drawin
 
 ## Start a channel
 
-`starters.json` has ten series, one for each niche. Show `catalogue.json#starters`, and let the person choose one. Then the first ten films need no model:
+`starters.json` has ten series, one for each niche. Show `catalogue.json#starters`, and let the person choose one. Its ten episodes are **samples**. Play them to show what the series feels like, but do not publish them: everybody who picks this series gets the same ten.
 
 ```js
 const { starters } = await (await fetch(`${assets}starters.json`)).json(), s = starters.find((v) => v.id === "start-history");
 const template = films.find((t) => t.id === s.templates.hi), words = { ...s.episodes.hi[0], episode: "1" };
-const film = await SceneLibrary.open(template, { words, assets, speech });
+const sample = await SceneLibrary.open(template, { words, assets, speech });      // a preview
 ```
 
-For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
+Every episode of the channel is written new, from the first one on. Ask the person for their **angle** first: who they are, what they know or have seen, and whom they talk to. Without it, `starterRequest()` throws an error.
+
+```js
+import { create, starterRequest } from "./scene-host.js";
+const made = await create(starterRequest(s, { language: "hi", angle: "A guide in Jaipur who tells what the old gates have seen", number: 1, used: titlesSoFar }), { ask, films, kinds, skills, catalogue });
+```
+
+It also sends the rules of the niche, and the titles of the samples as subjects to avoid. Check `made.facts` before you publish.
+
+## Before you publish: is it too close to another film?
+
+Video platforms can stop the income of a channel, or close it, when its films look mass-made. Many channels with nearly the same films look like one network. So compare each finished film with those that are already out:
+
+```js
+import { filmPrint, sameness, samplePrints } from "./scene-host.js";
+const samples = samplePrints({ films, starters });                    // once: the sample words of this library
+const print = filmPrint(made.film, { id: filmId, channel: channelId });
+const { level, nearest, habits, tips } = sameness(print, [...printsOfThisChannel, ...printsOfOtherChannels, ...samples]); // newest first
+```
+
+| Answer | What to do |
+| --- | --- |
+| `level: "same"` | Do not publish it, also not on another channel of the same person |
+| `level: "close"` | Show `tips`, and write it again. `nearest` says which film it is, and what is alike: the words, the first line, the last line or, in a film without words, the pictures |
+| `level: "fine"` | No film in your list is close |
+| `habits` | A template, place or music that more than half of the last ten films of this channel share. Suggest another shape. It does not change `level` |
+
+- Save the print beside the film. It holds numbers and no words, so people never see each other's scripts. It is no secret code, so keep it on your server.
+- The same goodbye in every episode is fine, so a last line alone is no fault.
+- It compares words. It does not find a translation, or the same plot told in other words, and `fine` is no promise that a platform accepts a film. A person should still watch every film before it goes out.
+- A new colour, voice or song does not make a new film. A new story does.
 
 ## Plan a series from a premise
 
@@ -403,7 +454,7 @@ plan.episodes.push(...more.episodes);
 - **Words for a public page.** Each style and each template has `text`: `about` is one sentence and `long` is two or three, both as `{ en, hi }`. Show them as they are, and write no description of your own. A style may also have `text.good_for`, a few topics that are tags of templates, so each one can be a link. For a template, use its `tags`.
 
 - **Natural Indian voices in your own renderer.** `act/svara.py --serve` stays open and answers one line of JSON with one line of JSON: `{ id, text, language, sex, feel, power, pitch, pace }` in, `{ id, audio, words, mouth }` out, where `audio` is an mp3 as base64. `host/svara.mjs` is the same as a `provider` for `speak()`. It needs a processor with patience, about a minute for each line, or a graphics card. The model is Svara-TTS v1 by Kenpath, Apache-2.0.
-- **Several speakers.** `defaults.speakers` lists everybody who speaks in a template, in the order they start: `id`, `label`, a library `voice` that suits them, `sex`, `age`, `pitch`, `pace` and `lines`. With your own voices, choose one for each `id` by `sex` and `age`, and give each line of `linesOf()` the voice of its `by`. With the voices of the library, use `change: { voices: { narrator: "am_adam", owl: "bm_george" } }`, and name every speaker: the voices of the others are chosen again around it. A language with few voices repeats one with another `pitch`, so use the pitch too. After a change of the `hero` or the words, read the speakers from `linesOf()`.
+- **Several speakers.** `defaults.speakers` lists everybody who speaks in a template, in the order they start: `id`, `label`, a library `voice` that suits them, `sex`, `age`, `pitch`, `pace` and `lines`. With your own voices, let `steps()` choose: see "Offer your own voices". With the voices of the library, use `change: { voices: { narrator: "am_adam", owl: "bm_george" } }`, and name every speaker: the voices of the others are chosen again around it. A language with few voices repeats one with another `pitch`, so use the pitch too. After a change of the `hero` or the words, read the speakers from `linesOf()`.
 - An older way that still works: build every picker from `catalogue` in `registry.json`: each part has a label, tags, a preview or sample, and the release that added it. A new part then appears without new code. Translated labels are in `labels/`. English is the fallback.
 - Serve the pictures from your own address. Each `preview`, `sample` and `clip` is a path from the top of the release, so put your address in front of it and not `base` or `media`, which only work while the library's repository is public. After a download, run `sha256sum -c SHA256SUMS`: it lists every file.
 - Save every plan's `wanted`. `node wanted.mjs plans/` prints the missing parts as a table for the issue form "Missing part".
@@ -418,7 +469,7 @@ New styles, characters, places, templates and choices can reach your users with 
 ```js
 const { catalogue: mine, hidden } = SceneLibrary.offered(catalogue, can);      // only what your application can do
 for (const s of SceneLibrary.steps(mine, picked).steps) {
-  if (s.control === "one") pickOne(s, (id) => (picked[s.key] = id));            // s.options are ids of catalogue[s.list], with label, preview or sample
+  if (s.control === "one") pickOne(s, (id) => (picked[s.key] = id));            // s.options are ids of catalogue[s.list], or of s.rows when it is there, with label, preview or sample
   if (s.control === "roles") for (const r of s.roles) pickOne({ ...s, ...r }, (id) => (picked[s.key] = { ...picked[s.key], [r.id]: id }));
   if (s.control === "fields") for (const f of s.fields) field(f, (text) => (picked[s.key] = { ...picked[s.key], [f.key]: text }));
   if (s.control === "text") textArea(s, (text) => (picked[s.key] = text));
