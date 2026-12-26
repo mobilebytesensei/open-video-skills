@@ -6,6 +6,10 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.29.2
+
+- The pictures of the 29 looks are 600 x 900 instead of 200 x 300, at the same path, so that they are sharp on a gallery card (#116).
+
 ## 2.29.1
 
 - **Every member of the Sheru Bhai family has one voice of his or her own**, the same in every Hindi film. Before, the voice could change from film to film.

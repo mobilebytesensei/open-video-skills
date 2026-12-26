@@ -1,6 +1,6 @@
 {
   "name": "scene-library",
-  "version": "2.29.1",
+  "version": "2.29.2",
   "type": "module",
   "private": true,
   "license": "MIT"
