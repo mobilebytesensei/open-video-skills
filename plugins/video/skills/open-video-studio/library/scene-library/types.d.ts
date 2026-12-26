@@ -170,7 +170,7 @@ export interface Recipe {
   closed?: Closed | "none";
   font?: Font | "auto";
   hook?: "punch" | "none";
-  open?: { event?: Opener | "none"; words?: string; shot?: number; clear?: boolean };
+  open?: { event?: Opener | "none"; words?: string; shot?: number; whole?: boolean; clear?: boolean };
   openings?: Array<{ say?: string; words?: string; event?: Opener }>;
   language?: Language | "auto";
   narrator?: Voice | "auto" | "none";
