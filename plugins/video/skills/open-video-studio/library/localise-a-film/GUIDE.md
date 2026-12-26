@@ -25,6 +25,7 @@ The script or `film.json`, the new language, the country or region, and whether 
    - **Spoken language,** not the language of a newspaper. Keep English words that people really use.
    - **Mark the stressed word** again. It is often another one.
    - **Numbers, money, dates and units** in the form of the region. Convert a price only when the point is the size and not the price. Keep the sums right.
+   - **The first two lines** are not translated. Keep the question that they open, and write them new with `../hook-engine/references/first-three-seconds.md`. The clues and the answer must still fit it.
 4. **The words in the picture:** titles, signs, lists, labels, the thumbnail. They need their own, shorter version. Check that they fit.
 5. **Check the culture.** A gesture, a colour, an animal, a god or a joke about a region can mean something else there. Tell the user about each one that you changed.
 6. **Put it back.** In a film of the Scene Library: change `language`, `caption`, `talk`, `elements`, `scene.options` and `title`. Leave ids, places, actions and colours. Use a font of that script, or `"font": "auto"`. Then run `node render.mjs film.json --lint`, and `--timing` for both versions: a shot that got more than 20 percent longer needs shorter words. Choose a voice of the language with `voice-studio`.
