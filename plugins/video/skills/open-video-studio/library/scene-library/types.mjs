@@ -67,6 +67,8 @@ export interface PickProblem { step: string; value: string; text: string }
 export function steps(catalogue: unknown, picked?: Picked): { way: string; steps: Step[]; next: string; problems: PickProblem[] };
 /** The call that makes the film of these choices. */
 export function requestFrom(catalogue: unknown, picked?: Picked): { use: "open"; template: string | Template; words: Record<string, string>; change: Change; problems: PickProblem[] } | { use: "create"; input: CreateInput; problems: PickProblem[] } | { use: ""; next: string; problems: PickProblem[] };
+/** The shape, the mode and the length for a film of a template. row is a template of catalogue.json. A length that does not fit becomes the nearest one that does. */
+export function shapeFor(row: unknown, seconds?: number): { format: Shape; mode: "short" | "long"; seconds: number };
 export function rowOf(recipe: Recipe, catalogue: unknown): Record<string, unknown>;
 /** A look at the pictures: draw the times of lookTimes(), two for each shot side by side, and improve() makes the weak shots again. No word changes. */
 export interface Still { type: "image/jpeg" | "image/png" | "image/webp"; /** base64, without the data: part */ data: string }

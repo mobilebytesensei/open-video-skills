@@ -232,6 +232,10 @@
      "length",
      "engine",
      "plays",
+     "format",
+     "mode",
+     "lengths",
+     "speaks",
      "styles",
      "voices",
      "inputs",
@@ -287,6 +291,73 @@
        ]
       }
      },
+     "format": {
+      "enum": [
+       "vertical",
+       "wide",
+       "square"
+      ],
+      "description": "The shape it is made for. formats has every shape that it can be made in."
+     },
+     "mode": {
+      "enum": [
+       "short",
+       "long"
+      ],
+      "description": "The mode of the film as it is."
+     },
+     "lengths": {
+      "type": "object",
+      "description": "The seconds that it can last, for each mode that fits. Ask shapeFor() instead of comparing them yourself.",
+      "properties": {
+       "short": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       },
+       "long": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     },
+     "speaks": {
+      "type": "boolean",
+      "description": "false: nobody says a word, so skip the voices and use the music and the sounds."
+     },
+     "browser": {
+      "type": "string",
+      "description": "Only for a studio template: the template that tells the same film in the browser."
+     },
      "seconds": {
       "type": "number"
      },
@@ -305,7 +376,7 @@
        "browser",
        "studio"
       ],
-      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it."
+      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it: its field browser names the template that can."
      },
      "styles": {
       "type": "array",

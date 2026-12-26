@@ -11,6 +11,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/staging.js`, `info.js`, `look.js` | Acting and camera inside a shot, information on the screen, art styles |
 | `engine/new-looks.js`, `engine/sheru-*.js` | Eight more art styles; the family of Sheru Bhai with its places and its 3D scene (`engine/three.js` is a cut-down copy of three.js 0.188.0, MIT, loaded only when a film needs it) |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
+| `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
