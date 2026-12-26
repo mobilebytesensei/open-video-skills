@@ -5,7 +5,7 @@ const both = (n, v) => ({ [`${n}L`]: v, [`${n}R`]: v });
 const calm = { smile: 0.1, ...both("browOut", 0.06) };
 /** face: shapes. head: [nod down, tilt] in radians. chest: bend forward. shoulders: up. breath: [per minute, depth]. wet: tears, 0 to 1. shake: a tremble. */
 export const FEELINGS = {
-  plain: { face: calm }, calm: { face: { ...calm, ...both("blink", 0.08), smile: 0.14 }, breath: [11, 1] },
+  plain: { face: calm }, calm: { face: { ...calm, smile: 0.14 }, breath: [11, 1] },
   happy: { face: { smile: 0.75, teeth: 0.15, part: 0.12, ...both("squint", 0.3), ...both("browOut", 0.15) }, head: [-0.04, 0.04] }, excited: { face: { smile: 0.9, open: 0.18, teeth: 0.2, ...both("wide", 0.25), ...both("browUp", 0.35) }, head: [-0.08, 0], breath: [22, 1.2] }, laughing: { face: { smile: 1, open: 0.4, teeth: 0.3, ...both("squint", 0.6), ...both("blink", 0.25), ...both("browUp", 0.2) }, head: [-0.14, 0.05], breath: [40, 1.4] },
   proud: { face: { smile: 0.2, chinUp: 0.25, ...both("squint", 0.15), ...both("browOut", 0.18) }, head: [-0.13, 0], chest: -0.05, breath: [12, 1.3] }, tender: { face: { smile: 0.42, ...both("browIn", 0.28), ...both("squint", 0.18), ...both("blink", 0.12) }, head: [0.05, 0.09], breath: [12, 1] }, hopeful: { face: { smile: 0.3, part: 0.12, ...both("browIn", 0.4), ...both("browUp", 0.2) }, head: [-0.06, 0.03] },
   curious: { face: { ...both("wide", 0.15), browUpL: 0.45, browOutL: 0.3, browUpR: 0.15, part: 0.1 }, head: [0.03, 0.12], chest: 0.05 }, surprised: { face: { ...both("wide", 0.75), ...both("browUp", 0.85), open: 0.3, part: 0.2 }, head: [-0.08, 0], chest: -0.05, breath: [20, 1.6], shoulders: 0.25 },
@@ -24,5 +24,5 @@ export const blend = (list) => { const o = { face: {}, head: [0, 0], chest: 0, s
 /** When the eyes close by themselves: about every three seconds, sometimes twice, never at the same time for two people. */
 export const blinkAt = (t, seed, rate = 1) => { let v = 0; for (const [every, off] of [[3.1 / rate, 0], [7.3 / rate, 0.35]]) { const k = Math.floor(t / every + seed * 0.37); for (const q of [k - 1, k, k + 1]) { const at = (q - seed * 0.37 + 0.5 + 0.32 * noise(q * 3.7 + seed, 11)) * every + off, d = t - at; if (d > -0.09 && d < 0.2) v = Math.max(v, d < 0 ? smooth(-0.09, 0, d) : 1 - smooth(0.03, 0.2, d)); } } return v; };
 /** The lips for a moment of speech. mouth: [open, round], round is -1 (spread) to 1. */
-export const lips = ([open, round], power = 1) => { const o = clamp(open) ** 0.8 * power; return { open: o * 0.62, part: 0.25 * smooth(0.04, 0.3, open), pucker: Math.max(0, round) * 0.42 * (1 - open * 0.5), funnel: Math.max(0, round) * 0.4, stretch: Math.max(0, -round) * 0.35, teeth: Math.max(0, -round) * 0.18 + o * 0.12, press: open < 0.045 ? 0.35 : 0, rollOut: 0.12 * o }; };
+export const lips = ([open, round], power = 1) => { const o = clamp(open) ** 0.8 * power; return { open: o * 0.42, part: 0.1 * smooth(0.04, 0.3, open), pucker: Math.max(0, round) * 0.42 * (1 - open * 0.5), funnel: Math.max(0, round) * 0.4, stretch: Math.max(0, -round) * 0.25, teeth: 0, press: open < 0.045 ? 0.35 : 0, rollOut: 0.12 * o }; };
 export { mix };

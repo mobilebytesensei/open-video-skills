@@ -5,7 +5,7 @@ const V = (...a) => new THREE.Vector3(...a), HEAD = BONE_NAMES.indexOf("head"), 
 /** The landmarks of a head: eyes, crown, middle. */
 export const headOf = (person) => { const at = (n) => V(...person.bones[BONE_NAMES.indexOf(n)].at), l = at("eyeL"), r = at("eyeR"), eye = l.clone().add(r).multiplyScalar(0.5), crown = person.height, H = crown - eye.y; return { eye, crown, H, gap: l.distanceTo(r), middle: V(0, eye.y + H * 0.22, eye.z - H * 0.82), chin: eye.y - H * 0.98, neck: at("neck1"), chest: at("chest") }; };
 /** The height of the hairline at an angle: 0 is the front and 1 the back. */
-const LINE = [[0, 0.64], [0.13, 0.62], [0.22, 0.55], [0.3, 0.4], [0.37, 0.16], [0.42, -0.1], [0.46, -0.02], [0.5, 0.06], [0.56, 0.08], [0.62, -0.2], [0.75, -0.75], [1, -0.9]];
+const LINE = [[0, 0.55], [0.1, 0.545], [0.19, 0.49], [0.27, 0.36], [0.34, 0.12], [0.42, -0.1], [0.46, -0.02], [0.5, 0.06], [0.56, 0.08], [0.62, -0.2], [0.75, -0.75], [1, -0.9]];
 const line = (a, high = 0) => { for (let i = 1; i < LINE.length; i++) if (a <= LINE[i][0]) { const [x, y] = LINE[i - 1], [u, v] = LINE[i]; return mix(y, v, (a - x) / (u - x)) + high * (1 - a); } return -0.86; };
 
 /** Points on the skin where hair grows. where(x, y, z, normal) gives how thick it grows, from 0 to 1. */
@@ -15,7 +15,7 @@ export const roots = (part, count, where, seed = 1) => {
   return Array.from({ length: tris.length ? count : 0 }, () => { const x = rnd() * sum; let lo = 0, hi = sums.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sums[m] < x) lo = m + 1; else hi = m; } const [a, b, c, n, i] = tris[lo]; let u = rnd(), v = rnd(); if (u + v > 1) { u = 1 - u; v = 1 - v; } return { p: a.clone().addScaledVector(b.clone().sub(a), u).addScaledVector(c.clone().sub(a), v), n: n.clone(), r: rnd(), s: rnd(), tri: i }; });
 };
 
-let streaks; const strandMap = () => (streaks ||= paint(256, 512, (c, w, h) => { const r = dice(7); c.clearRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const x = 8 + r() * (w - 16), l = h * (0.55 + r() * 0.45), g = 130 + r() * 125, y0 = r() < 0.3 ? r() * 60 : 0; c.strokeStyle = `rgb(${g},${g},${g})`; c.lineWidth = 1 + r() * 2.6; c.beginPath(); c.moveTo(x, y0); c.bezierCurveTo(x + r() * 16 - 8, h * 0.3, x + r() * 20 - 10, h * 0.6, x + r() * 30 - 15, l); c.stroke(); } }));
+let streaks; const strandMap = () => (streaks ||= paint(256, 512, (c, w, h) => { const r = dice(7); c.clearRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const x = 8 + r() * (w - 16), l = h * (0.55 + r() * 0.45), g = 130 + r() * 125, y0 = r() < 0.6 ? r() * 70 : 0; c.strokeStyle = `rgb(${g},${g},${g})`; c.lineWidth = 1 + r() * 2.6; c.beginPath(); c.moveTo(x, y0); c.bezierCurveTo(x + r() * 16 - 8, h * 0.3, x + r() * 20 - 10, h * 0.6, x + r() * 30 - 15, l); c.stroke(); } }));
 
 /** Hair shines in a band across its length, not in a spot. */
 export const strandMaterial = (colour, { cut = 0.35, shine = 1, tone = "#b08a68" } = {}) => {
@@ -55,7 +55,7 @@ export class Strands {
       for (let i = 0; i < c; i++, v += 2) {
         const e = Math.min(i + 1, c - 1) * 3, f = Math.max(i - 1, 0) * 3; let tx = X[e] - X[f], ty = X[e + 1] - X[f + 1], tz = X[e + 2] - X[f + 2]; const l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
         const m = a * 12, nx = M[m] * n[i * 3] + M[m + 1] * n[i * 3 + 1] + M[m + 2] * n[i * 3 + 2], ny = M[m + 4] * n[i * 3] + M[m + 5] * n[i * 3 + 1] + M[m + 6] * n[i * 3 + 2], nz = M[m + 8] * n[i * 3] + M[m + 9] * n[i * 3 + 1] + M[m + 10] * n[i * 3 + 2];
-        let sx = ty * nz - tz * ny, sy = tz * nx - tx * nz, sz = tx * ny - ty * nx; const d = Math.hypot(sx, sy, sz) || 1, h = s.wide * (i === c - 1 ? 0.35 : 1) / 2 / d; sx *= h; sy *= h; sz *= h;
+        let sx = ty * nz - tz * ny, sy = tz * nx - tx * nz, sz = tx * ny - ty * nx; const d = Math.hypot(sx, sy, sz) || 1, h = s.wide * (i === c - 1 ? 0.35 : i ? 1 : 0.2) / 2 / d; sx *= h; sy *= h; sz *= h;
         for (let k2 = -1; k2 < 2; k2 += 2) { const r = k2 < 0 ? v : v + 1; P[r * 3] = X[i * 3] + sx * k2; P[r * 3 + 1] = X[i * 3 + 1] + sy * k2; P[r * 3 + 2] = X[i * 3 + 2] + sz * k2; const q = 0.5 * k2 / (h * d || 1); const ax = nx + sx * q * 0.7, ay = ny + sy * q * 0.7, az = nz + sz * q * 0.7, al = Math.hypot(ax, ay, az) || 1; N[r * 3] = ax / al; N[r * 3 + 1] = ay / al; N[r * 3 + 2] = az / al; T[r * 3] = tx; T[r * 3 + 1] = ty; T[r * 3 + 2] = tz; }
       }
     }
@@ -81,14 +81,16 @@ const grow = (field, root, { long, steps, lift, pull, gap = 0.004, stiff = 0.55,
  */
 export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.38, wave = 0.5, count = 2600, high = 0, wide = 0.0075, seed = 3, shine = 1, knot = 1, free = 0.1, tone } = {}) => {
   const body = person.parts.body, h = headOf(person), { eye, H, middle } = h, field = new Field(body.position, body.normal), rnd = dice(seed), out = [];
-  const where = (x, y, z) => { if (y < h.chin - H * 0.1 || y > h.crown + 0.01) return 0; const a = Math.abs(Math.atan2(x, z - middle.z)) / Math.PI, up = (y - eye.y) / H; return up > line(a, high) + 0.02 * noise(x * 200 + z * 170, 4) && !(a > 0.42 && a < 0.6 && up < 0.12 && Math.abs(x) > H * 0.66) ? 1 : 0; };
-  const list = roots(body, count, where, seed), up = style === "jata" ? V(0, h.crown + H * 0.02, middle.z - H * 0.16) : V(0, eye.y - H * 0.1, middle.z - H * 1.02);
+  const where = (x, y, z) => { if (y < h.chin - H * 0.1 || y > h.crown + 0.01) return 0; const a = Math.abs(Math.atan2(x, z - middle.z)) / Math.PI, up = (y - eye.y) / H; return up > line(a, high) + 0.024 * noise(x * 700 + z * 610, 4) && !(a > 0.42 && a < 0.6 && up < 0.12 && Math.abs(x) > H * 0.66) ? 1 : 0; };
+  const list = roots(body, count * (style === "flow" || style === "short" || style === "part" ? 1 : 1.5), where, seed), up = style === "jata" ? V(0, h.crown + H * 0.02, middle.z - H * 0.16) : V(0, eye.y - H * 0.1, middle.z - H * 1.02);
+  const near = (p) => { const a = Math.abs(Math.atan2(p.x, p.z - middle.z)) / Math.PI; return a < 0.42 && (p.y - eye.y) / H - line(a, high) < 0.13; }; // close to the hairline the hair is fine
   const add = (r, s, more) => out.push({ ...s, wide: wide * (0.7 + r.r * 0.6), dark: 0.55 + 0.45 * r.s, u: r.r * 0.5, span: 0.5, seed: r.s * 100, ...more });
   for (const r of list) {
     const side = Math.sign(r.p.x || 1), a = Math.abs(Math.atan2(r.p.x, r.p.z - middle.z)) / Math.PI, front = smooth(0.55, 0.1, a), bend = noise(r.p.x * 30 + r.p.y * 40, 1) * 0.5 + (r.s - 0.5) * 0.4, phase = r.r * 1.5 + Math.round(r.p.x * 45) * 2.1;
     if (style === "short") { add(r, grow(field, r, { long: long * (0.8 + r.r * 0.4), steps: 5, hug: 0.012, above: 0, lift: 0.7, stiff: 0.5, gap: 0.003 + 0.012 * r.s, pull: () => V(r.p.x * 3 + bend * 0.5, 0.05 - (1 - front) * 0.8, front * 0.25 - 0.55) })); continue; }
-    if ((style === "jata" || style === "bun" || style === "braid") && r.r > free * 0.35) { // along the skull to the knot
-      const far = r.p.distanceTo(up), steps = 9; add(r, grow(field, r, { long: far * 1.12, steps, lift: 0.1, stiff: 0.15, gap: 0.002 + 0.006 * r.s, pull: (p) => up.clone().sub(p).normalize().add(V(noise(p.x * 60 + r.s * 9, 2) * 0.12, 0, 0)) }), { fade: 0.75 }); continue; }
+    if ((style === "jata" || style === "bun" || style === "braid") && r.r > (style === "braid" ? 0.012 : style === "jata" && r.p.z < middle.z - H * 0.2 ? free * 2.2 : 0)) { // along the skull to the knot
+      const far = r.p.distanceTo(up), steps = 9; add(r, grow(field, r, { long: far * 1.12, steps, lift: 0.1, stiff: 0.15, ...(style === "braid" && { hug: 0.003, above: up.y + 0.01 }), gap: 0.002 + 0.006 * r.s, pull: (p) => up.clone().sub(p).normalize().add(V(noise(p.x * 60 + r.s * 9, 2) * 0.12 + (style === "braid" ? side * 0.62 * smooth(middle.z - H * 0.35, middle.z + H * 0.7, p.z) : 0), 0, 0)) }), { fade: 0.75, wide: wide * (0.7 + r.r * 0.6) * (near(r.p) ? 0.38 : 1) }); continue; }
+    if (style === "braid") { add(r, grow(field, r, { long: H * (1.2 + r.s), steps: 9, lift: 0.1, stiff: 0.5, hug: 0.004, above: eye.y - H * 0.5, gap: 0.004, pull: (p) => (p.y > eye.y ? V(side * 0.8, -0.7, -0.35) : V(side * 0.1, -1, -0.1)) }), { wide: wide * 0.22, loose: 0.5, hold: (u) => 1 - 0.4 * u }); continue; } // a few fine hairs that came loose
     const L = long * (0.75 + 0.35 * r.r), steps = Math.max(9, Math.round(L / 0.028)), parted = style === "part", amp = 0.55 * wave;
     add(r, grow(field, r, { long: L + (r.p.y - h.chin) * 0.6, steps, lift: parted ? 0.25 : 0.5, stiff: 0.45, hug: parted ? 0.006 : 0.014, above: eye.y - H * 0.35, gap: 0.004 + (parted ? 0.012 : 0.02) * r.s, pull: (p, i, u) => {
       const over = p.y > eye.y + H * 0.3 && p.z > middle.z - H * 0.75, w = Math.sin(u * L * 42 + phase) * amp * smooth(0.12, 0.5, u), away = parted ? V(side * 0.75, -0.55, -0.62) : V(side * (0.42 + bend * 0.2), 0.1 * front - 0.3, -1.05);
@@ -104,7 +106,7 @@ export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.
     const L = long, n = 30, R = H * 0.15 * knot, path = [], q = [0, 0, 0]; for (let j = 0; j <= n; j++) { const u = j / n, y = up.y - 0.01 - L * u; q[0] = 0.012 * Math.sin(u * 4); q[1] = y; q[2] = up.z - 0.012 - 0.035 * Math.sin(Math.min(1, u * 2) * Math.PI / 2); field.out(q, R * 1.1, 0.14); path.push(V(...q)); } for (let r = 0; r < 6; r++) for (let j = 1; j < n; j++) path[j].lerp(path[j - 1].clone().add(path[j + 1]).multiplyScalar(0.5), 0.5);
     for (let i = 0; i < 540; i++) { const rope = i % 3, a = rnd() * 6.283, b = Math.sqrt(rnd()) * R * 0.62, points = [], normals = []; for (let j = 0; j <= n; j++) { const u = j / n, t = u * L * 42 + rope * 2.094, thin = (1 - 0.55 * u) * (u > 0.93 ? 0.6 + (u - 0.93) * 9 * rnd() : 1), x = Math.sin(t) * R * 0.75 + Math.cos(a) * b, z = Math.sin(t * 2) * R * 0.32 + Math.sin(a) * b; points.push(path[j].clone().add(V(x * thin, 0, z * thin))); normals.push(V(Math.cos(a) + Math.sin(t) * 0.7, 0.1, Math.sin(a) - 0.25).normalize()); } out.push({ points, normals, wide: wide * 0.9, dark: 0.5 + 0.5 * rnd(), u: rnd() * 0.5, span: 0.5, seed: 7, loose: 0.35, hold: (u) => 1 - smooth(0.02, 0.22, u) }); } }
   // No strand hangs over the face
-  const clear = out.filter((q) => !q.points.some((v) => v.z > eye.z - 0.035 && v.y < eye.y + H * 0.5 && v.y > h.chin - H * 0.5 && Math.abs(v.x) < H * 0.6));
+  const clear = out.filter((q) => !q.points.some((v) => (v.z > middle.z + H * 0.42 && v.y < eye.y + H * 0.3 && v.y > h.chin - H * 0.3) || v.z > eye.z - 0.035 && v.y < eye.y + H * 0.5 && v.y > h.chin - H * 0.5 && Math.abs(v.x) < H * 0.6));
   const s = new Strands(clear, strandMaterial(colour, { shine, ...(tone && { tone }) })); s.head = h; s.knot = up; s.scalp = list; return s;
 };
 
@@ -115,6 +117,6 @@ export const growBeard = (person, { style = "full", colour = "#120c0a", long = 0
   const list = roots(body, count, where, seed); for (const r of list) { const lip = r.p.y > mouth + H * 0.04 && Math.abs(r.p.x) < H * 0.36, side = Math.sign(r.p.x || 1), centre = 1 - clamp(Math.abs(r.p.x) / (H * 0.6)), L = lip ? Math.min(long, 0.026) * (0.7 + r.r * 0.5) : long * (0.45 + 0.75 * centre) * (0.75 + r.r * 0.5), steps = Math.max(4, Math.round(L / 0.02)); const ph = r.s * 6;
     out.push({ ...grow(field, r, { long: L, steps, lift: 0.45, stiff: 0.45, gap: 0.0015 + 0.004 * r.s, pull: (p, i, u) => (lip ? V(side * 1.1, -0.65, 0.12) : V(-r.p.x * (long > 0.12 ? 3 * u : 0) + Math.sin(u * L * 60 + ph) * wave * 0.5, -1, 0.22 * (1 - u) + 0.1)) }), wide: wide * (0.7 + 0.6 * r.r), dark: 0.6 + 0.4 * r.s, u: r.r * 0.6, span: 0.35, seed: ph, hold: long > 0.12 ? (u) => 1 - 0.4 * u : undefined, loose: long > 0.12 ? 0.5 : 0, lip }); }
   if (style === "moustache") for (const q of out) for (const v of q.points) if (Math.abs(v.x) < H * 0.5) v.y = Math.max(v.y, mouth - H * 0.02 - 0.25 * Math.max(0, Math.abs(v.x) - H * 0.3)); else v.y += (Math.abs(v.x) - H * 0.5) * 1.3;
-  return Object.assign(new Strands(out, strandMaterial(colour, { cut: 0.3, shine: 0.6 })), { scalp: list });
+  return Object.assign(new Strands(out, strandMaterial(colour, { cut: 0.3, shine: 0.15 })), { scalp: list });
 };
 export { CHEST, HEAD, NECK };

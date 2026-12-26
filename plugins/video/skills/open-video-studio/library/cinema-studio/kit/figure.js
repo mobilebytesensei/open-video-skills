@@ -68,6 +68,7 @@ export const makeFigure = async (people, spec) => {
   f.add("body", parts.body, skinMaterial(await skinPicture(person, { ...spec.skin, shades }), spec.skin));
   f.add("eyes", parts.eyes, await eyeMaterial(spec.eyes || "darkbrown")); f.add("cornea", parts.eyes, corneaMaterial());
   const mouth = async (part, colour, rough) => new THREE.MeshStandardMaterial({ map: await picture(part.material.diffuse), color: colour, roughness: rough, alphaTest: 0.3 });
+  for (let i = 0; i < parts.tongue.position.length; i += 3) { parts.tongue.position[i + 1] -= 0.0045; parts.tongue.position[i + 2] -= 0.006; }
   f.add("teeth", parts.teeth, await mouth(parts.teeth, "#e6d6bc", 0.4)); f.add("tongue", parts.tongue, await mouth(parts.tongue, "#c07a78", 0.5));
   const strands = async (part, colour, cut) => hairMaterial(await picture(part.material.dye || part.material.diffuse), colour, cut);
   if (parts.brows) f.add("brows", parts.brows, await strands(parts.brows, spec.browColour || spec.hairColour || "#17110e", 0.35));
