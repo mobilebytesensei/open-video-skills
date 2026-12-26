@@ -135,6 +135,8 @@ export default ({ stage, look }) => {
     },
   };
 
+  /** What the clothes, the hair and the tail are drawn with. The 3D stage (solid-sheru.js) uses the same tools, and turns every shape into a solid one. */
+  const tools = (c, k, p, q) => ({ c, k, p, q, mix, NIGHT, GOLD, S: (path, f, x) => S(c, k, path, f, x), line: (f, w, path) => line(c, k, f, w, path), dot: (...v) => dot(c, k, ...v), curve: (v) => () => curve(c, v), poly: (v) => () => poly(c, v), lock: (...v) => lock(c, k, ...v), mane: (v) => mane(c, k, p, v), faint: (a, f) => faint(c, a, f), at: (x, y, t, f, sx = 1, sy = sx) => at(c, x, y, t, sx, sy, f), hash, clamp, oval: (...v) => () => oval(c, ...v), box: (...v) => () => { c.beginPath(); c.roundRect(...v); } });
   /**
    * A whole grown-up. tall: centimetres to the top of the head or mane. head: the size of the head. top: how far the head rises over its middle.
    * sw, ww, hw: half the shoulders, waist and hips. legs: how much of the height is leg. arm, leg: half the thickness.
@@ -142,7 +144,7 @@ export default ({ stage, look }) => {
   const person = (o) => {
     const q = { head: 1, top: 78, sw: 90, ww: 56, hw: 56, legs: 0.5, arm: 20, leg: 28, neck: 14, reach: 1, paw: 1, sleeve: 1, eye: {}, ...o }, T = q.tall * UNITS;
     const draw = (c, p, k) => at(c, 0, -30 * (p.sit || 0), 0, SCALE, SCALE, () => {
-      const kit = { c, k, p, q, mix, NIGHT, GOLD, S: (path, f, x) => S(c, k, path, f, x), line: (f, w, path) => line(c, k, f, w, path), dot: (...v) => dot(c, k, ...v), curve: (v) => () => curve(c, v), poly: (v) => () => poly(c, v), lock: (...v) => lock(c, k, ...v), mane: (v) => mane(c, k, p, v), faint: (a, f) => faint(c, a, f), at: (x, y, t, f, sx = 1, sy = sx) => at(c, x, y, t, sx, sy, f), hash, clamp, oval: (...v) => () => oval(c, ...v), box: (...v) => () => { c.beginPath(); c.roundRect(...v); } };
+      const kit = tools(c, k, p, q);
       const sit = p.sit || 0, walk = p.step ? 1 : 0, f = p.step * TAU, bob = walk * Math.cos(f * 2) * 5, breathe = Math.sin(p.time * 1.5 + p.seed) * 2.4, sway = Math.sin(p.time * 0.8 + p.seed) * 2.4, shift = (q.shift || 0) * (walk || sit ? 0 : 1);
       const headY = -T + q.top * q.head + sit * 0.3 * T * q.legs, shoulder = headY + 72 * q.head + q.neck - breathe * 0.6, hip = -T * q.legs + sit * 0.3 * T * q.legs, body = hip - shoulder, m = { headY, shoulder, hip, body, T, shift, sway }; Object.assign(kit, m);
       const headOn = (f) => at(c, sway * 0.5 + p.look[0] * 3 + (q.lead || 0), headY + p.look[1] * 2 + bob * 0.5, p.turn * 0.8 + (p.look[0] || 0) * 0.02 + (p.tilt || 0), q.head, q.head, f);
@@ -191,7 +193,7 @@ export default ({ stage, look }) => {
     });
     /** Where the shoulders, the waist and the side of the hips are, for a pose that puts a hand there. */
     const chest = -T + (q.top + 72) * q.head + q.neck, low = -T * q.legs, build = { shoulder: chest * SCALE, waist: (low - (low - chest) * 0.04) * SCALE, hip: q.hw * SCALE };
-    return { height: T * SCALE, size: 1, kind: "person", tall: q.tall, paw: q.fur, label: q.label, short: q.short || q.label.split(",")[0], build, tags: ["animal", "adult", "tall", ...(q.tags || [])], draw };
+    return { height: T * SCALE, size: 1, kind: "person", tall: q.tall, model: { kind: "tall", q, tools }, paw: q.fur, label: q.label, short: q.short || q.label.split(",")[0], build, tags: ["animal", "adult", "tall", ...(q.tags || [])], draw };
   };
   return { person, S, line, dot, mix, NIGHT, GOLD };
 };
