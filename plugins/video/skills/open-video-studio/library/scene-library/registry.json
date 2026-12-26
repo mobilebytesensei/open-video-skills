@@ -48600,7 +48600,12 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/universal-form.webp"
+    "preview": "previews/parts/scenes/universal-form.webp",
+    "fields": [
+     "stage",
+     "arjuna",
+     "speaks"
+    ]
    },
    {
     "id": "palm-leaf-verse",
@@ -48611,7 +48616,13 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/palm-leaf-verse.webp"
+    "preview": "previews/parts/scenes/palm-leaf-verse.webp",
+    "fields": [
+     "lines",
+     "meaning",
+     "place",
+     "who"
+    ]
    },
    {
     "id": "conch-call",
@@ -48622,7 +48633,10 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/conch-call.webp"
+    "preview": "previews/parts/scenes/conch-call.webp",
+    "fields": [
+     "people"
+    ]
    },
    {
     "id": "soldier-wheel",
@@ -48633,7 +48647,12 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/soldier-wheel.webp"
+    "preview": "previews/parts/scenes/soldier-wheel.webp",
+    "fields": [
+     "who",
+     "title",
+     "enter"
+    ]
    },
    {
     "id": "soul-journey",
@@ -48644,7 +48663,10 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/soul-journey.webp"
+    "preview": "previews/parts/scenes/soul-journey.webp",
+    "fields": [
+     "people"
+    ]
    },
    {
     "id": "epic-family",
@@ -48655,7 +48677,12 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/epic-family.webp"
+    "preview": "previews/parts/scenes/epic-family.webp",
+    "fields": [
+     "title",
+     "rows",
+     "mark"
+    ]
    },
    {
     "id": "two-sides",
@@ -48666,7 +48693,11 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/two-sides.webp"
+    "preview": "previews/parts/scenes/two-sides.webp",
+    "fields": [
+     "left",
+     "right"
+    ]
    },
    {
     "id": "divine-sight",
@@ -48677,7 +48708,12 @@
      "gita"
     ],
     "since": "2.36.0",
-    "preview": "previews/parts/scenes/divine-sight.webp"
+    "preview": "previews/parts/scenes/divine-sight.webp",
+    "fields": [
+     "who",
+     "listener",
+     "shows"
+    ]
    }
   ],
   "captions": [
@@ -61131,6 +61167,11 @@
     "id": "universal-form",
     "label": "The Universal Form",
     "about": "Krishna grows into the form of chapter 11, with countless arms, faces and suns. options: stage (rise, full, time, gentle), arjuna: false hides Arjuna",
+    "fields": [
+     "stage",
+     "arjuna",
+     "speaks"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61143,6 +61184,12 @@
     "id": "palm-leaf-verse",
     "label": "A verse on a palm leaf",
     "about": "The verse is written with a quill, and its meaning follows. options: lines (up to 4), meaning, place, who",
+    "fields": [
+     "lines",
+     "meaning",
+     "place",
+     "who"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61158,6 +61205,9 @@
     "id": "conch-call",
     "label": "The call of the conches",
     "about": "One hero after another blows a conch. options: people (up to 6) with who, name and back",
+    "fields": [
+     "people"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61179,6 +61229,11 @@
     "id": "soldier-wheel",
     "label": "The wheel of soldiers",
     "about": "Seven turning rings from above, and one young hero goes in. options: who, title, enter: false",
+    "fields": [
+     "who",
+     "title",
+     "enter"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61189,6 +61244,9 @@
     "id": "soul-journey",
     "label": "The journey of the soul",
     "about": "A light goes from one body to the next, like a change of clothes. options: people (2 to 6)",
+    "fields": [
+     "people"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61205,6 +61263,11 @@
     "id": "epic-family",
     "label": "A family tree",
     "about": "Portraits that grow row by row. options: title, rows (up to 5 lists of { who, name, of }), mark",
+    "fields": [
+     "title",
+     "rows",
+     "mark"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61226,6 +61289,10 @@
     "id": "two-sides",
     "label": "Two sides",
     "about": "Who stands on which side. options: left and right with title, people (up to 9) and note",
+    "fields": [
+     "left",
+     "right"
+    ],
     "tags": [
      "epic",
      "gita"
@@ -61253,6 +61320,11 @@
     "id": "divine-sight",
     "label": "The sight of Sanjaya",
     "about": "A teller sees a far place in a circle of light. options: who, listener, shows (world, light, cast, framing)",
+    "fields": [
+     "who",
+     "listener",
+     "shows"
+    ],
     "tags": [
      "epic",
      "gita"
