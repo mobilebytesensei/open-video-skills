@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.29.0
+
+- **The family of Sheru Bhai**: a whole jungle series of grown-up animals. Nine who walk upright and talk (Sheru the lion, Hirani the deer, Bunty the monkey, Shamsher the tiger, Golu the bear, Raja Kesari, Rani Maa, Shera the panther, Kaalu the hyena), five real animals on four legs, and four places: Sheru's Adda, the lotus pond, the tea stall and the dark hills.
+- **Real 3D in the browser**: the scene `sheru-3d` shows four of them as 3D models with light, shadow and moving lips. The 3D engine loads only in films that use it.
+- **Eight new looks** for every film: `watercolour`, `chalk`, `neon`, `riso`, `truckart`, `embroidery`, `silentfilm` and `filmposter`.
+- **17 new Hindi templates**, each a different kind of film: comedy, 3D advice, film trailer, truck shayari, love story, folk tale, shadow play, disco, silent film, school, video game, family drama, greeting, duel, mystery and a quote.
+- New scene `sheru-card`, a title card for silent films. A scene can now load what it needs before the first picture.
+
 ## 2.28.0
 
 Old recipes draw exactly the same pictures.
