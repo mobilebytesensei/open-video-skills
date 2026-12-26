@@ -2,6 +2,13 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## Next
+
+Old recipes draw exactly the same pictures.
+
+- **A template that was made in a 3D style is left out without `webgl`** (#219). `offered()` hid the style, but still offered the template and drew it flat. Films that people already have still play.
+- Fixed: `adopt.mjs` took an application's own files beside the older release, such as `package.json`, for files that the new release dropped (#219).
+
 ## 2.36.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
