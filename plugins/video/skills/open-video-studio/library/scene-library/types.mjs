@@ -25,7 +25,7 @@ export interface Limits { shots?: number; seconds?: number; caption?: number; ta
 export interface Options { quality?: number; speech?: SpeechLine[] | null; sounds?: unknown; limits?: Limits }
 export interface Timing { seconds: number; frames: number; fps: number; shots: { shot: number; start: number; seconds: number }[]; lines: { line: number; shot: number; speaker: string; text: string; start: number; seconds: number }[]; chapters: { shot: number; title: string; start: number }[] }
 export interface Template { id: string; title: string; inputs: { key: string; label: string; value: string; type?: string }[]; film: Recipe }
-export interface Change { hero?: string; place?: World; /** The art style, or a design for a film made of boards and layouts. */ style?: Look | DesignName; /** @deprecated The older name of style. It still works. */ look?: Look | DesignName; format?: Shape; music?: Music; voice?: Voice; /** One voice for each speaker: { narrator: "am_adam", owl: "bm_george" }. The ids are in defaults.speakers of catalogue.json. */ voices?: Record<string, string>; language?: Language; accent?: string }
+export interface Change { hero?: string; place?: World; /** The art style, or a design for a film made of boards and layouts. */ style?: Look | DesignName; /** @deprecated The older name of style. It still works. */ look?: Look | DesignName; format?: Shape; music?: Music; voice?: Voice; /** Another character for a role: { owl: "panda" }. The roles are in defaults.roles of catalogue.json. */ characters?: Record<string, string>; /** The style of the captions, from captions of catalogue.json. */ closed?: Closed | "none"; /** One voice for each speaker: { narrator: "am_adam", owl: "bm_george" }. The ids are in defaults.speakers of catalogue.json. */ voices?: Record<string, string>; language?: Language; accent?: string }
 export const RELEASE: string; export const RECIPE: number; export const LIMITS: Record<"short" | "long", Required<Limits>>;
 export function normalise(recipe: Recipe | unknown, options?: { limits?: Limits }): { film: Recipe; notes: string[] };
 export function migrate(recipe: unknown): Recipe; export function codeOf(recipe: Recipe): string;
@@ -70,6 +70,16 @@ export function blueprintFile(kinds?: unknown): { about: string; version: number
 /** What is clearly wrong with a first line. Empty does not mean that it is good. */
 export function hookFaults(line: string, options?: { words?: string; language?: string; kind?: string }): string[];
 export function create(input: CreateInput, library: WriterFiles): Promise<Created>;
+/** What a person has chosen until now. The words are the names of names.json. */
+export interface Picked { way?: "template" | "story"; kind?: string; language?: string; template?: string; /** The person's own idea, story or script. */ story?: string; words?: Record<string, string>; /** { role: character }. Before a story is written, the only role is main. */ characters?: Record<string, string>; place?: string; style?: string; /** { speaker: voice } */ voices?: Record<string, string>; music?: string; captions?: string; colour?: string; shape?: Shape; /** The answer of create(). */ made?: Pick<Created, "film" | "source" | "words"> & Partial<Created> }
+export type Label = { en: string; [language: string]: string };
+export interface Step { id: string; label: Label; about: Label; /** The list of catalogue.json that the options belong to. */ list: string; needed: boolean; /** The name of the option "none". */ none?: Label; options?: string[]; best?: string[]; value?: string; from?: "you" | "template" | ""; roles?: { id: string; label: Label; value: string; from: string; main?: boolean; speaks?: boolean }[]; fields?: { key: string; label: Label; type: string; value: string; from: string; max?: number; optional?: boolean }[] }
+export interface PickProblem { step: string; value: string; text: string }
+/** What to show, in order. catalogue is catalogue.json. */
+export function steps(catalogue: unknown, picked?: Picked): { way: string; steps: Step[]; next: string; problems: PickProblem[] };
+/** The call that makes the film of these choices. */
+export function requestFrom(catalogue: unknown, picked?: Picked): { use: "open"; template: string | Template; words: Record<string, string>; change: Change; problems: PickProblem[] } | { use: "create"; input: CreateInput; problems: PickProblem[] } | { use: ""; next: string; problems: PickProblem[] };
+export function rowOf(recipe: Recipe, catalogue: unknown): Record<string, unknown>;
 /** A look at the pictures: draw the times of lookTimes(), two for each shot side by side, and improve() makes the weak shots again. No word changes. */
 export interface Still { type: "image/jpeg" | "image/png" | "image/webp"; /** base64, without the data: part */ data: string }
 export function lookTimes(recipe: Recipe, options?: Options): { shot: number; times: number[] }[]; export function lookQuestion(recipe: Recipe, options?: { prompt?: string }): Question;
