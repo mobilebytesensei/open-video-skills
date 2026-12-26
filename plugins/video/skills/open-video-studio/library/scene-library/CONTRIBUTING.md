@@ -27,6 +27,8 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, `meter()`, and `fold()`, which keeps a schema small enough for a model |
+| `answers.js` | Keeps answers for later, and sends the questions of many films in batches |
+| `language.js` | A finished film in another language, with the same shots |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `revise.js` | Changes a film after a written note, and sets how a character talks and moves |
 | `series.js` | Plans a series and its episodes from a premise or a person's own story, and remembers new people |

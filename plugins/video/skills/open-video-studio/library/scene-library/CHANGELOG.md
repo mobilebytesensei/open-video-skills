@@ -16,6 +16,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 Old recipes draw exactly the same pictures, and every older name still works.
 
 - Fixed: in the 3D styles, somebody who speaks angrily in a close shot no longer jerks from picture to picture. The camera shakes less, and nobody stamps when the feet are not in the picture. This starts with films made with 2.38.0. A film that was saved before keeps its pictures.
+- **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
+- **Ask once, and pay less for what can wait** (#188). `keepAnswers(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
+- Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
 
 ## 2.37.0
 
