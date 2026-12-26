@@ -6,6 +6,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.24.0
+
+Old recipes draw exactly the same pictures.
+
+- `skills.json` has a new category, `publish` (After the film), with six skills: Publish Kit, Thumbnail and Cover, Before You Post, Series Planner, What to Change Next and Another Language. All but one run on a website with only the Claude API.
+- The model knows that a thing can have a crack.
+
 ## 2.23.0
 
 Old recipes draw exactly the same pictures.

@@ -1,0 +1,24 @@
+{
+  "category": "publish",
+  "website": "text",
+  "label": "What to Change Next",
+  "summary": "Reads your numbers, finds where viewers leave, and gives one change for the next video",
+  "best_for": "Channels with five or more videos",
+  "limits": "With fewer than five videos it can only give hints. It cannot promise views",
+  "needs": "Your numbers: a table, a file or screenshots",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Look at my results",
+      "do": "Ask for the numbers of the last videos, then follow the workflow"
+    },
+    {
+      "label": "Why did this video do badly?",
+      "do": "Ask for its numbers and those of a few others, then do steps 1 to 3"
+    },
+    {
+      "label": "What should I make next?",
+      "do": "Do the whole workflow, and start the answer with step 5"
+    }
+  ]
+}

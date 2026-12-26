@@ -1,0 +1,24 @@
+{
+  "category": "publish",
+  "website": "text",
+  "label": "Publish Kit",
+  "summary": "Titles, captions, descriptions and hashtags for every platform, in the language of the film",
+  "best_for": "A finished video that needs words on several platforms",
+  "limits": "It cannot promise views. Platform limits change, and the list is from December 2026",
+  "needs": "The script or the film",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Write everything for my video",
+      "do": "Ask for the film or script and the platforms, then follow the workflow"
+    },
+    {
+      "label": "Give me five titles",
+      "do": "Do steps 1 and 2 only"
+    },
+    {
+      "label": "Fix my caption",
+      "do": "Ask for the caption and the platform, name what is weak, and write a new one"
+    }
+  ]
+}

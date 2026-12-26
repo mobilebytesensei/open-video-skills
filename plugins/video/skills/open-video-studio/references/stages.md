@@ -71,3 +71,20 @@ Animation needs no image or video AI, but it needs design. Never settle for the 
 - **Choosing:** Final Cut builds the whole video. Join and Export suits clips that are already final. Edit Real Footage suits filmed material.
 - **Music and sounds:** suggest them from the mood of each part. Use only music that the user may publish.
 - **Check:** look at the contact sheet, listen to the start, middle and end, and check that the captions are correct and clear of faces.
+
+## 6. After the film
+
+- **Takes:** the finished video, its script or `film.json`, the platforms, and later the results.
+- **Makes:** titles, captions, a thumbnail and a cover, a list of what to change before posting, the plan of a series, or the film in another language.
+
+| The user | Skill |
+| --- | --- |
+| Is ready to post | Publish Kit, then Thumbnail and Cover, then Before You Post |
+| Asks whether they may post it, about the AI label or about films for children | Before You Post |
+| Has one good video and asks what comes next | Series Planner |
+| Shares numbers, or is unhappy with the views | What to Change Next |
+| Wants a second audience | Another Language |
+
+- **Order:** the words before the picture, because the words on the cover must not repeat the title. The rules check comes last.
+- **Posting:** the user posts, or says yes to the exact text and place first.
+- **Check:** the title and the cover promise only what the film shows.

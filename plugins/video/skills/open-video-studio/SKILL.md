@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 39 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; or wants to create or share a video skill.
+description: One studio for videos and stories, with 45 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -9,9 +9,9 @@ metadata:
 
 # Open Video Studio
 
-The user brings an idea. You take it through five stages, recommend the best skill for each one, and stop for approval before moving on. Each stage is done by a skill, not by you from memory.
+The user brings an idea. You take it through six stages, recommend the best skill for each one, and stop for approval before moving on. Each stage is done by a skill, not by you from memory.
 
-**Idea → 1 Story → 2 Voice → 3 Direction → 4 Pictures, clips or animation → 5 Final cut → Finished video**
+**Idea → 1 Story → 2 Voice → 3 Direction → 4 Pictures, clips or animation → 5 Final cut → Finished video → 6 After the film**
 
 Talk to the user in their language. Keep every message short and use plain words. They may never have made a video before.
 
@@ -25,6 +25,8 @@ Talk to the user in their language. Keep every message short and use plain words
 - **"Show me templates":** open `library/scene-library/registry.json`. Ask for the visual type first (2D cartoon, documentary board or 3D film), then filter by purpose, mood, language and length, and offer three with their previews. Each type in `visuals` names the skill that makes it.
 - **A finished script, a series with the same cast, another art style, or close-ups and charts in a cartoon:** open `scene-library` and follow Direct it like a film.
 - **A website or app that makes videos through the Claude API:** open `scene-library` and follow Use it on a website. Its `registry.json` lists every template and part, and `skills.json` lists every skill and what a website can run.
+- **A finished video:** go to stage 6. Offer the words and the cover for posting, a check of the platform rules, another language, or a series.
+- **Numbers of published videos,** or "why did this get no views": open `results-to-next-episode`.
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
 
@@ -86,7 +88,7 @@ Each built-in skill is a folder in `library/`, beside this file, with its instru
 
 ## Run each stage
 
-For stages 1 to 5:
+For each stage:
 
 1. Recommend, and let the user choose. Skip this if they chose to use all recommendations.
 2. Open the chosen skill and give it everything already decided, so that it does not ask again.
@@ -114,7 +116,8 @@ my-video/
 ├── 2-voice/        voice.wav, captions.json
 ├── 3-direction/    characters, shot list, look
 ├── 4-footage/      prompts, pictures, clips
-└── 5-final/        story.json, contact sheet, finished video
+├── 5-final/        story.json, contact sheet, finished video
+└── 6-publish/      titles, captions, covers, rules check, results
 ```
 
 Record in `project.md`: the idea, language, audience, length, shape, look, budget, whether it will earn money, the skill used at each stage, what is approved, and what is next.
@@ -123,6 +126,6 @@ Without file access, such as in a phone chat, give the same information as a sho
 
 ## Finish
 
-Deliver the video, a title, a description and tags in the video's language. List the voices, models, music and sources used, with any credit or licence limits that apply. Offer the next idea, another language, or a shorter version.
+Deliver the video. Then offer stage 6: `publish-kit` for the words, `thumbnail-and-cover` for the picture and `platform-rules-check` before the upload. If the user wants nothing more, still give a title, a description and tags in the video's language. List the voices, models, music and sources used, with any credit or licence limits that apply. Offer the next idea, another language, or a shorter version.
 
 To add or change a skill in the shared collection, follow `CONTRIBUTING.md` in `https://github.com/mobilebytesensei/open-video-skills`.
