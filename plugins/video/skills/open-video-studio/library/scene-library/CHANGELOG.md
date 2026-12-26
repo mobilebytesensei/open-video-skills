@@ -11,6 +11,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Thoughts, silence and voices over the picture.** A line of `talk` can have `thought: true` (heard, with a closed mouth) and `wait` (seconds of silence before it). A shot can have `teller`: the character who says the caption without being in the picture. A cut can have `after`: seconds after a line has begun.
 - **Films from a screenplay.** `screenplay(text)` in `scene-host.js` turns plain text into a recipe, without a model, for 30 seconds or for 30 minutes. `measure(film)` counts minutes, cuts and lines. On a computer: `node screenplay.mjs film.txt film.json`.
 - **14 new templates** of the kind `devotional`, seven stories in English and in Hindi, such as `gita-first-question` and `mahabharata-karna`.
+- **Every speaker has a nature and a weight.** `node record.mjs --list lines.json` now also writes `by`, `weight`, `how`, `direction` and `after` for each line, for an actor or a voice model that can act. It works for every template.
 - A long template with `coverage` can be up to half an hour long. `lengths` in `catalogue.json` says so.
 
 ## 2.36.0
