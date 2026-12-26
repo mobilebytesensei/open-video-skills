@@ -126,6 +126,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
+- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
 
 ## Change a film after a note
 
@@ -225,12 +226,14 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+- **Launch films, adverts and sacred stories** get rules of their own by their `kind`. Send the real prices, dates and claims in `prompt` or `facts`: in a film of the kind `product`, one that is not there is written again. Your own check: `kindFaults(film, { kind, given })`.
+- **Long films:** `made.watch` has `news` (when something new happens), `still` (the longest stretch without it), `chapters` and `faults`. `chapterPlan(seconds)` is the outline for up to an hour, also for a film that you write without `create()`. `watchCheck(film)` reads any recipe. None of these asks a model. They help an editor, and are no forecast.
 - **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
 - **`made.hook.next`** is the second line. It has to pay something back at once.
 
 ## Hooks for a series, a channel or a universe
 
-A hook is a question that the viewer carries. The library finds one on seven levels: universe, channel, series, character, episode, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
+A hook is a question that the viewer carries. The library finds one on eight levels: universe, channel, series, character, episode, chapter, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
 
 ```js
 const { hooks, episodes, problems } = await buildHooks({ premise: "A repair shop in a hill town where everybody lies", total: 12, count: 5, language: "en" }, { ask });
@@ -272,7 +275,8 @@ fill(template, words, { pictures: [shop, { src: street, use: "backdrop", shot: 3
 ```
 
 - **`pictures`:** up to 12 addresses. Empty frames of the template are filled first. After that a picture goes behind the people, beside them, or softly under the words, and never over a face where there is room beside it. `defaults.pictures` says how many a template takes. `use` ("backdrop" or "item") and `shot` are wishes. A picture without a place is left out, and `notes` of the filled recipe, or of `open()`, says so.
-- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers. A square PNG with a clear background looks best.
+- **A product launch** has a place for the product and one for the screen of an app. The first photo goes into every shot that shows the product, so it stays the same thing all through the film, and the logo also takes the place of the drawn name and stands on the end card. `near` on a screenshot, from 0 (top) to 1 (bottom), goes close to that part of it, so that its text can be read. `accent` colours every scene of such a film. A photo of the product with a clear background looks best.
+- **`logo`:** one address, or `{ src, corner }`. It is in the same corner of every shot, inside the part that no app covers, and big opening words stay below it. A square PNG with a clear background looks best.
 - An address is `https://…` with CORS allowed for your page, or `data:image/…`. `open().ready` rejects when one is missing. Tell your users to send only pictures that they may use.
 - **`captions`:** an id from `captions` (how the spoken words look) or `captionBoxes` (the box with the written line). `clean` and `neon` are in both lists, and here they mean the box. Use `closed` for the spoken words.
 
@@ -450,7 +454,8 @@ import { create, episodeInput, planSeries } from "./scene-host.js";
 const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
 plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
 plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
-plan.problems;   // empty when every episode was found
+plan.problems;   // empty when every episode was found, and every person and place is in the library
+plan.wanted;     // [{ kind, name, usedInstead, shot: 0 }]: a camel in the premise that is played by a dog
 
 const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
 const more = await planSeries({ plan, count: 25 }, { ask, films, kinds });   // numbers 26 to 50, with the same people
@@ -463,7 +468,7 @@ plan.episodes.push(...more.episodes);
 - **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
 - `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
 - **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
-- Every person keeps one look and one voice, chosen when the series is planned.
+- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice.
 
 ## Pickers, labels and results
 
