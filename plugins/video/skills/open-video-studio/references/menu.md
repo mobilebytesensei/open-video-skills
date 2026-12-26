@@ -737,7 +737,7 @@ Open: `library/product-launch/GUIDE.md`. Launch videos for something new: teaser
 
 ### Ramayana Universe
 
-Open: `library/ramayana-universe/GUIDE.md`. Cinematic films of the whole Ramayana: over 100 people, animals, armies and 31 places.
+Open: `library/ramayana-universe/GUIDE.md`. Cinematic films of the whole Ramayana: over 150 people, animals, armies and 32 places.
 
 - **Best for:** Reels of 30 seconds to 3 minutes, a series, or a directed film of 15 to 30 minutes, in Hindi or English.
 - **Limits:** Slow to draw: about 3 hours for 2 minutes. Follows Valmiki and needs care with a holy text.

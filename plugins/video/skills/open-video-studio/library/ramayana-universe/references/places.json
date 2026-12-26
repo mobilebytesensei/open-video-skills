@@ -51,6 +51,43 @@
   },
   {
    "id": "ayodhya-palace",
+   "name": "The palace of Ayodhya",
+   "hindi": "अयोध्या का राजमहल",
+   "books": [
+    1,
+    2,
+    6
+   ],
+   "kind": "room",
+   "what": "The great hall of King Dasharatha, where Rama is chosen and later crowned.",
+   "text": [
+    {
+     "fact": "The kings of the land sit before Dasharatha when he asks for their word on Rama",
+     "from": "2.1 and 2.2"
+    },
+    {
+     "fact": "Rama sits on the jewelled throne at the end",
+     "from": "6.128"
+    }
+   ],
+   "look": "A hall of warm stone with arches, long cloths and one golden throne.",
+   "light": "Sun from high openings by day, standing lamps by night.",
+   "colours": [
+    "#c8a878",
+    "#7a1420",
+    "#d9a441",
+    "#2a1a14"
+   ],
+   "sound": "Steps on marble and a voice that comes back from the walls.",
+   "scenes": [
+    "the king's question",
+    "the farewell",
+    "the crown"
+   ],
+   "ours": "The cloths, the colours and the plan of the hall."
+  },
+  {
+   "id": "kaikeyi-chamber",
    "name": "Kaikeyi's anger room",
    "hindi": "कोपभवन",
    "books": [

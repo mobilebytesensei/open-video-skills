@@ -1,6 +1,6 @@
 ---
 name: ramayana-universe
-description: Makes cinematic films from the Ramayana with real-looking 3D people who act, talk, think and touch, in Hindi, English or another language. Holds over 150 people, all main animals, two armies, 31 places, the whole story with verse numbers, ready films and rules of respect. Use for a Ramayana reel, a scene with Rama, Sita, Hanuman or Ravana, a bhakti or mythology series, or a directed film of 15 to 30 minutes.
+description: Makes cinematic films from the Ramayana with real-looking 3D people who act, talk, think and touch, in Hindi, English or another language. Holds over 150 people, all main animals, two armies, 32 places, the whole story with verse numbers, ready films and rules of respect. Use for a Ramayana reel, a scene with Rama, Sita, Hanuman or Ravana, a bhakti or mythology series, or a directed film of 15 to 30 minutes.
 license: MIT
 metadata:
   author: mobilebytesensei
@@ -24,7 +24,7 @@ A world for films, built from one study of the whole Valmiki Ramayana. The peopl
 | `references/sources.md` | Texts, how verses are numbered, how sure we are |
 | `cast.js` | The people as 3D figures, and the animals |
 | `more.js` | 85 smaller parts, from Narada to Sulochana, and 17 people for crowds |
-| `places.js` | The 31 places, each at any time of day |
+| `places.js` | The 32 places, each at any time of day |
 | `films/` | Ready films, and `screenplay.js`, which joins a screenplay with this world |
 
 ## Ready films
@@ -39,6 +39,7 @@ Draw them as `../cinema-studio/GUIDE.md` says, for example:
 
 ```bash
 node ../cinema-studio/render.mjs sheet films/the-sandals-hi.txt --out sheet.jpg
+node check.mjs     # checks every person, place and screenplay in a second, without drawing
 ```
 
 ## Make your own
@@ -70,7 +71,7 @@ Use the id of a person, and add a form after a line: `rama-forest`, `sita-ashoka
 **Animals and beings:** jatayu, sampati, kabandha, garuda, golden-deer, deer, stag, horse, chariot-horse, sacred-horse, elephant, royal-elephant, airavata.
 **Things:** diya, campfire, fire-altar, throne, ferry-boat, war-chariot, rama-sandals, waterpot, vanara-army and rakshasa-army (with stand, march, run, cheer, fight, carry or sit).
 
-**Places:** ayodhya, ayodhya-palace, sarayu, tamasa, mithila, gautama-hermitage, siddhashrama, shringaverapura, prayaga, chitrakuta, dandaka, panchavati, janasthana-sky, pampa, rishyamuka, kishkindha, prasravana, svayamprabha-cave, mahendra, southern-ocean, setu, lanka, ravana-hall, ashoka-garden, suvela, lanka-battlefield, nikumbhila, medicine-mountain, nandigrama, pushpaka, naimisha.
+**Places:** ayodhya, ayodhya-palace, kaikeyi-chamber, sarayu, tamasa, mithila, gautama-hermitage, siddhashrama, shringaverapura, prayaga, chitrakuta, dandaka, panchavati, janasthana-sky, pampa, rishyamuka, kishkindha, prasravana, svayamprabha-cave, mahendra, southern-ocean, setu, lanka, ravana-hall, ashoka-garden, suvela, lanka-battlefield, nikumbhila, medicine-mountain, nandigrama, pushpaka, naimisha.
 
 ## Before you publish
 
