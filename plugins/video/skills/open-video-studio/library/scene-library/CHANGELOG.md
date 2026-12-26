@@ -2,6 +2,12 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.37.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Verses of the Bhagavad Gita are quoted correctly** (#209). The library has all 701 verses in Sanskrit. A wrong word, a number that belongs to another verse, and a number that does not exist are found and put right in code, without a question to the model. When a request names a verse, the model gets its true words. `node verses.mjs show 2.47` prints a verse, and `node verses.mjs check film.json` checks any film. New in `scene-host.js`: `verse`, `findVerse`, `versesNamed`, `verseFaults`, `mendVerses` and `verseText`.
+
 ## 2.36.0
 
 Old recipes draw exactly the same pictures, and every older name still works.

@@ -438,7 +438,7 @@ The hook and story method in the Scene Library was also shaped by reading [youtu
 
 Some skills go by a simpler name in the menu. Story Reel Writer adapts its five-beat method from FXJ Studio's free guide, The Story Reel Formula. The language list in Voice Studio comes from [OmniVoice](https://github.com/k2-fsa/OmniVoice).
 
-Documentary Studio draws with the Cinematic Film Engine. Its coastlines come from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. 3D Studio runs [Blender](https://www.blender.org), which you install yourself.
+Documentary Studio draws with the Cinematic Film Engine. Its coastlines come from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain. The Sanskrit text of the Bhagavad Gita in the Scene Library comes from the [Vedic Scriptures API](https://github.com/vedicscriptures) (MIT). 3D Studio runs [Blender](https://www.blender.org), which you install yourself.
 
 ## Contribute
 

@@ -12,7 +12,7 @@ export const recipeSchema = () => {
 export const SPEECH = { type: "array", description: "One entry for each spoken line, in the order of castVoices(film).", items: { type: "object", required: ["seconds"], properties: { seconds: { type: "number", exclusiveMinimum: 0 }, levels: { type: "array", description: "Loudness, 30 a second, from 0 to 1.", items: { type: "number" } }, words: { type: "array", items: { type: "object", required: ["text", "from", "to"], properties: { text: { type: "string" }, from: { type: "number" }, to: { type: "number" } } } }, mouth: { type: "array", description: "[open from 0 to 1, round from -1 to 1], 30 a second.", items: { type: "array", items: { type: "number" } } }, strong: { type: "array", description: "Seconds of the stressed words.", items: { type: "number" } } } } };
 /** Functions and values of types.d.ts that are not in scene-library.js, and the file of a release that has them. A test compares this with the files. */
 export const ELSEWHERE = {
-  "scene-host.js": ["KIND_HOOKS", "LEVELS", "chapterPlan", "chapterText", "kindFaults", "kindLineFaults", "kindRules", "watchCheck", "MANNERS_OF", "SHOTS", "VIEWERS", "addFilm", "applyChanges", "blueprint", "blueprintFile", "buildHooks", "carried", "characterFrom", "checkHooks", "checkStory", "checkWords", "chooseQuestion", "countPanel", "create", "designCharacter", "episodeInput", "faultsOf", "filmPrint", "hookFaults", "hooksQuestion", "improve", "isStory", "levelRules", "lookQuestion", "lookTimes", "manner", "mend", "nextFaults", "openHooks", "openTemplate", "panelQuestion", "plan", "planSeries", "produce", "readBlueprint", "redo", "revise", "reviseQuestion", "samplePrints", "sameness", "starterRequest", "storyQuestion", "storyText", "testOpenings", "understand", "writeQuestion"],
+  "scene-host.js": ["KIND_HOOKS", "LEVELS", "chapterPlan", "chapterText", "kindFaults", "kindLineFaults", "kindRules", "watchCheck", "findVerse", "mendVerses", "verse", "verseFaults", "verseText", "versesNamed", "MANNERS_OF", "SHOTS", "VIEWERS", "addFilm", "applyChanges", "blueprint", "blueprintFile", "buildHooks", "carried", "characterFrom", "checkHooks", "checkStory", "checkWords", "chooseQuestion", "countPanel", "create", "designCharacter", "episodeInput", "faultsOf", "filmPrint", "hookFaults", "hooksQuestion", "improve", "isStory", "levelRules", "lookQuestion", "lookTimes", "manner", "mend", "nextFaults", "openHooks", "openTemplate", "panelQuestion", "plan", "planSeries", "produce", "readBlueprint", "redo", "revise", "reviseQuestion", "samplePrints", "sameness", "starterRequest", "storyQuestion", "storyText", "testOpenings", "understand", "writeQuestion"],
   "voices/scene-voices.js": ["lineKey", "openActed", "openSpoken"],
 };
 export const types = () => {
@@ -125,6 +125,19 @@ export function chapterPlan(seconds: number, options?: { chapters?: number }): C
 /** When something new happens in a film, the longest stretch without it, and what each chapter opens and leaves. A help for editing, never a forecast. */
 export interface Watch { seconds: number; news: { at: number; what: string }[]; still: { from: number; to: number; seconds: number } | null; chapters: { title: string; from: number; to: number; opens: boolean; leaves: boolean }[]; faults: { key: string; at: number; text: string }[] }
 export function watchCheck(film: Recipe, options?: { language?: string }): Watch;
+/** One verse of the Bhagavad Gita in Sanskrit: verse("2.47") or verse(2, 47). null when it does not exist. */
+export function verse(chapter: number | string, verse?: number): Promise<{ id: string; chapter: number; verse: number; says: string; lines: string[] } | null>;
+/** Where some words stand in the Gita, also when a letter is wrong. null when they are not from there. */
+export function findVerse(text: string): Promise<{ id: string; text: string; like: number; exact: boolean } | null>;
+/** The places in the Gita that a text names, such as "Gita 2.47" or "गीता 4.7-8". */
+export function versesNamed(text: string, options?: { alone?: boolean; near?: boolean }): { chapter: number; verse: number; to: { chapter: number; verse: number }; text: string; at: number }[];
+/** Wrong quotes and wrong numbers of the Gita in a film. from and to are there when code alone can put it right. */
+export interface VerseFault { key: string; shot: number; text: string; from?: string; to?: string }
+export function verseFaults(film: Recipe): Promise<VerseFault[]>;
+/** Put right what code can put right. faults is what is left. */
+export function mendVerses(film: Recipe): Promise<{ film: Recipe; notes: string[]; changes: { from: string; to: string }[]; faults: VerseFault[] }>;
+/** The true words of each verse that a request names, for a question to a model. "" when it names none. */
+export function verseText(text: string): Promise<string>;
 export const LEVELS: { id: HookLevel; label: string; asks: string; lives: string; find: string; ways: string[]; weak: string; strong: string; test: string; never: string }[]; export const SHOTS: { id: string; label: string; how: string; make: string }[];
 export interface HooksInput { /** Who and what the stories are about. */ premise?: string; language?: string; total?: number; /** Episodes to write now. 5 when left out, 20 at most. */ count?: number; tone?: string; /** What is decided already. Then only the next episodes are written. */ hooks?: Hooks }
 export function buildHooks(input: HooksInput, options: { ask: Ask; tries?: number }): Promise<{ hooks: Hooks; episodes: { number: number; line: string; asks: string; answer: string; clue: string; leaves: string }[]; problems: { key: string; id: string; text: string }[]; calls: number }>;
