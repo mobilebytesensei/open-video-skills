@@ -1,0 +1,8 @@
+{
+  "title": "The lamp who was afraid of the dark", "look": "real3d", "uses": ["three-example"], "style": "characters", "music": "lullaby", "captions": "none", "closed": "pop",
+  "shots": [
+    { "seconds": 4, "world": "bedroomkids", "light": "night", "camera": "push-in", "cast": [{ "who": "tuktuk", "x": 36, "action": "scared", "face": "scared" }, { "who": "girl", "x": 74, "action": "nod" }], "talk": [{ "by": 1, "say": "Please do not switch me off. It gets *dark*." }] },
+    { "seconds": 4, "world": "bedroomkids", "light": "night", "camera": "speaker", "cast": [{ "who": "tuktuk", "x": 36, "face": "worried" }, { "who": "girl", "x": 74, "holds": "snowglobe", "face": "happy" }], "talk": [{ "by": 2, "say": "Then hold this. I shake it when I am scared." }] },
+    { "seconds": 4, "world": "bedroomkids", "light": "night", "camera": "pull-back", "cast": [{ "who": "tuktuk", "x": 30, "action": "talk", "face": "happy" }, { "who": "girl", "x": 76, "action": "sleep" }], "props": [{ "what": "snowglobe", "x": 55, "size": "small", "place": "ground" }], "talk": [{ "by": 1, "say": "Good night. I will keep a *little* light on." }] }
+  ]
+}
