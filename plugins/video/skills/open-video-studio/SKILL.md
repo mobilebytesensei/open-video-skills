@@ -44,6 +44,12 @@ If there is no idea yet, ask for one in any words and any language.
 
 If a whole-video style skill fits the idea better than separate stages, recommend it first and say what it replaces.
 
+## Names and order
+
+The user hears one name for each thing, here and on every website that uses the library: kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. `library/scene-library/NAMES.md` has them in English and Hindi. Say "style", not "look".
+
+There are two ways to start. **From a template:** the user picks a kind and a template, and changes what they like, in the order above. **From their own story:** take the story first, and choose for them whatever they leave open.
+
 ## Language
 
 The whole studio works in any language. Offer about six that suit the audience and the story, with the best one first, then "see the full list" and "type any language". For an audience in India, for example, that could be Hindi, Hinglish, English, Tamil, Telugu and Bengali, chosen to match the story.
@@ -62,7 +68,7 @@ Show up to three options, best first:
 > Fit: Strong. Your idea is a mystery with a twist, which it plans clue by clue.
 > Good to know: more questions than the quick option. Free.
 
-- **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, look, and what the user can run and spend.
+- **Fit** is Strong, Good or Possible. Judge it on this idea: story type, mood, length, language, style, and what the user can run and spend.
 - **Strong** means it is made for this. **Good** means it works with small changes. **Possible** means there is a clear gap, so name the gap.
 - Give the reason from the user's own idea. Never invent a score, percentage, benchmark or star rating.
 - For animation, compare the skills in the 2D and 3D animation section of `references/stages.md`, and describe the world you would build, not only the subject.
@@ -114,13 +120,13 @@ my-video/
 ├── project.md      idea, choices, approved stages, next step
 ├── 1-story/        story, script, facts and sources
 ├── 2-voice/        voice.wav, captions.json
-├── 3-direction/    characters, shot list, look
+├── 3-direction/    characters, shot list, style
 ├── 4-footage/      prompts, pictures, clips
 ├── 5-final/        story.json, contact sheet, finished video
 └── 6-publish/      titles, captions, covers, rules check, results
 ```
 
-Record in `project.md`: the idea, language, audience, length, shape, look, budget, whether it will earn money, the skill used at each stage, what is approved, and what is next.
+Record in `project.md`: the idea, language, audience, length, shape, style, budget, whether it will earn money, the skill used at each stage, what is approved, and what is next.
 
 Without file access, such as in a phone chat, give the same information as a short summary after each stage so that the user can carry on elsewhere.
 

@@ -15,10 +15,18 @@ A film here is a small JSON **recipe**: which place, who, what they do, what the
 - `director.js`: the instructions and schema for writing a recipe. **Read `system()` in it before you write one yourself.**
 - `HOST.md`: for an application that brings its own scripts, voices or rendering. `CONTRIBUTING.md` here: for people and assistants who change the library. `CHANGELOG.md`: what each release changed.
 - `skills.json`: every skill in the studio, for websites. It is generated.
+- `NAMES.md`: what each thing is called in English and Hindi, and the order in which a person chooses. **Use these words with the user.**
 - `taxonomy.json`: the names of the visual types, purposes, moods and lengths.
 - `sound.mjs`: lets another film skill use these acted voices, music and sounds: `node sound.mjs say lines.json out/`, then `mix`.
 
 If the user wants a world or character that nobody could build from these parts, or very fine acting, use Animation Studio (`animation-studio`) instead. For a voice sample, stronger acting or another engine, use `voice-studio`, then `--speech` below.
+
+## Two ways to start
+
+Ask which one the user wants, unless the request already says it. The order and the words are in `NAMES.md`.
+
+- **From a template:** kind, language, template, words, characters, place, style, voices, music, captions, colour, shape. Ask for the kind and the template. Everything after that is already filled in, so show it in one short list and let the user change what they like.
+- **From their own story:** take the whole story first. Then ask only what the user wants to decide. Choose the rest for this story, and say what you chose.
 
 ## Choose a template
 
@@ -35,7 +43,7 @@ Templates of every visual type are listed together in `registry.json`, and sorte
 
 1. Search titles, tags, ideas and prompts in `registry.json` for the user's idea. Think about its shape, not only its subject: a tired battery can carry a film about burnout.
 2. Show up to three, best first, each with its preview picture, one line on why it fits, and its fields. Offer "no template" too.
-3. To browse, ask for the visual type first, then the purpose or mood. Show only choices that have templates. `index.html` shows everything, moving: run `node server.mjs` and open the address.
+3. To browse, ask for the kind first (`kinds.json`), then the language and the mood. Show only choices that have templates. `index.html` shows everything, moving: run `node server.mjs` and open the address.
 
 ## Make a film
 
@@ -103,7 +111,7 @@ The choices are in `parts.design` in `registry.json`, and every field is in `rec
 
 **A script that is already written.** Never retype it. `directScript({ script, series }, ask)` in `director.js` adds places, cast and camera, and keeps every word. `stageScript` does it by simple rules, without a model. `series` keeps cast, voices, places and style the same in every episode. `takes` gives several stagings, and `redoShot(recipe, 3, "closer, and make her angry", ask)` changes one shot only. Check the script first with `scriptCheck`.
 
-**Any template can change** its hero, place, style, shape, colour, music and voice: `node render.mjs --template lost-star --hero panda --place beach --style clay`. `toTemplate(recipe)` turns a finished film into a template.
+**Any template can change** its hero, place, style, shape, colour, music and voice: `node render.mjs --template lost-star --hero panda --place beach --style clay`. Any other role too: `--role moon=owl`. `toTemplate(recipe)` turns a finished film into a template.
 
 **Before you show it,** run `node render.mjs film.json --lint`. It finds people who overlap or are cut off, words that are too fast or too long, missing speakers and more, and says how to fix each. `repair(recipe)` fixes the simple ones without changing a word. Still look at the sheet.
 
@@ -188,12 +196,12 @@ node render.mjs film.json --voices              # everyone who speaks in this st
 
 Changing the language changes how words are said. It does not translate them, so write the captions in the new language as well. Listen to the result before you deliver it.
 
-## Write any type of video
+## Write any kind of video
 
-Every type has a skill in `type-skills/`: story, kids, explainer, documentary, true-story, facts, news, how-to, comparison, quiz, motivation, devotional, comedy, product and greeting.
+Every kind has a skill in `type-skills/`: story, kids, explainer, documentary, true-story, facts, news, how-to, comparison, quiz, motivation, devotional, comedy, product and greeting.
 
-1. Find the type of the request in `kinds.json`, and read `type-skills/<type>.md`. If two fit, take the one that matches what the viewer should feel or do.
-2. Choose a template of that type whose **shape** fits. Its sample subject does not matter.
+1. Find the kind of the request in `kinds.json`, and read `type-skills/<kind>.md`. If two fit, take the one that matches what the viewer should feel or do.
+2. Choose a template of that kind whose **shape** fits. Its sample subject does not matter.
 3. Write every field new, in the language of the request. Lines of the template that are not fields must change too, when they belong to the sample.
 4. Go through **Check** and **Never** of the skill. Look up each fact that is not common knowledge, and tell the user which ones you could not check.
 5. Make the film, and look at the sheet.
@@ -213,13 +221,13 @@ Visitor picks a template and writes an idea
 ```
 
 1. Try it: `ANTHROPIC_API_KEY=... node server.mjs`, then open the address it prints.
-2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
+2. Copy `engine/`, `type-skills/`, `director.js`, `writer.js`, `onefile.mjs`, `catalogue.mjs`, `browser.mjs`, `kinds.json`, `names.json`, `reading.js`, `templates.json`, `registry.json`, `skills.json`, `previews/` and `samples/` into the website. For voices, also run `node voicepack.mjs path/to/website/voice`. To follow updates, load `base` + path from `registry.json` instead, with a commit id in place of `dev` so that a change here cannot surprise the site.
 3. Show the gallery from `registry.json`: `preview`, `title`, `visual`, `purpose`, `mood`, `tags`. Only templates with `plays: "browser"` play in the browser. For the others, show the sample in `clip`, because they are drawn on a computer. Make a form from each template's `inputs`.
 4. Send the visitor's idea to one of these:
 
 | Address | Send | Get |
 | --- | --- | --- |
-| `POST /api/create` | `prompt`, and maybe `type` (a type of video), `template`, `format`, `language`, `words`, `facts`, `avoid`, `tone` | Chooses the job, the type and the template itself. `{ kind: "film", type, template, film, words, facts, problems }` or `{ kind: "text", skill, text }` |
+| `POST /api/create` | `prompt`, and maybe `type` (a kind of video), `template`, `format`, `language`, `words`, `facts`, `avoid`, `tone` | Chooses the job, the type and the template itself. `{ kind: "film", type, template, film, words, facts, problems }` or `{ kind: "text", skill, text }` |
 | `POST /api/film` | The same | Always a film |
 
 5. Play it, let the visitor edit words, and save a video with `record()` in the browser or `render.mjs` on a server.

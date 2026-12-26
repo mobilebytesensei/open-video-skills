@@ -4,6 +4,19 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
+Nothing yet.
+
+## 2.32.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **One place for the names and the order of the choices: `names.json`.** It has the name of each thing in English and Hindi (kind, language, template, words, character, place, style, voice, music, captions, colour, shape and the rest), and two ways to a film: from a template, and from a person's own story. A release has them in `catalogue.json` as `names` and `ways`, and `NAMES.md` shows them as a page.
+- **`steps(catalogue, picked)`** says what a screen shows: each choice in order, with its options, the value it has now, and what does not fit. **`requestFrom(catalogue, picked)`** turns the choices into the call of `open()` or `create()`. Both are in every bundle. `rowOf(recipe, catalogue)` describes a film without a template in the same way.
+- **Every role can have another character.** `change.characters` takes `{ owl: "panda", girl: "cast-0042" }`, for a template and for a script. `change.voices` works for a script too.
+- `catalogue.json` has new fields: `shapes`, `versions` of a template (its id in each language), and `defaults.roles` and `defaults.place`. Moods, lengths, spoken languages, shapes and engines have Hindi labels.
+- The build stops when two parts of a list have the same label, when a Hindi label is missing, or when a list has no name.
+- The gallery uses these names, sorts by kind first, and lets you change every character of a template.
+- Fixed: `change.place` did nothing in some templates that also have drawn scenes.
 - **Two new kinds of films**, each in English and Hindi, with no change to the engine:
   - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
   - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
