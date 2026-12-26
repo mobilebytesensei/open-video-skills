@@ -1,6 +1,6 @@
 // One sentence in, a finished film out. The model chooses the type of video and a template, writes the words with the skill of that type, and every answer is checked before it is used.
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
-import { castVoices, createFilm, fill, lint, normalise, parts, plain, repair } from "./engine/draw.js";
+import { castVoices, checkTemplate, createFilm, fill, lint, normalise, parts, plain, repair, usable, writesOf } from "./engine/draw.js";
 import { FACTS, direct, factsOf, read, redoShot } from "./director.js";
 
 /** Types that tell a story, and need room for it. */
@@ -11,8 +11,7 @@ const spokenIn = (film) => film.shots.flatMap((s) => [s.caption, ...(s.talk || [
 
 /** "Bengali" or "bn" as a code. */
 const codeFor = (v) => { const low = String(v || "").trim().toLowerCase(), hit = low && parts().languages.find((l) => l.id === low || l.label.toLowerCase() === low || l.label.toLowerCase().split(/[ ,(]/)[0] === low); return hit ? hit.id : low.slice(0, 12); };
-/** "words" when the inputs of a template hold what is said, so that filling them makes a new film. "whole" when most lines are fixed, so that the film itself has to be written. */
-export const writesOf = (template) => { const said = spokenIn(template.film); return said.length && said.filter((v) => v.includes("{{")).length / said.length >= 0.8 ? "words" : "whole"; };
+export { writesOf };
 /** A copy of a template in which every fixed word on the screen or in a voice is a field too, so that nothing of the sample stays in a film about something else. */
 export const openTemplate = (template) => {
   const t = structuredClone(template), more = [], fixed = (v) => typeof v === "string" && !v.includes("{{") && /\p{L}{2,}/u.test(v), KEEP = new Set(["layout", "design", "tone", "when", "icon", "leftIcon", "rightIcon", "picture", "face", "device", "win", "surface", "kind", "end", "src", "photo", "unit", "language", "warning", "style", "id"]), same = new Map();
@@ -85,9 +84,11 @@ const clean = (template, words, given) => Object.fromEntries((template.inputs ||
  * One request in, one film out.
  * input: prompt, and maybe kind, template, language, format, change, tone, facts (checked ones), words (fixed ones), avoid (subjects already used), series.
  * library: films (templates.json), kinds (kinds.json), skills (type-skills.json#kinds), and catalogue (catalogue.json) for the limits of each field, or limitsOf(template) => { key: letters }.
+ * extra: the person's own templates. They stand beside the others, so the model can choose one, and template can name one.
  * Gives { kind, template, mode, language, title, why, words, source, film, lines, facts, problems, notes, calls }. problems is empty when every check passed. source is the template with every line open: fill(source, words) makes the film again after a person has changed a word.
  */
-export const create = async (input, { ask, films, kinds, skills, catalogue, limitsOf, tries = 2 }) => {
+export const create = async (input, { ask, films, kinds, skills, catalogue, limitsOf, tries = 2, extra }) => {
+  if (extra?.length) { const { good, left } = usable(checkTemplate, extra, films.map((t) => t.id)), wrong = left.find((v) => v.id === input?.template && !films.some((t) => t.id === v.id)); if (wrong) throw new Error(`The template ${wrong.id} cannot be used: ${wrong.text}`); films = [...good, ...films]; kinds = { ...kinds, templates: { ...kinds.templates, ...Object.fromEntries(good.map((t) => [t.id, { kind: kinds.kinds.some((k) => k.id === t.kind) ? t.kind : "story", also: t.also || [] }])) } }; }
   if (!ask) throw new Error("create() needs `ask`, your own access to the model."); if (!input?.prompt?.trim() && !input?.template) throw new Error("Send a prompt, a template, or both."); let calls = 0, choice; const send = async (q) => { calls++; return read(await ask({ system: q.system, prompt: q.prompt, schema: q.schema, ...(q.effort && { effort: q.effort }) })); };
   if (input.kind && !kinds.kinds.some((k) => k.id === input.kind)) throw new Error(`There is no type called ${input.kind}. Use one of: ${kinds.kinds.map((k) => k.id).join(", ")}.`);
   if (input.template) { const t = films.find((v) => v.id === input.template); if (!t) throw new Error(`There is no template called ${input.template}.`); choice = { kind: input.kind || kinds.templates[t.id]?.kind || "story", template: t, language: codeFor(input.language) || t.language, why: "" }; }
@@ -110,7 +111,7 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   }
   // A film of the sample's words must never look like an answer to the request.
   const needed = template.inputs.filter((i) => !i.optional && String(i.value).trim() && input.words?.[i.key] === undefined), missing = needed.filter((i) => !best.words[i.key]); if (needed.length && missing.length > needed.length / 2) throw Object.assign(new Error(`The answer had no words for ${missing.length} of ${needed.length} fields, after ${calls} calls.`), { code: "no-words", template: template.id, missing: missing.map((i) => i.key), answer: JSON.stringify(best.answer ?? null).slice(0, 400) });
-  const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes } = normalise(recipe);
+  const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes: more } = normalise(recipe), notes = [...(recipe.notes || []), ...more];
   return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: best.problems, notes, wanted: [], calls };
 };
 

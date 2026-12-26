@@ -1,5 +1,5 @@
 // Turns a request in any language into a film recipe. Works in a browser and on a server: you give it `ask`, which sends the text to Claude.
-import { codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair, styled } from "./engine/draw.js"; import { recast } from "./engine/choose.js";
+import { WORDY, captionKey, codeOf, fill, LIMITS, normalise, parts, plain, playbookText, repair, styled } from "./engine/draw.js"; import { recast } from "./engine/choose.js"; import { brief as short, ownOf, placeHost, placeLogo, placePictures } from "./engine/own.js";
 import { castById } from "./engine/people.js";
 import { doing, goesOn, nearest, reading } from "./reading.js";
 import { readScript, scenesOf } from "./engine/check.js";
@@ -158,16 +158,16 @@ export const applySeries = (recipe, series) => { if (!series) return recipe; ser
  * place is used by stageScript, and is only checked here. Gives { recipe, notes }: a change that could not be used has a note.
  */
 export const applyChange = (recipe, change) => {
-  const notes = [], wish = Object.entries(change && typeof change === "object" ? styled(change) : {}).filter(([, v]) => v), out = structuredClone(recipe); if (!wish.length) return { recipe: out, notes };
+  const notes = [], wish = Object.entries(change && typeof change === "object" ? styled(change) : {}).filter(([, v]) => v), out = structuredClone(recipe); if (!wish.length) return { recipe: out, notes }; if (change.own) out.characters = { ...out.characters, ...ownOf(change.own) };
   for (const [k, v] of wish) {
-    if (["look", "format", "music", "accent", "language", "captions", "closed", "font", "transition"].includes(k)) out[k] = v; else if (k === "voice") out.narrator = v;
+    if (["look", "format", "music", "accent", "language", "captions", "closed", "font", "transition"].includes(k)) out[k === "captions" ? captionKey(v) : k] = v; else if (k === "own") continue; else if (k === "host") notes.push(...placeHost(out, v)); else if (k === "pictures") notes.push(...placePictures(out, v, WORDY)); else if (k === "logo") notes.push(...placeLogo(out, v)); else if (k === "voice") out.narrator = v;
     else if (k === "place") { if (!out.shots.some((s) => s.world === v)) notes.push(`change: the place "${v}" was not used, because the script names a place for every scene`); }
     else if (k === "hero") { const count = {}; for (const s of out.shots) for (const w of new Set((s.cast || []).map((a) => a.who))) count[w] = (count[w] || 0) + 1; const old = Object.keys(count).reduce((a, b) => (count[b] > (count[a] || 0) ? b : a), ""); if (!old) { notes.push(`change: the hero "${v}" was not used, because nobody is in this film`); continue; } if (old === v) continue; if (out.host === old) out.host = v; for (const s of out.shots) for (const a of s.cast || []) a.who = a.who === old ? v : a.who === v ? old : a.who; }
     else if (k === "characters") { for (const who of recast(out, v)) notes.push(`change: the role "${who}" was not given to somebody else, because it is not in this film`); }
     else if (k === "voices") { const { narrator, ...own } = v; if (narrator) out.narrator = narrator; out.voices = { ...out.voices, ...own }; }
     else notes.push(`change: "${k}" is not known here, so it was not used`);
   }
-  const variant = wish.map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); out.made = { ...out.made, variant: [out.made?.variant, variant].filter(Boolean).join(",") }; return { recipe: out, notes };
+  const variant = Object.entries(short(Object.fromEntries(wish))).map(([k, v]) => `${k}=${k === "characters" ? Object.entries(v).map((q) => q.join(">")).join("+") : v}`).join(","); out.made = { ...out.made, variant: [out.made?.variant, variant].filter(Boolean).join(",") }; return { recipe: out, notes };
 };
 /** The same wishes for a model, so that it stages the film with them. */
 const wishes = (change) => { const c = styled(change) || {}; return [c.hero && `The main character is played by ${c.hero}.`, c.place && `The main place is ${c.place}. Use it in every scene where the words do not name another place.`, c.look && `Look: ${c.look}`, c.music && `Music: ${c.music}`, c.accent && `Accent: ${c.accent}`].filter(Boolean).join("\n"); };
