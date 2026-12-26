@@ -18,6 +18,8 @@ Or just say: **"Open video studio. My idea is..."**
 
 **Have a story of your own?** Tell it in any words, however rough. The studio understands it, completes and repairs it, gives it an opening that makes people stay, and designs the film around it. You see everything that it added. See [Your Story First](plugins/video/skills/open-video-studio/library/story-first).
 
+**Hooks everywhere, by themselves.** A hook is a question that the viewer carries. [Hook Engine](plugins/video/skills/open-video-studio/library/hook-engine) finds one for the universe, the channel, the series, each character, the episode, each scene and the camera. It remembers which questions are still open, so that the next film answers the right one. Every other skill takes its hooks from there.
+
 ## How it works
 
 ```
@@ -250,6 +252,7 @@ Find the idea, research it, and write the story or script.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
+| [Hook Engine](plugins/video/skills/open-video-studio/library/hook-engine) | Finds the question that holds viewers, from a whole universe down to one shot, and remembers it | Any opening, and channels, series and universes where every film, person and scene should pull the viewer on | An idea, a story, a script or a series, in any language |
 | [Hook Master](plugins/video/skills/open-video-studio/library/hook-master) | Finds why people swipe away, and rewrites the first seconds in six ways | A weak opening of a real video: the exact words, the first shot and the next five seconds | The first lines, or what the video shows in its first seconds |
 | [Deep Research (HV Analysis)](plugins/video/skills/open-video-studio/library/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
 | [Khazix Writer (Chinese)](plugins/video/skills/open-video-studio/library/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
@@ -414,6 +417,8 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 | Motion Feel | iart.ai | [motion-skills](https://github.com/iart-ai/motion-skills) |
 | The eleven Three.js guides in Three.js Studio | CloudAI-X | [threejs-skills](https://github.com/cloudai-x/threejs-skills) |
 | GrowKaz Cutout Tales | Grow With Kaz | This repo |
+
+Hook Engine is our own. Its panel of viewers, ranked changes, second line and pattern sheet began with ideas from Hook Master by Liam Johnston (MIT).
 
 WanGP and Explainer Studio are our own guides to other projects: [WanGP](https://github.com/deepbeepmeep/WanGP) by deepbeepmeep, and [Explainer Video](https://github.com/doorlessai/explainer-video) by Crazy Mei (MIT). Their code is not in this repo. Claude downloads it from the project when you agree.
 
