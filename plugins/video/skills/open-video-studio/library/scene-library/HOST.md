@@ -468,7 +468,8 @@ plan = remember(plan, 1, made);                               // when the person
 - The first episodes tell the story in its own words and order. Code cuts it at the sentences that the model names, so no sentence is lost or told twice. When the story is told, the next episodes are new, with the same people.
 - `plan.told` says how far the episodes are. When `count` is too small for the whole story, `problems` says where it stops: send the `plan` again for more episodes, and it goes on from there. A long story is read in windows of 12,000 letters.
 - `story: true` reads a short text as a story too, and `story: false` never does. A long description of a channel has no parts, and is planned as before.
-- `remember()` keeps up to 12 people, with look and voice. It also keeps how each film turned and ended, so that a new episode does it in another way.
+- Every person of the plan is drawn as the story says, in `series.characters`. `plan.teller` is whoever tells it as "I", and `series.narrator` is the voice for that. To let your user change a look, change the fields of that character before the first film.
+- `remember()` keeps up to 12 people, with look and voice. It also keeps the storyteller's voice, the font and the frame of the words. It also keeps how each film turned and ended, so that a new episode does it in another way.
 - `create()` completes and checks a part as it does with any story, so it also asks the model to plan it.
 
 ## Pickers, labels and results

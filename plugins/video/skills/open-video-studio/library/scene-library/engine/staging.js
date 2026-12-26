@@ -2,7 +2,7 @@
 import { clamp, ease, lerp, noise, seg } from "./stage.js";
 import { bodyOf } from "./cast.js";
 
-export const FRAMINGS = ["auto", "wide", "full", "medium", "close", "extreme", "two", "over"];
+export const FRAMINGS = ["auto", "wide", "full", "medium", "close", "extreme", "two", "over", "lying"];
 export const PAIRS = ["handshake", "hug", "highfive", "give", "chase", "argue", "comfort"];
 /** What someone on a seat can do without standing up. */
 const SITTING = new Set(["idle", "talk", "tell", "think", "nod", "wave", "point", "laugh", "sad", "cry", "tired", "sleep", "surprised", "scared", "angry", "eat", "drink", "type", "call", "photo", "read", "give", "take", "clap", "facepalm", "namaste", "shiver", "yawn", "whisper", "shrug", "plead", "love", "hold", "proud", "cook"]);
@@ -41,8 +41,9 @@ export const lookAt = (want, q, people, s, e) => { if (!want) return undefined; 
 const framed = (f, people, s, film, e, speaker) => {
   if (f.framing === "auto") return null; const floor = e.G + 52, prop = /^prop(\d)$/.exec(f.focus || "")?.[1], chosen = prop ? null : people[(+f.focus || (speaker >= 0 ? speaker + 1 : 1)) - 1] || people[0]; if (f.framing === "wide") return { x: e.W / 2, y: e.H / 2, zoom: 0.94 };
   const thing = prop && s.props[prop - 1]; if (!chosen && !thing) return { x: e.W / 2, y: e.H / 2, zoom: 1.1 }; const body = chosen && bodyOf(film, chosen.a.who), h = body ? body.height * chosen.p.scale : 170 * (thing.size === "big" ? 1.35 : thing.size === "small" ? 0.7 : 1), x = chosen ? chosen.p.x : thing.x / 100 * e.W, foot = floor + (chosen ? chosen.p.y + (chosen.p.near || 0) - (body.floats ? 70 * chosen.p.scale : 0) : thing.place === "air" ? -e.G * 0.42 : 0), wide = 190 * (chosen?.p.scale || 1);
-  const shape = { full: [0.62, 1, 0.5], medium: [0.62, 0.66, 0.7], close: [0.5, 0.42, 0.74], extreme: [0.62, 0.26, 0.72], over: [0.6, 0.62, 0.7], two: [0.5, 1, 0.5] }[f.framing]; let zoom = Math.min((e.H * shape[0]) / (h * shape[1]), (e.W * (f.framing === "extreme" ? 1.25 : f.framing === "close" ? 0.92 : 0.74)) / wide, 5), cx = x;
+  const shape = { full: [0.62, 1, 0.5], medium: [0.62, 0.66, 0.7], close: [0.5, 0.42, 0.74], extreme: [0.62, 0.26, 0.72], over: [0.6, 0.62, 0.7], two: [0.5, 1, 0.5], lying: [0.5, 0.42, 0.74] }[f.framing]; let zoom = Math.min((e.H * shape[0]) / (h * shape[1]), (e.W * (f.framing === "extreme" ? 1.25 : f.framing === "close" ? 0.92 : 0.74)) / wide, 5), cx = x;
   if (f.framing === "two" && people.length > 1) { const other = people.find((q) => q !== chosen && Math.abs(q.p.x - x) > 1) || people[1], left = Math.min(x, other.p.x) - 130, right = Math.max(x, other.p.x) + 130; cx = (left + right) / 2; zoom = clamp(e.W * 0.95 / (right - left), 0.9, 1.9); } if (f.framing === "full") zoom = clamp(zoom, 0.9, 1.9);
+  if (f.framing === "lying") return { x: x + (chosen?.p.action === "lie" ? (chosen.p.dir || 1) * h * 0.27 : 0), y: foot - h * 0.2, zoom: Math.min((e.W * 0.8) / (h * 0.6), 5) }; // the head of somebody who lies down is beside them, near the ground
   if (f.framing === "over") cx += e.W * 0.1 / zoom * -(chosen.p.dir || 1); return { x: cx, y: Math.min(foot - h * shape[2] + (f.framing === "two" ? -20 : 0), e.H - e.H / 2 / zoom + 90), zoom };
 };
 /** The framing that is on at second t: the shot's own, a cut, or the automatic cuts of the camera "scene". */

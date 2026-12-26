@@ -9,6 +9,11 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A whole channel from a person's own story** (#204). `planSeries({ premise: story })` cuts a story into episodes in its own words, with nothing lost and nothing told twice, and then goes on with new episodes. Each episode has its `part`, and `episodeInput()` hands it to `create()` letter by letter. It asks no further question.
 - **The same people in every film.** When the model draws a person of the series again, they get their own look and voice back. `remember(plan, number, made)` keeps the people who are new in a film, and how it turned and ended.
 - Two people of a planned series are never copies of the same character.
+- **People look as the story says.** `planSeries()` now draws each person of the series: a moustache, a turban, white hair, own clothes. Animals and things still come from the library. The full question for a film has `moustache` and `bindi` too.
+- **One storyteller.** When somebody tells the story as "I", `plan.teller` has the name, and `series.narrator` the voice. It suits that person, and nobody in the pictures sounds the same, if the language has another voice. `remember()` also keeps the font and the frame of the words.
+- The framing `lying` goes near to the face of somebody who lies down, and the face `asleep` has closed eyes. `create()` uses both by itself.
+- The narrator may say "Then Nani said," before Nani speaks. That line was written again before.
+- The model is told that a picture never shows the opposite of the words: no water in a dry pond, no tall houses in a village, and no key with a face in a story about people.
 - `sameness()` no longer takes two episodes of one series for the same story because they share people and places. A copy is still found.
 
 ## 2.36.0

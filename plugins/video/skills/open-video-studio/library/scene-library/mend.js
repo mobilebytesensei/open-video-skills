@@ -21,16 +21,19 @@ const reports = (say, names) => new RegExp(`(?<![\\p{L}\\p{M}])(?:${names.map(es
 /** Somebody is quoted, whoever it is: गोलू ने कहा, "चलो।" */
 const quotes = (say) => new RegExp(`^[^,.!?।:"“]{1,40}\\s${SAID}[^,.!?।:"“]{0,12}[,:]?\\s*["“:,]`, "iu").test(plain(say));
 
+/** The last words only announce the line that comes next: "Nani said:" and then Nani speaks herself. */
+const leadsIn = (say) => new RegExp(`${SAID}[\\s"“,:;.!।…-]*$`, "iu").test(plain(say));
+
 /** What is wrong with the lines of a film: [{ key, text }]. key is "line 7" or "open". names: { golu: ["गोलू"] }, more names of a character. notes are those of normalise(), which say when a line was cut. */
 export const faultsOf = (film, { language = film.language || "", notes = [], names = {} } = {}) => {
   // A storyteller may quote people. In a film that is mostly talk, nobody needs one.
   const out = [], lines = linesIn(film), most = MOST[film.mode === "long" ? "long" : "short"], script = SCRIPTS[String(language).slice(0, 2).toLowerCase()], talks = lines.filter((l) => l.by).length * 2 > lines.length, add = (key, why) => out.push({ key, text: why });
   const cut = notes.flatMap((n) => { const m = /^shot (\d+).*a line has \d+ letters and only the first (\d+) are used/.exec(n); return m ? [[m[1] - 1, +m[2]]] : []; });
-  for (const l of lines) {
-    const n = count(l.say), limit = l.by ? most.talk : most.voice, cast = film.shots[l.shot].cast || [];
+  for (const [at, l] of lines.entries()) {
+    const next = lines[at + 1], n = count(l.say), limit = l.by ? most.talk : most.voice, cast = film.shots[l.shot].cast || [];
     if (cut.some(([shot, at]) => shot === l.shot && [...l.say].length >= at - 2)) add(l.key, "It was too long, so its end is missing. Say it whole, in fewer words."); else if (n > limit) add(l.key, `It has ${n} words. Say it in ${Math.round(limit * 0.7)} or fewer.`);
     if (l.by && reports(l.say, namesOf(film, l.who, names))) add(l.key, "The character talks about themselves as a narrator would. Write what they say, in the first person.");
-    if (!l.by && talks && cast.length && (quotes(l.say) || cast.some((a) => reports(l.say, namesOf(film, a.who, names))))) add(l.key, "The narrator speaks for somebody who is in the picture. Let that person say it, in the first person.");
+    if (!l.by && talks && cast.length && !(next?.by && next.shot === l.shot && leadsIn(l.say)) && (quotes(l.say) || cast.some((a) => reports(l.say, namesOf(film, a.who, names))))) add(l.key, "The narrator speaks for somebody who is in the picture. Let that person say it, in the first person.");
     if (script) { const all = (plain(l.say).match(/\p{L}/gu) || []).length, own = (plain(l.say).match(new RegExp(`\\p{Script=${script}}`, "gu")) || []).length; if (all > 12 && !own) add(l.key, `It is not in the ${script} script.`); }
   }
   const big = count(film.open?.words); if (big > MOST.open) add("open", `The big words at the start are ${big} words. Use two to five.`); return out;
