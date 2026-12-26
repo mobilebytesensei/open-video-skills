@@ -15,3 +15,4 @@ export { LEVELS, KIND_HOOKS, SHOTS, hookFaults, kindLineFaults, kindRules, nextF
 export { chapterPlan, chapterText, kindFaults, watchCheck } from "../watch.js";
 export { addFilm, buildHooks, carried, checkHooks, hooksQuestion, levelRules, openHooks } from "../hook-engine.js";
 export { measure, screenplay } from "../screenplay.js";
+export { findVerse, mendVerses, verse, verseFaults, verseText, versesNamed } from "../verses.js";
