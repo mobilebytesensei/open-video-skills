@@ -3,7 +3,7 @@
 const HEADS = ["KIND", "LANGUAGE", "LENGTH", "TRUE OR INVENTED", "AUDIENCE", "CHARACTERS", "PLACE", "HEART", "WANT", "PROBLEM", "PRICE", "CHOICE", "CHANGE", "OPENING", "STORY", "LAST LINE", "KEEP", "NOT KNOWN", "CHANNEL", "EPISODES"];
 /** Without these there is no story. */
 const NEEDED = ["CHARACTERS", "WANT", "PROBLEM", "CHOICE", "STORY"];
-const KINDS = ["story", "kids", "explainer", "documentary", "true-story", "facts", "news", "how-to", "comparison", "quiz", "motivation", "devotional", "comedy", "product", "greeting"];
+const KINDS = ["story", "kids", "explainer", "documentary", "true-story", "facts", "news", "how-to", "comparison", "quiz", "motivation", "devotional", "comedy", "product", "launch", "greeting"];
 
 const TEXT = {
   en: (v) => `You are my story writer. Turn my idea into a story for a short video.
