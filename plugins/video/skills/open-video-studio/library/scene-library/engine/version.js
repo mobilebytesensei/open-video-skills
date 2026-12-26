@@ -1,5 +1,7 @@
 // The release of the library, and what a recipe needs to move to it. build.mjs checks that package.json says the same.
 export const RELEASE = "2.36.0", RECIPE = 2;
+/** From this release on, the Sheru family has solid bodies in the 3D styles. A film that was made before it keeps the older ones. */
+export const SOLID_SHERU = "2.36.0";
 /** Old names that still work. A part that gets a better name keeps its old one here for ever: { kind: { old: "new" } }. */
 export const ALIASES = { worlds: {}, characters: {}, props: {}, actions: {}, effects: {}, cameras: {}, looks: {}, music: {}, sounds: {} };
 const swap = (kind, v) => ALIASES[kind][v] || v;
