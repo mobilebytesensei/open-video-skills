@@ -9,6 +9,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
+- **Product launch videos** (#174). A new kind, `launch`, with 60 templates in English and Hindi: teasers, reveals, app demos, prices, the maker's letter, new versions, and films for one kind of thing, such as a book, a drink or a shop. Each has a voice, and every name, fact and price is a field. The new skill `../product-launch` goes from the brief to the launch week.
+- **16 scenes for a launch:** `product`, `lineup`, `layers`, `app`, `bento`, `unbox`, `wordmark`, `countdown`, `pricing`, `wipe`, `orbit`, `kinetic`, `pileup`, `release`, `keynote` and `action`. They have 19 drawn products and six kinds of screen, and take the 60 designs. A person's own photo takes the place of the drawn product in every shot, a screenshot fills the screen, and a logo takes the place of the name.
 
 ## 2.35.0
 

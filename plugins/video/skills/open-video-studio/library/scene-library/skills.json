@@ -492,6 +492,25 @@
    ]
   },
   {
+   "name": "product-launch",
+   "category": "style",
+   "label": "Product Launch",
+   "summary": "Launch videos for something new: teaser, film of the day, demo and follow-ups, with a voice",
+   "best_for": "Apps, objects, drinks, books, courses, shops, podcasts, open projects and new versions, by a small team or one person",
+   "limits": "It draws and animates. For a filmed look, bring your own photos, screenshots or clips. It cannot promise sales or views",
+   "needs": "The true facts about the product. Photos and a logo help. Films need Node and Chromium",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Make my launch video",
+    "Plan my whole launch",
+    "Tease it before the day",
+    "Show my app or website",
+    "Announce a new version",
+    "Check my launch script"
+   ]
+  },
+  {
    "name": "publish-kit",
    "category": "publish",
    "label": "Publish Kit",
