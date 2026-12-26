@@ -7,6 +7,8 @@ export default (look, { TAU, at, blink, clamp, curve, form, glow, hash, mix, ova
   const S = (c, k, path, fill, o = {}) => look.paint(c, k, path, fill, { shade: o.shade === null ? null : o.shade || "rgba(30,8,48,0.3)", rim: o.rim === null ? null : o.rim || "rgba(255,196,110,0.62)", line: o.line === null ? null : k(o.line || mix(fill, NIGHT, 0.72)), width: o.width || 3.4, size: o.size || 90, light: SUN, detail: o.detail }, {});
   const line = (c, k, colour, width, path) => { c.save(); c.strokeStyle = k(colour); c.lineWidth = width; c.lineCap = c.lineJoin = "round"; c.beginPath(); path(); c.stroke(); c.restore(); };
   const dot = (c, k, x, y, rx, colour, ry = rx, turn = 0) => { oval(c, x, y, rx, ry, turn); c.fillStyle = k(colour); c.fill(); };
+  /** What a character is made of, for the 3D stage (solid-sheru.js): its measures, and the pens that draw its clothes. */
+  const pens = { S, line, dot };
   /** Where the elbow or the knee is. */
   const joint = ([ax, ay], [bx, by], u, l, bend) => { let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1; const far = Math.min(d, u + l - 1); dx = dx / d * far; dy = dy / d * far; d = far; const a = (u * u - l * l + d * d) / (2 * d), h = Math.sqrt(Math.max(0, u * u - a * a)); return { mid: [ax + dx / d * a - dy / d * h * bend, ay + dy / d * a + dx / d * h * bend], end: [ax + dx, ay + dy] }; };
   /** A part of an arm or a leg: thick where the muscle is, thin at the joint. */
@@ -69,7 +71,7 @@ export default (look, { TAU, at, blink, clamp, curve, form, glow, hash, mix, ova
 
   /** A whole grown-up. o: head, fur, pale, sw (half the shoulders), ww (half the waist), hw (half the hips), top, legs, and the small things that make a person. */
   const grown = (o) => { const q = { sw: 74, ww: 46, hw: 48, arm: 17, leg: 24, pants: "#2b2f45", ...o, size: 0.8 * (o.size || 1) }, H = 212;
-    return { height: (580 + (q.crown || 0)) * q.size, size: 1, kind: "person", tags: ["animal", "adult", ...(q.tags || [])], label: q.label, draw: (c, p, k) => at(c, 0, -34 * (p.sit || 0), 0, q.size, q.size, () => {
+    return { height: (580 + (q.crown || 0)) * q.size, size: 1, kind: "person", model: { kind: "grown", q, pens }, tags: ["animal", "adult", ...(q.tags || [])], label: q.label, draw: (c, p, k) => at(c, 0, -34 * (p.sit || 0), 0, q.size, q.size, () => {
       const sit = p.sit || 0, breathe = Math.sin(p.time * 1.5 + p.seed) * 2, sink = Math.min(1.15, sit) * 92, hy = -H + sink, sy = hy - 160 - breathe, sway = Math.sin(p.time * 0.8 + p.seed) * 2, bob = p.step ? Math.cos(p.step * 2 * TAU) * 4 : 0;
       if (q.tail) { const w = Math.sin(p.time * 1.6 + p.seed) * 22, path = () => { c.moveTo(-14, hy + 6); c.bezierCurveTo(-92, hy + 50, -76 + w * 0.4, hy + 128, -128 + w, hy + 92 - w * 0.6); }; line(c, k, mix(q.fur, NIGHT, 0.72), 18, path); line(c, k, q.fur, 11.5, path); if (q.tail === "tuft") at(c, -128 + w, hy + 92 - w * 0.6, -0.6, 1, 1, () => S(c, k, () => curve(c, [[4, -10], [-12, -17], [-38, -6], [-16, 12], [6, 8]]), q.mane || mix(q.fur, NIGHT, 0.4), { size: 30 })); if (q.tail === "stripe") for (const u of [0.35, 0.55, 0.75, 0.95]) dot(c, k, -14 - 114 * u + w * u, hy + 6 + 78 * u + Math.sin(u * PI) * 34 - w * 0.6 * u, 6.5, q.stripes); }
       if (q.behind) q.behind(c, k, p, { hy, sy });
@@ -94,7 +96,7 @@ export default (look, { TAU, at, blink, clamp, curve, form, glow, hash, mix, ova
     }) }; };
   /** The same animals on four legs, from the side: a heavy body, paws that roll through each step, and a head that can roar. */
   const wild = (o) => { const q = { bulk: 1, ...o }, deer = q.kind === "deer", col = q.fur, far = mix(q.fur, NIGHT, 0.32);
-    return { height: deer ? 270 : 300, wide: 460 * (q.size || 1), size: 1, kind: "thing", tags: ["animal", "adult", "wild", ...(q.tags || [])], label: q.label, draw: (c, p, k) => at(c, 0, 0, 0, q.size || 1, q.size || 1, () => {
+    return { height: deer ? 270 : 300, wide: 460 * (q.size || 1), size: 1, kind: "thing", model: { kind: "wild", q, pens }, tags: ["animal", "adult", "wild", ...(q.tags || [])], label: q.label, draw: (c, p, k) => at(c, 0, 0, 0, q.size || 1, q.size || 1, () => {
       const go = p.step ? 1 : 0, ph = p.step * TAU, b = Math.sin(p.time * 1.6 + p.seed) * 2, bob = go * Math.sin(ph * 2) * 4 + (p.sit || 0) * 26, thin = deer ? 0.56 : 1, marks = q.stripes && bands(c, k, q.stripes);
       const leg = (front, near) => { const f = ph + (front ? 0 : PI * 0.5) + (near ? 0 : PI), a = go * Math.sin(f), up = go * Math.max(0, Math.cos(f)) * 26, x0 = front ? 92 : -106, tone = near ? col : far, foot = [x0 + (near ? 6 : -16) + a * 50 + (front ? 6 : -8), -10 - up], w = 21 * thin * q.bulk;
         if (front) { const wrist = [foot[0] - 3 - up * 0.5, foot[1] - 38], j = joint([x0 - 4, -138 + bob], wrist, 54, 54, 1); part(c, k, j.mid, j.end, w * 0.72, w * 0.72, w * 0.52, tone, { marks }); part(c, k, j.end, [foot[0], foot[1] - 2], w * 0.5, w * 0.52, w * 0.5, tone); part(c, k, [x0 - 4, -138 + bob], j.mid, w * 1.35, w * 1.3, w * 0.78, tone, { marks }); if (near && look.plainLook()) dot(c, k, x0 - 5, -146 + bob, w * 1.28, col); }
