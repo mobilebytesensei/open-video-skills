@@ -90,12 +90,20 @@ export function create(input: CreateInput, library: WriterFiles): Promise<Create
 /** What a person has chosen until now. The words are the names of names.json. */
 export interface Picked { way?: "template" | "story"; kind?: string; language?: string; template?: string; /** The person's own idea, story or script. */ story?: string; words?: Record<string, string>; /** { role: character }. Before a story is written, the only role is main. */ characters?: Record<string, string>; place?: string; style?: string; /** { speaker: voice } */ voices?: Record<string, string>; music?: string; captions?: string; colour?: string; shape?: Shape; /** The answer of create(). */ made?: Pick<Created, "film" | "source" | "words"> & Partial<Created> }
 export type Label = { en: string; [language: string]: string };
-export interface Step { id: string; label: Label; about: Label; /** The list of catalogue.json that the options belong to. */ list: string; needed: boolean; /** The name of the option "none". */ none?: Label; options?: string[]; best?: string[]; value?: string; from?: "you" | "template" | ""; roles?: { id: string; label: Label; value: string; from: string; main?: boolean; speaks?: boolean }[]; fields?: { key: string; label: Label; type: string; value: string; from: string; max?: number; optional?: boolean }[] }
+export interface Step { id: string; label: Label; about: Label; /** The list of catalogue.json that the options belong to. */ list: string; /** The field of picked that holds the answer. */ key: string; /** How to show it. A new release may add one, and offered() leaves it out until you list it. */ control: "one" | "roles" | "fields" | "text" | "colour" | (string & {}); needed: boolean; /** The name of the option "none". */ none?: Label; options?: string[]; best?: string[]; value?: string; from?: "you" | "template" | ""; roles?: { id: string; label: Label; value: string; from: string; main?: boolean; speaks?: boolean }[]; fields?: { key: string; label: Label; type: string; value: string; from: string; max?: number; optional?: boolean }[] }
 export interface PickProblem { step: string; value: string; text: string }
 /** What to show, in order. catalogue is catalogue.json. */
 export function steps(catalogue: unknown, picked?: Picked): { way: string; steps: Step[]; next: string; problems: PickProblem[] };
 /** The call that makes the film of these choices. */
 export function requestFrom(catalogue: unknown, picked?: Picked): { use: "open"; template: string | Template; words: Record<string, string>; change: Change; problems: PickProblem[] } | { use: "create"; input: CreateInput; problems: PickProblem[] } | { use: ""; next: string; problems: PickProblem[] };
+/** What a template or a choice can ask of an application, with what it means. */
+export const NEEDS: Record<string, string>;
+/** What one template asks of an application, also a template of your own. Ids of NEEDS. */
+export function needsOf(template: Template): string[];
+/** The catalogue with only what this application can do, and what was left out. can holds ids of NEEDS. */
+export function offered<C>(catalogue: C, can: string[]): { catalogue: C; hidden: { list: string; id: string; needs: string[] }[] };
+/** May an application move from one release to the next without a person? Both are catalogue.json. */
+export function adopt(now: unknown, next: unknown, can?: string[]): { ok: boolean; from: string; to: string; reasons: string[]; added: Record<string, string[]>; changed: Record<string, string[]>; hidden: { list: string; id: string; needs: string[] }[]; templates: number };
 export function rowOf(recipe: Recipe, catalogue: unknown): Record<string, unknown>;
 /** A look at the pictures: draw the times of lookTimes(), two for each shot side by side, and improve() makes the weak shots again. No word changes. */
 export interface Still { type: "image/jpeg" | "image/png" | "image/webp"; /** base64, without the data: part */ data: string }
