@@ -36821,6 +36821,12 @@
      "value": "people"
     },
     {
+     "type": "prop",
+     "key": "pictureForFour",
+     "label": "Picture for four",
+     "value": "stove"
+    },
+    {
      "type": "text",
      "key": "whyFour",
      "label": "Why four",
@@ -36837,6 +36843,12 @@
      "key": "threeOfWhat",
      "label": "Three of what",
      "value": "parts"
+    },
+    {
+     "type": "prop",
+     "key": "pictureForThree",
+     "label": "Picture for three",
+     "value": "toolbox"
     },
     {
      "type": "text",
@@ -36857,6 +36869,12 @@
      "value": "minutes"
     },
     {
+     "type": "prop",
+     "key": "pictureForTwo",
+     "label": "Picture for two",
+     "value": "hourglass"
+    },
+    {
      "type": "text",
      "key": "whyTwo",
      "label": "Why two",
@@ -36875,6 +36893,12 @@
      "value": "promise"
     },
     {
+     "type": "prop",
+     "key": "pictureOfThePromise",
+     "label": "Picture of the promise",
+     "value": "heart"
+    },
+    {
      "type": "text",
      "key": "thePromise",
      "label": "The promise",
@@ -36891,6 +36915,12 @@
      "key": "whatItDoesInAFewWords",
      "label": "What it does, in a few words",
      "value": "Coffee without a plug"
+    },
+    {
+     "type": "longtext",
+     "key": "say7Before",
+     "label": "Line 7, spoken, before the name",
+     "value": "See you on"
     },
     {
      "type": "text",
@@ -36942,7 +36972,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "giant",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -37008,6 +37038,12 @@
      "value": "लोग"
     },
     {
+     "type": "prop",
+     "key": "pictureForFour",
+     "label": "Picture for four",
+     "value": "stove"
+    },
+    {
      "type": "text",
      "key": "whyFour",
      "label": "Why four",
@@ -37024,6 +37060,12 @@
      "key": "threeOfWhat",
      "label": "Three of what",
      "value": "पुर्ज़े"
+    },
+    {
+     "type": "prop",
+     "key": "pictureForThree",
+     "label": "Picture for three",
+     "value": "toolbox"
     },
     {
      "type": "text",
@@ -37044,6 +37086,12 @@
      "value": "मिनट"
     },
     {
+     "type": "prop",
+     "key": "pictureForTwo",
+     "label": "Picture for two",
+     "value": "hourglass"
+    },
+    {
      "type": "text",
      "key": "whyTwo",
      "label": "Why two",
@@ -37062,10 +37110,22 @@
      "value": "वादा"
     },
     {
+     "type": "prop",
+     "key": "pictureOfThePromise",
+     "label": "Picture of the promise",
+     "value": "heart"
+    },
+    {
      "type": "text",
      "key": "thePromise",
      "label": "The promise",
      "value": "कोई ऐप नहीं। कभी नहीं।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "यह है"
     },
     {
      "type": "text",
@@ -37078,6 +37138,12 @@
      "key": "whatItDoesInAFewWords",
      "label": "What it does, in a few words",
      "value": "बिना बिजली की कॉफ़ी"
+    },
+    {
+     "type": "longtext",
+     "key": "say7After",
+     "label": "Line 7, spoken, after the name",
+     "value": "को मिलते हैं।"
     },
     {
      "type": "text",
@@ -37129,7 +37195,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "giant",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -37216,6 +37282,18 @@
      "key": "say5",
      "label": "Line 5, spoken",
      "value": "So here it is. *All* of it."
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "It is called"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Now you know too."
     },
     {
      "type": "text",
@@ -37337,6 +37415,18 @@
      "key": "say5",
      "label": "Line 5, spoken",
      "value": "तो लीजिए। *पूरा* सच।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "इसका नाम है"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "अब आप भी जानते हैं।"
     },
     {
      "type": "text",
@@ -37529,6 +37619,18 @@
      "key": "later",
      "label": "Later",
      "value": "Same price"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Take a number for"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Then go and have your tea."
     },
     {
      "type": "text",
@@ -37742,6 +37844,12 @@
      "value": "वही दाम"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "के लिए नंबर लीजिए। फिर आराम से चाय पीजिए।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -37928,6 +38036,12 @@
      "value": "So nobody can listen"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the date",
+     "value": "In shops on"
+    },
+    {
      "type": "text",
      "key": "date",
      "label": "Date",
@@ -38103,6 +38217,18 @@
      "value": "इसलिए कोई सुन नहीं सकता"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the date",
+     "value": "दुकानों में,"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After2",
+     "label": "Line 6, spoken, after the date (more)",
+     "value": "से।"
+    },
+    {
      "type": "text",
      "key": "date",
      "label": "Date",
@@ -38197,6 +38323,18 @@
      "key": "wordsOnTheBox",
      "label": "Words on the box",
      "value": "FOR YOU"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "It is"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "It only wanted to come out."
     },
     {
      "type": "text",
@@ -38372,6 +38510,18 @@
      "key": "wordsOnTheBox",
      "label": "Words on the box",
      "value": "आपके लिए"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "यह"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "है। इसे बस बाहर आना था।"
     },
     {
      "type": "text",
@@ -38632,6 +38782,12 @@
      "value": "seconds"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "That is why it is called"
+    },
+    {
      "type": "text",
      "key": "lastWordsOnTheScreen",
      "label": "Last words on the screen",
@@ -38801,6 +38957,18 @@
      "value": "सेकंड"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "इसीलिए इसका नाम"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "है।"
+    },
+    {
      "type": "text",
      "key": "lastWordsOnTheScreen",
      "label": "Last words on the screen",
@@ -38955,6 +39123,12 @@
      "key": "beat3",
      "label": "Beat 3",
      "value": "Again."
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Made to come back."
     },
     {
      "type": "text",
@@ -39120,6 +39294,12 @@
      "value": "फिर से।"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "लौट आने के लिए बना।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -39280,6 +39460,18 @@
      "key": "say5",
      "label": "Line 5, spoken",
      "value": "And the base? It was a *bottle* once."
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Four screws, and"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "is whole again."
     },
     {
      "type": "text",
@@ -39449,6 +39641,18 @@
      "key": "say5",
      "label": "Line 5, spoken",
      "value": "और तला? वह कभी एक *बोतल* था।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "चार पेच, और"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "फिर पूरा।"
     },
     {
      "type": "text",
@@ -40004,6 +40208,18 @@
      "value": "Open it, and finish it in two weeks"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "That is all of"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "You just read it."
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -40221,6 +40437,18 @@
      "value": "खोलने पर दो हफ़्ते में ख़त्म कीजिए"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "बस इतना ही है"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "आपने पूरा पढ़ लिया।"
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -40413,6 +40641,18 @@
      "value": "days of not losing things"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Get"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "And please hold on to it."
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -40598,6 +40838,12 @@
      "key": "whatTheNumberMeans",
      "label": "What the number means",
      "value": "दिन कुछ न खोने के"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "लीजिए। और इसे सँभालकर रखिए।"
     },
     {
      "type": "text",
@@ -40790,6 +41036,12 @@
      "key": "aLittleMore",
      "label": "A little more",
      "value": "Everything else is here"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "One evening. One wall."
     },
     {
      "type": "text",
@@ -40991,6 +41243,12 @@
      "value": "बाक़ी सब इसमें है"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "एक शाम। एक दीवार।"
+    },
+    {
      "type": "text",
      "key": "lastLineOnTheScreen",
      "label": "Last line on the screen",
@@ -41109,6 +41367,12 @@
      "key": "detail3",
      "label": "Detail 3",
      "value": "No gap"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "Now step back."
     },
     {
      "type": "text",
@@ -41262,6 +41526,12 @@
      "value": "कोई दरार नहीं"
     },
     {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "अब पीछे हटिए।"
+    },
+    {
      "type": "text",
      "key": "whatItDoesInAFewWords",
      "label": "What it does, in a few words",
@@ -41398,6 +41668,18 @@
      "key": "app5",
      "label": "App 5",
      "value": "You have 0 points"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "This is"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "One screen."
     },
     {
      "type": "text",
@@ -41615,6 +41897,18 @@
      "key": "app5",
      "label": "App 5",
      "value": "आपके 0 अंक"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "यह है"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "बस एक स्क्रीन।"
     },
     {
      "type": "text",
@@ -41836,7 +42130,7 @@
      "type": "text",
      "key": "item2",
      "label": "Item 2",
-     "value": "Lemon"
+     "value": "Orange"
     },
     {
      "type": "longtext",
@@ -41896,7 +42190,7 @@
      "type": "text",
      "key": "photo2",
      "label": "Photo 2",
-     "value": "Lemon: added"
+     "value": "Orange: added"
     },
     {
      "type": "text",
@@ -41957,6 +42251,18 @@
      "key": "moment4",
      "label": "Moment 4",
      "value": "9:00: Open"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Now you: one sentence, and"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "does the rest."
     },
     {
      "type": "text",
@@ -42077,7 +42383,7 @@
      "type": "text",
      "key": "item2",
      "label": "Item 2",
-     "value": "नींबू"
+     "value": "संतरा"
     },
     {
      "type": "longtext",
@@ -42137,7 +42443,7 @@
      "type": "text",
      "key": "photo2",
      "label": "Photo 2",
-     "value": "नींबू: आ गई"
+     "value": "संतरा: आ गई"
     },
     {
      "type": "text",
@@ -42198,6 +42504,18 @@
      "key": "moment4",
      "label": "Moment 4",
      "value": "9:00: दुकान खुली"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "अब आप: एक वाक्य लिखिए, बाक़ी"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "करेगा।"
     },
     {
      "type": "text",
@@ -42416,6 +42734,18 @@
      "value": "Now"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "That was"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "You were counting, *weren't* you?"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -42459,7 +42789,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "zoom",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -42633,6 +42963,18 @@
      "value": "अब"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "यह था"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "आप गिन रहे थे, *है ना*?"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -42676,7 +43018,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "zoom",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -42853,6 +43195,18 @@
      "key": "switch2",
      "label": "Switch 2",
      "value": "Our phones only"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Come in."
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "is open."
     },
     {
      "type": "text",
@@ -43078,6 +43432,18 @@
      "value": "बस हमारे फ़ोन"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "आइए।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "खुला है।"
+    },
+    {
      "type": "text",
      "key": "whatItDoesInAFewWords",
      "label": "What it does, in a few words",
@@ -43256,6 +43622,18 @@
      "key": "whatItSaid",
      "label": "What it said",
      "value": "Update 4.1 broke this"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "At 3:09"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "rang one phone. The right one."
     },
     {
      "type": "text",
@@ -43485,6 +43863,18 @@
      "key": "whatItSaid",
      "label": "What it said",
      "value": "अपडेट 4.1 ने तोड़ा"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "3:09 पर"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "ने एक फ़ोन बजाया। सही वाला।"
     },
     {
      "type": "text",
@@ -43733,6 +44123,12 @@
      "value": "✓ yesterday is live again"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Read the code before you trust it."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -43932,6 +44328,12 @@
      "value": "✓ yesterday is live again"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "भरोसे से पहले कोड पढ़ लीजिए।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -44119,6 +44521,18 @@
      "value": "It forgets every chat unless you save it"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Ask"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "something hard. It may even say no."
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -44299,6 +44713,12 @@
      "key": "honestLimit",
      "label": "Honest limit",
      "value": "हर बातचीत भूल जाता है, जब तक आप न सहेजें"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "से कुछ मुश्किल पूछिए। शायद मना कर दे।"
     },
     {
      "type": "text",
@@ -44503,6 +44923,12 @@
      "key": "wayOutOutput",
      "label": "Way out output",
      "value": "✓ plain code again"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Delete something today."
     },
     {
      "type": "text",
@@ -44716,6 +45142,12 @@
      "value": "✓ plain code again"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "आज कुछ मिटाइए।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -44908,6 +45340,18 @@
      "value": "You did nothing"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "Your tools stay."
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "only holds their hands."
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -45095,6 +45539,18 @@
      "value": "आपने कुछ नहीं किया"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "आपके टूल वहीं रहेंगे।"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "बस हाथ मिलवाता है।"
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -45237,6 +45693,18 @@
      "key": "whatStays",
      "label": "What stays",
      "value": "One. The clinic."
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "That is"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "It lets one through."
     },
     {
      "type": "text",
@@ -45424,6 +45892,18 @@
      "key": "whatStays",
      "label": "What stays",
      "value": "एक। अस्पताल का।"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "यह है"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "यह बस एक को आने देता है।"
     },
     {
      "type": "text",
@@ -45672,6 +46152,18 @@
      "value": "The papers are ours"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "Start with one drawer."
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "does the rest."
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -45875,6 +46367,18 @@
      "key": "aLittleMore",
      "label": "A little more",
      "value": "काग़ज़ हमारे"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "एक दराज़ से शुरू कीजिए। बाक़ी"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "पर।"
     },
     {
      "type": "text",
@@ -46538,6 +47042,18 @@
      "value": "A lot of sleep"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "So we made"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "It hangs by the door."
+    },
+    {
      "type": "text",
      "key": "whatItIs",
      "label": "What it is (bottle, speaker, phone, shoe or any prop)",
@@ -46599,7 +47115,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "fall",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -46731,6 +47247,18 @@
      "value": "ढेर सारी नींद"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "इसलिए हमने"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "बनाया। यह दरवाज़े पर टँगता है।"
+    },
+    {
      "type": "text",
      "key": "whatItIs",
      "label": "What it is (bottle, speaker, phone, shoe or any prop)",
@@ -46792,7 +47320,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "fall",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -46963,6 +47491,12 @@
      "key": "theTruth",
      "label": "The truth",
      "value": "It wakes only when you press it"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "Small. In the corner. Quiet."
     },
     {
      "type": "text",
@@ -47180,6 +47714,12 @@
      "key": "theTruth",
      "label": "The truth",
      "value": "यह सिर्फ़ दबाने पर जागता है"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "छोटा। कोने में। चुपचाप।"
     },
     {
      "type": "text",
@@ -47765,6 +48305,18 @@
      "value": "The rent"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "There is somebody else."
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "It counts, and it listens."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -47982,6 +48534,18 @@
      "value": "किराया"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "अब कोई और है।"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "हिसाब भी रखता है, सुनता भी है।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -48174,6 +48738,18 @@
      "value": "One big lid"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "She opened"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "with two fingers. *Then* she cried. Then I did."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -48349,6 +48925,18 @@
      "value": "एक बड़ा ढक्कन"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "माँ ने"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "दो उँगलियों से खोला। *फिर* वे रोईं। फिर मैं।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -48469,6 +49057,12 @@
      "value": "12"
     },
     {
+     "type": "prop",
+     "key": "pictureOfTheSecondDay",
+     "label": "Picture of the second day",
+     "value": "fan"
+    },
+    {
      "type": "text",
      "key": "secondDayInAFewWords",
      "label": "Second day in a few words",
@@ -48485,6 +49079,12 @@
      "key": "worstDay",
      "label": "Worst day",
      "value": "41"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfTheWorstDay",
+     "label": "Picture of the worst day",
+     "value": "campfire"
     },
     {
      "type": "text",
@@ -48521,6 +49121,12 @@
      "key": "message3",
      "label": "Message 3",
      "value": "me: … it works"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "Day 100. This is"
     },
     {
      "type": "text",
@@ -48644,6 +49250,12 @@
      "value": "12"
     },
     {
+     "type": "prop",
+     "key": "pictureOfTheSecondDay",
+     "label": "Picture of the second day",
+     "value": "fan"
+    },
+    {
      "type": "text",
      "key": "secondDayInAFewWords",
      "label": "Second day in a few words",
@@ -48660,6 +49272,12 @@
      "key": "worstDay",
      "label": "Worst day",
      "value": "41"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfTheWorstDay",
+     "label": "Picture of the worst day",
+     "value": "campfire"
     },
     {
      "type": "text",
@@ -48696,6 +49314,12 @@
      "key": "message3",
      "label": "Message 3",
      "value": "me: … चल गया"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "दिन 100। यह है"
     },
     {
      "type": "text",
@@ -48872,6 +49496,18 @@
      "value": "So, please. One minute for them. *Thank you*."
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "And this is"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "It does nothing. It just holds water."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -49039,6 +49675,18 @@
      "key": "say5",
      "label": "Line 5, spoken",
      "value": "तो, उनके लिए एक मिनट। *शुक्रिया*।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "और यह है"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "यह कुछ नहीं करती। बस पानी रखती है।"
     },
     {
      "type": "text",
@@ -49642,6 +50290,18 @@
      "value": "We tried. It looked ill."
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "Last one: would we buy"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "ourselves? Look behind me."
+    },
+    {
      "type": "text",
      "key": "whatItIs",
      "label": "What it is (bottle, speaker, phone, shoe or any prop)",
@@ -49871,6 +50531,18 @@
      "value": "कोशिश की। बीमार लगता था।"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "आख़िरी: क्या हम ख़ुद"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "ख़रीदेंगे? पीछे देखिए।"
+    },
+    {
      "type": "text",
      "key": "whatItIs",
      "label": "What it is (bottle, speaker, phone, shoe or any prop)",
@@ -50049,6 +50721,18 @@
      "key": "for3",
      "label": "For 3",
      "value": "You smell the paper"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "Then this is"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "One book. Three months. Twelve people."
     },
     {
      "type": "text",
@@ -50242,6 +50926,18 @@
      "key": "for3",
      "label": "For 3",
      "value": "आप काग़ज़ सूँघते हैं"
+    },
+    {
+     "type": "longtext",
+     "key": "say4Before",
+     "label": "Line 4, spoken, before the name",
+     "value": "तो यह है"
+    },
+    {
+     "type": "longtext",
+     "key": "say4After",
+     "label": "Line 4, spoken, after the name",
+     "value": "एक किताब। तीन महीने। बारह लोग।"
     },
     {
      "type": "text",
@@ -50942,7 +51638,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "spotlight",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -51135,7 +51831,7 @@
     "voices": [
      "narrator"
     ],
-    "hook": "countdown",
+    "hook": "spotlight",
     "look": "cartoon",
     "formats": [
      "vertical",
@@ -51300,6 +51996,18 @@
      "key": "lastDay",
      "label": "Last day",
      "value": "Sunday, midnight"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Or wait."
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "will still be good on Monday."
     },
     {
      "type": "text",
@@ -51501,6 +52209,18 @@
      "value": "रविवार, आधी रात"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "या रुकिए।"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "सोमवार को भी अच्छा ही रहेगा।"
+    },
+    {
      "type": "text",
      "key": "button",
      "label": "Button",
@@ -51679,6 +52399,18 @@
      "key": "paidHas",
      "label": "Paid has",
      "value": "Our page"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "Start small in"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "It grows when you do."
     },
     {
      "type": "text",
@@ -51874,6 +52606,12 @@
      "value": "हमारा पन्ना"
     },
     {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "में छोटे से शुरू कीजिए। आपके साथ बढ़ेगा।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -51979,13 +52717,31 @@
      "type": "longtext",
      "key": "say2",
      "label": "Line 2, spoken",
-     "value": "Price. The rope costs eighty rupees. Round to the rope."
+     "value": "Price. The rope costs eighty rupees. Round to the *rope*."
     },
     {
      "type": "text",
-     "key": "round1",
-     "label": "Round 1",
-     "value": "Price"
+     "key": "priceOfTheUsualWay",
+     "label": "Price of the usual way",
+     "value": "₹80"
+    },
+    {
+     "type": "text",
+     "key": "goodAboutTheUsualWay",
+     "label": "Good about the usual way",
+     "value": "Lasts for years"
+    },
+    {
+     "type": "text",
+     "key": "price",
+     "label": "Price",
+     "value": "₹6,900"
+    },
+    {
+     "type": "text",
+     "key": "goodAboutThePrice",
+     "label": "Good about the price",
+     "value": "Two years of repairs"
     },
     {
      "type": "longtext",
@@ -51995,9 +52751,27 @@
     },
     {
      "type": "text",
+     "key": "numberThatWins",
+     "label": "Number that wins",
+     "value": "40"
+    },
+    {
+     "type": "text",
+     "key": "whatTheNumberCounts",
+     "label": "What the number counts",
+     "value": "minutes to dry"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfThisRound",
+     "label": "Picture of this round",
+     "value": "umbrella"
+    },
+    {
+     "type": "text",
      "key": "round2",
      "label": "Round 2",
-     "value": "Rain"
+     "value": "Rain: ours"
     },
     {
      "type": "longtext",
@@ -52007,15 +52781,27 @@
     },
     {
      "type": "text",
+     "key": "whatWeLose",
+     "label": "What we lose",
+     "value": "Sunshine"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfWhatWeLose",
+     "label": "Picture of what we lose",
+     "value": "flower"
+    },
+    {
+     "type": "text",
      "key": "round3",
      "label": "Round 3",
-     "value": "Smell"
+     "value": "We lose this one"
     },
     {
      "type": "longtext",
      "key": "say5",
      "label": "Line 5, spoken",
-     "value": "School shirt, wet, six in the morning. Ha."
+     "value": "School shirt, wet, six in the morning. Two all."
     },
     {
      "type": "text",
@@ -52027,30 +52813,6 @@
      "type": "longtext",
      "key": "say6",
      "label": "Line 6, spoken",
-     "value": "So: sun and time? The rope. Rain and children? Us."
-    },
-    {
-     "type": "text",
-     "key": "verdictTitle",
-     "label": "Verdict title",
-     "value": "Who should take it"
-    },
-    {
-     "type": "text",
-     "key": "verdict",
-     "label": "Verdict",
-     "value": "Homes with rain"
-    },
-    {
-     "type": "text",
-     "key": "verdictReason",
-     "label": "Verdict reason",
-     "value": "All the others: a rope is lovely"
-    },
-    {
-     "type": "longtext",
-     "key": "say7",
-     "label": "Line 7, spoken",
      "value": "Keep the rope. We did."
     },
     {
@@ -52075,10 +52837,10 @@
    "format": "vertical",
    "style": "narrator",
    "told": "narrator",
-   "seconds": 32,
+   "seconds": 28,
    "speaks": true,
    "length": "medium",
-   "shots": 7,
+   "shots": 6,
    "preview": "previews/launch-fair-comparison.jpg",
    "sources": [
     "Example product. Replace every name, fact, date and price with a true one."
@@ -52154,13 +52916,31 @@
      "type": "longtext",
      "key": "say2",
      "label": "Line 2, spoken",
-     "value": "दाम। रस्सी अस्सी रुपये की। राउंड रस्सी का।"
+     "value": "दाम। रस्सी अस्सी रुपये की। राउंड *रस्सी* का।"
     },
     {
      "type": "text",
-     "key": "round1",
-     "label": "Round 1",
-     "value": "दाम"
+     "key": "priceOfTheUsualWay",
+     "label": "Price of the usual way",
+     "value": "₹80"
+    },
+    {
+     "type": "text",
+     "key": "goodAboutTheUsualWay",
+     "label": "Good about the usual way",
+     "value": "सालों चलती है"
+    },
+    {
+     "type": "text",
+     "key": "price",
+     "label": "Price",
+     "value": "₹6,900"
+    },
+    {
+     "type": "text",
+     "key": "goodAboutThePrice",
+     "label": "Good about the price",
+     "value": "दो साल मरम्मत साथ"
     },
     {
      "type": "longtext",
@@ -52170,9 +52950,27 @@
     },
     {
      "type": "text",
+     "key": "numberThatWins",
+     "label": "Number that wins",
+     "value": "40"
+    },
+    {
+     "type": "text",
+     "key": "whatTheNumberCounts",
+     "label": "What the number counts",
+     "value": "मिनट में सूखा"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfThisRound",
+     "label": "Picture of this round",
+     "value": "umbrella"
+    },
+    {
+     "type": "text",
      "key": "round2",
      "label": "Round 2",
-     "value": "बारिश"
+     "value": "बारिश: हमारी"
     },
     {
      "type": "longtext",
@@ -52182,15 +52980,27 @@
     },
     {
      "type": "text",
+     "key": "whatWeLose",
+     "label": "What we lose",
+     "value": "धूप"
+    },
+    {
+     "type": "prop",
+     "key": "pictureOfWhatWeLose",
+     "label": "Picture of what we lose",
+     "value": "flower"
+    },
+    {
+     "type": "text",
      "key": "round3",
      "label": "Round 3",
-     "value": "ख़ुशबू"
+     "value": "यह राउंड वे जीते"
     },
     {
      "type": "longtext",
      "key": "say5",
      "label": "Line 5, spoken",
-     "value": "गीली स्कूल शर्ट, सुबह के छह बजे। अब बोलिए।"
+     "value": "गीली स्कूल शर्ट, सुबह के छह बजे। अब दो-दो।"
     },
     {
      "type": "text",
@@ -52202,30 +53012,6 @@
      "type": "longtext",
      "key": "say6",
      "label": "Line 6, spoken",
-     "value": "तो: धूप और समय है? रस्सी। बारिश और बच्चे? हम।"
-    },
-    {
-     "type": "text",
-     "key": "verdictTitle",
-     "label": "Verdict title",
-     "value": "किसे लेना चाहिए"
-    },
-    {
-     "type": "text",
-     "key": "verdict",
-     "label": "Verdict",
-     "value": "बारिश वाले घर"
-    },
-    {
-     "type": "text",
-     "key": "verdictReason",
-     "label": "Verdict reason",
-     "value": "बाक़ी सबके लिए रस्सी बढ़िया है"
-    },
-    {
-     "type": "longtext",
-     "key": "say7",
-     "label": "Line 7, spoken",
      "value": "रस्सी रखिए। हमने भी रखी है।"
     },
     {
@@ -52250,10 +53036,10 @@
    "format": "vertical",
    "style": "narrator",
    "told": "narrator",
-   "seconds": 30,
+   "seconds": 26,
    "speaks": true,
    "length": "medium",
-   "shots": 7,
+   "shots": 6,
    "preview": "previews/launch-fair-comparison-hi.jpg",
    "sources": [
     "Example product. Replace every name, fact, date and price with a true one."
@@ -52419,6 +53205,18 @@
      "key": "output2",
      "label": "Output 2",
      "value": "✓ yours now"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "So what is the catch with"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "You may start helping."
     },
     {
      "type": "text",
@@ -52618,6 +53416,18 @@
      "key": "output2",
      "label": "Output 2",
      "value": "✓ yours now"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "तो"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "में चाल क्या है? कहीं आप भी मदद न करने लगें।"
     },
     {
      "type": "text",
@@ -52842,6 +53652,12 @@
      "value": "No library yet"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "Put one plank into"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -53063,6 +53879,12 @@
      "key": "whyItMatters",
      "label": "Why it matters",
      "value": "अभी एक भी किताबघर नहीं"
+    },
+    {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "में एक तख़्ता आपका।"
     },
     {
      "type": "text",
@@ -54057,6 +54879,12 @@
      "value": "Now"
     },
     {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "One home for your home."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -54278,6 +55106,12 @@
      "key": "wordForNow",
      "label": "Word for now",
      "value": "अब"
+    },
+    {
+     "type": "longtext",
+     "key": "say6Before",
+     "label": "Line 6, spoken, before the name",
+     "value": "आपके घर का एक घर।"
     },
     {
      "type": "text",
@@ -54893,6 +55727,12 @@
      "value": "In the shop and on the site"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "When they are gone, they are gone."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -55086,6 +55926,12 @@
      "value": "दुकान में और साइट पर"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "ख़त्म मतलब ख़त्म।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -55252,6 +56098,18 @@
      "key": "smallLine",
      "label": "Small line",
      "value": "From twelve years"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "It is called"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "Start in the morning."
     },
     {
      "type": "text",
@@ -55445,6 +56303,18 @@
      "key": "smallLine",
      "label": "Small line",
      "value": "बारह साल से बड़े"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "नाम है"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "सुबह शुरू कीजिए।"
     },
     {
      "type": "text",
@@ -56517,6 +57387,12 @@
      "value": "minutes"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "Good luck. You will need it."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -56722,6 +57598,12 @@
      "value": "मिनट"
     },
     {
+     "type": "longtext",
+     "key": "say6After",
+     "label": "Line 6, spoken, after the name",
+     "value": "गुड लक। ज़रूरत पड़ेगी।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -56816,6 +57698,18 @@
      "key": "guest",
      "label": "Guest",
      "value": "A woman from Bhopal"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "This is"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "People tell one thing they never told."
     },
     {
      "type": "text",
@@ -57003,6 +57897,18 @@
      "key": "guest",
      "label": "Guest",
      "value": "भोपाल की एक औरत"
+    },
+    {
+     "type": "longtext",
+     "key": "say2Before",
+     "label": "Line 2, spoken, before the name",
+     "value": "यह है"
+    },
+    {
+     "type": "longtext",
+     "key": "say2After",
+     "label": "Line 2, spoken, after the name",
+     "value": "लोग वह एक बात बताते हैं, जो कभी नहीं बताई।"
     },
     {
      "type": "text",
@@ -58249,6 +59155,18 @@
      "value": "It shows your pulse, sleep and steps"
     },
     {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "At night"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "goes dark. So do you."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -58367,7 +59285,7 @@
      "type": "text",
      "key": "small2",
      "label": "Small 2",
-     "value": "9 मिनट से"
+     "value": "कब से: 9 मिनट"
     },
     {
      "type": "longtext",
@@ -58440,6 +59358,18 @@
      "key": "whatItIs",
      "label": "What it is",
      "value": "यह धड़कन, नींद और क़दम दिखाता है"
+    },
+    {
+     "type": "longtext",
+     "key": "say5Before",
+     "label": "Line 5, spoken, before the name",
+     "value": "रात को"
+    },
+    {
+     "type": "longtext",
+     "key": "say5After",
+     "label": "Line 5, spoken, after the name",
+     "value": "सो जाता है। आप भी सो जाइए।"
     },
     {
      "type": "text",
@@ -58953,6 +59883,18 @@
      "value": "I started when you sat *down*."
     },
     {
+     "type": "longtext",
+     "key": "bubble1Before",
+     "label": "Speech bubble, before the name",
+     "value": "I am"
+    },
+    {
+     "type": "longtext",
+     "key": "bubble1After",
+     "label": "Speech bubble, after the name",
+     "value": "I do bills. *Not* tea."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -59063,6 +60005,18 @@
      "value": "आप *बैठीं*, तभी से लगा हूँ।"
     },
     {
+     "type": "longtext",
+     "key": "bubble1Before",
+     "label": "Speech bubble, before the name",
+     "value": "मैं"
+    },
+    {
+     "type": "longtext",
+     "key": "bubble1After",
+     "label": "Speech bubble, after the name",
+     "value": "हूँ। बिल बनाता हूँ। चाय *नहीं*।"
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -59164,6 +60118,12 @@
      "key": "confession",
      "label": "Confession",
      "value": "It asked how I was. Nobody asks how I am."
+    },
+    {
+     "type": "longtext",
+     "key": "bubble1Before",
+     "label": "Speech bubble, before the name",
+     "value": "One samosa. And one"
     },
     {
      "type": "text",
@@ -59268,6 +60228,12 @@
      "key": "confession",
      "label": "Confession",
      "value": "इसने पूछा मैं कैसा हूँ। कोई नहीं पूछता।"
+    },
+    {
+     "type": "longtext",
+     "key": "bubble1Before",
+     "label": "Speech bubble, before the name",
+     "value": "एक समोसा। और एक"
     },
     {
      "type": "text",
@@ -59379,6 +60345,12 @@
      "value": "You did."
     },
     {
+     "type": "longtext",
+     "key": "bubble1After",
+     "label": "Speech bubble, after the name",
+     "value": "It passed. *I* will keep this one."
+    },
+    {
      "type": "text",
      "key": "name",
      "label": "Name",
@@ -59487,6 +60459,12 @@
      "key": "result3",
      "label": "Result 3",
      "value": "आपने।"
+    },
+    {
+     "type": "longtext",
+     "key": "bubble1After",
+     "label": "Speech bubble, after the name",
+     "value": "पास। यह वाला *मैं* रखूँगी।"
     },
     {
      "type": "text",
@@ -66690,7 +67668,7 @@
    {
     "id": "product",
     "label": "Product on a stage",
-    "about": "One product in its own light. show: turn, reveal (a dark shape, then the light comes on), tease (it stays dark), drop, close (very near; at 1 to 4 chooses the part), points (labels with lines, from points) or size (beside a known prop; share is its height in percent of that prop, and size a short measure). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "One product in its own light. show: turn, reveal (a dark shape, then the light comes on), tease (it stays dark), drop, close (very near; at 1 to 4 chooses the part), points (labels with lines, from points) or size (beside a known prop; share is its height in percent of that prop, and size a short measure). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "tags": [
      "product",
      "launch",
@@ -66714,7 +67692,8 @@
      "share",
      "size",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66737,7 +67716,8 @@
      "at",
      "cross",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66757,13 +67737,14 @@
      "at",
      "open",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "app",
     "label": "App on a device",
-    "about": "An app at work. device: phone, tablet, browser, laptop, watch, terminal. screen: list, numbers, chat, form, gallery, player, board, map, switches, code, search, done, page, calendar, writing. rows are \"text: note\" (in chat \"me: ...\" or \"it: ...\", in code plain lines that start with $ when typed). name is its heading, query a search, a label or a small line, value a big number, button a button, tap the row that is pressed or \"button\", result the message after it, zoom goes close. src is a real screenshot and takes the place of the screen",
+    "about": "An app at work. device: phone, tablet, browser, laptop, watch, terminal. screen: list, numbers, chat, form, gallery, player, board, map, switches, code, search, done, page, calendar, writing. rows are \"text: note\" (in chat \"me: ...\" or \"it: ...\", in code plain lines that start with $ when typed). name is its heading, query a search, a label or a small line, value a big number, button a button, tap the row that is pressed or \"button\", result the message after it, zoom goes close. src is a real screenshot and takes the place of the screen, and near goes close to one height of it: 0 is the top, 1 the bottom",
     "tags": [
      "app",
      "launch",
@@ -66776,6 +67757,7 @@
      "device",
      "screen",
      "src",
+     "near",
      "name",
      "rows",
      "query",
@@ -66790,7 +67772,8 @@
      "still",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66809,13 +67792,14 @@
      "items",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "unbox",
     "label": "Parcel that opens",
-    "about": "A parcel shakes and opens, and the product rises out of the light, with the first *marked* word of the voice when there is one. label is the word on the parcel. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "A parcel shakes and opens, and the product rises out of the light, with the first *marked* word of the voice when there is one. label is the word on the parcel. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "tags": [
      "product",
      "launch",
@@ -66834,7 +67818,8 @@
      "label",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66856,13 +67841,14 @@
      "icon",
      "src",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "countdown",
     "label": "Number that flips",
-    "about": "One number on a flip board. from is the number before it, unit and note say what it counts, and date is a line below",
+    "about": "One number on a flip board. from is the number before it, unit and note say what it counts, icon is a prop above it, and date is a line below",
     "tags": [
      "launch",
      "date",
@@ -66876,9 +67862,11 @@
      "from",
      "unit",
      "note",
+     "icon",
      "date",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66897,7 +67885,8 @@
      "plans",
      "hide",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66920,13 +67909,14 @@
      "afterLabel",
      "stop",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "orbit",
     "label": "Works with all of these",
-    "about": "The product in the middle, and three to eight things that it works with around it. Each item has text and icon (a prop). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "The product in the middle, and three to eight things that it works with around it. Each item has text and icon (a prop). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "tags": [
      "launch",
      "business",
@@ -66944,7 +67934,8 @@
      "items",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66964,7 +67955,8 @@
      "how",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -66986,7 +67978,8 @@
      "clear",
      "left",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -67007,13 +68000,14 @@
      "items",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "keynote",
     "label": "Launch on a big stage",
-    "about": "A dark hall, a big screen, somebody in front of it and the heads of the audience. The screen shows text, note, number or the product. cheer lets them raise their arms. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "A dark hall, a big screen, somebody in front of it and the heads of the audience. The screen shows text, note, number or the product. cheer lets them raise their arms. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "tags": [
      "launch",
      "stage",
@@ -67032,13 +68026,14 @@
      "note",
      "number",
      "cheer",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
     "id": "action",
     "label": "End card with a button",
-    "about": "The end of a launch: name, note, a button that is pressed, site and small (a plain fact, such as \"Free plan. No card.\"). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "The end of a launch: name, note, a button that is pressed, site and small (a plain fact, such as \"Free plan. No card.\"). logo is the person's own mark and stands above the name. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "tags": [
      "launch",
      "end",
@@ -67053,12 +68048,14 @@
      "colour",
      "two",
      "src",
+     "logo",
      "note",
      "button",
      "site",
      "small",
      "title",
-     "design"
+     "design",
+     "accent"
     ]
    },
    {
@@ -77277,7 +78274,7 @@
    {
     "id": "product",
     "label": "Product on a stage",
-    "about": "One product in its own light. show: turn, reveal (a dark shape, then the light comes on), tease (it stays dark), drop, close (very near; at 1 to 4 chooses the part), points (labels with lines, from points) or size (beside a known prop; share is its height in percent of that prop, and size a short measure). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "One product in its own light. show: turn, reveal (a dark shape, then the light comes on), tease (it stays dark), drop, close (very near; at 1 to 4 chooses the part), points (labels with lines, from points) or size (beside a known prop; share is its height in percent of that prop, and size a short measure). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "fields": [
      "kind",
      "name",
@@ -77293,7 +78290,8 @@
      "share",
      "size",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "product",
@@ -77321,7 +78319,8 @@
      "at",
      "cross",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "product",
@@ -77362,7 +78361,8 @@
      "at",
      "open",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "product",
@@ -77392,11 +78392,12 @@
    {
     "id": "app",
     "label": "App on a device",
-    "about": "An app at work. device: phone, tablet, browser, laptop, watch, terminal. screen: list, numbers, chat, form, gallery, player, board, map, switches, code, search, done, page, calendar, writing. rows are \"text: note\" (in chat \"me: ...\" or \"it: ...\", in code plain lines that start with $ when typed). name is its heading, query a search, a label or a small line, value a big number, button a button, tap the row that is pressed or \"button\", result the message after it, zoom goes close. src is a real screenshot and takes the place of the screen",
+    "about": "An app at work. device: phone, tablet, browser, laptop, watch, terminal. screen: list, numbers, chat, form, gallery, player, board, map, switches, code, search, done, page, calendar, writing. rows are \"text: note\" (in chat \"me: ...\" or \"it: ...\", in code plain lines that start with $ when typed). name is its heading, query a search, a label or a small line, value a big number, button a button, tap the row that is pressed or \"button\", result the message after it, zoom goes close. src is a real screenshot and takes the place of the screen, and near goes close to one height of it: 0 is the top, 1 the bottom",
     "fields": [
      "device",
      "screen",
      "src",
+     "near",
      "name",
      "rows",
      "query",
@@ -77411,7 +78412,8 @@
      "still",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "app",
@@ -77440,7 +78442,8 @@
      "items",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77473,7 +78476,7 @@
    {
     "id": "unbox",
     "label": "Parcel that opens",
-    "about": "A parcel shakes and opens, and the product rises out of the light, with the first *marked* word of the voice when there is one. label is the word on the parcel. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "A parcel shakes and opens, and the product rises out of the light, with the first *marked* word of the voice when there is one. label is the word on the parcel. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "fields": [
      "kind",
      "name",
@@ -77484,7 +78487,8 @@
      "label",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "product",
@@ -77510,7 +78514,8 @@
      "icon",
      "src",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77527,15 +78532,17 @@
    {
     "id": "countdown",
     "label": "Number that flips",
-    "about": "One number on a flip board. from is the number before it, unit and note say what it counts, and date is a line below",
+    "about": "One number on a flip board. from is the number before it, unit and note say what it counts, icon is a prop above it, and date is a line below",
     "fields": [
      "number",
      "from",
      "unit",
      "note",
+     "icon",
      "date",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77559,7 +78566,8 @@
      "plans",
      "hide",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "price",
@@ -77601,7 +78609,8 @@
      "afterLabel",
      "stop",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "comparison",
@@ -77627,7 +78636,7 @@
    {
     "id": "orbit",
     "label": "Works with all of these",
-    "about": "The product in the middle, and three to eight things that it works with around it. Each item has text and icon (a prop). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "The product in the middle, and three to eight things that it works with around it. Each item has text and icon (a prop). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "fields": [
      "kind",
      "name",
@@ -77637,7 +78646,8 @@
      "items",
      "note",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77681,7 +78691,8 @@
      "how",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "words",
@@ -77710,7 +78721,8 @@
      "clear",
      "left",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "problem",
@@ -77741,7 +78753,8 @@
      "items",
      "at",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77763,7 +78776,7 @@
    {
     "id": "keynote",
     "label": "Launch on a big stage",
-    "about": "A dark hall, a big screen, somebody in front of it and the heads of the audience. The screen shows text, note, number or the product. cheer lets them raise their arms. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "A dark hall, a big screen, somebody in front of it and the heads of the audience. The screen shows text, note, number or the product. cheer lets them raise their arms. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "fields": [
      "kind",
      "name",
@@ -77774,7 +78787,8 @@
      "note",
      "number",
      "cheer",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",
@@ -77791,19 +78805,21 @@
    {
     "id": "action",
     "label": "End card with a button",
-    "about": "The end of a launch: name, note, a button that is pressed, site and small (a plain fact, such as \"Free plan. No card.\"). kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, ticket, device, or any prop. src is the person's own photo and comes first",
+    "about": "The end of a launch: name, note, a button that is pressed, site and small (a plain fact, such as \"Free plan. No card.\"). logo is the person's own mark and stands above the name. kind: bottle, jar, can, box, pouch, tube, phone, laptop, watch, speaker, earbuds, headphones, book, shirt, shoe, tote, card, namecard, ticket, device, or any prop. src is the person's own photo and comes first",
     "fields": [
      "kind",
      "name",
      "colour",
      "two",
      "src",
+     "logo",
      "note",
      "button",
      "site",
      "small",
      "title",
-     "design"
+     "design",
+     "accent"
     ],
     "tags": [
      "launch",

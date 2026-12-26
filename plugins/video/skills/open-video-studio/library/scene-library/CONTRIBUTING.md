@@ -11,7 +11,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/staging.js`, `info.js`, `look.js` | Acting and camera inside a shot, information on the screen, art styles |
 | `engine/new-looks.js`, `engine/sheru-*.js` | Eight more art styles; the family of Sheru Bhai with its places and its 3D scene (`engine/three.js` is a cut-down copy of three.js 0.188.0, MIT, loaded only when a film needs it) |
 | `engine/sheru-tall*.js`, `heights.mjs` | The tall family: one body for all (`sheru-tall-body.js`, four units for a centimetre), the characters, their places, and the height chart |
-| `engine/launch.js`, `engine/goods.js` | The 16 scenes of a product launch, and the 19 drawn products that stand in them |
+| `engine/launch.js`, `engine/goods.js` | The 16 scenes of a product launch, and the 20 drawn products that stand in them |
 | `character.js`, `engine/own.js`, `engine/saved.js` | A person's own characters, pictures and logo, and their own templates |
 | `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
 | `engine/solid.js`, `solid-stage.js`, `solid-figures.js`, `solid-sheru.js`, `solid-kit.js` | The style `real3d`: the entry that loads with the engine; the stage, camera and light; people and animals as bodies; the Sheru family as bodies, made from the `model` in `sheru-bodies.js` and `sheru-tall-body.js`; materials and shapes. The last four load only when a film needs them. A new character or prop is solid by itself. A pack can give its own model with `solid(kit)`: see `three-studio` |
