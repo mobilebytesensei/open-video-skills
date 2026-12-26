@@ -1,7 +1,8 @@
 // The people of the Ramayana: Ayodhya, Mithila, the sages of the forest, the Vanaras and bears of Kishkindha, and the people of Lanka.
 // Names, relations and deeds follow Valmiki's Ramayana (R. T. H. Griffith's translation, in the public domain). Colours and faces are our own art direction:
-//   Rama is deep blue in yellow and red, Lakshmana fair, Sita in red silk, Hanuman golden brown in vermilion. In the forest they wear bark and tied-up hair. Lanka wears purple, black and gold.
+//   Rama is deep blue in yellow and red, Lakshmana golden, Sita in red silk, Hanuman golden brown in vermilion. In the forest they wear bark and tied-up hair. Lanka wears purple, black and gold.
 // Everybody is noble, also those who are wrong. Those who came from later tellings, such as the boatman Kevat, have the tag "later".
+import { voiceNature } from "./ramayana-voices.js";
 import beings from "./ramayana-beings.js";
 import things from "./ramayana-props.js";
 import places from "./ramayana-places.js";
@@ -123,4 +124,4 @@ const VOICE = {
   valmiki: ["hm_omega", 0.84, 0.84], vasishtha: ["hm_psi", 0.87, 0.85], vishvamitra: ["hm_psi", 0.85, 0.93], parashurama: ["hm_psi", 0.81, 1], shabari: ["hf_beta", 0.86, 0.82], guha: ["hm_psi", 0.9, 0.98], kevat: ["hm_omega", 1.06, 0.98], sugriva: ["hm_omega", 0.94, 1], vali: ["hm_psi", 0.8, 0.96], tara: ["hf_alpha", 0.98, 0.94], angada: ["hm_omega", 1.1, 1.05], nala: ["hm_omega", 1.02, 1], jambavan: ["hm_psi", 0.75, 0.82], jatayu: ["hm_omega", 0.79, 0.82], sampati: ["hm_psi", 0.8, 0.8], garuda: ["hm_omega", 0.88, 0.95],
   vibhishana: ["hm_omega", 0.97, 0.9], kumbhakarna: ["hm_psi", 0.7, 0.8], indrajit: ["hm_psi", 0.97, 1], mandodari: ["hf_beta", 0.93, 0.9], trijata: ["hf_beta", 0.88, 0.88], surpanakha: ["hf_alpha", 0.88, 1.04], "surpanakha-disguise": ["hf_alpha", 1.04, 0.95], maricha: ["hm_omega", 0.86, 0.94], lava: ["hf_alpha", 1.2, 1.03], kusha: ["hf_beta", 1.18, 0.99], samudra: ["hm_omega", 0.76, 0.82], agni: ["hm_psi", 0.88, 0.95], "golden-deer": ["hf_beta", 1.1, 0.9],
 };
-const voicesOf = (characters) => Object.fromEntries(Object.entries(characters).map(([id, c], i) => { const woman = c.woman, v = VOICE[id] || (woman ? [i % 2 ? "hf_alpha" : "hf_beta", 0.92 + (i % 7) * 0.03, 0.95] : [i % 2 ? "hm_omega" : "hm_psi", (c.aged ? 0.84 : 0.92) + (i % 6) * 0.03, c.aged ? 0.87 : 0.97]); return [id, { sex: woman || v[0][1] === "f" ? "f" : "m", always: v[0], pitch: +v[1].toFixed(2), pace: v[2] }]; }));
+const voicesOf = (characters) => Object.fromEntries(Object.entries(characters).map(([id, c], i) => { const woman = c.woman, v = VOICE[id] || (woman ? [i % 2 ? "hf_alpha" : "hf_beta", 0.92 + (i % 7) * 0.03, 0.95] : [i % 2 ? "hm_omega" : "hm_psi", (c.aged ? 0.84 : 0.92) + (i % 6) * 0.03, c.aged ? 0.87 : 0.97]); return [id, { sex: woman || v[0][1] === "f" ? "f" : "m", always: v[0], pitch: +v[1].toFixed(2), pace: v[2], ...voiceNature(id, c.tags, c.aged) }]; }));
