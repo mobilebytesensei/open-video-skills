@@ -24,6 +24,7 @@ Each stage hands its approved result to the next one.
 - **Makes:** a shot list, fixed descriptions of characters and places, and one look for the whole video.
 - **Shot list columns:** number, seconds, line covered, what we see, who is in it, shot size and angle, one camera move, light, sound.
 - **Choosing:** drama, action, horror and anything with acting suit Cinematic Director. Up to about ten simple shots suit Story and Shots. Add Camera and Look to improve plain shots, and Same Character Every Shot when anyone appears twice.
+- **Joining shots:** for each shot, also write how it becomes the next one, and name one object that travels through the whole film. See `library/animation-studio/references/motion-rules.md`.
 - **Check:** every shot has a reason, one main action and one camera move. The seconds add up to the voice length.
 
 ## 4. Pictures and clips

@@ -28,10 +28,10 @@ If the film has a voiceover, get its timing first. Beats must land on the words.
 
 ## 2. Plan the shots
 
-Read `references/directing.md`. Write a beat list and show it to the user before drawing:
+Read `references/directing.md`, and `references/motion-rules.md` for what travels through the film, how one shot becomes the next, and where it is quiet. Write a beat list and show it to the user before drawing:
 
-| Time | Beat | Hero does | World does | Camera | Sound |
-| --- | --- | --- | --- | --- | --- |
+| Time | Beat | Hero does | World does | Camera | Sound | Becomes the next beat by |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Give each beat one main action. Leave time to read it: about half a second of stillness before and after an important moment. A film of 15 to 20 seconds holds six to nine beats.
 
@@ -45,7 +45,7 @@ cp -r films/starter films/my-film
 node render.mjs my-film --sheet                   # see the whole film as one picture
 ```
 
-It needs Node, ffmpeg, and Python with numpy for sound. `references/kit.md` lists every drawing and timing function. Read `films/key-and-lock/film.js` for a full example of the standard to reach, but do not reuse its characters or its scene.
+It needs Node, ffmpeg, and Python with numpy for sound. `references/kit.md` lists every drawing and timing function. Read `films/key-and-lock/film.js` for a full example of the standard to reach, and `films/one-drop/film.js` for a film in one unbroken camera move that loops. Do not reuse their characters or scenes.
 
 Set `width`, `height` and `seconds` in `settings`: 1080x1920 for vertical, 1920x1080 for wide. Compose again for each shape instead of cropping.
 
@@ -89,11 +89,12 @@ Fix the three weakest things, then look again. Do not show the film as finished 
 ```bash
 node render.mjs my-film --video
 python3 sound.py out/my-film.mp4
+python3 motion_check.py out/my-film-with-sound.mp4    # add --loop if it should loop
 ```
 
 `sound.py` makes simple effects and quiet music from the film's `cues`. They are made by code, so they are free to publish. For richer sound, use `soundbox-sfx` or music that the user may publish, and join it with `final-cut`, which also adds a voice and captions.
 
-Watch for jumps between frames, and check the first and last second. Then deliver the video, the sheet, and the `films/my-film` folder so that it can be changed later.
+`motion_check.py` names still parts, jumps, silent parts and sounds that cannot be heard. Look at the `--strip` of every time it names, and decide if it was meant. Then check the first and last second. Then deliver the video, the sheet, and the `films/my-film` folder so that it can be changed later.
 
 ## Rules
 
