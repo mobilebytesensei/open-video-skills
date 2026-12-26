@@ -2,18 +2,13 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## Next
+## 2.34.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
 - **Real 3D.** A new style, `real3d`. Characters, props and trees become solid, places get depth, and every light of a film casts real shadows. Any recipe and any template plays in it: set `"look": "real3d"`, or choose Real 3D as the style. It is drawn with three.js in the browser, on a server and in one file, and always gives the same picture for the same time. Call `loadPictures` before the first frame, as before. Where there is no WebGL the film is drawn flat.
 - **Your own 3D models.** A character or a prop in a pack can have `solid(kit)`, which builds its model from three.js shapes. It moves, talks and casts shadows with the others. The new skill Three.js Studio shows how.
 - **Two templates.** "The Shadow Taller Than the Trees", in English and Hindi.
-
-## 2.34.0
-
-Old recipes draw exactly the same pictures, and every older name still works.
-
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
@@ -24,6 +19,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
 - `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
 - **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
+- **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
+- **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
+- New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
 
 ## 2.33.0
 
