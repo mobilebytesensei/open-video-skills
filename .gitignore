@@ -9,3 +9,4 @@ __pycache__/
 **/scene-library/dist/
 **/compare-result/
 **/pack-registry.json
+**/scene-library/spoken/

@@ -1,0 +1,84 @@
+name: Record the voices
+
+# Records the voices of every template, so that the gallery plays a film at once. Films whose lines did not change are taken from the last recording.
+# The files are the asset spoken.zip of the release "film-voices". They are never committed.
+on:
+  push:
+    branches: [dev]
+    paths:
+      - "plugins/video/skills/open-video-studio/library/scene-library/templates.json"
+      - "plugins/video/skills/open-video-studio/library/scene-library/voicepack.mjs"
+      - "plugins/video/skills/open-video-studio/library/scene-library/record.mjs"
+      - "plugins/video/skills/open-video-studio/library/scene-library/engine/voices.js"
+      - "plugins/video/skills/open-video-studio/library/scene-library/engine/feelings.js"
+      - "plugins/video/skills/open-video-studio/library/scene-library/engine/speak*.js"
+      - .github/workflows/voices.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voices
+
+defaults:
+  run:
+    working-directory: plugins/video/skills/open-video-studio/library/scene-library
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+      - name: Get the last recording
+        run: |
+          mkdir -p old
+          if gh release download film-voices --pattern spoken.zip --dir old; then unzip -q old/spoken.zip -d old && rm old/spoken.zip; else echo "There is no recording yet"; fi
+      - run: node record.mjs --out spoken --have old --part ${{ matrix.part }}/10 --workers 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spoken-${{ matrix.part }}
+          path: plugins/video/skills/open-video-studio/library/scene-library/spoken
+          retention-days: 3
+  join:
+    needs: record
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spoken-*
+          path: plugins/video/skills/open-video-studio/library/scene-library/spoken
+          merge-multiple: true
+      - name: Put them into one file
+        run: |
+          node record.mjs --out spoken --index yes
+          cd spoken && zip -q0r ../spoken.zip . && ls -la ../spoken.zip
+      - name: Attach it to the release film-voices
+        run: |
+          gh release view film-voices > /dev/null 2>&1 || gh release create film-voices --prerelease --latest=false --target "$GITHUB_SHA" --title "Recorded voices of the films" --notes "The voices of every template, recorded with the free voices of the Scene Library (Kokoro-82M, Apache-2.0). The gallery plays them. Made by the workflow Record the voices."
+          gh release upload film-voices spoken.zip --clobber
+          gh workflow run pages.yml --ref "$GITHUB_REF_NAME"

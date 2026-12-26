@@ -1,6 +1,7 @@
 // Gives a film its voices. Every voice is made in the browser, for free, and becomes part of the saved video.
 //   const speech = await speak(film.film, { mode: "all", onProgress });     film comes from createFilm(recipe)
 //   createFilm(recipe, { speech }) then waits for each line, and moves the mouths.
+import { lineKey } from "./spoken.js";
 import { castVoices, languageInfo, voiceInfo } from "./voices.js";
 let worker, count = 0, folder = new URL("../voice/", import.meta.url).href; const waiting = new Map(), made = new Map(), ready = {};
 /** Where the files from voicepack.mjs are, if not in "voice" beside the page. */
@@ -18,7 +19,7 @@ export const sayLine = async (line, onProgress) => {
   return made.get(key);
 };
 /** Voices for a whole film. onProgress({ step: "download" or "speak", part }) goes from 0 to 1. */
-export const speak = async (film, { mode = "auto", own = {}, provider = null, onProgress } = {}) => { const lines = castVoices(film, mode), out = []; for (const [i, line] of lines.entries()) { onProgress?.({ step: "speak", part: i / lines.length }); out.push({ ...line, ...(own[i] ? await fromSound(own[i]) : provider ? await fromProvider(provider, line, i) : await sayLine(line, (part) => onProgress?.({ step: "download", part }))) }); } onProgress?.({ step: "speak", part: 1 }); return out; };
+export const speak = async (film, { mode = "auto", own = {}, provider = null, ready = null, onProgress } = {}) => { const lines = castVoices(film, mode), out = []; for (const [i, line] of lines.entries()) { onProgress?.({ step: "speak", part: i / lines.length }); out.push({ ...line, ...(own[i] ? await fromSound(own[i]) : provider ? await fromProvider(provider, line, i) : ready?.get(lineKey(line)) || await sayLine(line, (part) => onProgress?.({ step: "download", part }))) }); } onProgress?.({ step: "speak", part: 1 }); return out; };
 /**
  * Another voice engine. `provider` is a function that gets one line and returns its sound:
  *   async ({ text, language, voice, character, sex, feel, power, pace, pitch, stress, before, after, index }) => ({ audio, words }) or ({ pcm, rate, words })

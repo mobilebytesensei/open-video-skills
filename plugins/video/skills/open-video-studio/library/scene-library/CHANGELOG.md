@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.25.0
+
+Old recipes draw exactly the same pictures.
+
+- **The films of the gallery have their voices recorded.** One click plays a film with its voices, in less than a second and without the 130 MB. The sound and the lips are the same as before. When you change a word, only the lines with new words are recorded.
+- `record.mjs` records the templates, and `speak(film, { ready })` uses the recordings: `ready` comes from `openSpoken(folder, id)`. `lineKey(line)` tells whether a recording still fits a line. The workflow "Record the voices" keeps them up to date, as `spoken.zip` in the release `film-voices`.
+- On your own computer the example page gets the recordings and the voice files from the public gallery, when they are not there yet.
+
 ## 2.24.2
 
 - **On the example page the film talks after one click.** The button "Play with voices" is on the picture, and the page remembers the choice: every film that you open after that talks by itself. **Sound on** starts the voices, too. Without the voice files you hear the music and the sounds, and the page says how to get the voices.

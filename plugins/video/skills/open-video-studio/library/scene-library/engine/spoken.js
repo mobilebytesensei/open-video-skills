@@ -1,0 +1,12 @@
+// Voices that were recorded before, by record.mjs: one sound file and one list for each template.
+//   const ready = await openSpoken("spoken/", "battery-phone-fight");     null when there is no recording
+//   const speech = await speak(film.film, { ready });                      only lines that changed are made again
+/** What decides how a line sounds, as a short text. The same line of any film has the same key. */
+export const lineKey = (l) => { const v = JSON.stringify([l.spell || l.text, l.language, l.voice, +(l.pitch || 1).toFixed(3), +(l.pace || 1).toFixed(3), l.feel, +(l.power ?? 1).toFixed(3), l.stress || [], l.before || "", l.after || "", l.effect || ""]); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < v.length; i++) { const c = v.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+/** The recorded lines of a template as a Map from lineKey to { pcm, rate, seconds, level, mouth, words, strong }. Null when there are none. */
+export const openSpoken = async (folder, id) => {
+  const base = folder.endsWith("/") ? folder : `${folder}/`, list = await fetch(`${base}${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null); if (!list?.lines?.length) return null;
+  const sound = await fetch(`${base}${id}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null); if (!sound) return null; const rate = 24000, all = (await new OfflineAudioContext(1, 1, rate).decodeAudioData(sound)).getChannelData(0);
+  return new Map(list.lines.map((d) => [d.key, { ...asSound({ ...d, mouth: d.mouth?.map((v) => [v[0] / 100, v[1] / 100]), levels: d.levels.map((v) => v / 100) }), pcm: all.slice(Math.round(d.from * rate), Math.round((d.from + d.seconds) * rate)), rate }]));
+};
+const asSound = (d) => { const at = (list, t) => { const p = Math.max(0, t * 30), i = Math.floor(p), a = list[i], b = list[i + 1] ?? a; return [a, b, p % 1]; }; return { seconds: d.seconds, words: d.words?.map((w) => ({ w: w.text, from: w.from, to: w.to })), strong: d.strong, level: (t) => { const [a = 0, b = 0, k] = at(d.levels, t); return a + (b - a) * k; }, ...(d.mouth?.length && { mouth: (t) => { const [a = [0, 0], b = [0, 0], k] = at(d.mouth, t); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; } }) }; };
