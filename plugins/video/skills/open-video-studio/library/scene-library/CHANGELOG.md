@@ -2,13 +2,43 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.35.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
+- **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
+- **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
+- **The second line is checked too:** `made.hook.next`. A greeting or an explanation straight after the first line is sent back once.
+- New in `scene-host.js`: `nextFaults`, `buildHooks`, `hooksQuestion`, `checkHooks`, `openHooks`, `carried`, `addFilm`, `levelRules`, `LEVELS`, `SHOTS`, `VIEWERS`, `panelQuestion`, `countPanel` and `testOpenings`.
+- **A line that is written again cannot spoil the opening.** The first line that the six viewers chose stays, also when other lines are repaired, unless it breaks a rule itself. A new first line has to pass the hook rules too.
+- **A film changes after a written note** (#130). `revise(film, "the lion should speak slower", { ask })` changes what the note is about and leaves the rest exactly as it was. It gives a list of the changes, and says what could not be done. It needs no pictures.
+- **How a character talks and moves:** `manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" } })`, with no model. `MANNERS_OF` holds the choices with their names in English and Hindi.
+- **Speaking speed for each character:** the recipe field `paces`, such as `{ lion: 0.8 }`. `plan().lines` has `pace`. A film without it sounds as before.
+- **Plan a series from a premise** (#131). `planSeries({ premise, language, count }, { ask, films, kinds })` gives the `series` block (cast, voices, places, style, music) and a list of episodes, each with a title, an idea, a kind and a template. Send the plan again for the next episodes. `episodeInput(plan, 3)` is the input of `create()` for one of them.
+- **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
+- A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
+
 ## 2.34.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Real 3D.** A new style, `real3d`. Characters, props and trees become solid, places get depth, and every light of a film casts real shadows. Any recipe and any template plays in it: set `"look": "real3d"`, or choose Real 3D as the style. It is drawn with three.js in the browser, on a server and in one file, and always gives the same picture for the same time. Call `loadPictures` before the first frame, as before. Where there is no WebGL the film is drawn flat.
+- **Your own 3D models.** A character or a prop in a pack can have `solid(kit)`, which builds its model from three.js shapes. It moves, talks and casts shadows with the others. The new skill Three.js Studio shows how.
+- **Two templates.** "The Shadow Taller Than the Trees", in English and Hindi.
+- **Make your own character.** `designCharacter({ description, photo, voice }, { ask })` gives a character that acts, talks and shows every feeling, like those of the library. Words alone need no model. Use it in `series.characters`, or in `change.own`. A photo only guides the hair, the clothes and the colours, and nobody is recognised in it. See "Your own characters" in `HOST.md`.
+- **Anybody can present.** `change.host` gives a film with a presenter to any character, also one of the big cast or your own.
+- **Your own pictures and logo.** `change.pictures` puts photos behind the people, beside them or under the words, in the shots where they fit. `change.logo` puts a mark into a safe corner of every shot. In a recipe, `set.picture` is new.
+- **Your users' own templates.** `checkTemplate()` says whether a saved one is still good, and brings it up to date. `create()` takes `extra`, and `withTemplates()` puts them beside the catalogue for `steps()` and `requestFrom()`. `proposeTemplate()` cleans one, to offer it to everybody.
+- `change.captions` takes a style from `captions` or a box from `captionBoxes`.
+- New choices in `names.json`: presenter, pictures and logo. Their controls `control:picture` and `control:pictures` are in `needs`, so a website shows them when it can take uploads.
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
+- **Every studio template now has a version that plays in the browser** (#132). Its field `browser`, in `registry.json` and `catalogue.json`, names it. Five were there already. Eleven are new: `launch-on-a-board`, `the-box-he-left`, `floor-thirteen`, `the-last-cookie`, `one-turn-one-line`, `name-in-lights`, `four-thousand-days`, `two-sets-of-footprints`, `case-of-the-quiet-city`, `your-own-tide` and `chaand-kisne-churaya`. `HOST.md` also says how to render the studio's own picture: the command, the time, what it needs and the licences.
+- **`speaks`** says whether anybody speaks in a template (#132). It is `false` for `wordless-balloon`, `sheru-mook-film` and `name-in-lights`, so a host can skip the voices. In `registry.json`, `told` is now `none` for these three, and `steps()` offers no voice or spoken language for them.
+- **Shapes and lengths of each template** (#134): `format`, `mode` and `lengths` in `catalogue.json`, and **`shapeFor(template, seconds)`**, which gives `{ format, mode, seconds }`. The rules are in one place, `engine/lengths.js`.
+- The gallery has a button on each studio template that opens the version for the browser.
 - **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
 - **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
 - **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
@@ -19,12 +49,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
 - **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
 - New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
-- **A film changes after a written note** (#130). `revise(film, "the lion should speak slower", { ask })` changes what the note is about and leaves the rest exactly as it was. It gives a list of the changes, and says what could not be done. It needs no pictures.
-- **How a character talks and moves:** `manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" } })`, with no model. `MANNERS_OF` holds the choices with their names in English and Hindi.
-- **Speaking speed for each character:** the recipe field `paces`, such as `{ lion: 0.8 }`. `plan().lines` has `pace`. A film without it sounds as before.
-- **Plan a series from a premise** (#131). `planSeries({ premise, language, count }, { ask, films, kinds })` gives the `series` block (cast, voices, places, style, music) and a list of episodes, each with a title, an idea, a kind and a template. Send the plan again for the next episodes. `episodeInput(plan, 3)` is the input of `create()` for one of them.
-- **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
-- A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
 
 ## 2.33.0
 

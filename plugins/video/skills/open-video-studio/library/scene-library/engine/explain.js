@@ -1,7 +1,7 @@
 // Drawn scenes that explain something: a flow of steps, money that grows, a loan, prices, two sides, a ranking, warning signs and the inside of a machine.
 // Each one takes words and numbers, and `at` says which step is shown now: the scene moves there from the step before. Everything depends on the time alone.
 import { TAU, box, clamp, ease, hash, lerp, linear, oval, radial, seg } from "./stage.js";
-import { DESIGNS, paintBack, toneOf } from "./designs.js"; import { ink, measure, write } from "./info.js";
+import { DESIGNS, paintBack, toneOf } from "./designs.js"; import { cover, ink, measure, write } from "./info.js";
 import { NEAR, NEAR_BOX, WORLD } from "./coast.js"; import { CHARTS } from "./charts.js"; import { natureFor } from "./nature.js"; import { emiOf, grow, inflate, short, sip } from "./money.js";
 
 const str = (v, n = 80) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n), arr = (v, n) => (Array.isArray(v) ? v : []).filter(Boolean).slice(0, n), num = (v, a, b, other) => { const n = parseFloat(String(v ?? "").replace(/,/g, "")); return Number.isFinite(n) ? clamp(n, a, b) : other; };
@@ -17,6 +17,7 @@ export const begin = (c, o, first = 0) => {
   const u = Math.min(o.W, o.H) / 1000, w = o.W / u, h = o.H / u, design = DESIGNS[o.options.design], p = design ? toneOf(design) : TONES[o.options.tone] || TONES.night, accent = design ? design.accent : o.accent, tall = h > w * 1.2, at = num(o.options.at, 0, 99, first), from = num(o.options.from, 0, 99, Math.max(0, at - 1)), go = seg(o.t, 0.05, 0.85, ease.inOut);
   c.save(); c.scale(u, u); if (design) paintBack(c, design, w, h, o.t); else { c.fillStyle = linear(c, 0, 0, w * 0.3, h, p.top, p.low); c.fillRect(0, 0, w, h); const gx = w * (0.5 + 0.08 * Math.sin(o.t * 0.3)), gy = h * 0.4; c.fillStyle = radial(c, gx, gy, Math.max(w, h) * 0.62, p.glow, p.glow.replace(/[\d.]+\)$/, "0)")); c.fillRect(0, 0, w, h);
   c.fillStyle = p.dot; const slide = (o.t * 5) % 62; for (let y = -62 + slide; y < h + 62; y += 62) for (let x = 20; x < w; x += 62) { c.beginPath(); c.arc(x, y, 3.4, 0, TAU); c.fill(); } }
+  if (o.picture) { cover(c, o.picture, 0, 0, w, h); c.globalAlpha = 0.74; c.fillStyle = linear(c, 0, 0, w * 0.2, h, p.top, p.low); c.fillRect(0, 0, w, h); c.globalAlpha = 1; } // the colours of the design lie over it, so that the words stay easy to read
   // vertical: words of the voice are at 81% of the height. Everything stays between the title and them.
   const title = str(o.options.title, 60), q = o.q, area = { x: 60, y: tall ? 150 : 70, w: w - 120, h: (tall ? h * 0.725 : h * 0.79) - (tall ? 150 : 70) };
   if (title) { const size = tall ? 74 : 60, th = measure(c, q, title, area.w, size, tall ? 2 : 1), k = seg(o.t, 0, 0.4); c.save(); if (from < 1 && at <= 1) c.globalAlpha = clamp(0.25 + k); write(c, q, title, w / 2, area.y - 20, area.w, size, tall ? 2 : 1, p.text); c.restore(); box(c, w / 2 - 70, area.y - 20 + th + 12, 140, 9, 5); c.fillStyle = accent; c.fill(); area.y += th + 34; area.h -= th + 34; }

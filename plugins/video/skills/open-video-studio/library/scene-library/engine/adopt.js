@@ -4,7 +4,7 @@ import { newer } from "./version.js";
 export const NEEDS = {
   "play:browser": "Plays with open()", "play:studio": "Made by a program outside the browser, so open() cannot play it", webgl: "Draws with WebGL. A computer without a graphics card needs about a second for each picture", silent: "Nobody speaks in it, so there are no lines to voice",
   "input:text": "A field for a few words", "input:longtext": "A field for a longer text", "input:number": "A field for a number", "input:character": "A picker of characters", "input:world": "A picker of places", "input:prop": "A picker of props", "input:colour": "A colour, as #rrggbb", "input:voice": "A picker of voices", "input:language": "A picker of languages", "input:choice": "One of the options that are given", "input:picture": "A picture of the person's own",
-  "control:one": "Pick one of the options", "control:roles": "Pick one of the options for each role", "control:fields": "Fill in fields", "control:text": "Write a text", "control:colour": "Pick a colour",
+  "control:one": "Pick one of the options", "control:roles": "Pick one of the options for each role", "control:fields": "Fill in fields", "control:text": "Write a text", "control:colour": "Pick a colour", "control:picture": "Upload one picture, such as a logo", "control:pictures": "Upload some pictures, up to the number in `most`",
 };
 const uniq = (l) => [...new Set(l)], rowsOf = (v) => Array.isArray(v) && v.length > 0 && v.every((r) => r && typeof r === "object" && typeof r.id === "string"), byId = (l) => new Map((l || []).map((r) => [r.id, r]));
 /** The lists of a catalogue that hold parts: { list: rows }. */

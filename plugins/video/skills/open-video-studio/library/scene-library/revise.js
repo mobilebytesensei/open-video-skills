@@ -2,7 +2,7 @@
 // The model only names the changes, from a fixed list. This file makes them, so everything that the note is not about stays exactly as it was. No pictures are needed.
 import { castVoices, lint, normalise, parts, plain, repair } from "./engine/draw.js";
 import { read, redoShot } from "./director.js";
-import { faultsOf, linesIn, mend } from "./mend.js";
+import { linesIn, mend } from "./mend.js";
 
 const text = { type: "string" }, object = (properties) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false }), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -120,7 +120,7 @@ export const revise = async (recipe, note, { ask, shots, check, language, kind, 
   for (const r of done.refused) cannot.push(`${r.shot ? `Shot ${r.shot}, ` : ""}${r.do}: ${r.why}`);
   if (done.gone.length) { const keep = film.shots.map((_, i) => i).filter((i) => !done.gone.includes(i + 1)), peek = keep.indexOf((film.open?.shot || 0) - 1) + 1; film = { ...film, shots: keep.map((i) => film.shots[i]), open: { ...film.open, shot: peek, ...(film.open?.event === "peek" && !peek && { event: "none" }) }, ...(Array.isArray(film.chapters) && { chapters: film.chapters.flatMap((c) => { const at = keep.findIndex((i) => i + 1 >= c.shot); return at < 0 ? [] : [{ ...c, shot: at + 1 }]; }) }) }; }
   if (changed.length) { const tidy = wrong(film) > wrong(start) ? repair(film).recipe : film; film = normalise(tidy).film; }
-  // Lines are checked again when words changed. What was already wrong by our own rules, and was accepted, stays.
-  const said = changed.some((c) => c.what === "words" || c.what === "title" || c.what === "opening"), last = said ? await mend(film, { ask: send, check, language: language || film.language, kind, names, tries, ignore: faultsOf(start, { language: language || start.language, names }) }) : { film, problems: [] };
+  // Lines are checked again when words changed, and only a line that breaks a rule is written again: the wish of the person wins, also for the first line. What was already wrong before the note stays.
+  const said = changed.some((c) => c.what === "words" || c.what === "title" || c.what === "opening"), last = said ? await mend(film, { ask: send, check, language: language || film.language, kind, names, tries, keep: ["title", "open", ...linesIn(film).map((l) => l.key)], ignore: (await mend(start, { check, language: language || start.language, kind, names })).problems }) : { film, problems: [] };
   return { film: last.film, changed, cannot, problems: last.problems, calls };
 };

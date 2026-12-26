@@ -56,14 +56,18 @@ For both:
 2. Let the person at the centre cause the turn. Luck may bring trouble, but it never solves it.
 3. Hide the end in plain sight: a line or object early on that means something else when the viewer looks back.
 4. Cut what does not lead to the turn, also when it is good.
-5. Write the last line now. It answers the opening, and nobody explains it.
-6. Keep their humour, their names and the way they speak at home. Write directly in the language of the film.
+5. Give each main person something that they hide, and one small thing that they do that gives it away. In a true story, take it only from what was told.
+6. Write the viewer's question beside the end of every scene. Where there is none, cut the scene or give it one.
+7. Write the last line now. It answers the opening, and nobody explains it.
+8. Keep their humour, their names and the way they speak at home. Write directly in the language of the film.
 
 For a mystery, a series, horror or a film over three minutes, open `storycraft` for this step, and come back for step 4.
 
 ## 4. The first three seconds
 
-Follow [references/first-three-seconds.md](references/first-three-seconds.md). It holds the method, the check that every video must pass, and what research says about why people stay.
+All hooks come from [`hook-engine`](../hook-engine/GUIDE.md). For the opening, follow [its page on the first three seconds](../hook-engine/references/first-three-seconds.md): the method, the second line, the check that every video must pass, and what research says about why people stay. Then let its six viewers see the best three.
+
+Is the film part of a series? Then `hooks.json` says which question it answers, and which it leaves open.
 
 ## 5. Design the film from the story
 

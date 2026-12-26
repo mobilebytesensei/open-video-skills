@@ -27,7 +27,7 @@ Never invent events, numbers, quotes or results for a real person, brand or the 
 
 ## Step 2: Offer hooks
 
-Write 3 hooks, each from a different angle, and recommend one. Go ahead with the recommended one unless the user asked to choose. Useful angles:
+Read `../hook-engine/references/first-three-seconds.md`. Write 3 hooks with it, each from a different angle, and recommend one. Go ahead with the recommended one unless the user asked to choose. Useful angles:
 
 1. A belief that one event overturned
 2. An outcome nobody prepared you for
@@ -40,7 +40,7 @@ Write 3 hooks, each from a different angle, and recommend one. Go ahead with the
 9. Doing the reverse of the usual advice
 10. Then versus now
 
-A good hook creates a gap, a promise or a surprise, and hints at the conflict. Test: would a stranger who has never seen this creator stop for it? Choose the recommended one with the check in `../story-first/references/first-three-seconds.md`.
+A good hook creates a gap, a promise or a surprise, and hints at the conflict. Test: would a stranger who has never seen this creator stop for it? Choose the recommended one with the check on that page and the six viewers in `../hook-engine/references/viewers.md`.
 
 ## Step 3: Write the five beats
 
@@ -58,7 +58,7 @@ For other lengths, scale in proportion: hook 5%, setup 15%, conflict 30%, turn 2
 
 Writing rules:
 - Begin the story with the first word. No greeting, no introduction.
-- End every beat before the payoff on something unresolved.
+- End every beat before the payoff on something unresolved: write the viewer's question beside it.
 - Echo a word or image from the hook in the closing line.
 - Use short spoken sentences and concrete details.
 - Use one CTA only.

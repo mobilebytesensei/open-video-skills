@@ -23,15 +23,15 @@ The results of the last five to twenty videos of the same channel, as a table, a
    | --- | --- | --- |
    | It is hardly shown | The platform has not found its audience yet, or it is young | Title and first words, the same subject again. Wait three days before you judge |
    | Shown, but not opened (long videos) | Title and thumbnail | `thumbnail-and-cover`, `publish-kit` |
-   | Many leave in the first 3 seconds | The first picture or the first line | `virality`, `viral-hooks` |
-   | They stay, then leave in the middle | No new question, or a part that repeats | `retention-story-scripting`: a turn every few seconds, cut the slowest third |
+   | Many leave in the first 3 seconds | The first picture or the first line | `hook-engine`: its six viewers and three changes. For more ideas, `virality` and `viral-hooks` |
+   | They stay, then leave in the middle | No new question, or a part that repeats | `hook-engine` for the question of each scene, `retention-story-scripting`: a turn every few seconds, cut the slowest third |
    | They leave just before the end | The end is announced, or comes too late | Cut the goodbye. End on the answer |
    | They see the end, but nobody shares | Nice, but not useful or moving | One line that people want to send to somebody. A stronger last line |
 
 3. **Look at the best and the weakest video** side by side: first line, first picture, length, subject, feeling. Say what is different. Then say how sure you are. Two videos are a hint, and five of the same kind are a pattern.
 4. **Decide one change** for the next video, and say what you expect: "The first line names what is lost. I expect more people to stay past three seconds, from 58 to about 65 percent." Everything else stays the same.
 5. **Give the next three videos:** one more of what worked, one with the change, one small new try. For each: the title, the first line, the length, the template or skill.
-6. **Write it down** in `results.md`: date, what was tried, what was expected, what happened. Read it first the next time.
+6. **Write it down** in `results.md`: date, what was tried, what was expected, what happened. Read it first the next time. When three videos of the channel point the same way, add the pattern to the sheet in `../hook-engine/references/pattern-sheet.md` style, as `patterns.md` in the user's project.
 
 ## Be honest
 
