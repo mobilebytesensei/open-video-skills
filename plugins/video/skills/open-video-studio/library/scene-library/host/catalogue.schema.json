@@ -61,7 +61,10 @@
   "sounds",
   "voices",
   "fonts",
-  "retired"
+  "retired",
+  "names",
+  "ways",
+  "shapes"
  ],
  "properties": {
   "name": {
@@ -460,6 +463,37 @@
        },
        "accent": {
         "type": "string"
+       },
+       "roles": {
+        "type": "array",
+        "description": "Everybody in the pictures. Each role can have another character.",
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "label",
+          "main",
+          "speaks"
+         ],
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "label": {
+           "$ref": "#/$defs/label"
+          },
+          "main": {
+           "type": "boolean"
+          },
+          "speaks": {
+           "type": "boolean"
+          }
+         }
+        }
+       },
+       "place": {
+        "type": "string",
+        "description": "The main place, which change.place replaces."
        }
       }
      },
@@ -468,7 +502,7 @@
       "items": {
        "type": "string"
       },
-      "description": "What open() may change: hero, place, style, format, accent, music, voice, language."
+      "description": "What fill() may change, as keys of change. steps() reads this for you."
      },
      "preview": {
       "type": "string",
@@ -496,6 +530,13 @@
        "whole"
       ],
       "description": "words: filling the inputs makes a new film. whole: most lines are fixed, so create() writes the film itself."
+     },
+     "versions": {
+      "type": "object",
+      "description": "The id of this template in each language that it exists in.",
+      "additionalProperties": {
+       "type": "string"
+      }
      }
     }
    }
@@ -1453,6 +1494,139 @@
         "type": "string"
        }
       }
+     }
+    }
+   }
+  },
+  "names": {
+   "type": "array",
+   "description": "What each thing is called. Use label on every screen. The source is names.json of the library.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "plural",
+     "about",
+     "older"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "plural": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "$ref": "#/$defs/label"
+     },
+     "list": {
+      "type": "string",
+      "description": "The list of this file that has the options."
+     },
+     "change": {
+      "type": "string",
+      "description": "The key in change that requestFrom() uses."
+     },
+     "none": {
+      "$ref": "#/$defs/label",
+      "description": "The name of the option none."
+     },
+     "inside": {
+      "type": "boolean",
+      "description": "Only for the library. Do not show it."
+     },
+     "older": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Older words. Do not show them."
+     }
+    }
+   }
+  },
+  "ways": {
+   "type": "array",
+   "description": "The ways to a film, each with its choices in order. steps() follows them.",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "about",
+     "steps"
+    ],
+    "properties": {
+     "id": {
+      "enum": [
+       "template",
+       "story"
+      ]
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "$ref": "#/$defs/label"
+     },
+     "steps": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "An id from names."
+        },
+        "needed": {
+         "type": "boolean"
+        },
+        "after": {
+         "const": "film",
+         "description": "Shown when the film of a story is written."
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "shapes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "width",
+     "height"
+    ],
+    "properties": {
+     "id": {
+      "enum": [
+       "vertical",
+       "wide",
+       "square"
+      ]
+     },
+     "label": {
+      "$ref": "#/$defs/label"
+     },
+     "about": {
+      "type": "string"
+     },
+     "width": {
+      "type": "integer"
+     },
+     "height": {
+      "type": "integer"
      }
     }
    }
