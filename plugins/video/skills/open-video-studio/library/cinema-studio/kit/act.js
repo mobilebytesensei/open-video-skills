@@ -93,7 +93,7 @@ export class Actor {
       const chest = F.chest + sob - breath * 0.012 * deep; bone("spine1").rot.copy(euler(two("lean", 1) * 0.5 + chest * 0.3, twist * 0.15, two("side") * 0.7 + idle(2, 0.17) * 0.012)); bone("spine2").rot.copy(euler(two("lean", 1) * 0.5 + chest * 0.3 + beat * 0.02, twist * 0.2 - (walk ? Math.sin(phase * TAU) * 0.12 * bob : 0), two("side") * 0.7)); bone("chest").rot.copy(euler(two("lean", 2) + chest * 0.4 - (breath - 0.5) * 0.02 * deep + shake, twist * 0.3 - (walk ? Math.sin(phase * TAU) * 0.08 * bob : 0) + idle(3, 0.13) * 0.02, idle(4, 0.19) * 0.012));
       this.now = { t, g, F, talk, beat, mouth, line, breath, deep, idle, phase, bob, run, lean3: two("lean", 3), chest, shake, tilt, P, N, pw, stride }; after(); this.legs(t); this.head(t, stage); this.face(t);
     }
-    { const [a, b, w] = keys(this.sizes, t, 1.5); this.scale = mix(a.grow, b.grow, w); }
+    { const [a, b, w] = keys(this.sizes, t, 1.5); this.scale = mix(a.grow, b.grow, w) * (this.figure.spec.big || 1); }
     this.arms(t, stage, touch); after(); this.fingers(); after(); return this;
   }
   /** Two bones reach for a point. pole: the way the joint in the middle bends. */
