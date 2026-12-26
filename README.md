@@ -315,7 +315,7 @@ Titles, covers, platform rules, results, the next episode and other languages.
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
 | [Another Language](plugins/video/skills/open-video-studio/library/localise-a-film) | The same film in another language, with the same timing and jokes that work there | Finished films that did well and deserve a second audience | The script or film.json |
-| [Before You Post](plugins/video/skills/open-video-studio/library/platform-rules-check) | Checks the AI label, made-for-kids, music rights, claims and settings before the upload | Videos with AI voices or pictures, films for children, facts and adverts | The film or script. Web search helps |
+| [Before You Post](plugins/video/skills/open-video-studio/library/platform-rules-check) | Checks AI label, made-for-kids, music rights, claims and repeated content before the upload | Videos with AI voices or pictures, films for children, facts and adverts | The film or script. Web search helps |
 | [Publish Kit](plugins/video/skills/open-video-studio/library/publish-kit) | Titles, captions, descriptions and hashtags for every platform, in the language of the film | A finished video that needs words on several platforms | The script or the film |
 | [What to Change Next](plugins/video/skills/open-video-studio/library/results-to-next-episode) | Reads your numbers, finds where viewers leave, and gives one change for the next video | Channels with five or more videos | Your numbers: a table, a file or screenshots |
 | [Series Planner](plugins/video/skills/open-video-studio/library/series-planner) | From one idea to a series: the cast, the format, 30 planned episodes and the first script | Channels, micro-dramas and everybody who asks what to post next | Nothing |
@@ -345,6 +345,7 @@ One skill that makes the complete video in its own look.
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
 | [Cinematic Film Engine](plugins/video/skills/open-video-studio/library/cinematic-film) | One camera glides over a board of photos, maps, documents and numbers, timed to the voice | Longer or special documentaries, launches and explainers that need their own scene code | Python, skia-python and ffmpeg |
+| [C++ 3D Films](plugins/video/skills/open-video-studio/library/cpp-3d-films) | Find a 3D look among 630, use the closest ready 3D style, or build your own shot in C++ | Rare 3D looks: wet neon streets, felt, glass, engraving, puppets, liquid metal, and 3D without a graphics card | Python to search. For an own shot: a C++20 compiler, ffmpeg and a 55 MB download |
 | [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) | True stories on a board of photos, maps, papers and numbers, with an acted voice | History, crime, biographies, science facts, launches and family memories | Python, Node, Playwright and ffmpeg; 130 MB for voices |
 | [Explainer Studio](plugins/video/skills/open-video-studio/library/explainer-studio) | 3D and motion-graphics explainers from 132 templates, with Explainer Video | How things work, maps, charts, science, business, and product or app launches | Node, Chrome, ffmpeg, Python; a 20 MB download from the project |
 | [GrowKaz Cutout Tales](plugins/video/skills/open-video-studio/library/growkaz-cutout-tales) | Narrated 2D cutout story scenes, drawn in code and rendered to MP4 | Narrated explainers and life stories with no image or video AI | Python, pycairo, ffmpeg |
@@ -421,6 +422,8 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 Hook Engine is our own. Its panel of viewers, ranked changes, second line and pattern sheet began with ideas from Hook Master by Liam Johnston (MIT).
 
 WanGP and Explainer Studio are our own guides to other projects: [WanGP](https://github.com/deepbeepmeep/WanGP) by deepbeepmeep, and [Explainer Video](https://github.com/doorlessai/explainer-video) by Crazy Mei (MIT). Their code is not in this repo. Claude downloads it from the project when you agree.
+
+C++ 3D Films is our guide to [C++ 3D Styles](https://github.com/petergpt/cpp-3d-styles) by petergpt and contributors (MIT). Its list of 630 looks comes from there. The 22 3D styles of the Scene Library, such as clay, felt and candy glass, were built after studying its recipes. The program that draws them is our own.
 
 The hook and story method in the Scene Library was also shaped by reading [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) and [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) by Jakeschincariol, and [storytelling-skills](https://github.com/yaxeen/storytelling-skills) by yaxeen (all MIT). Its words and code are our own.
 

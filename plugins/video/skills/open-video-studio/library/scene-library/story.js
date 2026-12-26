@@ -1,6 +1,6 @@
 // Somebody's own story in, a complete story and a plan for its film out. The method is the skill `story-first`; this is the same method as one question to the model, with checks.
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude.
-import { parts, plain } from "./engine/draw.js";
+import { STORY_LETTERS, parts, plain } from "./engine/draw.js";
 import { read } from "./director.js";
 import { readBlueprint } from "./blueprint.js";
 import { countPanel, panelQuestion } from "./panel.js";
@@ -14,8 +14,7 @@ const wordsOf = (v) => plain(String(v ?? "")).toLowerCase().match(/[\p{L}\p{M}\p
 
 /** From this many words, a request is a story that somebody tells, and not only a subject. */
 export const STORY_WORDS = 40;
-/** The longest story that is read. A longer one is refused, so that no end is lost in silence. */
-export const STORY_LETTERS = 12000;
+export { STORY_LETTERS };
 export const isStory = (prompt) => wordsOf(prompt).length >= STORY_WORDS;
 
 /** A pasted blueprint as a story: it is always understood first, and its length counts when nobody chose another. Other text comes back as it is. */
