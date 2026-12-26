@@ -46,7 +46,7 @@ export const LOOKS = {
 };
 Object.assign(LOOKS, moreLooks({ INK, bright, vivid, pattern, dots, fibres, over, drawing: () => ({ count: ++count, step }) }));
 Object.assign(LOOKS, newLooks({ INK, bright, vivid, pattern, fibres, over, drawing: () => ({ count: ++count, step }) }));
-Object.assign(LOOKS, solidLooks({ INK })); Object.assign(LOOKS, finishLooks(LOOKS.real3d));
+Object.assign(LOOKS, solidLooks({ INK })); Object.assign(LOOKS, finishLooks(LOOKS.real3d, () => madeWith()));
 let now = LOOKS.cartoon, near = false, from = "";
 /** The 3D stage that takes over a drawing, or nothing. A canvas can have its own (c.solid), and false there keeps everything flat. */
 export const inSolid = (c) => (c.solid === undefined ? now.solid?.() : c.solid) || null;

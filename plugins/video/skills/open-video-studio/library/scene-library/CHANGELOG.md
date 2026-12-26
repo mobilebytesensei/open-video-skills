@@ -6,7 +6,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
-- **The 3D styles in a material are saved much faster** (#155). `--print fast`, or `printing.quality = "fast"`, looks like `good` and takes less than half the time: a film of 25 seconds in six styles took 15 minutes in place of 32, on four processor cores. One ray of every second pixel finds the light, and the others only look at colours and edges. What is out of focus is also smoother. Without `fast`, films are drawn as before.
+- **New films in the 3D styles in a material are saved in less than half the time** (#155). A film of 25 seconds in six styles took 15 minutes in place of 32, on four processor cores. One ray of every second pixel finds the light, and the others only look at colours and edges. Films made before 2.37.0 are still drawn the careful way. `--print fast` or `--print good` picks one of the two for any film. For a website: `printing.quality` is now `auto`, which does the same, so take out `printing.quality = "good"` if your code sets it.
 
 ## 2.36.0
 
