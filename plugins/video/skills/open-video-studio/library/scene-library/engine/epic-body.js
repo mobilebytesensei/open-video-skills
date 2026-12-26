@@ -302,7 +302,7 @@ export default ({ stage, look }) => {
       if (q.front) q.front(kit);
     });
     const height = T * SCALE, chest = (-T + 154 * q.head + q.neck) * SCALE;
-    return { height, size: 1, kind: "person", tall: q.tall, epic: true, woman, aged: !!q.old, paw: q.skin, label: q.label, short: q.short || q.label, build: { shoulder: chest, waist: -T * (q.legs + 0.05) * SCALE, hip: HW * SCALE }, frame: { close: [0.62, 0.36, 0.86], extreme: [0.66, 0.2, 0.905], medium: [0.7, 0.62, 0.72] }, tags: ["person", "epic", ...(q.tags || [])], draw };
+    return { height, size: 1, kind: "person", tall: q.tall, epic: true, model: { kind: "epic", q }, woman, aged: !!q.old, paw: q.skin, label: q.label, short: q.short || q.label, build: { shoulder: chest, waist: -T * (q.legs + 0.05) * SCALE, hip: HW * SCALE }, frame: { close: [0.62, 0.36, 0.86], extreme: [0.66, 0.2, 0.905], medium: [0.7, 0.62, 0.72] }, tags: ["person", "epic", ...(q.tags || [])], draw };
   };
   return { person, S, line, dot, glow, gem, chain, beads, feather, mix, curve, poly, oval, tube, HEADS, TILAK, eyesOf: eyes, browsOf: brows, NIGHT, GOLD, DEEP, PALE, SCALE };
 };
