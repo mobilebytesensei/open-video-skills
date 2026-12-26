@@ -3,7 +3,7 @@
  "visuals": [
   { "id": "cartoon", "label": "2D cartoon", "about": "Drawn characters who talk and act. Plays and saves in the browser", "plays": "browser", "skill": "scene-library", "file": "templates.json", "make": "node render.mjs --template {id} --voices" },
   { "id": "documentary", "label": "Documentary board", "about": "One camera over photos, maps, papers and numbers, with a narrator. Some play in the browser, and some are made in the studio: see plays in each template", "plays": "studio", "skill": "documentary-studio", "file": "../documentary-studio/templates.json", "make": "python3 board.py --template {id}" },
-  { "id": "three-d", "label": "3D film", "about": "Puppets, products and names in 3D. The soft 3D look plays in the browser, and films with real light are made in the studio: see plays in each template", "plays": "studio", "skill": "3d-studio", "file": "../3d-studio/templates.json", "make": "python3 film3d.py --template {id}" },
+  { "id": "three-d", "label": "3D film", "about": "Puppets, products and names in 3D. The styles Real 3D and Soft 3D play in the browser, and films in Blender are made in the studio: see plays in each template", "plays": "studio", "skill": "3d-studio", "file": "../3d-studio/templates.json", "make": "python3 film3d.py --template {id}" },
   { "id": "explainer", "label": "Explainer", "about": "Steps, charts, maps, comparisons, countdowns and machines, drawn from words and numbers, with a narrator. Plays and saves in the browser", "plays": "browser", "skill": "scene-library", "file": "templates.json", "make": "node render.mjs --template {id} --voices" },
   { "id": "words", "label": "Words on screen", "about": "Big words, lists, numbers, myths and quizzes in one of 60 designs, with a narrator. Plays and saves in the browser", "plays": "browser", "skill": "scene-library", "file": "templates.json", "make": "node render.mjs --template {id} --voices" }
  ],
@@ -16,7 +16,7 @@
  "engines": [
   { "id": "cartoon", "label": "Cartoon", "about": "Drawn characters. Every style works", "visual": "cartoon", "not": [] },
   { "id": "board", "label": "Documentary board", "about": "Photos, maps, papers and time lines. Four styles do not change a board, so they are not offered", "visual": "documentary", "not": ["clay", "comic", "blocky", "candy"] },
-  { "id": "3d", "label": "3D", "about": "Rounded characters with soft light. Another style makes the same film flat", "visual": "three-d", "only": ["soft3d"] },
+  { "id": "3d", "label": "3D", "about": "Solid characters with real light and shadow (Real 3D), or rounded drawings with soft light (Soft 3D). Another style makes the same film flat", "visual": "three-d", "only": ["real3d", "soft3d"] },
   { "id": "explainer", "label": "Explainer", "about": "Steps, charts, maps, comparisons, countdowns and machines. Its styles are the designs", "visual": "explainer", "designs": true },
   { "id": "words", "label": "Words on screen", "about": "27 layouts of words and numbers. Its styles are the designs", "visual": "words", "designs": true }
  ],

@@ -6,6 +6,9 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Real 3D.** A new style, `real3d`. Characters, props and trees become solid, places get depth, and every light of a film casts real shadows. Any recipe and any template plays in it: set `"look": "real3d"`, or choose Real 3D as the style. It is drawn with three.js in the browser, on a server and in one file, and always gives the same picture for the same time. Call `loadPictures` before the first frame, as before. Where there is no WebGL the film is drawn flat.
+- **Your own 3D models.** A character or a prop in a pack can have `solid(kit)`, which builds its model from three.js shapes. It moves, talks and casts shadows with the others. The new skill Three.js Studio shows how.
+- **Two templates.** "The Shadow Taller Than the Trees", in English and Hindi.
 - **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
 - **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
 - **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
