@@ -159,6 +159,7 @@ Write your idea, story and captions in any language. The studio suggests languag
 
 | Voice option | Languages | Your own voice sample | Cost | Videos that earn money |
 | --- | --- | --- | --- | --- |
+| Svara-TTS | Hindi and other Indian languages | No | Free, slow without a graphics card | Yes |
 | Kokoro | English, Hindi, Spanish, French, Italian, Portuguese | No | Free, any computer | Yes |
 | Chatterbox | 23 | Yes | Free, best with a graphics card | Yes |
 | OmniVoice | 646 | Yes | Free, best with a graphics card | No, its licence does not allow it |
@@ -247,6 +248,7 @@ Find the idea, research it, and write the story or script.
 
 | Skill | What it does | Best for | Needs |
 | --- | --- | --- | --- |
+| [Hook Master](plugins/video/skills/open-video-studio/library/hook-master) | Finds why people swipe away, and rewrites the first seconds in six ways | A weak opening of a real video: the exact words, the first shot and the next five seconds | The first lines, or what the video shows in its first seconds |
 | [Deep Research (HV Analysis)](plugins/video/skills/open-video-studio/library/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
 | [Khazix Writer (Chinese)](plugins/video/skills/open-video-studio/library/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
 | [Keep Them Watching](plugins/video/skills/open-video-studio/library/retention-story-scripting) | Beat sheets, open loops, rehooks, twists and endings that loop, second by second | Scripts of 15 to 90 seconds that lose people in the middle | Nothing |
@@ -401,6 +403,7 @@ Skills from other projects are included under the MIT licence, or Apache 2.0 for
 | Character Rig Guide | calesthio | [generative-media-skills](https://github.com/calesthio/generative-media-skills) |
 | First 3 Seconds | Ootto | [claude-virality-skill](https://github.com/Ootto-AI/claude-virality-skill) |
 | 100 Hook Formulas | Roman Knox | [viral-hooks-skill](https://github.com/rediumvex/viral-hooks-skill) |
+| Hook Master | Liam Johnston | [hook-master-skill](https://github.com/Liamrjohnston/hook-master-skill) |
 | Story That Holds | Artem Novitckii | [content-skills](https://github.com/artemnovitckii/content-skills) |
 | Cinematic Film Engine | exploraX (Moh4696) | [cinematic-skill](https://github.com/Moh4696/cinematic-skill) |
 | Keep Them Watching | Saif Alrefay | [retention-story-scripting](https://github.com/SaifMHAlrefay/retention-story-scripting) |

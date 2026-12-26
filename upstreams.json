@@ -351,6 +351,17 @@
       "author": "exploraX (Moh4696)",
       "commit": "bf435561c6203f90f971300efe952b68b5ec3417",
       "digest": "c427fe4fd2bcb501acc94a35427464c73a69c9c06128222701399564fd6ba1fb"
+    },
+    {
+      "skill": "hook-master",
+      "repo": "Liamrjohnston/hook-master-skill",
+      "branch": "main",
+      "path": "hook-master",
+      "license_file": "LICENSE",
+      "license": "MIT",
+      "author": "Liam Johnston",
+      "commit": "287053a825efc992e38653a66fc298925293bf36",
+      "digest": "c50d4a85152bc1c4d1ac550a0b27efc6e37920e90ad32c2cab70b55b223eab4f"
     }
   ],
   "watched": [

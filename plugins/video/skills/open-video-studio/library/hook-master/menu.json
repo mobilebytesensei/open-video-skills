@@ -1,0 +1,20 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "Hook Master",
+  "summary": "Finds why people swipe away, and rewrites the first seconds in six ways",
+  "best_for": "A weak opening of a real video: the exact words, the first shot and the next five seconds",
+  "limits": "It does not promise views, and refuses made-up numbers and trends",
+  "needs": "The first lines, or what the video shows in its first seconds",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Why do people swipe away?",
+      "do": "Ask for the first line, the first shot and who the video is for. Follow the guide with the rules in its own file, because the eight smaller skills it names are not included, and give the card"
+    },
+    {
+      "label": "Give me six different openings",
+      "do": "Find what the viewer believes and what the video shows. Then write one opening in each of the six formats of the guide, and name the strongest"
+    }
+  ]
+}
