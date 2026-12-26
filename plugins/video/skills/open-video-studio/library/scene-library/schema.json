@@ -127,7 +127,15 @@
     "inkwash",
     "woodblock",
     "blueprint",
-    "anime"
+    "anime",
+    "watercolour",
+    "chalk",
+    "neon",
+    "riso",
+    "truckart",
+    "embroidery",
+    "silentfilm",
+    "filmposter"
    ]
   },
   "wanted": {
@@ -241,7 +249,21 @@
     "gift",
     "rocket",
     "ghost",
-    "leafling"
+    "leafling",
+    "sheru",
+    "shamsher",
+    "hirani",
+    "bunty",
+    "golu",
+    "kesari",
+    "rani",
+    "shera",
+    "kaalu",
+    "sheru-wild",
+    "rani-wild",
+    "shamsher-wild",
+    "shera-wild",
+    "hirani-wild"
    ]
   },
   "closed": {
@@ -671,7 +693,11 @@
        "cave",
        "island",
        "pirateship",
-       "arena"
+       "arena",
+       "sheru-adda",
+       "lotus-pond",
+       "chai-tapri",
+       "kaala-pahad"
       ]
      },
      "light": {
@@ -838,7 +864,21 @@
           "gift",
           "rocket",
           "ghost",
-          "leafling"
+          "leafling",
+          "sheru",
+          "shamsher",
+          "hirani",
+          "bunty",
+          "golu",
+          "kesari",
+          "rani",
+          "shera",
+          "kaalu",
+          "sheru-wild",
+          "rani-wild",
+          "shamsher-wild",
+          "shera-wild",
+          "hirani-wild"
          ]
         },
         "x": {

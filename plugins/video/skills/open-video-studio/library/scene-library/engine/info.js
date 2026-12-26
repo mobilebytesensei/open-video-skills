@@ -16,7 +16,9 @@ const pictures = new Map();
 /** A picture that is open already, or undefined. */
 export const pictureOf = (src) => pictures.get(src);
 /** Open the pictures of a film before it is drawn: shot elements and the logo. Resolves when all are ready or have failed. */
-export const loadPictures = (film) => Promise.all([...new Set([film.brand.logo, ...film.shots.flatMap((s) => [...s.elements.map((v) => v.src), ...(s.scene?.draw ? sceneryPictures(s.scene.options) : [])])].filter(Boolean))].map(async (src) => { if (pictures.get(src)) return; try { const data = await (await fetch(src)).blob(); pictures.set(src, await createImageBitmap(data)); } catch { pictures.set(src, null); } }));
+/** What a scene needs before its first picture, such as a 3D engine: { name: async () => {} }. */
+export const readyFor = new Map();
+export const loadPictures = (film) => Promise.all([...new Set(film.shots.map((s) => readyFor.get(s.scene?.draw)).filter(Boolean))].map((go) => go()).concat([...new Set([film.brand.logo, ...film.shots.flatMap((s) => [...s.elements.map((v) => v.src), ...(s.scene?.draw ? sceneryPictures(s.scene.options) : [])])].filter(Boolean))].map(async (src) => { if (pictures.get(src)) return; try { const data = await (await fetch(src)).blob(); pictures.set(src, await createImageBitmap(data)); } catch { pictures.set(src, null); } })));
 /** The addresses that could not be opened. */
 export const lostPictures = () => [...pictures].filter(([, v]) => !v).map(([k]) => k);
 /** Give a picture that the host has already opened. */

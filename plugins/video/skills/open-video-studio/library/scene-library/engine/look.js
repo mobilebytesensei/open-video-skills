@@ -6,6 +6,7 @@
 //   sky, behind(c, e), after(c, w, h, t)  other sky colours, something over the background, something over the whole picture
 import { TAU, form, hash, mix, radial } from "./stage.js";
 import { moreLooks } from "./more-looks.js";
+import { newLooks } from "./new-looks.js";
 
 const INK = "#2a1a35", bright = (hex) => { const n = (i) => parseInt(hex.slice(i, i + 2), 16); return (n(1) * 0.3 + n(3) * 0.59 + n(5) * 0.11) / 255; };
 const vivid = (hex, by) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), g = (v[0] + v[1] + v[2]) / 3; return `#${v.map((q) => Math.round(Math.min(255, Math.max(0, g + (q - g) * by))).toString(16).padStart(2, "0")).join("")}`; };
@@ -43,6 +44,7 @@ export const LOOKS = {
     after: (c, w, h) => { over(c, w, h, radial(c, w * 0.3, h * 0.18, Math.hypot(w, h) * 0.8, "rgba(255,240,214,0.2)", "rgba(255,236,220,0.05)", "rgba(40,16,70,0.16)")); } },
 };
 Object.assign(LOOKS, moreLooks({ INK, bright, vivid, pattern, dots, fibres, over, drawing: () => ({ count: ++count, step }) }));
+Object.assign(LOOKS, newLooks({ INK, bright, vivid, pattern, fibres, over, drawing: () => ({ count: ++count, step }) }));
 let now = LOOKS.cartoon, near = false;
 /** Choose the look before a picture is drawn. t is the time of the film. */
 export const useLook = (id, t = 0) => { now = LOOKS[id] || LOOKS.cartoon; step = Math.floor(t * (now.fps || 8) + 1e-6); count = 0; near = false; return now; };
@@ -51,6 +53,10 @@ export const nearLayer = (v) => { near = v; };
 export const stepped = (look, t) => (look.fps ? Math.floor(t * look.fps + 1e-6) / look.fps : t);
 /** Paint one solid shape in the look of the film. `base` is the normal options. */
 export const paint = (c, k, path, fill, extra, base) => { if (!now.paint) return form(c, path, { fill: k(fill), ...base, line: k(INK), ...extra }); now.paint(c, k, path, fill, { ...base, ...extra }, null, near); if (extra.detail && !now.details) { c.save(); path(); c.clip(); extra.detail(); c.restore(); } };
+/** True while shapes are painted the normal way, and no look changes them. */
+export const plainLook = () => !now.paint;
+/** The colours of the look alone, without the light of the scene. */
+export const lookOnly = (hex) => (now.tint && /^#[0-9a-f]{6}$/i.test(hex) ? now.tint(hex, near) : hex);
 /** The colour of an arm or a leg. */
 export const limbTint = (k, fill) => (now.limb ? now.limb(fill) : k(fill));
 /** The line around an arm or a leg: ink, or a darker tone of the same colour in a look without lines. */

@@ -348,6 +348,23 @@
   "long-seven-habits-countdown": {"kind": "how-to", "also": ["motivation"], "title": {"hi": "सुबह के लिए सात छोटे उपाय"}},
   "long-series-episode": {"kind": "story", "also": ["kids"], "title": {"hi": "टिफ़िन जासूस: ग़ायब ट्रॉफ़ी"}},
   "long-documentary-voyager": {"kind": "documentary", "also": ["true-story", "explainer"], "title": {"hi": "एक दिन दूर"}},
-  "long-kids-little-cloud": {"kind": "kids", "also": ["story"], "title": {"hi": "बादल, जो बरसने से डरता था"}}
+  "long-kids-little-cloud": {"kind": "kids", "also": ["story"], "title": {"hi": "बादल, जो बरसने से डरता था"}},
+  "sheru-entry": {"kind": "comedy", "title": {"en": "Sheru Bhai's Entry"}},
+  "sheru-gyaan-3d": {"kind": "motivation", "title": {"en": "Sheru Bhai's Advice in 3D"}},
+  "sheru-dosti-3d": {"kind": "comedy", "also": ["kids"], "title": {"en": "Three Friends, One Tea"}},
+  "sheru-trailer": {"kind": "story", "title": {"en": "Sheru: The Trailer"}},
+  "sheru-shayari": {"kind": "comedy", "title": {"en": "Truck Shayari with Sheru"}},
+  "sheru-pehli-baarish": {"kind": "story", "title": {"en": "An Evening at the Lotus Pond"}},
+  "sheru-lok-katha": {"kind": "story", "also": ["kids"], "title": {"en": "The Lion and the Deer, a Folk Tale"}},
+  "sheru-nishaan": {"kind": "story", "title": {"en": "The Scar"}},
+  "sheru-neon-raat": {"kind": "comedy", "title": {"en": "Jungle Disco Night"}},
+  "sheru-mook-film": {"kind": "comedy", "title": {"en": "The Tea Thief, a Silent Film"}},
+  "sheru-pathshala": {"kind": "explainer", "title": {"en": "Hirani's Jungle School"}},
+  "sheru-game": {"kind": "comedy", "title": {"en": "Sheru: Level 1"}},
+  "sheru-panchayat": {"kind": "story", "title": {"en": "The Council of the Jungle"}},
+  "sheru-shubhkamna": {"kind": "greeting", "title": {"en": "A Wish from Sheru"}},
+  "sheru-vs-shera": {"kind": "story", "title": {"en": "Sheru versus Shera"}},
+  "sheru-kaalu-ki-chaal": {"kind": "story", "title": {"en": "Kaalu's Trick"}},
+  "sheru-ki-baat": {"kind": "motivation", "title": {"en": "One Line from Sheru"}}
  }
 }
