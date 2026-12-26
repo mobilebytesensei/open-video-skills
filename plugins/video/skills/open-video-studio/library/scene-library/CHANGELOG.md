@@ -33,6 +33,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
 - **Starter episodes are samples now.** Everybody who picks a series gets the same ten, so preview them and do not publish them. `starterRequest()` gives `create()` what it needs to write a channel's own episodes from the first one on. It needs the `angle` of the person. The ten samples are still in `starters.json`, unchanged.
 - **Is this film too close to another one?** `filmPrint()` makes a small print of a film, with numbers in place of its words. `sameness()` compares it with the films of the channel, of other channels and of the library (`samplePrints()`), and says what to change. See "Before you publish" in `HOST.md`.
+- **22 more 3D styles**, for any recipe and any template: `real-light`, `clay-3d`, `felt-3d`, `porcelain`, `brass-toys`, `wooden-toys`, `liquid-chrome`, `candy-glass`, `paper-3d`, `low-poly`, `marble`, `plush-velvet`, `knitted`, `neon-rain`, `film-noir`, `moon-mist`, `ink-cel`, `engraving`, `laser-scan`, `two-inks`, `sugar-icing` and `first-frost`. A player shows a quick picture. A saved film is drawn by our own small program with real reflections, soft shadows and fibres. It needs no graphics card and nothing to install.
+- `render.mjs --print draft|good|best|off` says how carefully these styles are drawn. In your own renderer, set `printing.on = true` before you save. See "3D scenes" in `HOST.md`.
+- The new skill C++ 3D Films searches the 630 looks of the open project C++ 3D Styles.
 
 ## 2.34.0
 

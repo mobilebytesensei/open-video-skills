@@ -1,0 +1,14 @@
+{
+  "category": "style",
+  "label": "C++ 3D Films",
+  "summary": "Find a 3D look among 630, use the closest ready 3D style, or build your own shot in C++",
+  "best_for": "Rare 3D looks: wet neon streets, felt, glass, engraving, puppets, liquid metal, and 3D without a graphics card",
+  "limits": "An own C++ shot needs programming, has no sound and is about six seconds. The looks are single scenes, not templates",
+  "needs": "Python to search. For an own shot: a C++20 compiler, ffmpeg and a 55 MB download",
+  "cost": "Free",
+  "actions": [
+    { "label": "Find a 3D look for my idea", "do": "Do steps 1 and 2, and offer three looks with the closest ready style for each" },
+    { "label": "Make my film in a ready 3D style", "do": "Do steps 1 to 3 and 5" },
+    { "label": "Build my own 3D shot in C++", "do": "Follow every step, and use step 4 for the shot" }
+  ]
+}

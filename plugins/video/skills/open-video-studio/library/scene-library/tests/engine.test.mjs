@@ -237,3 +237,7 @@ test("an own picture finds a place off the faces, and a saved film of 2.34.0 kee
   const all = { x: 60, y: 40, right: 900, bottom: 800 }, e2 = { W: 960, H: 960 }; assert.equal(ownBehind({ src: "" }, [all], e2, "square"), true); assert.equal(ownBehind({ src: "" }, [], e2, "square"), false);
   const e = { W: 1080, H: 1920 }; assert.equal(logoRoom(e, { corner: "top-right", logo: "x" }, "vertical"), null); assert.equal(logoRoom(e, { corner: "bottom-left", clear: true }, "vertical"), null); assert.ok(logoRoom(e, { corner: "top-right", clear: true }, "vertical").side > 200);
 });
+test("the 3D printer is built from its source, and every finish is complete", async () => {
+  const { SOURCE } = await import("../engine/print3d-code.js"), { FINISHES } = await import("../engine/finishes.js"), { createHash } = await import("node:crypto"); assert.equal(SOURCE, createHash("sha256").update(readFileSync(join(root, "print3d/print.cpp"))).digest("hex"), "run print3d/build.sh");
+  const looks = E.parts().looks, only = json("taxonomy.json").engines.find((v) => v.id === "3d").only; for (const [id, f] of Object.entries(FINISHES)) { assert.ok(looks.some((v) => v.id === id && v.label === f.label) && f.about && f.hi && f.tags.length, id); assert.ok(only.includes(id), `${id} is missing in the engine 3d of taxonomy.json`); }
+});
