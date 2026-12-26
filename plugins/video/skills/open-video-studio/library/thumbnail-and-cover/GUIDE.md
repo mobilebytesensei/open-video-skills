@@ -18,9 +18,9 @@ A picture that a person understands in half a second on a small phone: one face,
 
 ## Workflow
 
-1. **Find the moment.** Read the script. Choose the moment just before the answer, with the strongest face. Never the ending.
+1. **Find the moment.** Read the script. Take the question that the film opens, from its script or `hooks.json` (see [`hook-engine`](../hook-engine/GUIDE.md)). Choose the moment just before the answer, with the strongest face. Never the ending.
 2. **Write three plans,** each in one line: who, which face, where, which words. The words are two to four, and they do not repeat the title: title "Why does the sky turn red?", words "Not the sun".
-   - Plan A: a face and a question. Plan B: a face and the thing that is wrong. Plan C: two things against each other.
+   - The camera level of `../hook-engine/references/levels.md` shows ways to keep something out of the picture. Plan A: a face and a question. Plan B: a face and the thing that is wrong. Plan C: two things against each other.
    - Recommend one.
 3. **Draw it from the film:**
 

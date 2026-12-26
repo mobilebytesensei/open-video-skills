@@ -79,11 +79,12 @@ Frame loop: build a `cairo.ImageSurface(FORMAT_RGB24, W, H)` per frame and write
 
 ## Workflow
 1. **Intake:** get the character concept, setting, length (default 20s), aspect ratio, and any narration script or voiceover file. If a voiceover is given, transcribe it for timestamps and cut the shots to the sentences.
-2. **Shot list:** 3–8s per shot. For each shot write the set, mood palette, character pose and gesture, overlays with their pop times, and the transition. Classic arc: epic silhouette open → name tag intro → stat or stamp jokes → speech bubble line → silhouette ride-off.
-3. **Build** `scene.py` in the working directory from the style bible and helpers above: palette, `character(c,t,blink,pose)`, set functions, overlay functions, `pose_at(t)`, one `shotN(c,t)` per shot, and `frame(i)` with fades.
-4. **QC:** render 4 stills into a 2x2 contact sheet, view it, and fix scale, placement and overlaps.
-5. **Render** the MP4. If there's a voiceover or music, mux it with `ffmpeg -i video.mp4 -i audio.m4a -c:v copy -c:a aac -shortest`, with music ducked about 14dB under the voice.
-6. **Deliver** with SendUserFile and a one-line caption (resolution, fps, length, audio or no audio).
+2. **Hook:** find the first line and the question of each scene with `../hook-engine/GUIDE.md`.
+3. **Shot list:** 3–8s per shot. For each shot write the set, mood palette, character pose and gesture, overlays with their pop times, and the transition. Classic arc: epic silhouette open → name tag intro → stat or stamp jokes → speech bubble line → silhouette ride-off.
+4. **Build** `scene.py` in the working directory from the style bible and helpers above: palette, `character(c,t,blink,pose)`, set functions, overlay functions, `pose_at(t)`, one `shotN(c,t)` per shot, and `frame(i)` with fades.
+5. **QC:** render 4 stills into a 2x2 contact sheet, view it, and fix scale, placement and overlaps.
+6. **Render** the MP4. If there's a voiceover or music, mux it with `ffmpeg -i video.mp4 -i audio.m4a -c:v copy -c:a aac -shortest`, with music ducked about 14dB under the voice.
+7. **Deliver** with SendUserFile and a one-line caption (resolution, fps, length, audio or no audio).
 
 ## Reference scene: "Silas" (20s)
 - **0–15s, dusk western town.** Hotel, Saloon, Bank and General buildings. Silas is centered at scale 1.45 with his feet at y=1045. He keeps hands on hips (back arm 0.38/-1.25, front arm -0.38/1.25).

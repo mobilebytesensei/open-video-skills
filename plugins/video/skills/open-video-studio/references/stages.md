@@ -7,8 +7,9 @@ Each stage hands its approved result to the next one.
 - **Takes:** the idea, language, audience, length and mood.
 - **Makes:** an approved script in the video's language, with a name for every speaker. True stories also need a fact list with sources.
 - **Choosing:** a story that the user tells in their own words goes to Your Story First. Real events or explainers need research first. Quick social stories suit Story Reel Writer. Mystery, emotion, horror, twists, series and longer films suit Storycraft.
+- **Hooks:** for every script, whichever skill writes it, take the opening, what the people hide and the question of each scene from Hook Engine. In a series, it also says what this film answers and leaves open.
 - **Length:** plan about 2.5 spoken words per second for English, then adjust for the language. Shorten for pauses and scenes without speech.
-- **Check:** something changes by the end, the opening passes the check in `library/story-first/references/first-three-seconds.md`, the end answers it, and the script fits the length.
+- **Check:** something changes by the end, the opening passes the check in `library/hook-engine/references/first-three-seconds.md`, every scene ends on a question, the end answers the opening, and the script fits the length.
 
 ## 2. Voice
 
@@ -82,7 +83,7 @@ Animation needs no image or video AI, but it needs design. Never settle for the 
 | --- | --- |
 | Is ready to post | Publish Kit, then Thumbnail and Cover, then Before You Post |
 | Asks whether they may post it, about the AI label or about films for children | Before You Post |
-| Has one good video and asks what comes next | Series Planner |
+| Has one good video and asks what comes next | Series Planner, with the open questions in Hook Engine |
 | Shares numbers, or is unhappy with the views | What to Change Next |
 | Wants a second audience | Another Language |
 

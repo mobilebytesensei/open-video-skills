@@ -18,7 +18,7 @@
     },
     {
       "label": "Give my video a strong first three seconds",
-      "do": "Ask for the script or the idea, then follow references/first-three-seconds.md and give the best opening with two others"
+      "do": "Ask for the script or the idea, then follow first-three-seconds.md in hook-engine and give the best opening with two others"
     }
   ]
 }

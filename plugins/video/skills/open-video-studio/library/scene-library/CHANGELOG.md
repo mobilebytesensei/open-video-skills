@@ -9,6 +9,20 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
 - `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
 - The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
+- **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
+- **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
+- **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
+- **The second line is checked too:** `made.hook.next`. A greeting or an explanation straight after the first line is sent back once.
+- New in `scene-host.js`: `nextFaults`, `buildHooks`, `hooksQuestion`, `checkHooks`, `openHooks`, `carried`, `addFilm`, `levelRules`, `LEVELS`, `SHOTS`, `VIEWERS`, `panelQuestion`, `countPanel` and `testOpenings`.
+- **A line that is written again cannot spoil the opening.** The first line that the six viewers chose stays, also when other lines are repaired, unless it breaks a rule itself. A new first line has to pass the hook rules too.
+- **A film changes after a written note** (#130). `revise(film, "the lion should speak slower", { ask })` changes what the note is about and leaves the rest exactly as it was. It gives a list of the changes, and says what could not be done. It needs no pictures.
+- **How a character talks and moves:** `manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" } })`, with no model. `MANNERS_OF` holds the choices with their names in English and Hindi.
+- **Speaking speed for each character:** the recipe field `paces`, such as `{ lion: 0.8 }`. `plan().lines` has `pace`. A film without it sounds as before.
+- **Plan a series from a premise** (#131). `planSeries({ premise, language, count }, { ask, films, kinds })` gives the `series` block (cast, voices, places, style, music) and a list of episodes, each with a title, an idea, a kind and a template. Send the plan again for the next episodes. `episodeInput(plan, 3)` is the input of `create()` for one of them.
+- **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
+- A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
+- **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
+- Fixed: `adopt.mjs` could not read `--can` with a full path.
 
 ## 2.34.0
 

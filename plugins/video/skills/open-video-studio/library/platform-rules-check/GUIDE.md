@@ -26,7 +26,7 @@ Go through all nine. For each, write **fine**, **change** (and what), or **decid
 3. **Music and sounds.** Who made each one, and does the licence allow this use, also with income? A Short over one minute with music claimed by its owner can be blocked. Music from an app's own library may only be used in that app. Films with the songs and sounds of the Scene Library have no such music.
 4. **Voices.** Was it a real person's voice? Is there permission? Do the free voices allow videos that earn money? `voice-studio` has the list.
 5. **Pictures.** No known characters, logos, clips, or photos without a licence.
-6. **Title and thumbnail.** Does the film show what they promise?
+6. **Title, thumbnail and first line.** Does the film show and answer what they promise? If not, repair the opening with `../hook-engine/GUIDE.md`, and not with a bigger promise.
 7. **Facts and people.** Every number and every claim about a person, a company, health, money, law or an election has a source. Nothing bad about a real person that is not proven.
 8. **Sensitive parts.** Death, violence, self-harm, medicine, religion, politics, children. Is it shown softly, and is it needed? Horror for adults is not marked as made for kids.
 9. **Money.** Was it paid for, or a gift? Turn on the paid partnership setting, and say it in the first lines.

@@ -78,6 +78,13 @@ better.faults;   // [{ shot, seen }]: what a viewer would notice
 better.changed;  // the shots that changed. 0 stands for a person who looks different in the whole film
 ```
 
+On a server, `stills.mjs` of the release draws them in a page of your own browser (Playwright or Puppeteer):
+
+```js
+import { stills } from "./stills.mjs";
+const images = await stills(made.film, { page, assets: "https://your.site/scene-library/<version>" });
+```
+
 Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 5). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
 
 | Send | What it does |
@@ -104,8 +111,36 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
   const made = await create(input, { ask, films, kinds, skills, catalogue, check });
   ```
 
-  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`.
+  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
+
+## Change a film after a note
+
+Somebody watches the film and writes what should be different: "the lion should speak slower", "make the deer angrier in the third shot", "another place for the ending".
+
+```js
+import { revise } from "./scene-host.js";
+const next = await revise(made.film, "शेर धीरे बोले, और अंत में कोई दूसरी जगह", { ask });
+next.film;       // the film with that change. Keep made.film for "undo"
+next.changed;    // [{ shot: 0, what: "pace", who: "lion", from: "1", to: "0.8" }, …]. Shot 0 is the whole film
+next.cannot;     // sentences for the person: what the library cannot do, or what was not in the film
+next.problems;   // as in create(), when words changed
+```
+
+- It needs no pictures, and usually one question to the model. New words that break a rule cost one more, and so does each shot that is made again (`most`, 4).
+- **Everything that the note is not about stays exactly as it was.** The model only names changes from a fixed list, and code makes them. To protect more, send `shots: [3]`: then no other shot can change.
+- It can change words, title, opening words, feeling, energy, speed, gestures, actions, faces, characters, places, light, weather, camera, length, music, style, captions and the accent colour, take a shot out, or make one again.
+- Show `changed` and `cannot` under the film. An empty `changed` means that the film is the same as before.
+- Send your `check` here too, as for `create()`. Give `revise()` the film from `made.film`, or from `open()`. After it, make the voices again for the lines of `plan()` that are different.
+
+**Controls instead of a note.** `manner()` sets how a character talks and moves, with no model and no cost:
+
+```js
+import { MANNERS_OF, manner } from "./scene-host.js";
+manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: "few" }, narrator: { pace: "fast" } }).film;
+```
+
+`MANNERS_OF` has the choices with their names in English and Hindi. `feeling` is an id of `feelings` in `catalogue.json`. `pace` also takes a number from 0.6 to 1.6, and is kept in the film as `paces`. `plan().lines` gives the `pace` of each line, already multiplied, for a host with its own voices.
 
 ## Choose, in one order
 
@@ -158,6 +193,27 @@ The library understands the story, completes and repairs it, writes six openings
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+- **Six imagined viewers** see the openings of a story, and choose the one that holds most of them. That is one small question more, and `panel: false` switches it off. `made.hook.viewers` says who would stay and why. It is a help for writing: do not show it as real people or as a forecast. When too few would stay, the writer of the film is told why. With `panel: "repair"`, three new openings are written and tested first, which costs two more questions.
+- **`made.hook.next`** is the second line. It has to pay something back at once.
+
+## Hooks for a series, a channel or a universe
+
+A hook is a question that the viewer carries. The library finds one on seven levels: universe, channel, series, character, episode, scene and camera. Scenes and camera need nothing from you: every film gets them. For the others, keep one JSON for each channel or series:
+
+```js
+const { hooks, episodes, problems } = await buildHooks({ premise: "A repair shop in a hill town where everybody lies", total: 12, count: 5, language: "en" }, { ask });
+
+const made = await create({ prompt: episodes[0].line, story: true, series: { ...series, hooks }, episode: 1 }, library);
+save(made.hooks);   // send this with episode 2
+```
+
+- `buildHooks` is one question to the model, and one more if something is broken. Each hook has the question, its answer, the episode that opens it and the one that answers it. Send `hooks` instead of `premise` to get the next episodes only.
+- `create()` and `direct()` read `series.hooks` by themselves. The writer learns what this film answers, what it opens, and what it must not give away. A story is checked against it, and `made.problems` names what is still wrong.
+- `made.hooks` is the list after this film. With a story, it holds what was answered, the new secrets and the question that is left open. Without a story, it comes back unchanged. Save it only when the person keeps the film. The same `episode` made again takes the place of the old one.
+- `episode` left out means the one after `hooks.episode`.
+- `checkHooks(hooks)` finds a question with no answer, a promise that is late, and too many open questions. `openHooks(hooks, 4)` sorts what episode 4 has to do, which is good for a screen.
+- **The answers are secrets.** Keep `hooks` on your server or in the maker's own account, and never on the page of a viewer.
+- For your own prompts, `levelRules(["series", "character"])` gives the rules as text.
 
 ## Your own characters
 
@@ -316,6 +372,30 @@ const film = await SceneLibrary.open(template, { words, assets, speech });
 ```
 
 For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
+
+## Plan a series from a premise
+
+One sentence about a channel goes in. What stays the same in every film, and a list of episodes, come out:
+
+```js
+import { create, episodeInput, planSeries } from "./scene-host.js";
+const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
+plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
+plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
+plan.problems;   // empty when every episode was found
+
+const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
+const more = await planSeries({ plan, count: 25 }, { ask, films, kinds });   // numbers 26 to 50, with the same people
+plan.episodes.push(...more.episodes);
+```
+
+- **Everything is plain data.** Store the plan with the channel, and let the person change a title or an idea before the film is made.
+- It asks the model once for each 25 episodes, one after the other, because each batch has to know the earlier ones. For a channel with hundreds of episodes, plan 25 or 50 at a time, when they are needed. If the model fails later on, the episodes that are ready come back, with a problem.
+- `kind` or `template` fixes that for every episode. `style`, `tone` and `facts` are as for `create()`.
+- **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
+- `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
+- **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
+- Every person keeps one look and one voice, chosen when the series is planned.
 
 ## Pickers, labels and results
 
