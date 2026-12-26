@@ -8,11 +8,12 @@
 //   node build.mjs --check      change nothing, and fail if something is out of date
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
 import { createFilm, fill, lint, normalise, parts, RELEASE } from "./engine/index.js"; import { schema } from "./director.js"; import { newer } from "./engine/version.js";
-import { CHANGES, INPUT_TYPES, namesPage, catalogue, castList, describe, drawParts, drawSheets, saveSince, sheetFiles, SHEET } from "./catalogue.mjs"; import { recipeSchema, types } from "./types.mjs"; import { loadPack } from "./browser.mjs";
+import { levelsPage } from "./hook-engine.js"; import { CHANGES, INPUT_TYPES, namesPage, catalogue, castList, describe, drawParts, drawSheets, saveSince, sheetFiles, SHEET } from "./catalogue.mjs"; import { recipeSchema, types } from "./types.mjs"; import { loadPack } from "./browser.mjs";
 const root = dirname(fileURLToPath(import.meta.url)), flags = process.argv.slice(2), check = flags.includes("--check"), problems = [], at = (f) => join(root, f);
 const packs = flags.flatMap((f, i) => (f === "--pack" ? [flags[i + 1]] : [])); for (const d of packs) await loadPack(d);
 if (JSON.parse(readFileSync(at("package.json"), "utf8")).version !== RELEASE) problems.push(`package.json and engine/version.js must name the same release`); if (!readFileSync(at("CHANGELOG.md"), "utf8").includes(`## ${RELEASE}`)) problems.push(`CHANGELOG.md has no entry for ${RELEASE}`);
 const twin = at("../animation-studio/kit/stage.js"), stageFile = readFileSync(at("engine/stage.js"), "utf8"); if (existsSync(twin) && readFileSync(twin, "utf8") !== stageFile) { if (check) problems.push("animation-studio/kit/stage.js is not the same as engine/stage.js; run node build.mjs"); else { writeFileSync(twin, stageFile); console.log("Copied stage.js to animation-studio"); } }
+const page = at("../hook-engine/references/levels.md"); if (existsSync(join(page, "../..")) && (!existsSync(page) || readFileSync(page, "utf8") !== levelsPage())) { if (check) problems.push("hook-engine/references/levels.md is out of date; run node build.mjs"); else { writeFileSync(page, levelsPage()); console.log("Wrote hook-engine/references/levels.md"); } }
 const cat = catalogue();
 const tax = JSON.parse(readFileSync(at("taxonomy.json"), "utf8")), has = (list, id) => list.some((v) => v.id === id), seen = new Set(), cartoon = tax.visuals[0].id, words = (v) => String(v || "").replace(/\[\w+\]|\*/g, "").length;
 // How long a spoken film is, from its words: about 14 letters a second, and a breath after each line.

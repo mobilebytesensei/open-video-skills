@@ -4,6 +4,11 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
+- **One home for all hooks.** `hook-rules.js` holds what a hook is on seven levels: universe, channel, series, character, episode, scene and camera. Every question to the model takes its rules from there. Each scene of a story now ends on a question, each main person hides something, and the camera keeps the answer back for one shot.
+- **A series remembers its open questions.** `buildHooks()` makes them from one idea, `create({ series: { hooks }, episode })` uses them, and `made.hooks` is the list for the next film. Without `series.hooks` nothing changes for a host. See `HOST.md`.
+- **Six imagined viewers choose the opening of a story.** One more small question to the model. `panel: false` switches it off. `made.hook.viewers` has the reasons.
+- **The second line is checked too:** `made.hook.next`. A greeting or an explanation straight after the first line is sent back once.
+- New in `scene-host.js`: `nextFaults`, `buildHooks`, `hooksQuestion`, `checkHooks`, `openHooks`, `carried`, `addFilm`, `levelRules`, `LEVELS`, `SHOTS`, `VIEWERS`, `panelQuestion`, `countPanel` and `testOpenings`.
 - **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.33.0

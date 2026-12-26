@@ -11,7 +11,7 @@
 1. **One strange rule** the world obeys, said in the first two lines.
 2. **The danger is family.** The monster is loved, or the loved one is the monster. Horror plus emotion is what makes people wait for the next part.
 3. **One clue the viewer can count or see** (feet, fingers, knots, a shadow, a bangle). Plant it early as an innocent detail; turn it later.
-4. Each part answers one question and opens a worse one.
+4. Each part answers one question and opens a worse one. Keep them in `hooks.json`, with their answers, as `../../hook-engine/GUIDE.md` says.
 5. The last part closes with the first part's line or image, with a new meaning.
 
 ## One part, beat by beat (60-90 s)
