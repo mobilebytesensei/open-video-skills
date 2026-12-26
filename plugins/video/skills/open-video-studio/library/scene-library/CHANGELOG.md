@@ -22,6 +22,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
 - A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
 - **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
+- **Episode 4 of the Sheru Bhai series**, `sheru-episode-4`: Kaalu lost everything and still laughs. Sheru breaks one promise, and finds out why.
 - Fixed: `adopt.mjs` could not read `--can` with a full path.
 
 ## 2.34.0
