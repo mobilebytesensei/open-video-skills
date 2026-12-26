@@ -95,7 +95,9 @@ HOW TO MAKE IT GOOD
   4. Build the first shot from three things at once: open.event, something that happens on the screen before a word is understood; the spoken line; and open.words, two to five big words that a person without sound can read. The words sharpen the line and never repeat it.
   5. open.event suits the line. peek plays shot number open.shot first for a moment and rewinds, so use it when a later shot is shocking to see, and make that shot worth it. Otherwise open.shot is 0.
   6. The first line is a promise. The end keeps it, with an answer that is better than the viewer's guess. Never open with something that the film does not show or explain.
-  hook is "punch", except for prayers, lullabies and grief.
+  Every kind of film gets this opening: an explainer, a quiz, news and a comparison too. A chart that quietly appears is not an opening. open.event is "none" and hook is "none" only for prayers, lullabies and grief.
+  An explainer opens with what the viewer loses, gets wrong or never saw, and says "you" where it is true. Not "What happens when you pay by phone", but "The money left your phone. The shop does not have it yet. So where is it?"
+  In Hindi, write the line as a person would say it aloud to a friend, short and with the verb early, never as a translation.
 - openings: 3 other ways to open this same film, each with its own say, words and event. The user can swap them in.
 ${playbookText(["retention", "ending"]).split("\n").filter((v) => v.startsWith("- ")).join("\n")}
 - STORY. Choose the shape that suits the idea, and use its beats, feelings, cameras and light as a guide. Join the beats with "but" and "therefore", never with "and then". Know the last line before you write the first. Open a second question before you close the first one. Something new must be seen, learned or lost in every shot. The last line changes what the first one meant, or leads straight back into it.
