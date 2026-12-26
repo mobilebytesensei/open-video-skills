@@ -138,7 +138,7 @@ export interface Shot {
   set?: { colour?: string; sign?: string; crowd?: number; state?: "tidy" | "messy"; picture?: string };
   /** Information on the screen. */
   elements?: Element[];
-  drawn?: { scene?: "" | "board" | "route" | "globe" | "dayarc" | "timeline" | "flow" | "growth" | "loan" | "prices" | "journey" | "versus" | "ranking" | "signs" | "cutaway" | "spots" | "trend" | "crowd" | "layout" | "phone" | "sheru-card" | "sheru-3d"; style?: string; items?: Array<{ kind?: "" | "photo" | "portrait" | "frame" | "paper" | "number" | "date" | "note" | "map"; text?: string; note?: string; value?: number; lat?: number; lon?: number; world?: string; light?: string; who?: string; action?: string; old?: boolean }> };
+  drawn?: { scene?: "" | "board" | "route" | "globe" | "dayarc" | "timeline" | "flow" | "growth" | "loan" | "prices" | "journey" | "versus" | "ranking" | "signs" | "cutaway" | "spots" | "trend" | "crowd" | "layout" | "phone" | "screens" | "diary" | "sheru-card" | "sheru-3d"; style?: string; items?: Array<{ kind?: "" | "photo" | "portrait" | "frame" | "paper" | "number" | "date" | "note" | "map"; text?: string; note?: string; value?: number; lat?: number; lon?: number; world?: string; light?: string; who?: string; action?: string; old?: boolean }> };
   cast?: Player[];
   talk?: Array<{ by?: number; say?: string; feel?: Feeling; power?: number; action?: Action | ""; react?: Action | "" }>;
   sounds?: Array<Sound>;
