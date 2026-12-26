@@ -1,0 +1,28 @@
+name: Audition a voice
+on:
+  push:
+    branches: ["audition/**"]
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { set: [film, ta, te, bn, mr, gu, kn, ml, pa] } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    defaults: { run: { working-directory: plugins/video/skills/open-video-studio/library/scene-library } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "optimum[openvino]" transformers snac soundfile faster-whisper sentencepiece
+      - if: matrix.set != 'film'
+        run: |
+          python act/svara.py ../../../../../../audition/${{ matrix.set }}.json --out made
+          cd made && for f in *.mp3; do echo "file '$f'"; done > list.txt && ffmpeg -loglevel error -f concat -i list.txt -b:a 128k ../${{ matrix.set }}.mp3
+      - if: matrix.set == 'film'
+        run: |
+          npm install --global playwright@1.56.1 && playwright install --with-deps chromium
+          node render.mjs --template retold-for-children-hi --provider svara --out film.mp4
+      - run: gh release upload audition ${{ matrix.set }}.mp* --clobber
