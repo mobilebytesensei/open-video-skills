@@ -7,6 +7,7 @@ import { countPanel, panelQuestion } from "./panel.js";
 import { CHAPTERS_FROM, chapterPlan, chapterText } from "./watch.js";
 import { OPENING_STORY, QUIET, SCENE_RULES, SHOTS, hookFaults, kindRules, nextFaults, shotsText } from "./hook-rules.js";
 import { carried, checkCarried } from "./hook-engine.js";
+import { partsFor } from "./story-world.js";
 export { QUIET, hookFaults, nextFaults };
 
 const text = { type: "string" }, say = (description) => ({ type: "string", description }), one = (list, description) => ({ type: "string", enum: list, ...(description && { description }) }), many = (items, description) => ({ type: "array", items, ...(description && { description }) });
@@ -85,7 +86,7 @@ LIMITS
 const hookShape = () => object({ line: text, asks: say("The question in the viewer's head"), big: text, event: one(parts().openers.map((o) => o.id)), next: say("The line said straight after it"), answer: say("How the end answers this line") });
 /** The question that understands, completes and plans a story. */
 export const storyQuestion = ({ prompt = "", language = "", kind = "", seconds = 0, tone = "", facts, answers, series, episode, last } = {}, { kinds } = {}) => {
-  const p = parts(), ids = (l) => l.map((v) => v.id), types = kinds?.kinds?.map((k) => k.id) || ["story"];
+  const p = partsFor({ kind, text: [prompt, tone, JSON.stringify(facts || "")], uses: [series] }), ids = (l) => l.map((v) => v.id), types = kinds?.kinds?.map((k) => k.id) || ["story"];
   const open = carried(series?.hooks, episode);
   return { system: `${STORY_RULES}\n\nWAYS TO SHOOT\n${shotsText(SHOTS.map((v) => v.id))}\n\nART STYLES: ${p.looks.map((l) => `${l.id} (${l.about})`).join("; ")}\nPLACES: ${ids(p.worlds).join(", ")}\nMUSIC: ${p.songs.map((s) => `${s.id} (${s.about})`).join(", ")}\nWAYS OF TELLING: ${p.styles.map((s) => `${s.id} (${s.label || s.id})`).join(", ")}\nOPENING EVENTS: ${p.openers.map((o) => `${o.id} (${o.about})`).join("; ")}`,
     prompt: [kind && [`The type of film is already chosen: ${kind}.`, kindRules(kind)].filter(Boolean).join("\n\n"), language && `Language: ${String(language).slice(0, 40)}`, +seconds > 0 && `The film is about ${Math.round(Math.min(600, +seconds))} seconds long. Leave out what does not fit.${+seconds > CHAPTERS_FROM ? ` The beats follow these chapters, one or more for each.\n${chapterText(chapterPlan(Math.min(600, +seconds)))}` : ""}`, tone && `Tone: ${String(tone).slice(0, 200)}`, facts && `Facts that were checked:\n<facts>${JSON.stringify(facts).slice(0, 5000)}</facts>`, answers && `What the teller answered to earlier questions. This is part of the story:\n<answers>${JSON.stringify(answers).slice(0, 4000)}</answers>`, open && `<series>${open}</series>`, `<story>${String(prompt).trim().slice(0, STORY_LETTERS)}</story>`, last && `This was your last answer:\n<last>${JSON.stringify(last.answer).slice(0, 16000)}</last>\n\nCorrect these points, and keep everything else as it is:\n${last.problems.map((v) => `- ${v.text}`).join("\n")}`].filter(Boolean).join("\n\n"),

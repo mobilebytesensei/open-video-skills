@@ -34,7 +34,7 @@ jobs:
         run: |
           mkdir site
           cd plugins/video/skills/open-video-studio/library/scene-library
-          cp -r index.html director.js hook-rules.js hook-engine.js plot.js reading.js registry.json names.json kinds.json schema.json templates.json skills.json recipe.schema.json types.d.ts labels engine previews samples "$GITHUB_WORKSPACE/site/"
+          cp -r index.html director.js hook-rules.js hook-engine.js plot.js reading.js story-world.js registry.json names.json kinds.json schema.json templates.json skills.json recipe.schema.json types.d.ts labels engine previews samples "$GITHUB_WORKSPACE/site/"
           mkdir -p "$GITHUB_WORKSPACE/site/media" && cp -r "$GITHUB_WORKSPACE/media/clips" "$GITHUB_WORKSPACE/site/media/"
           node voicepack.mjs "$GITHUB_WORKSPACE/site/voice"
           # The recorded voices of the films, from the workflow "Record the voices".
