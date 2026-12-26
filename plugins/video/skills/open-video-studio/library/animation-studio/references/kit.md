@@ -5,10 +5,12 @@ kit/
 ├── stage.js          drawing, timing and finish
 ├── render.mjs        sheet, strip, frame, video
 ├── sound.py          sounds from cues
+├── motion_check.py   measures a finished film
 ├── page.html         loads the film, no need to change it
 └── films/
     ├── starter/      copy this
-    └── key-and-lock/ a full example
+    ├── key-and-lock/ a full example
+    └── one-drop/     one unbroken camera move, a silence, and a loop
 ```
 
 A film exports three things:
@@ -56,6 +58,8 @@ export const draw = (c, t) => { /* draw the picture at second t */ };
 ## Sounds
 
 `sound.py` knows: `night, rain, wind, day` for the whole film, and `step, chirp, snore, hum, creak, whoosh, clank, click, pop, door, shimmer, impact, splash` at one moment. Add `--no-music` for effects only.
+
+The first four can stop early: `{ t: 0, sound: "rain", until: 7.5 }`. `{ t: 7.5, sound: "silence", until: 8.8 }` turns everything off, the music too.
 
 ## Faults to avoid
 
