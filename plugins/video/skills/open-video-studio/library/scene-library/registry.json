@@ -43682,7 +43682,7 @@
     "label": "Royal court of Hastinapura",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ],
     "since": "2.36.0",
@@ -43693,7 +43693,7 @@
     "label": "Chamber of the blind king",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "gita",
      "night"
     ],
@@ -43705,7 +43705,7 @@
     "label": "The dice hall",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ],
     "since": "2.36.0",
@@ -43724,10 +43724,10 @@
    },
    {
     "id": "indraprastha",
-    "label": "Indraprastha, the palace of wonders",
+    "label": "Indraprastha, the hall of wonders",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "magic"
     ],
     "since": "2.36.0",
@@ -53830,7 +53830,7 @@
     "label": "Royal court of Hastinapura",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ]
    },
@@ -53839,7 +53839,7 @@
     "label": "Chamber of the blind king",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "gita",
      "night"
     ]
@@ -53849,7 +53849,7 @@
     "label": "The dice hall",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "story"
     ]
    },
@@ -53864,10 +53864,10 @@
    },
    {
     "id": "indraprastha",
-    "label": "Indraprastha, the palace of wonders",
+    "label": "Indraprastha, the hall of wonders",
     "tags": [
      "epic",
-     "palace",
+     "court",
      "magic"
     ]
    },

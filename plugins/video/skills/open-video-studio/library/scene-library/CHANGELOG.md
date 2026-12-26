@@ -2,6 +2,17 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## Next
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **The universe of the Gita and the Mahabharata.** 157 characters in natural proportions, 20 places, 41 things, 25 movements, 6 pieces of music, 7 sounds and 8 drawn scenes, such as the Universal Form, the wheel of soldiers and a verse on a palm leaf. All have the tag `epic`. The skill `gita-universe` says how to use them.
+- **A film directs itself.** `coverage: "cinema"`, `"reel"` or `"action"` in a film cuts each talk like an editor: the place, the speaker, closer on a strong line, over the shoulder, and the face that listens. Shots with their own framing or cuts keep them. Without `coverage` nothing changes.
+- **Thoughts, silence and voices over the picture.** A line of `talk` can have `thought: true` (heard, with a closed mouth) and `wait` (seconds of silence before it). A shot can have `teller`: the character who says the caption without being in the picture. A cut can have `after`: seconds after a line has begun.
+- **Films from a screenplay.** `screenplay(text)` in `scene-host.js` turns plain text into a recipe, without a model, for 30 seconds or for 30 minutes. `measure(film)` counts minutes, cuts and lines. On a computer: `node screenplay.mjs film.txt film.json`.
+- **14 new templates** of the kind `devotional`, seven stories in English and in Hindi, such as `gita-first-question` and `mahabharata-karna`.
+- A long template with `coverage` can be up to half an hour long. `lengths` in `catalogue.json` says so.
+
 ## 2.36.0
 
 Old recipes draw exactly the same pictures, and every older name still works.

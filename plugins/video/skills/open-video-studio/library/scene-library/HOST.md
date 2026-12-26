@@ -289,7 +289,7 @@ SceneLibrary.shapeFor(row, 300);   // { format: "vertical", mode: "long", second
 ```
 
 - **The shape does not depend on the length.** `format` is the shape that the template is made for, and `formats` has every shape that it can be made in. If a person picks another one from `formats`, use that.
-- **`lengths`** has whole seconds for each mode that fits: `{ short: { least, usual, most }, long: { … } }`. A wanted length that does not fit becomes the nearest one that does. A short film has at most 90 seconds. A film that is written new can also be a long one, from 151 to 600 seconds.
+- **`lengths`** has whole seconds for each mode that fits: `{ short: { least, usual, most }, long: { … } }`. A wanted length that does not fit becomes the nearest one that does. A short film has at most 90 seconds. A film that is written new can also be a long one, from 151 to 600 seconds. A long template with `coverage` can have up to 1,800.
 - **The words make the length.** `open()` never stretches a film: a shot lasts until its last line is over. With `writes: "words"`, the pictures stay, so the range is small, and `seconds` tells you how much to say. With `writes: "whole"`, give `seconds` to `create()`, and the film is written for that length.
 
 ## A template without a voice
@@ -381,6 +381,26 @@ const opened = await SceneLibrary.open({ id: "my-script", inputs: [], film }, { 
 ```
 
 A scene can also have `scene: { draw: "flow", options }` for an explainer drawing, or its own `design`.
+
+## A film from a screenplay
+
+For a story with people who talk, a screenplay is shorter than a recipe, and your model writes it more easily. It needs no second request: `coverage` directs the camera.
+
+```js
+const { recipe, notes } = SceneHost.screenplay(`
+title: The first arrow
+format: wide
+coverage: cinema
+== gita-chariot-deck | morning
+@ krishna 33 listen, arjuna 66 hold-bow
+ARJUNA (sad, wait 1): My hands are *cold*.
+KRISHNA (thinks, tender): Let him speak.
+`);
+if (notes.length) sendBack(notes);            // "line 5: there is no action \"hold bow\", perhaps hold-bow"
+const film = SceneHost.createFilm(recipe), numbers = SceneHost.measure(film);      // minutes, cuts, lines of each person
+```
+
+The format is at the top of `screenplay.js`, and the skill `gita-universe` has 15 films in it, up to 22 minutes long. Draw and save a long film in parts: see Render.
 
 ## Start a channel
 

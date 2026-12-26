@@ -17,8 +17,8 @@ This is scripture for many people. Read **Respect** below before you write a lin
 ```bash
 cd ../scene-library
 node screenplay.mjs ../gita-universe/films/gita-first-question.txt film.json   # screenplay in, every shot directed
-node render.mjs film.json film.jpg --sheet                                      # look first
-node render.mjs film.json film.mp4                                              # voices, music, sound and picture
+node render.mjs film.json --sheet                                               # look first
+node render.mjs film.json --voices --workers 4 --out film.mp4                   # voices, music, sound and picture
 node screenplay.mjs --names karna                                               # find a person, a place, a movement
 ```
 
