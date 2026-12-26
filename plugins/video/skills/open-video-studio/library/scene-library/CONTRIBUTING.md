@@ -15,10 +15,11 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
+| `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
 | `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |
 | `kinds.json` | The kind of video of each template, and its title in other languages. Every new template needs a row, or the release stops |
 | `type-skills/` | How to write each kind of video, one file for each row of `kinds` in `kinds.json`. Keep the headings and stay under 4,000 letters: the text goes into every request to the model |
-| `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
+| `registry.json`, `schema.json`, `recipe.schema.json`, `types.d.ts`, `since.json`, `skills.json`, `NAMES.md`, `previews/`, `samples/` | **Made by `build.mjs`. Never edit them by hand** |
 
 ## Take work
 
@@ -53,7 +54,8 @@ These are a contract. Add to them, but never rename or remove without a new firs
 - **Style** (an art style): an entry in `LOOKS` in `engine/look.js` with `paint`, `tint`, `fps`, `behind` and `after`, all optional.
 - **Action or face:** a function of time in `ACTIONS`, or a row in `EXPRESSIONS`, in `engine/cast.js`.
 - **Template:** see "Add to the library" in `GUIDE.md`. It must be its own shape, not new words on an old one: a different turn, number of speakers or way of ending. It must play, pass `lint`, and score 70 or more in the hook check, unless it is a prayer, a lullaby or an advert.
-- **Labels in a language:** a file in `labels/`, such as `ta.json`.
+- **Labels in a language:** a file in `labels/`, such as `ta.json`. Every new part needs a Hindi label in `labels/hi.json`, or the release stops. No two parts of a list may have the same label.
+- **A new list or a new choice:** a row in `names.json` first, then the code. Keep an older word in `older`.
 
 ## Releases
 
