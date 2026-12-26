@@ -2,6 +2,12 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.38.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
+
 ## 2.37.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
