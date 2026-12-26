@@ -18,6 +18,8 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Plan a series from a premise** (#131). `planSeries({ premise, language, count }, { ask, films, kinds })` gives the `series` block (cast, voices, places, style, music) and a list of episodes, each with a title, an idea, a kind and a template. Send the plan again for the next episodes. `episodeInput(plan, 3)` is the input of `create()` for one of them.
 - **`stills.mjs`** in the release draws the pictures for `improve()` on a server, in a browser page of your own.
 - A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
+- **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
+- Fixed: `adopt.mjs` could not read `--can` with a full path.
 
 ## 2.34.0
 
