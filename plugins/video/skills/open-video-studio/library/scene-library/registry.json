@@ -74120,7 +74120,7 @@
     "id": "fog",
     "label": "Fog",
     "tags": [],
-    "since": "2.36.0",
+    "since": "2.37.0",
     "preview": "previews/parts/effects/fog.webp"
    },
    {
