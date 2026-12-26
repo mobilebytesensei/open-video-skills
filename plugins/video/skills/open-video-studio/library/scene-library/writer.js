@@ -1,7 +1,7 @@
 // One sentence in, a finished film out. The model chooses the type of video and a template, writes the words with the skill of that type, and every answer is checked before it is used.
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
 import { castVoices, checkTemplate, createFilm, fill, lint, normalise, parts, plain, repair, usable } from "./engine/draw.js";
-import { SPANS, spokenIn, writesOf } from "./engine/lengths.js"; import { FACTS, direct, factsOf, read, redoShot } from "./director.js";
+import { SPANS, spokenIn, writesOf } from "./engine/lengths.js"; import { FACTS, direct, factsOf, read, redoShot, replaced } from "./director.js";
 import { linesIn, mend } from "./mend.js";
 import { fromPaste, isStory, storyText, understand } from "./story.js";
 import { OPENING_WORDS, hookFaults, nextFaults } from "./hook-rules.js";
@@ -100,8 +100,8 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   }
   const { kind, language } = choice, format = input.format || choice.format || "", mode = choice.template ? writesOf(choice.template) : "whole", template = mode === "words" ? openTemplate(choice.template) : choice.template, skill = skills?.[kind] || "", done = { kind, template: template?.id || "", mode, language, why: choice.why };
   const sameTitle = (v) => choice.template && [choice.template.title, films.find((t) => t.id !== choice.template.id && familyOf(t.id) === familyOf(choice.template.id))?.title].some((q) => q && q.trim().toLowerCase() === String(v || "").trim().toLowerCase());
-  /** What is still wrong with the story after its last try. A true story with something made up in it must never pass in silence. */
-  const untold = (story?.problems || []).filter((v) => v.key !== "hooks" && v.key !== "best").map((v) => ({ key: "story", text: v.text }));
+  /** What is still wrong with the story after its last try. A true story with something made up in it must never pass in silence: that alone has the key "story". Everything else is "plan". */
+  const madeUp = (v) => v.key === "added" || (v.key === "keep" && story.plan.truth !== "invented"), untold = (story?.problems || []).filter((v) => v.key !== "hooks" && v.key !== "best").map((v) => ({ key: madeUp(v) ? "story" : "plan", text: v.text }));
   const told = story && storyText(story.plan, story.viewers), held = !story?.viewers || story.viewers.holds, open = story ? "" : carried(input.series?.hooks, input.episode), after = story ? addFilm(input.series?.hooks, story.plan, { episode: input.episode }) : input.series?.hooks || null, written = story ? [...(story.plan.hooks || [])].map((h) => ({ say: h.line, words: h.big, event: h.event })) : [];
   const opens = (line, wanted) => plain(line).toLowerCase().includes(plain(wanted).toLowerCase().replace(/[\s.?!…।]+$/u, ""));
   /** The first two lines of a film, what is clearly wrong with it, and other ways to open. */
@@ -128,7 +128,7 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
       if (!best || problems.length <= best.problems.length) best = { ...made, problems }; if (!problems.some((v) => !v.small)) break;
     }
     const last = await mended(best.film, { notes: best.notes, keep, accept: guard(best.film) }); if (last.film !== best.film) { best.film = last.film; best.problems = [...best.problems.filter((v) => !v.small), ...drawn(last.film)]; } best.problems.push(...last.problems);
-    return { ...done, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, problems: [...untold, ...best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text }))], notes: best.notes, wanted: best.wanted, story: story?.plan || null, hooks: after, hook: opening(best.film, written.length ? written : best.film.openings), calls };
+    return { ...done, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, problems: [...untold, ...best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text })), ...replaced(best.wanted)], notes: best.notes, wanted: best.wanted, story: story?.plan || null, hooks: after, hook: opening(best.film, written.length ? written : best.film.openings), calls };
   }
   const limits = limitsOf ? limitsOf(template) : Object.fromEntries((catalogue?.templates.find((t) => t.id === template.id)?.inputs || []).filter((i) => i.max).map((i) => [i.key, i.max])), other = language.slice(0, 2) !== template.language.slice(0, 2), question = writeQuestion({ ...input, language, open, ...(told && { story: told }) }, template, { skill, limits }); let best;
   for (let n = 0; n <= tries; n++) {
