@@ -91,8 +91,8 @@ export interface Design {
   air?: boolean;
 }
 export interface Player {
-  holds?: Prop | "" | "none";
-  wears?: Prop | "" | "none";
+  holds?: Prop | "" | "none" | (string & {});
+  wears?: Prop | "" | "none" | (string & {});
   intensity?: number;
   facing?: "auto" | "left" | "right" | "viewer";
   /** In a film: the art style. For a character: 1 to 6, prop1, viewer, left, right, up or down. */
@@ -101,7 +101,7 @@ export interface Player {
   /** What this one rides or sits in: 1 to 6 for an animal of the cast, prop1 to prop8 for a thing. They move together. */
   on?: string;
   /** What a character does after the shot has begun. */
-  beats?: Array<{ at?: number; line?: number; action?: Action | ""; face?: Face | ""; holds?: Prop | "" | "none"; to?: number | null; seconds?: number; facing?: "" | "left" | "right" | "viewer"; look?: string }>;
+  beats?: Array<{ at?: number; line?: number; action?: Action | ""; face?: Face | ""; holds?: Prop | "" | "none" | (string & {}); to?: number | null; seconds?: number; facing?: "" | "left" | "right" | "viewer"; look?: string }>;
   /** A character from the library, or one from characters. */
   who?: Character | "auto" | (string & {});
   /** 0 is the left edge, 100 the right edge. */
@@ -141,7 +141,7 @@ export interface Element {
 }
 export interface Shot {
   seconds?: number;
-  world?: World;
+  world?: World | (string & {});
   light?: Light;
   effect?: Effect;
   camera?: Camera;
@@ -154,7 +154,7 @@ export interface Shot {
   /** Other framings inside the shot. Nobody enters again. */
   cuts?: Array<{ at?: number; line?: number; framing?: Framing; focus?: string; camera?: Camera }>;
   /** What two characters do together. */
-  pairs?: Array<{ at?: number; line?: number; kind?: PairKind; a?: number; b?: number; what?: Prop | "" | "none"; seconds?: number }>;
+  pairs?: Array<{ at?: number; line?: number; kind?: PairKind; a?: number; b?: number; what?: Prop | "" | "none" | (string & {}); seconds?: number }>;
   set?: { colour?: string; sign?: string; crowd?: number; state?: "tidy" | "messy"; picture?: string };
   /** Information on the screen. */
   elements?: Element[];
@@ -162,7 +162,7 @@ export interface Shot {
   cast?: Player[];
   talk?: Array<{ by?: number; say?: string; feel?: Feeling; power?: number; action?: Action | ""; react?: Action | "" }>;
   sounds?: Array<Sound>;
-  props?: Array<{ what?: Prop; x?: number; place?: "ground" | "front" | "back" | "air" | "hand"; size?: "tiny" | "small" | "normal" | "big" | "huge"; level?: number; depth?: number }>;
+  props?: Array<{ what?: Prop | (string & {}); x?: number; place?: "ground" | "front" | "back" | "air" | "hand"; size?: "tiny" | "small" | "normal" | "big" | "huge"; level?: number; depth?: number }>;
   speed?: number;
   /** A scene that a pack draws itself. */
   scene?: { draw?: string; options?: Record<string, unknown> };
