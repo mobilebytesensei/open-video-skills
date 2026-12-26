@@ -25,6 +25,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/voice-nature.js` | The nature and weight of each speaker, and the direction of each line for a voice that can act |
 | `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, and `meter()` |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `revise.js` | Changes a film after a written note, and sets how a character talks and moves |
 | `series.js` | Plans a series and its episodes from a premise |

@@ -43,7 +43,7 @@ const fromHost = (v) => (Array.isArray(v) ? v : []).filter(Boolean).slice(0, 40)
 export const mendQuestion = (film, faults, { language = film.language || "", kind = "", fixed = [], keep = [], why = "", open = false } = {}) => {
   const lines = linesIn(film), known = new Set([...lines.map((l) => l.key), "open", "title"]), free = open || faults.some((f) => !known.has(f.key)), keys = [...known].filter((k) => !fixed.includes(k) && (faults.some((f) => f.key === k) || (free && !keep.includes(k))));
   const who = (l) => (l.by ? film.characters?.[l.who]?.label || l.who : "NARRATOR"); let shot = -1;
-  return { effort: "low", keys, system: `You correct the script of a finished short film. The film is good, and only some lines break a rule. Write those lines again, and answer with nothing else.
+  return { task: "mend", effort: "low", keys, system: `You correct the script of a finished short film. The film is good, and only some lines break a rule. Write those lines again, and answer with nothing else.
 
 - Keep what the line means for the story, its feeling, and the names, numbers and facts in it. Add none.
 - A line of a character is what that person says aloud, in the first person: "I will not go", not "Golu said that he will not go".

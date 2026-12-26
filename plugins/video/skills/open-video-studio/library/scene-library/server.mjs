@@ -8,10 +8,10 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { once } from "./questions.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
-const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
+const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_SMALL_MODEL: small = "", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
 const templates = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")), skills = JSON.parse(readFileSync(join(root, "skills.json"), "utf8")).skills, kinds = JSON.parse(readFileSync(join(root, "kinds.json"), "utf8")), typed = typeSkills(), room = new Map();
 /** How many letters fit in each field of a template. */
 const limitsOf = (t) => { if (!room.has(t.id)) room.set(t.id, Object.fromEntries((t.inputs || []).map((i) => [i.key, roomFor(t, i)]).filter(([, n]) => n))); return room.get(t.id); };
@@ -19,15 +19,20 @@ const problem = (status, message) => Object.assign(new Error(message), { status 
 
 /** Reads an answer that arrives in pieces, so a long one does not run into a time limit. Gives { stop_reason, text }. */
 const readStream = async (response) => {
-  const out = { stop_reason: "", text: "" }, words = new TextDecoder(); let rest = "";
-  const line = (v) => { if (!v.startsWith("data:")) return; const e = JSON.parse(v.slice(5)); if (e.type === "error") throw problem(503, "Claude is busy. Try again in a minute."); if (e.type === "content_block_delta" && e.delta.type === "text_delta") out.text += e.delta.text; if (e.type === "message_delta") out.stop_reason = e.delta.stop_reason || out.stop_reason; };
+  const out = { stop_reason: "", text: "", usage: {} }, words = new TextDecoder(); let rest = "";
+  const line = (v) => { if (!v.startsWith("data:")) return; const e = JSON.parse(v.slice(5)); if (e.type === "error") throw problem(503, "Claude is busy. Try again in a minute."); if (e.type === "content_block_delta" && e.delta.type === "text_delta") out.text += e.delta.text; if (e.type === "message_start") Object.assign(out.usage, e.message?.usage); if (e.type === "message_delta") { out.stop_reason = e.delta.stop_reason || out.stop_reason; Object.assign(out.usage, e.usage); } };
   for await (const bit of response.body) { rest += words.decode(bit, { stream: true }); const lines = rest.split(/\r?\n/); rest = lines.pop(); lines.forEach(line); }
   if (rest) line(rest); if (!out.stop_reason) throw problem(502, "The answer from Claude stopped half way. Try again."); return out;
 };
+/** One line in the log for each question, with the real tokens: new ones, ones that Claude had to remember first, ones that it remembered, and the answer with its thinking. No words of a visitor are in it. */
+const note = (task, used, u = {}) => console.log(`claude ${task} ${used}: ${u.input_tokens || 0} new, ${u.cache_creation_input_tokens || 0} stored, ${u.cache_read_input_tokens || 0} remembered, ${u.output_tokens || 0} answered`);
+/** The part of the instructions that never changes is remembered for every kind of film, and the rest apart from it. */
+const remembered = (system, shared) => (shared && system.startsWith(shared) && system.length > shared.length ? [shared, system.slice(shared.length)] : [system]).map((text) => ({ type: "text", text, cache_control: { type: "ephemeral" } }));
 /** One call to the Messages API. With a schema, the answer is JSON that fits it. `effort` is how long the model may think: "low" is enough for a choice. Thinking counts as part of the answer, so the limit is high. */
-const claude = async ({ system, prompt, schema, effort, images }) => {
+const claude = async ({ system, prompt, schema: whole, effort, images, shared, size, task = "other" }) => {
+  const uses = size === "small" && small ? small : model, schema = whole && once(whole); // Claude knows $defs and $ref
   if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first."); let form = Boolean(schema), think = effort, response, wrong;
-  const words = () => (form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}`), send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: Number(maxTokens) || 48000, stream: true, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: images?.length ? [...images.map((v) => ({ type: "image", source: { type: "base64", media_type: v.type, data: v.data } })), { type: "text", text: words() }] : words() }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
+  const words = () => (form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}`), send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model: uses, max_tokens: Number(maxTokens) || 48000, stream: true, system: remembered(system, shared), messages: [{ role: "user", content: images?.length ? [...images.map((v) => ({ type: "image", source: { type: "base64", media_type: v.type, data: v.data } })), { type: "text", text: words() }] : words() }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
   for (let n = 0; n < 3; n++) {
     response = await send(); if (response.ok) break; wrong = (await response.json().catch(() => ({}))).error?.message || "";
     if (response.status === 400 && think && /effort/i.test(wrong)) think = ""; // an older model
@@ -35,9 +40,10 @@ const claude = async ({ system, prompt, schema, effort, images }) => {
     else break;
   }
   if (!response.ok) { console.error("Claude API:", response.status, wrong); const busy = [429, 503, 529].includes(response.status); throw problem(busy ? 503 : 502, busy ? "Claude is busy. Try again in a minute." : "The Claude API did not accept the request. See the server log."); }
-  let answer; if (/event-stream/.test(response.headers.get("content-type") || "")) answer = await readStream(response); else { const all = await response.json(); answer = { stop_reason: all.stop_reason, text: all.content.filter((part) => part.type === "text").map((part) => part.text).join("") }; }
+  let answer; if (/event-stream/.test(response.headers.get("content-type") || "")) answer = await readStream(response); else { const all = await response.json(); answer = { stop_reason: all.stop_reason, usage: all.usage, text: all.content.filter((part) => part.type === "text").map((part) => part.text).join("") }; }
+  note(task, uses, answer.usage);
   if (answer.stop_reason === "refusal") throw problem(422, "Claude could not make this one. Try a different idea.");
-  if (answer.stop_reason === "max_tokens") { if (effort !== "low") return claude({ system, prompt, schema, effort: "low", images }); throw problem(422, "The answer was too long. Ask for a shorter film."); }
+  if (answer.stop_reason === "max_tokens") { if (effort !== "low") return claude({ system, prompt, schema, effort: "low", images, shared, size, task }); throw problem(422, "The answer was too long. Ask for a shorter film."); }
   return answer.text;
 };
 
@@ -71,13 +77,13 @@ const create = async (input) => {
   if (input.template || input.type) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
   const texts = skills.filter((s) => s.website === "text"), names = ["film", ...texts.map((s) => s.name)];
   const system = `Choose who does a job for a video website. Answer "film" when the user wants something to watch: a video, animation, visual, reel, scene, greeting, explainer or advert, or when they only give an idea. Choose another name only when they clearly ask for words, such as a script, a hook, ideas or a shot list.\n\nfilm: makes an animated film\n${texts.map((s) => `${s.name}: ${s.summary}. Best for: ${s.best_for}`).join("\n")}`;
-  const { job } = read(await claude({ effort: "low", system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
+  const { job } = read(await claude({ task: "job", size: "small", effort: "low", system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
   return texts.some((s) => s.name === job) ? makeText(input, job) : makeFilm(input);
 };
 
 const seen = new Map(), allowed = (who) => { const now = Date.now(), recent = (seen.get(who) || []).filter((t) => now - t < 60000); if (seen.size > 5000) seen.clear(); seen.set(who, [...recent, now]); return recent.length < Number(perMinute); };
 const body = (request, most = 40000) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > most) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|hook-rules\.js|hook-engine\.js|plot\.js|reading\.js|story-world\.js|(registry|schema|templates|skills|kinds|names)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3|spoken\/[\w-]+\.(json|mp3))$/;
+const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|hook-rules\.js|hook-engine\.js|plot\.js|questions\.js|reading\.js|story-world\.js|(registry|schema|templates|skills|kinds|names)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3|spoken\/[\w-]+\.(json|mp3))$/;
 
 createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
