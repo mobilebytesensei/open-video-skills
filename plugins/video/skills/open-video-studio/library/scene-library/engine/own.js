@@ -22,7 +22,7 @@ const roomIn = (film, s, i, scenes) => {
 export const picturesIn = (film, scenes) => Math.min(MOST_PICTURES, film.shots.filter((s, i) => roomIn(film, s, i, scenes)).length);
 const put = (s, use, picture) => {
   if (use === "slot") { const card = cardsOf(s).find((v) => !src(v)), frame = (s.elements || []).find((v) => v.kind === "picture" && !src(v)); (frame || card).src = picture; return; }
-  if (use === "backdrop") { s.set = { ...s.set, picture }; return; } s.elements = [...(s.elements || []), { kind: "picture", src: picture, style: "own", place: "clear", at: 0.3 }];
+  if (use === "backdrop") { s.set = { ...s.set, picture }; return; } s.elements = [...(s.elements || []), { kind: "picture", src: picture, style: "own-free", place: "clear", at: 0.3 }];
 };
 /** Put pictures into the shots where they fit, in their order and spread over the film. A picture is an address, or { src, use: "backdrop" | "item", shot }. It changes the film, and gives notes about pictures that found no place. */
 export const placePictures = (film, pictures, scenes) => {
@@ -32,7 +32,7 @@ export const placePictures = (film, pictures, scenes) => {
   free.forEach((v, n) => { const spot = spots[n]; if (!spot) return; const s = film.shots[spot.i]; put(s, spot.room === "slot" || s.scene?.draw ? spot.room : ["item", "backdrop"].includes(v.use) ? v.use : spot.room, src(v)); }); if (free.length > spots.length) notes.push(`change: ${free.length - spots.length} of ${good.length} pictures found no shot with room`); return notes;
 };
 /** Put a logo into a corner of every shot, inside the part that no app covers. logo is an address, or { src, corner }. */
-export const placeLogo = (film, logo) => { const picture = src(logo); if (!picture) return ["change: the logo has no address that can be opened, so it was not used"]; const corner = logo.corner || (film.brand?.corner && film.brand.corner !== "none" ? film.brand.corner : "top-right"); film.brand = { ...film.brand, logo: picture, corner }; return []; };
+export const placeLogo = (film, logo) => { const picture = src(logo); if (!picture) return ["change: the logo has no address that can be opened, so it was not used"]; const corner = logo.corner || (film.brand?.corner && film.brand.corner !== "none" ? film.brand.corner : "top-right"); film.brand = { ...film.brand, logo: picture, corner, clear: true }; return []; };
 /** Give a film to another presenter. Whoever presented it leaves, and the words stay the same. */
 export const placeHost = (film, who) => { if (!presents(film)) return [`change: the presenter "${who}" was not used, because nobody presents this film`]; const old = leadOf(film) || "star"; if (old !== who) { recast(film, { [old]: who }); film.host = who; } return []; };
 /** A person's own characters, with names that a recipe can use: { asha: design }. */
