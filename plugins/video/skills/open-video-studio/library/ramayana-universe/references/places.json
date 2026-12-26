@@ -50,7 +50,7 @@
    "ours": "Colour and building style."
   },
   {
-   "id": "ayodhya_palace",
+   "id": "ayodhya-palace",
    "name": "Kaikeyi's anger room",
    "hindi": "कोपभवन",
    "books": [
@@ -201,7 +201,7 @@
    "ours": "All colours."
   },
   {
-   "id": "gautama_hermitage",
+   "id": "gautama-hermitage",
    "name": "Gautama's empty hermitage",
    "hindi": "गौतम आश्रम",
    "books": [
@@ -445,7 +445,7 @@
    "ours": "Garden details."
   },
   {
-   "id": "janasthana_sky",
+   "id": "janasthana-sky",
    "name": "The sky where Jatayu falls",
    "hindi": "जटायु युद्ध",
    "books": [
@@ -629,7 +629,7 @@
    "ours": "Staging."
   },
   {
-   "id": "svayamprabha_cave",
+   "id": "svayamprabha-cave",
    "name": "The cave of golden trees",
    "hindi": "स्वयंप्रभा गुहा",
    "books": [
@@ -701,7 +701,7 @@
    "ours": "Shape."
   },
   {
-   "id": "ocean",
+   "id": "southern-ocean",
    "name": "The southern ocean",
    "hindi": "दक्षिण सागर",
    "books": [
@@ -821,7 +821,7 @@
    "ours": "Skyline."
   },
   {
-   "id": "ravana_hall",
+   "id": "ravana-hall",
    "name": "Ravana's court",
    "hindi": "रावण सभा",
    "books": [
@@ -857,7 +857,7 @@
    "ours": "Everything except the gold."
   },
   {
-   "id": "ashoka_garden",
+   "id": "ashoka-garden",
    "name": "The Ashoka garden",
    "hindi": "अशोक वाटिका",
    "books": [
@@ -936,7 +936,7 @@
    "ours": "Fire count."
   },
   {
-   "id": "battlefield",
+   "id": "lanka-battlefield",
    "name": "The field before Lanka",
    "hindi": "लङ्का रणभूमि",
    "books": [
@@ -1004,7 +1004,7 @@
    "ours": "Altar design."
   },
   {
-   "id": "medicine_mountain",
+   "id": "medicine-mountain",
    "name": "The mountain of herbs",
    "hindi": "ओषधि पर्वत",
    "books": [
