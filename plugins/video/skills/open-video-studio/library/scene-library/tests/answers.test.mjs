@@ -3,20 +3,21 @@ import test from "node:test"; import assert from "node:assert/strict"; import { 
 import { root } from "../browser.mjs"; import { castVoices, createFilm, fill, normalise } from "../engine/index.js"; import { keyOf, remember, together } from "../answers.js"; import { inLanguage, languageQuestion } from "../language.js"; import { lettersOf } from "../questions.js"; import { openTemplate } from "../writer.js";
 const films = JSON.parse(readFileSync(join(root, "templates.json"), "utf8")).filter((t) => t.film?.shots), of = (id) => normalise(fill(films.find((t) => t.id === id))).film;
 /** The fields in a question, and an answer in made-up words. */
-const rows = (q) => [...q.prompt.split("<film>")[1].split("</film>")[0].matchAll(/^(\w+)(?:, most \d+)? \([^\n]*?\): (.*)$/gm)].filter((r) => q.schema.properties[r[1]]).map((r) => [r[1], r[2]]);
+const again = (q) => (q.prompt.includes("Write only these fields again:") ? [...q.prompt.split("Write only these fields again:")[1].matchAll(/^- (\w+):/gm)].map((r) => r[1]) : null);
+const rows = (q) => [...q.prompt.split("<film>")[1].split("</film>")[0].matchAll(/^(\w+)(?:, most \d+)? \([^\n]*?\): (.*)$/gm)].filter((r) => !again(q) || again(q).includes(r[1])).map((r) => [r[1], r[2]]);
 const say = (word) => async (q) => Object.fromEntries(rows(q).map(([k, v]) => [k, v.replace(/(?<!\[)[\p{L}\p{M}]+/gu, (w) => word.slice(0, Math.max(2, Math.min(word.length, w.length))))]));
 /** Everything of a film but its words. */
 const pictures = (film) => film.shots.map((s) => ({ ...s, caption: "", scene: s.scene?.draw, elements: s.elements.map((e) => e.kind), set: "", talk: s.talk.map((l) => ({ ...l, say: "" })), cast: s.cast.map((a) => ({ ...a, say: "" })) }));
 
 test("every template goes into another language with the same pictures, and no word is left behind", async () => {
   for (const t of films) {
-    const film = normalise(fill(t)).film, hindi = /[\u0900-\u097f]/.test(JSON.stringify(film.shots)), made = await inLanguage(film, hindi ? "en" : "hi", { ask: say(hindi ? "words" : "कखगघच"), tries: 0 }); assert.deepEqual(pictures(made.film), pictures(film), t.id); assert.equal(made.calls, 1);
+    const film = normalise(fill(t)).film, hindi = /[\u0900-\u097f]/.test(JSON.stringify(film.shots)), made = await inLanguage(film, hindi ? "en" : "hi", { ask: async (q) => ({ words: Object.entries(await say(hindi ? "words" : "कखगघच")(q)).map(([key, text]) => ({ key, text })) }), tries: 0 }); assert.deepEqual(pictures(made.film), pictures(film), t.id); assert.equal(made.calls, 1);
     const seen = JSON.stringify(made.film.shots.map((s) => [s.caption, s.talk.map((l) => l.say), s.cast.map((a) => a.say), s.elements.map((e) => [e.text, e.items]), s.scene?.options?.title, s.scene?.options?.headline])); assert.ok(!(hindi ? /[\u0904-\u0963\u0966-\u097f]{2}/ : /[a-z]{4} [a-z]{4}/).test(seen), `${t.id}: ${seen.match(hindi ? /.{0,30}[\u0904-\u0963\u0966-\u097f]{2}.{0,30}/ : /.{0,30}[a-z]{4} [a-z]{4}.{0,30}/)?.[0]}`);
   }
 });
 test("mistakes are sent back once, and only those fields", async () => {
   const film = of("quiz-odd-one-out-hi"), asked = [], good = say("words"), made = await inLanguage(film, "English", { ask: async (q) => { asked.push(q); const a = await good(q); if (asked.length === 1) { a.fixed2 = ""; a.fixed3 = "x".repeat(90); a.fixed5 += " 7"; } return a; } });
-  assert.equal(made.calls, 2); assert.deepEqual(Object.keys(asked[1].schema.properties), ["fixed2", "fixed3", "fixed5"]); assert.deepEqual(made.problems, []); assert.equal(made.language, "en-us"); assert.equal(made.film.language, "en-us"); assert.ok(castVoices(made.film).every((l) => l.language.startsWith("en"))); assert.ok(createFilm(made.film).settings.seconds > 10);
+  assert.equal(made.calls, 2); assert.deepEqual([...new Set(again(asked[1]))], ["fixed2", "fixed3", "fixed5"]); assert.deepEqual(made.problems, []); assert.equal(made.language, "en-us"); assert.equal(made.film.language, "en-us"); assert.ok(castVoices(made.film).every((l) => l.language.startsWith("en"))); assert.ok(createFilm(made.film).settings.seconds > 10);
   const bad = await inLanguage(film, "en", { ask: async (q) => ({ ...(await good(q)), fixed2: "" }) }); assert.ok(bad.problems.some((p) => p.key === "fixed2")); await assert.rejects(inLanguage(film, "en", { ask: async () => ({}) }), (e) => e.code === "no-words");
   const lazy = await inLanguage(of("brave-mouse"), "es", { tries: 0, ask: async (q) => Object.fromEntries(rows(q)) }); assert.ok(lazy.problems.some((p) => /still in the old language/.test(p.text)));
 });
