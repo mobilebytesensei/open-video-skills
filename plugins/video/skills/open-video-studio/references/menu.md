@@ -689,6 +689,22 @@ Open: `library/explainer-studio/GUIDE.md`. 3D and motion-graphics explainers fro
 | Make an animated map or chart | Follow every step with a map or data template, and confirm the source of every number and border |
 | Make an app or product launch film | Follow every step with a product template, using the user's own screens and real claims only |
 
+### Gita Universe
+
+Open: `library/gita-universe/GUIDE.md`. Directed films of the Gita and the Mahabharata, where everyone talks, thinks and feels.
+
+- **Best for:** Devotional and mythology channels, series, reels and long films, in English and Hindi.
+- **Limits:** Computer voices can't chant Sanskrit, and battles are told with cuts and faces, without blood.
+- **Needs:** Node, Playwright and ffmpeg to save films; a browser is enough to play them. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a Gita reel | Ask which worry or which verse, find it in references/chapters.md, then write a 30 to 60 second screenplay from the nearest film in films/ and show it with its sheet |
+| Make a long film | Ask for the chapter or the story and the length, start from films/gita-first-question.txt or films/gita-whole.txt, and show the screenplay before saving |
+| Plan my Gita channel | Follow references/channel-plan.md, with the hooks from the hook-engine skill, and give the first ten episodes |
+| Tell a story of the Mahabharata | Ask for the person or the moment, check it in a source of references/sources.md, then write the screenplay |
+| Who is who? | Answer from references/cast.md, and offer a family tree or two sides as a short film |
+
 ### GrowKaz Cutout Tales
 
 Open: `library/growkaz-cutout-tales/GUIDE.md`. Narrated 2D cutout story scenes, drawn in code and rendered to MP4.

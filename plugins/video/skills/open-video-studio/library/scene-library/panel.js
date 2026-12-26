@@ -25,7 +25,7 @@ const heard = (line) => { const w = plain(line).split(/\s+/).filter(Boolean); re
 /** The question to the six viewers. hooks: [{ line, big, event }]. It never holds the story, so do not add it. */
 export const panelQuestion = (hooks, { language = "" } = {}) => {
   const events = Object.fromEntries(parts().openers.map((o) => [o.id, o.about]));
-  return { effort: "low", system: `You play six strangers who scroll through short films on a phone. For each opening, each of them sees and hears only its first three seconds. Then the thumb stays or swipes.
+  return { task: "viewers", size: "small", effort: "low", system: `You play six strangers who scroll through short films on a phone. For each opening, each of them sees and hears only its first three seconds. Then the thumb stays or swipes.
 
 THE SIX
 ${VIEWERS.map((v) => `- ${v.id}: ${v.about}`).join("\n")}

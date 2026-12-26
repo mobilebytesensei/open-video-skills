@@ -21,4 +21,4 @@ The source, such as "Bhagavad Gita 2.47". One line of the verse in its own scrip
 - In Hindi: natural spoken Hindi, "श्री" and plural forms of respect.
 
 ## Never
-One faith against another. Miracles as medicine. A god as a cartoon, a seller or a threat: follow a human being, and show the sky, the river or the light. Flats, roads and modern clothes in an old story: use courtyard, farm, forest, riverbank, snow or temple. Rules on who may pray.
+One faith against another. Miracles as medicine. A god as a joke, a seller or a threat. Krishna and the people of the Mahabharata have respectful bodies of their own (tag `epic`). For other gods follow a human being, and show the sky, the river or the light. Flats, roads and modern clothes in an old story: use courtyard, farm, forest, riverbank, snow or temple. Rules on who may pray.

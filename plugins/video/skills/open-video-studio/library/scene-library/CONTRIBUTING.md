@@ -20,10 +20,17 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/lengths.js` | How long a film of a template can be, and `shapeFor()`. Every rule about length is here |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `hook-rules.js`, `hook-engine.js` | The one home of the rules for hooks, and the open questions of a series. The prompts and `../hook-engine/references/levels.md` take their rules from here |
+| `engine/epic-*.js` | The Gita and the Mahabharata: characters, movements, places, things, drawn scenes, and who speaks how |
+| `engine/ramayana-cast.js`, `ramayana-beings.js`, `ramayana-places.js`, `ramayana-props.js`, `ramayana-voices.js` | The Ramayana: people, Vanaras, bears and birds, places, things and how each voice speaks. They stand on the body of `epic-body.js` |
+| `engine/coverage.js` | Cuts a talk like an editor, when a film has `coverage` |
+| `engine/voice-nature.js` | The nature and weight of each speaker, and the direction of each line for a voice that can act |
+| `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, `meter()`, and `fold()`, which keeps a schema small enough for a model |
 | `mend.js` | Finds the lines that break a rule, and writes only those again |
 | `revise.js` | Changes a film after a written note, and sets how a character talks and moves |
-| `series.js` | Plans a series and its episodes from a premise |
+| `series.js` | Plans a series and its episodes from a premise or a person's own story, and remembers new people |
+| `retell.js` | Cuts a person's own story into the parts of the episodes, without a model |
 | `host/stills.mjs` | Draws the pictures for `improve()` on a server |
 | `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
 | `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
