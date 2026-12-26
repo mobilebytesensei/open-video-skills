@@ -1,5 +1,5 @@
 // Add parts from outside the engine: a host's own, or a folder with a pack. The names join the lists that recipes, the schema and the director use.
-import { ACTIONS, CAST } from "./cast.js";
+import { ACTIONS, CAST, HAND } from "./cast.js";
 import { LOOKS } from "./look.js";
 import { EFFECTS, WORLDS, addProp } from "./world.js";
 import { MANNERS } from "./voices.js";
@@ -8,10 +8,12 @@ import { EXPLAINERS } from "./explain.js"; import { WORDS } from "./layouts.js";
 import family from "./sheru-family.js"; import tall from "./sheru-tall.js"; import epic from "./epic-cast.js"; import * as stage from "./stage.js"; import * as look from "./look.js"; import { readyFor } from "./info.js";
 /** Scenes that a pack or a host draws itself: { id: { label, about, seconds, draw(c, { t, seconds, W, H, G, accent, options, colour }) } }. */
 export const SCENES = { ...SCENERY, ...EXPLAINERS, ...WORDS, ...PHONE };
+// The people, weapons and places of the Gita and the Mahabharata come last.
 // The family of Sheru Bhai: grown-up animals, their jungle, and their world in 3D.
 { const f = family({ stage, look }); Object.assign(CAST, f.characters); Object.assign(WORLDS, f.worlds); Object.assign(MANNERS, f.voices); Object.assign(SCENES, f.scenes); for (const [name, v] of Object.entries(f.scenes)) readyFor.set(name, v.load);
   const t = tall({ stage, look }, f); Object.assign(CAST, t.characters); Object.assign(WORLDS, t.worlds); Object.assign(MANNERS, t.voices);
-  const u = epic({ stage, look }); Object.assign(CAST, u.characters); }
+  const u = epic({ stage, look }); Object.assign(CAST, u.characters); Object.assign(WORLDS, u.worlds); Object.assign(MANNERS, u.voices); Object.assign(ACTIONS, u.actions); Object.assign(SCENES, u.scenes);
+  for (const [name, v] of Object.entries(u.props)) { addProp(name, v.draw, { label: v.label, tags: v.tags }); if (v.hand) HAND[name] = v.hand; } }
 export const PACKS = {};
 const id = (v) => { if (!/^[a-z][a-z0-9-]{1,39}$/.test(v)) throw new Error(`"${v}" cannot be a name. Use lowercase letters, numbers and hyphens.`); return v; };
 /** A pack may keep a name that came into the library after 2.1.0, because the pack may be older than the part. Then its own drawing is used, and its films stay the same. */

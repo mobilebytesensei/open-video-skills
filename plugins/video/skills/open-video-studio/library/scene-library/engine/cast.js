@@ -334,6 +334,8 @@ export const poseOf = (def, { action = "idle", t = 0, seed = 1, level, mood, fli
   if (aim) p.aim = aim.map((q) => { if (!q) return null; const dx = q[0] - left, dy = q[1] - top, n = Math.cos(-turn), m = Math.sin(-turn); return [(dx * n - dy * m) / wide / size, (dx * m + dy * n) / (scale * sq) / size]; });
   return { p, turn, top, left, wide, tall: scale * sq, size, lift, roll, sink };
 };
+/** How large a thing is in the hand of a person of the epics, and where it is held: { prop: { s, y, turn } }. Packs fill it. */
+export const HAND = {};
 export const actor = (c, who, o) => {
   const { action = "idle", k, scale = 1, x = 0, y = 0, alpha = 1, body, holds, wears, prop, level } = o, def = body || CAST[who]; if (!def) return; if (inSolid(c)?.actor(c, def, o)) return;
   const { p, turn, top, left, wide, tall, size, lift, roll } = poseOf(def, o);
@@ -341,7 +343,7 @@ export const actor = (c, who, o) => {
   shadow(c, x, y + 4, 92 * scale * (1 + (p.y + lift) / 700) * (1 + roll * 0.6), 18 * scale, 0.36 * (1 + (p.y + lift) / 420));
   if (p.seat && p.sit) at(c, x, y, 0, scale * size, scale * size, () => { for (const s of [-1, 1]) solid(c, k, rect(c, s * 66 - 6, -34, 12, 36, 3), "#8a5a3c", { width: 4 }); solid(c, k, rect(c, -82, -48, 164, 22, 9), "#c98a52"); });
   at(c, left, top, turn, wide, tall, () => { def.draw(c, p, k); if (p.holds === "book" && !holds) at(c, 0, def.tall && p.grip ? p.grip[1] * size - 26 : -100, 0, 1, 1, () => { solid(c, k, poly(c, [[0, 8], [-52, -8], [-52, 46], [0, 60], [52, 46], [52, -8]]), "#fff6de"); stroke(c, k, INK, 4, () => { c.moveTo(0, 8); c.lineTo(0, 60); }); });
-    const what = holds || p.prop, grip = p.grip && [p.grip[0] * size, p.grip[1] * size]; if (what && what !== "none" && prop && grip) { const g = p.both && p.gripLeft ? [(grip[0] + p.gripLeft[0] * size) / 2, grip[1] + 14] : grip; prop(c, what, { x: g[0], y: g[1] + 12, s: p.both ? 0.62 : 0.4, k, t: p.time, level }); if (grip) dot(c, k, grip[0], grip[1], 10 * size, def.paw || def.design?.skin || def.design?.foot || "#fff6e6"); }
+    const what = holds || p.prop, grip = p.grip && [p.grip[0] * size, p.grip[1] * size]; if (what && what !== "none" && prop && grip) { const g = p.both && p.gripLeft ? [(grip[0] + p.gripLeft[0] * size) / 2, grip[1] + 14] : grip; if (def.epic && HAND[what]) { at(c, g[0], g[1], p.propTurn ?? HAND[what].turn ?? 0, 1, 1, () => prop(c, what, { x: 0, y: HAND[what].y || 0, s: HAND[what].s, k, t: p.time, level })); def.hold?.(c, p, k, HAND[what]); } else prop(c, what, { x: g[0], y: g[1] + 12, s: p.both ? 0.62 : 0.4, k, t: p.time, level }); if (grip && !(def.epic && HAND[what])) dot(c, k, grip[0], grip[1], 10 * size, def.paw || def.design?.skin || def.design?.foot || "#fff6e6"); }
     if (wears && prop) prop(c, wears, { x: 0, y: -def.height + 34 * size, s: 0.42 * size, k, t: p.time, level }); });
   if (action === "sleep") for (let i = 0; i < 3; i++) { const q = (p.time * 0.35 + i / 3) % 1; c.save(); c.globalAlpha *= Math.sin(q * PI) * 0.9; c.fillStyle = "#ffffff"; c.strokeStyle = INK; c.lineWidth = 5; c.font = `800 ${(26 + q * 30) * scale}px system-ui, sans-serif`; const zx = x + (60 + q * 60) * scale, zy = y - (def.height * 0.85 + q * 110) * scale; c.strokeText("z", zx, zy); c.fillText("z", zx, zy); c.restore(); }
   c.restore();
