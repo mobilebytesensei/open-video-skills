@@ -2,6 +2,13 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.36.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **A translated or retold film is found** (#159). `create()` gives `made.plot`: who, what, the steps, and how it ends, always in English. It comes in the answer that writes the film, so there is no extra call. `filmPrint(film, { plot: made.plot })` keeps it as numbers, and `sameness()` compares it without a model. A new story on the same subject is not stopped. Without `plot` everything works as before.
+- `habits` can name `story`: most of the last films had the same goal, trouble, turn and end.
+
 ## 2.35.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
