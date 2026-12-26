@@ -40,6 +40,16 @@ def distance(a, b):
     return d[-1]
 wrong = lambda said, heard: distance(plain(said), plain(heard)) / max(1, len(plain(said)))
 
+def once(text, words):
+    """The part of a take that says the text once: the model may repeat a sentence, or say the name of its voice first. Gives (first word, word after the last, share of wrong letters)."""
+    goal, heard = plain(text), [plain(w[0]) for w in words]; best = (0, len(words), distance(goal, "".join(heard)))
+    for i in range(min(5, len(words))):
+        for j in range(len(words), i, -1):
+            part = "".join(heard[i:j]); least = abs(len(part) - len(goal))
+            if least < best[2]:
+                d = distance(goal, part)
+                if d < best[2]: best = (i, j, d)
+    return best[0], best[1], best[2] / max(1, len(goal))
 # ---- When each word is said, and how the mouth looks ----
 def times(shown, heard, seconds):
     """Every letter of the heard words has a time. The letters of the text are laid along them, and give each word its start and end."""
@@ -112,10 +122,13 @@ class Voice:
         voice = l.get("name") or (VOICES.get(l["voice"]) if code == "hi" else None) or f"{name} ({'Male' if l.get('sex') == 'man' or str(l.get('voice', ''))[1:2] == 'm' else 'Female'})"
         for k in range(self.takes + 2):
             if k >= self.takes and best[0] < 0.2: break
-            t = time.time(); x = self.tidy(self.take(voice, f"{text} <{tag}>" if tag else text, seed + k)); words = self.hear(x, ear); heard = " ".join(w[0] for w in words); w = wrong(text, heard); rate = len(plain(text)) / (len(x) / 24000); w += 0.3 if not 4 < rate < 28 else 0
+            t = time.time(); x = self.tidy(self.take(voice, f"{text} <{tag}>" if tag else text, seed + k)); words = self.hear(x, ear); a, b, w = once(text, words)
+            if (a, b) != (0, len(words)):
+                start, end = max(0, words[a][1] - 0.06) if a else 0, min(len(x) / 24000, words[b - 1][2] + 0.14, words[b][1] if b < len(words) else 1e9); x = x[int(start * 24000): int(end * 24000)].copy(); n = min(480, len(x) // 2); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); words = [(q, max(0, s - start), e - start) for q, s, e in words[a:b]]
+            heard = " ".join(q[0] for q in words); rate = len(plain(text)) / (len(x) / 24000); w += 0.3 if not 4 < rate < 28 else 0
             log(l["key"], k, voice, tag or "-", f"{len(x) / 24000:.1f}s in {time.time() - t:.0f}s, wrong {w:.0%}: {heard}")
             if best is None or w < best[0]: best = (w, x, words, heard)
-            if w <= 0.04: break
+            if w <= (0.04 if k == 0 else 0.12): break
         w, x, words, heard = best; pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); sf.write(base + ".wav", x, 24000)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".wav", "-af", f"rubberband=tempo={pace:.3f}:pitch={pitch:.3f}", "-ar", "24000", "-ac", "1", "-b:a", "96k", base + ".mp3"], check=True); os.remove(base + ".wav")
         seconds = len(x) / 24000 / pace; when = times(shown, [(q, a / pace, b / pace) for q, a, b in words], seconds)
