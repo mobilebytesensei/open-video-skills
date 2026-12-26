@@ -6,6 +6,11 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.24.1
+
+- **`create()` never gives back a film of the sample's words.** If more than half of the fields are still empty after all tries, it throws an error with `code: "no-words"`, the names of the empty fields and the start of the answer. Before, it returned the film and named the empty fields in `problems`.
+- It also understands an answer that a router has wrapped: `words` as text, as a list of `{ key, value }`, one level deeper, or next to the title.
+
 ## 2.24.0
 
 Old recipes draw exactly the same pictures.
