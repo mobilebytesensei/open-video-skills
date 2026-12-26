@@ -4,7 +4,8 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+- **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
+- A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 
 ## 2.32.0
 
