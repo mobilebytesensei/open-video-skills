@@ -33,6 +33,8 @@ export { speechData, speechFrom } from "./speech-data.js";
 export { RECIPE, RELEASE, codeOf, migrate } from "./version.js";
 export { settle } from "./ready.js";
 import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js"; import { brief, ownOf, placeHost, placeLogo, placePictures } from "./own.js"; import { makeNeedsOf } from "./needs.js"; import { makeCheckTemplate, makeProposal, makeWithTemplates } from "./saved.js";
+/** The longest story that create() reads. A longer one is refused, so that no end is lost in silence. A page needs it for its story field. */
+export const STORY_LETTERS = 12000;
 export { requestFrom, rowOf, steps } from "./choose.js"; export { idOf } from "./design.js"; export { INPUT_TYPES, usable } from "./saved.js"; export { shapeFor, writesOf } from "./lengths.js"; export { MOST_PICTURES } from "./own.js";
 export { NEEDS, adopt, offered } from "./adopt.js";
 export { drawCast, ignoredIn, lint, repair, scriptCheck, timing } from "./check.js";
