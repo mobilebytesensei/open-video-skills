@@ -33,7 +33,7 @@ export { speechData, speechFrom } from "./speech-data.js";
 export { RECIPE, RELEASE, codeOf, migrate } from "./version.js";
 export { settle } from "./ready.js";
 import { makeLinesOf, makeOpen } from "./open.js"; import { homeOf, leadOf, recast } from "./choose.js"; import { makeNeedsOf } from "./needs.js";
-export { requestFrom, rowOf, steps } from "./choose.js";
+export { requestFrom, rowOf, steps } from "./choose.js"; export { shapeFor } from "./lengths.js";
 export { NEEDS, adopt, offered } from "./adopt.js";
 export { drawCast, ignoredIn, lint, repair, scriptCheck, timing } from "./check.js";
 export { createFilm, normalise };

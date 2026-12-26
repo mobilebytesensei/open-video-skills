@@ -153,6 +153,21 @@ test("a story goes to create(), and the film that comes back has the same choice
   const kinds = json("kinds.json"), t = templates.find((q) => q.id === "chai-recipe"), all = openTemplate(t), made2 = await create({ template: t.id, prompt: "x", words: Object.fromEntries(all.inputs.map((i) => [i.key, i.value])) }, { films: templates, kinds, skills: {}, limitsOf: () => ({}), tries: 0, ask: async () => ({ title: "New", words: {}, facts: [] }) }); { assert.ok(made2.source); const again = E.requestFrom(cat, { story, made: made2, music: "epic" }); const f = E.fill(again.template, again.words, again.change); assert.equal(f.music, "epic"); assert.deepEqual(f.shots.map((s) => s.caption), E.fill(made2.source, made2.words, made2.change).shots.map((s) => s.caption)); }
 });
 test("a script takes new characters and voices too", async () => { const p = await produce({ script: { scenes: [{ narration: "A lion slept under a tree while a mouse ran over his paw." }] }, change: { characters: { lion: "tiger", cat: "dog" }, voices: { narrator: "am_adam" } } }); assert.deepEqual(p.recipe.shots[0].cast.map((a) => a.who), ["tiger", "mouse"]); assert.equal(p.recipe.narrator, "am_adam"); assert.ok(p.notes.some((n) => /role "cat"/.test(n))); });
+// ---- Studio templates, films without a voice, shapes and lengths ----
+test("every studio template has a version that plays in the browser, with the same inputs and language", () => {
+  const studio = cat.templates.filter((t) => t.plays === "studio"); assert.equal(studio.length, 16); assert.equal(new Set(studio.map((t) => t.browser)).size, 16);
+  for (const t of studio) { const here = row(t.browser); assert.equal(here?.plays, "browser", t.id); assert.equal(here.language, t.language, t.id); for (const i of t.inputs) assert.ok(here.inputs.some((v) => v.key === i.key), `${t.id}: ${i.key}`); }
+});
+test("a film without a voice says so, and no choice of a voice is offered", () => {
+  assert.deepEqual(playable.filter((t) => !t.speaks).map((t) => t.id).sort(), ["name-in-lights", "sheru-mook-film", "wordless-balloon"]); for (const t of playable) assert.equal(t.speaks, t.lines > 0, t.id);
+  const ids = E.steps(cat, { template: "wordless-balloon" }).steps.map((s) => s.id); assert.ok(!ids.includes("voice") && !ids.includes("captions") && ids.includes("music")); assert.deepEqual(E.linesOf(templates.find((t) => t.id === "wordless-balloon")), []);
+});
+test("each template says its shapes and lengths, and shapeFor() stays inside them", () => {
+  for (const t of cat.templates) { assert.ok(t.formats.includes(t.format) && t.lengths[t.mode], t.id); for (const v of Object.values(t.lengths)) assert.ok(v.least > 0 && v.least <= v.usual && v.usual <= v.most, t.id); assert.deepEqual(E.shapeFor(t), { format: t.format, mode: t.mode, seconds: t.lengths[t.mode].usual });
+    for (const want of [1, 45, 76, 120, 151, 300, 5000]) { const { format, mode, seconds } = E.shapeFor(t, want); assert.equal(format, t.format); assert.ok(seconds >= t.lengths[mode].least && seconds <= t.lengths[mode].most, `${t.id} ${want}`); } }
+  assert.deepEqual(E.shapeFor(row("lost-star"), 300), { format: "vertical", mode: "long", seconds: 300 }); assert.equal(E.shapeFor(row("lost-star"), 76).mode, "short"); assert.equal(E.shapeFor(row("wordless-balloon"), 300).seconds, 18); assert.equal(E.shapeFor(row("long-lantern-keeper")).format, "wide"); assert.equal(E.shapeFor(row("lost-star"), "x").seconds, 20); assert.throws(() => E.shapeFor({}), /catalogue/);
+  const t = templates.find((v) => v.id === "explain-upi"), { least, most } = row("explain-upi").lengths.short; assert.ok(E.createFilm(E.fill(t), { speech: E.linesOf(t).map(() => ({ seconds: 0.9 })) }).settings.seconds <= least && most > least);
+});
 
 // ---- Taking a new release by itself ----
 const CAN = ["play:browser", "input:text", "input:longtext", "input:number", "input:prop", "input:character", "control:one", "control:roles", "control:fields", "control:text", "control:colour"], later = (change) => { const next = structuredClone(cat); next.release = "2.999.0"; change(next); return next; }, titled = (en) => ({ en, hi: en });
