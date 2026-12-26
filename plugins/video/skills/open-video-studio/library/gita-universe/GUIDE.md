@@ -46,9 +46,19 @@ node screenplay.mjs --names karna                                               
 The same screenplay plays in every style. Add a line `look: name` at the top.
 
 - **Rich flat drawing**, the default: the one that all films here were checked in.
-- **Other drawn styles**, such as ink, watercolour or paper: `../scene-library/GUIDE.md` lists them. Look at a sheet first, because fine jewels get lost in rough styles.
+- **Indian painting:** `miniature`, with the borders of an old court painting, and `madhubani`. Both suit this world very well.
+- **Other drawn styles:** `watercolour` for tender films and memories, `ink` for grief and war. `../scene-library/GUIDE.md` lists all. Look at a sheet first, because fine jewels get lost in rough styles.
 - **Solid figures with light and shadow**: `real3d`, and the materials of 3D styles. They take longer to save.
 - **Drawn scenes** inside any film: the Universal Form, the wheel of soldiers, the call of the conches, a verse on a palm leaf, the journey of the soul, a family tree, two sides, the sight of Sanjaya.
+
+## The voices
+
+The voice is the person. Everyone here has a `nature` (how this person speaks, and why) and a `weight`, from a child's 0.1 to Bhishma's 0.95. Weight is not loudness: it is breath, slowness, and a word that is allowed to land. Pride sounds different from dignity: Duryodhana pushes, Karna doesn't need to.
+
+- Give every line a feeling, and the hard ones a silence before them. Read the line aloud as this person before you keep it.
+- `node record.mjs --list lines.json --language hi --only gita-first-question-hi` writes each line with `how`, `weight` and `direction`: the notes for an actor, or for a voice model that can act.
+- Voices made that way, or real recordings, go in with `node render.mjs film.json --speech folder`. For a better free voice, see `../voice-studio/GUIDE.md`.
+- Use your own voice, or one whose owner has agreed. Never copy the voice of an actor from a series or a film.
 
 ## The world
 
@@ -62,7 +72,8 @@ Keep it one world: the same person always has the same name, face and voice. Do 
 - **Never invent a verse, a number or a quote.** Sanskrit is copied letter by letter from a text. If you are not sure of the number, name only the chapter or the book.
 - **Say what is yours.** Thoughts, jokes and joining lines are the writer's. Mark them in the notes, and put into the description: "Retold in our own words".
 - **Name the book.** The Gita, the Mahabharata, the Bhagavata Purana and later traditions are different sources, and they differ. Do not call one version the only true one.
-- **Krishna speaks little, warmly and plainly.** No slang, no selling, no jokes about any god. Warm humour between a mother and her child is part of the tradition.
+- **Krishna shows a way, and never orders.** He answers with love, and at the end he says: "Now do as you wish" (18.63). He does not send anyone to kill. Where a verse says "stand up", he says it as a friend.
+- **He speaks little, warmly and plainly.** No slang, no selling, no jokes about any god. Warm humour between a mother and her child is part of the tradition.
 - **Nobody is a cartoon villain.** Duryodhana has reasons, Karna has honour, and the blind king loves his sons.
 - **War without blood.** Show the bow, the face and the silence after. No wounds, no killing on screen.
 - **Do not use it against anybody:** no caste, no faith, no party. The Gita says that the wise see the same in all (5.18).
