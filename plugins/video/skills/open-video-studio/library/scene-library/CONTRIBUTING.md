@@ -26,6 +26,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/voice-nature.js` | The nature and weight of each speaker, and the direction of each line for a voice that can act |
 | `screenplay.js`, `screenplay.mjs` | Plain text in, a recipe out |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `film-craft.js` | The one home of the rules for story, acting, camera, light, place, sound and cuts. `director.js` and the skill `film-craft` take them from here |
 | `questions.js` | What holds for every question to the model: its name, its size limit, the part that never changes, `meter()`, and `fold()`, which keeps a schema small enough for a model |
 | `answers.js` | Keeps answers for later, and sends the questions of many films in batches |
 | `language.js` | A finished film in another language, with the same shots |

@@ -52,7 +52,7 @@ Replace all demo text, names and numbers. Do not reuse photos from a demo unless
 
 An explainer is only as good as its facts. Find a source for every number, date, name and map border, and keep the list for the video's description. Mark what is estimated. Never leave a demo's sample data in the video.
 
-If the script or voice already exists from another stage, use it. Otherwise write the narration, with an opening and a question for every part from `../hook-engine/GUIDE.md`, and make the voice with `voice-studio`, so that shots follow its real timing.
+If the script or voice already exists from another stage, use it. Otherwise write the narration, with an opening and a question for every part from `../hook-engine/GUIDE.md` and the picture for each part from `../film-craft/GUIDE.md`, and make the voice with `voice-studio`, so that shots follow its real timing.
 
 For each beat write: *the viewer sees **an object** do **an action** in **a place**, which shows **one idea**.* Use one main phrase or number on screen at a time. Show the plan to the user before building.
 

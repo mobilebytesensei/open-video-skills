@@ -84,7 +84,7 @@ The WanGP repo's bundled `wangp-agent/SKILL.md` describes older v1 calls such as
 
 1. **Settle the request:** output type, subject, length, aspect ratio, input media and sound. Choose sensible defaults for the rest and say what they are.
 2. **Start from a template** unless the user named a model. Tasks include `gen_image`, `edit_image`, `gen_video`, `gen_video_with_speech`, `gen_video_with_refs`, `swap_video`, `edit_video`, `gen_song`, `gen_speech_from_description`, `gen_speech_from_sample`, `gen_3d`, `texture_3d` and `gen_world`.
-3. **Read the model's `capabilities`** for its media inputs, maximum frames and prompt guidance. Write the prompt in the form that the model expects.
+3. **Read the model's `capabilities`** for its media inputs, maximum frames and prompt guidance. Write the prompt in the form that the model expects. Take the shot itself, its camera, light and acting, from `../film-craft/GUIDE.md`.
 4. **Change only what is needed.** Keep the model's own steps, guidance and flags. Distilled models depend on them.
 5. **Validate.** Fix every diagnostic, and check the size, duration and window plan.
 6. **Generate** with a `request_id`.

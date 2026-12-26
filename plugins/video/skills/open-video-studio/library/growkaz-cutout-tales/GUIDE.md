@@ -79,7 +79,7 @@ Frame loop: build a `cairo.ImageSurface(FORMAT_RGB24, W, H)` per frame and write
 
 ## Workflow
 1. **Intake:** get the character concept, setting, length (default 20s), aspect ratio, and any narration script or voiceover file. If a voiceover is given, transcribe it for timestamps and cut the shots to the sentences.
-2. **Hook:** find the first line and the question of each scene with `../hook-engine/GUIDE.md`.
+2. **Hook:** find the first line and the question of each scene with `../hook-engine/GUIDE.md`. Take the acting, the camera and the cuts from `../film-craft/GUIDE.md`.
 3. **Shot list:** 3–8s per shot. For each shot write the set, mood palette, character pose and gesture, overlays with their pop times, and the transition. Classic arc: epic silhouette open → name tag intro → stat or stamp jokes → speech bubble line → silhouette ride-off.
 4. **Build** `scene.py` in the working directory from the style bible and helpers above: palette, `character(c,t,blink,pose)`, set functions, overlay functions, `pose_at(t)`, one `shotN(c,t)` per shot, and `frame(i)` with fades.
 5. **QC:** render 4 stills into a 2x2 contact sheet, view it, and fix scale, placement and overlaps.

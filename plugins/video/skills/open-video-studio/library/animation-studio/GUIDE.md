@@ -18,6 +18,7 @@ A subject is not a scene. "A key and a lock" on a plain background is an icon. R
 
 - **Want:** what the hero wants, and what stands in the way. Even an object needs this.
 - **Hook:** the question that the first picture opens, what the hero keeps back, and the question at the end of each scene, from `../hook-engine/GUIDE.md`.
+- **Craft:** what changes in each scene, the acting, the camera and the light, from `../film-craft/GUIDE.md`.
 - **Change:** what is different in the last frame, in the light as well as the story.
 - **Place, time and light:** one specific place, with one main light and one contrasting light.
 - **Hero:** a shape that reads as a black silhouette, and one habit that shows character.

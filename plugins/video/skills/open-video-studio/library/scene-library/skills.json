@@ -350,6 +350,22 @@
    ]
   },
   {
+   "name": "film-craft",
+   "category": "direct",
+   "label": "Film Craft",
+   "summary": "Decides story turns, acting, camera, light, place, sound and cuts for any kind of film",
+   "best_for": "Planning scenes and shots, and finding out why a film looks flat",
+   "limits": "It plans and checks. Other skills draw, film or generate the pictures",
+   "needs": "An idea, a script, a shot list, or frames of a finished film",
+   "cost": "Free",
+   "website": "text",
+   "actions": [
+    "Direct my scene",
+    "Why does my film look flat?",
+    "Turn a feeling into a picture"
+   ]
+  },
+  {
    "name": "final-cut",
    "category": "finish",
    "label": "Final Cut",

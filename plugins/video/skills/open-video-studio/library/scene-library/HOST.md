@@ -43,6 +43,10 @@ If a model still refuses a schema, send the same question again without one: `as
 
 `meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
 
+**Craft rules for your own questions.** `craftRules(["acting", "camera", "light"])` gives short rules as text, for a question that you send yourself, such as one about a trailer. `CRAFT` and `MOMENTS` have them as data. The questions of the library have theirs already.
+
+**The camera of a new film.** `create()` films each talk like a crew: closer on a strong line, and on the face that listens. `change: { coverage: "none" }` leaves that out, and `"cinema"`, `"reel"` or `"action"` choose the way. Pass `made.change` on when you fill the template again yourself, so that the pictures stay the same.
+
 **Keep answers.** `keepAnswers(ask, store)` gives back an `ask` that looks in your store first. `store` has `get(key)` and `set(key, answer)`: a `Map`, or a table in your database.
 
 ```js

@@ -14,7 +14,7 @@ Joins everything into one video with `scripts/build.py`. It works for vertical, 
 
 Check that each file opens, and note its length and shape. You need pictures or clips in order. Voice, captions, music and sounds are optional. If the voice came from `voice-studio`, use its `voice.wav`, `captions.json` and `timing.json`.
 
-Set each shot's length from the voice: a shot starts when its line starts, and ends when the next shot's line starts. The lengths should add up to the voice length plus about half a second.
+Set each shot's length from the voice: a shot starts when its line starts, and ends when the next shot's line starts. The lengths should add up to the voice length plus about half a second. When to cut, and when to stay, is in "The cut" of `../film-craft/references/craft.md`.
 
 Use only pictures, music and sounds that the user may publish.
 

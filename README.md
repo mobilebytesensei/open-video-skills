@@ -292,6 +292,7 @@ Shots, camera moves, light, acting and a consistent cast.
 | [Same Character Every Shot](plugins/video/skills/open-video-studio/library/character-consistency) | Keeps faces, clothes and objects the same in every shot | Any video where a person or product appears more than once | Nothing |
 | [Camera and Look](plugins/video/skills/open-video-studio/library/cinematic-direction) | Camera moves, light, colour and lens choices for one shot or a whole video | Making plain shots feel cinematic, and choosing one look | Nothing |
 | [Cinematic Director](plugins/video/skills/open-video-studio/library/cinematic-director) | A full director: beats, blocking, shot list, camera, light, sound and edit plan | Short films, drama, horror, action and trailers that must feel like cinema | Nothing |
+| [Film Craft](plugins/video/skills/open-video-studio/library/film-craft) | Decides story turns, acting, camera, light, place, sound and cuts for any kind of film | Planning scenes and shots, and finding out why a film looks flat | An idea, a script, a shot list, or frames of a finished film |
 | [Story and Shots](plugins/video/skills/open-video-studio/library/story-and-shots) | Quick beats, shot list and storyboard with review points | Simple videos of up to about ten shots, ads and social clips | Nothing |
 
 ### 4. Pictures and clips
