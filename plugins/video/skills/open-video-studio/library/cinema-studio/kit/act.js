@@ -130,7 +130,7 @@ export class Actor {
   face(t) {
     const { figure: f, now, seed } = this, { F, mouth, talk, line, idle, breath } = now, face = f.face; face.fill(0); for (const [n, v] of Object.entries(F.face)) face[FN[n]] += v;
     for (const [n, v] of Object.entries(this.figure.spec.rest || {})) face[FN[n]] += v;
-    if (talk) { for (const n of ["press", "open", "part", "chinUp", "pucker"]) face[FN[n]] *= 1 - talk * 0.8; for (const n of ["smile", "frown", "sob", "teeth", "stretch"]) face[FN[n]] *= 1 - talk * (n === "teeth" || n === "sob" ? 0.8 : 0.35); for (const [n, v] of Object.entries(lips(mouth, line.loud ? 1.35 : 1))) face[FN[n]] += v * talk; face[FN.browUpL] += now.beat * 0.22; face[FN.browUpR] += now.beat * 0.18; }
+    if (talk) { for (const n of ["press", "open", "part", "chinUp", "pucker"]) face[FN[n]] *= 1 - talk * 0.8; for (const n of ["smile", "frown", "sob", "teeth", "stretch"]) face[FN[n]] *= 1 - talk * (n === "teeth" || n === "sob" ? 0.8 : 0.5); for (const [n, v] of Object.entries(lips(mouth, line.loud ? 1.35 : 1))) face[FN[n]] += v * talk; face[FN.browUpL] += now.beat * 0.22; face[FN.browUpR] += now.beat * 0.18; }
     else if (F.breath[0] > 24) face[FN.part] += 0.15 * (1 - breath);
     const shut = blinkAt(t, seed, F.wet > 0.5 ? 1.5 : 1), lid = Math.max(0, now.eyeDown - 0.08) * 0.75; for (const s of "LR") { const i = FN[`blink${s}`]; face[i] = Math.max(face[i] + lid * (1 - face[i]), shut); face[FN[`wide${s}`]] *= 1 - shut; } for (const n of ["browInL", "browInR", "squintL", "squintR"]) face[FN[n]] += Math.max(0, idle(9, 0.6)) * 0.05; face[FN.flare] += F.breath[1] > 1.3 ? breath * 0.2 : 0; for (let i = 0; i < face.length; i++) face[i] = clamp(face[i], 0, 1.1); f.wet = F.wet;
   }

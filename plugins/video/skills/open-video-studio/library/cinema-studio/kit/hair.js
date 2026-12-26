@@ -84,7 +84,7 @@ export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.
   const where = (x, y, z) => { if (y < h.chin - H * 0.1 || y > h.crown + 0.01) return 0; const a = Math.abs(Math.atan2(x, z - middle.z)) / Math.PI, up = (y - eye.y) / H; return up > line(a, high) + 0.024 * noise(x * 700 + z * 610, 4) && !(a > 0.42 && a < 0.6 && up < 0.12 && Math.abs(x) > H * 0.66) ? 1 : 0; };
   const list = roots(body, count * (style === "flow" || style === "short" || style === "part" ? 1 : 1.5), where, seed), up = style === "jata" ? V(0, h.crown + H * 0.02, middle.z - H * 0.16) : V(0, eye.y - H * 0.1, middle.z - H * 1.02);
   const near = (p) => { const a = Math.abs(Math.atan2(p.x, p.z - middle.z)) / Math.PI; return a < 0.42 && (p.y - eye.y) / H - line(a, high) < 0.13; }; // close to the hairline the hair is fine
-  const add = (r, s, more) => out.push({ ...s, wide: wide * (0.7 + r.r * 0.6), dark: 0.55 + 0.45 * r.s, u: r.r * 0.5, span: 0.5, seed: r.s * 100, ...more });
+  const add = (r, s, more) => out.push({ ...s, root: r, wide: wide * (0.7 + r.r * 0.6), dark: 0.55 + 0.45 * r.s, u: r.r * 0.5, span: 0.5, seed: r.s * 100, ...more });
   for (const r of list) {
     const side = Math.sign(r.p.x || 1), a = Math.abs(Math.atan2(r.p.x, r.p.z - middle.z)) / Math.PI, front = smooth(0.55, 0.1, a), bend = noise(r.p.x * 30 + r.p.y * 40, 1) * 0.5 + (r.s - 0.5) * 0.4, phase = r.r * 1.5 + Math.round(r.p.x * 45) * 2.1;
     if (style === "short") { add(r, grow(field, r, { long: long * (0.8 + r.r * 0.4), steps: 5, hug: 0.012, above: 0, lift: 0.7, stiff: 0.5, gap: 0.003 + 0.012 * r.s, pull: () => V(r.p.x * 3 + bend * 0.5, 0.05 - (1 - front) * 0.8, front * 0.25 - 0.55) })); continue; }
