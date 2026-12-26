@@ -1,0 +1,1148 @@
+{
+ "about": "Places of the Ramayana for films. `text` is what the Valmiki Ramayana says. `look`, `light`, `colours`, `sound` and `scenes` are our design. A yojana is an old measure of several miles; never put a modern map distance on screen.",
+ "verses": "Numbers follow the common southern text; see sources.md.",
+ "places": [
+  {
+   "id": "ayodhya",
+   "name": "Ayodhya",
+   "hindi": "अयोध्या",
+   "books": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "kind": "city",
+   "what": "Capital of Kosala, on the river Sarayu. The home everyone is trying to return to.",
+   "text": [
+    {
+     "fact": "Twelve yojanas long, three wide, straight roads sprinkled with water and flowers",
+     "from": "1.5.7-8"
+    },
+    {
+     "fact": "Gates, rows of shops, flags, mango groves, a wall of sala trees, a deep moat",
+     "from": "1.5.10-13"
+    },
+    {
+     "fact": "Palaces like hills, shining with gems; drums and veenas",
+     "from": "1.5.15-18"
+    },
+    {
+     "fact": "Every citizen wears earrings and garlands",
+     "from": "1.6.10"
+    }
+   ],
+   "look": "White and gold city on a wide slow river, flat land, tall flags.",
+   "light": "Warm morning. Grey and still after Rama leaves.",
+   "colours": [
+    "#f2e3c2",
+    "#d9a441",
+    "#7fae9a",
+    "#b3472e"
+   ],
+   "sound": "Temple bells, drums, river birds. After the exile: nothing.",
+   "scenes": [
+    "birth",
+    "the promise",
+    "chariot leaves",
+    "return with lamps"
+   ],
+   "ours": "Colour and building style."
+  },
+  {
+   "id": "ayodhya_palace",
+   "name": "Kaikeyi's anger room",
+   "hindi": "कोपभवन",
+   "books": [
+    2
+   ],
+   "kind": "room",
+   "what": "The dark palace room where the promise is claimed.",
+   "text": [
+    {
+     "fact": "Garlands and jewels lie on the floor like stars in the sky",
+     "from": "2.10.6"
+    },
+    {
+     "fact": "Kaikeyi lies on the ground",
+     "from": "2.10.8"
+    }
+   ],
+   "look": "A pillared room with one lamp and jewels on a dark stone floor.",
+   "light": "One low lamp, deep shadows.",
+   "colours": [
+    "#2a1626",
+    "#7a2036",
+    "#d9a441",
+    "#120c18"
+   ],
+   "sound": "One oil lamp. Far music for a feast that will not happen.",
+   "scenes": [
+    "two promises"
+   ],
+   "ours": "The lamp and the pillars."
+  },
+  {
+   "id": "sarayu",
+   "name": "The river Sarayu",
+   "hindi": "सरयू",
+   "books": [
+    1,
+    2,
+    7
+   ],
+   "kind": "river",
+   "what": "River of Ayodhya. The story begins and ends beside it.",
+   "text": [
+    {
+     "fact": "Kosala lies on its banks",
+     "from": "1.5.5"
+    },
+    {
+     "fact": "Here the young Dasharatha shoots at a sound in the dark",
+     "from": "2.63.20-26"
+    },
+    {
+     "fact": "Rama walks into it at the end",
+     "from": "7.110"
+    }
+   ],
+   "look": "Broad river, sand banks, steps.",
+   "light": "Dusk for Dasharatha's mistake, clear dawn for the last scene.",
+   "colours": [
+    "#7fa8b0",
+    "#e6d2a8",
+    "#4a6a5a",
+    "#f0c890"
+   ],
+   "sound": "Water in a pitcher.",
+   "scenes": [
+    "the sound in the dark",
+    "last walk"
+   ],
+   "ours": "The steps."
+  },
+  {
+   "id": "tamasa",
+   "name": "The Tamasa and Valmiki's hermitage",
+   "hindi": "तमसा, वाल्मीकि आश्रम",
+   "books": [
+    1,
+    7
+   ],
+   "kind": "hermitage",
+   "what": "Where the first verse is born, and where Sita's sons grow up.",
+   "text": [
+    {
+     "fact": "Clear water like a good person's mind",
+     "from": "1.2.5"
+    },
+    {
+     "fact": "Two birds, one arrow, the first verse",
+     "from": "1.2.9-18"
+    },
+    {
+     "fact": "Sita is received here",
+     "from": "7.49"
+    },
+    {
+     "fact": "The twins are born",
+     "from": "7.66"
+    }
+   ],
+   "look": "Thatched huts under big trees beside a clear small river, deer near the door.",
+   "light": "Soft green light, mist in the morning.",
+   "colours": [
+    "#7f9a5a",
+    "#c8b078",
+    "#5a8a8a",
+    "#e8dcc0"
+   ],
+   "sound": "Birds, children reciting.",
+   "scenes": [
+    "first verse",
+    "Sita arrives",
+    "twins learn the song"
+   ],
+   "ours": "Layout."
+  },
+  {
+   "id": "mithila",
+   "name": "Mithila",
+   "hindi": "मिथिला",
+   "books": [
+    1
+   ],
+   "kind": "city",
+   "what": "City of King Janaka, where the great bow waits.",
+   "text": [
+    {
+     "fact": "The bow comes in a case on a cart with eight wheels, pulled by five thousand men",
+     "from": "1.67.4"
+    },
+    {
+     "fact": "The sacrifice ground is full of carts and scholars",
+     "from": "1.50.3-4"
+    }
+   ],
+   "look": "A garden city: red earth, green fields, a hall with open sides.",
+   "light": "Bright noon.",
+   "colours": [
+    "#b5553a",
+    "#8aa84a",
+    "#f0dfb0",
+    "#d9a441"
+   ],
+   "sound": "Vedic chant, a crowd that goes silent.",
+   "scenes": [
+    "the bow",
+    "the wedding"
+   ],
+   "ours": "All colours."
+  },
+  {
+   "id": "gautama_hermitage",
+   "name": "Gautama's empty hermitage",
+   "hindi": "गौतम आश्रम",
+   "books": [
+    1
+   ],
+   "kind": "hermitage",
+   "what": "A lovely place that nobody lives in, where Ahalya is hidden.",
+   "text": [
+    {
+     "fact": "Ahalya lives here unseen in ashes",
+     "from": "1.48.30"
+    }
+   ],
+   "look": "Beautiful trees, dead leaves, an empty hut, grey dust.",
+   "light": "Grey, then colour returns when Rama steps in.",
+   "colours": [
+    "#8a8a80",
+    "#c8c0ae",
+    "#7a9a5a",
+    "#f0dcb0"
+   ],
+   "sound": "No birds. Then one.",
+   "scenes": [
+    "Ahalya is freed"
+   ],
+   "ours": "The return of colour."
+  },
+  {
+   "id": "siddhashrama",
+   "name": "Siddhashrama",
+   "hindi": "सिद्धाश्रम",
+   "books": [
+    1
+   ],
+   "kind": "hermitage",
+   "what": "Vishvamitra's hermitage. Rama's first guard duty.",
+   "text": [
+    {
+     "fact": "Rama guards the sacrifice for six days and nights",
+     "from": "1.30.4-6"
+    }
+   ],
+   "look": "A fire altar under a high forest.",
+   "light": "Firelight, night.",
+   "colours": [
+    "#3a4a32",
+    "#d9702b",
+    "#c8b078",
+    "#1a2230"
+   ],
+   "sound": "Fire and chant.",
+   "scenes": [
+    "the sleepless guard"
+   ],
+   "ours": "Layout."
+  },
+  {
+   "id": "shringaverapura",
+   "name": "Shringaverapura on the Ganga",
+   "hindi": "शृङ्गवेरपुर",
+   "books": [
+    2,
+    6
+   ],
+   "kind": "river town",
+   "what": "Guha's town, where Rama leaves the last road and crosses the river.",
+   "text": [
+    {
+     "fact": "The boat with rudder and helmsman",
+     "from": "2.52.6-9"
+    },
+    {
+     "fact": "Here Rama mats his hair with banyan milk",
+     "from": "2.52.67-70"
+    },
+    {
+     "fact": "Sita prays to the river from mid-stream",
+     "from": "2.52.82-88"
+    }
+   ],
+   "look": "Wide Ganga, long wooden boats, fishing nets, one great tree.",
+   "light": "Blue hour before dawn, then gold.",
+   "colours": [
+    "#6a8fa8",
+    "#e8c890",
+    "#5a4632",
+    "#2f5a4a"
+   ],
+   "sound": "Oars, a boat rope.",
+   "scenes": [
+    "night watch",
+    "crossing"
+   ],
+   "ours": "Nets and town."
+  },
+  {
+   "id": "prayaga",
+   "name": "Bharadvaja's hermitage",
+   "hindi": "प्रयाग, भरद्वाज आश्रम",
+   "books": [
+    2,
+    6
+   ],
+   "kind": "hermitage",
+   "what": "At the meeting of Ganga and Yamuna.",
+   "text": [
+    {
+     "fact": "The sage sends Rama to Chitrakuta",
+     "from": "2.54.28"
+    },
+    {
+     "fact": "He feeds Bharata's army",
+     "from": "2.91"
+    }
+   ],
+   "look": "Two rivers of different colour under one sky.",
+   "light": "Evening.",
+   "colours": [
+    "#8ab0b8",
+    "#4a6a8a",
+    "#e0c898",
+    "#7a8a4a"
+   ],
+   "sound": "Two waters.",
+   "scenes": [
+    "the feast for an army"
+   ],
+   "ours": "Layout."
+  },
+  {
+   "id": "chitrakuta",
+   "name": "Chitrakuta",
+   "hindi": "चित्रकूट",
+   "books": [
+    2
+   ],
+   "kind": "hill",
+   "what": "The happy hill. First home in the forest, and the meeting with Bharata.",
+   "text": [
+    {
+     "fact": "Rock in silver, red, yellow and blue, full of birds and waterfalls",
+     "from": "2.94.4-13"
+    },
+    {
+     "fact": "Rama says he could live here for years without grief",
+     "from": "2.94.15"
+    },
+    {
+     "fact": "Lakshmana builds a hut of leaves",
+     "from": "2.56.20-21"
+    },
+    {
+     "fact": "Flowering trees that look on fire",
+     "from": "2.56.6"
+    }
+   ],
+   "look": "Many-coloured cliffs, waterfalls, a leaf hut, flame trees.",
+   "light": "Clear spring light.",
+   "colours": [
+    "#c8583a",
+    "#6a8fb0",
+    "#8aa84a",
+    "#f0d070"
+   ],
+   "sound": "Waterfall, peacocks.",
+   "scenes": [
+    "Bharata and the sandals"
+   ],
+   "ours": "Hut plan."
+  },
+  {
+   "id": "dandaka",
+   "name": "The Dandaka forest",
+   "hindi": "दण्डक वन",
+   "books": [
+    3
+   ],
+   "kind": "forest",
+   "what": "The great dark forest of hermits and demons.",
+   "text": [
+    {
+     "fact": "Hermitages in the forest",
+     "from": "3.1"
+    },
+    {
+     "fact": "Viradha attacks here",
+     "from": "3.2"
+    }
+   ],
+   "look": "Giant trees, hanging roots, small hermit fires far apart.",
+   "light": "Green dark with rare shafts of sun.",
+   "colours": [
+    "#22382a",
+    "#4a5a32",
+    "#8a6a3a",
+    "#c8b878"
+   ],
+   "sound": "Insects, one branch breaking.",
+   "scenes": [
+    "Viradha"
+   ],
+   "ours": "Tree types."
+  },
+  {
+   "id": "panchavati",
+   "name": "Panchavati",
+   "hindi": "पञ्चवटी",
+   "books": [
+    3
+   ],
+   "kind": "forest home",
+   "what": "The home by the Godavari, from where Sita is taken.",
+   "text": [
+    {
+     "fact": "Level ground among flowering trees, a lotus pool close by",
+     "from": "3.15.10-11"
+    },
+    {
+     "fact": "The Godavari with swans, geese and deer",
+     "from": "3.15.12"
+    },
+    {
+     "fact": "A hut with clay walls, pillars, long bamboo and a leaf roof",
+     "from": "3.15.21-23"
+    }
+   ],
+   "look": "A sunny clearing with a careful little hut and a lotus pool.",
+   "light": "Winter gold. After the theft the same place looks grey.",
+   "colours": [
+    "#c8b060",
+    "#6a8a4a",
+    "#e08a9a",
+    "#8ab0b0"
+   ],
+   "sound": "River, deer. Then a cry in a stolen voice.",
+   "scenes": [
+    "Shurpanakha",
+    "golden deer",
+    "the false monk"
+   ],
+   "ours": "Garden details."
+  },
+  {
+   "id": "janasthana_sky",
+   "name": "The sky where Jatayu falls",
+   "hindi": "जटायु युद्ध",
+   "books": [
+    3
+   ],
+   "kind": "sky and rocks",
+   "what": "The air and the rocky ground of Jatayu's fight.",
+   "text": [
+    {
+     "fact": "A golden chariot pulled by donkeys with demon faces",
+     "from": "3.49.19, 3.51.16"
+    },
+    {
+     "fact": "Broken bow, broken chariot on the ground",
+     "from": "3.67.17-18"
+    }
+   ],
+   "look": "Torn clouds, feathers, a broken gold wheel on stone.",
+   "light": "Storm evening.",
+   "colours": [
+    "#4a4458",
+    "#c8583a",
+    "#d9a441",
+    "#8a8a90"
+   ],
+   "sound": "Wings.",
+   "scenes": [
+    "last flight of Jatayu"
+   ],
+   "ours": "All staging."
+  },
+  {
+   "id": "pampa",
+   "name": "Lake Pampa",
+   "hindi": "पम्पा",
+   "books": [
+    3,
+    4
+   ],
+   "kind": "lake",
+   "what": "Spring lake where Rama's grief is deepest and Hanuman appears.",
+   "text": [
+    {
+     "fact": "Clear as cat's-eye stone, red and white lotuses",
+     "from": "4.1.3"
+    },
+    {
+     "fact": "Trees rain flowers in the wind",
+     "from": "4.1.11-12"
+    },
+    {
+     "fact": "Shabari's hermitage is on the west bank",
+     "from": "3.74.4"
+    }
+   ],
+   "look": "Lotus lake, hills, falling petals.",
+   "light": "Spring afternoon, almost too beautiful.",
+   "colours": [
+    "#6aa8a0",
+    "#e0789a",
+    "#f4eee0",
+    "#7a9a4a"
+   ],
+   "sound": "Bees, water birds.",
+   "scenes": [
+    "Shabari",
+    "first meeting with Hanuman"
+   ],
+   "ours": "Bank details."
+  },
+  {
+   "id": "rishyamuka",
+   "name": "Mount Rishyamuka",
+   "hindi": "ऋष्यमूक",
+   "books": [
+    3,
+    4
+   ],
+   "kind": "mountain",
+   "what": "The safe hill of Sugriva, where Vali may not come.",
+   "text": [
+    {
+     "fact": "Sita throws her jewels down to five monkeys on a hill",
+     "from": "3.54.1-3"
+    },
+    {
+     "fact": "Sugriva lives here in fear of Vali",
+     "from": "5.35.24"
+    }
+   ],
+   "look": "High bare rocks above a green valley, a cave.",
+   "light": "Wind and hard sun.",
+   "colours": [
+    "#a8744a",
+    "#5a7a4a",
+    "#8ab0c8",
+    "#e8d0a0"
+   ],
+   "sound": "Wind.",
+   "scenes": [
+    "the falling jewels",
+    "friendship by fire"
+   ],
+   "ours": "Cave shape."
+  },
+  {
+   "id": "kishkindha",
+   "name": "Kishkindha",
+   "hindi": "किष्किन्धा",
+   "books": [
+    4
+   ],
+   "kind": "cave city",
+   "what": "The monkey city inside the mountain.",
+   "text": [
+    {
+     "fact": "Fragrant roads, great houses, clear streams",
+     "from": "4.33.7-8"
+    },
+    {
+     "fact": "Music and garland makers in the palace",
+     "from": "4.33.21-22"
+    }
+   ],
+   "look": "A city inside a mountain: boulders, gardens, gold inside stone.",
+   "light": "Shafts of sun through cave openings.",
+   "colours": [
+    "#b5703a",
+    "#4a6a3a",
+    "#e0b04c",
+    "#5a3a2a"
+   ],
+   "sound": "Drums and laughter with echo.",
+   "scenes": [
+    "Vali and Sugriva",
+    "Lakshmana's anger"
+   ],
+   "ours": "Boulder style."
+  },
+  {
+   "id": "prasravana",
+   "name": "Mount Prasravana",
+   "hindi": "प्रस्रवण",
+   "books": [
+    4,
+    5
+   ],
+   "kind": "mountain",
+   "what": "Rama's cave through the long rains, and the place where Hanuman brings the jewel.",
+   "text": [
+    {
+     "fact": "A wide airy cave near the top",
+     "from": "4.27.4-6"
+    },
+    {
+     "fact": "White, black and copper stones, a lotus pond, a clear stream",
+     "from": "4.27.7-22"
+    },
+    {
+     "fact": "Kishkindha's music can be heard",
+     "from": "4.27.26-27"
+    },
+    {
+     "fact": "Hanuman gives the jewel here",
+     "from": "5.65"
+    }
+   ],
+   "look": "Cave mouth with a flat black stone in front, stream, forest below.",
+   "light": "Rain blue in book 4. Clean morning in book 5.",
+   "colours": [
+    "#4a5a6a",
+    "#7a8a5a",
+    "#b5703a",
+    "#d0dce0"
+   ],
+   "sound": "Rain on leaves.",
+   "scenes": [
+    "four months of rain",
+    "the jewel"
+   ],
+   "ours": "Staging."
+  },
+  {
+   "id": "svayamprabha_cave",
+   "name": "The cave of golden trees",
+   "hindi": "स्वयंप्रभा गुहा",
+   "books": [
+    4
+   ],
+   "kind": "cave",
+   "what": "A magic garden under the earth where the lost monkeys are fed.",
+   "text": [
+    {
+     "fact": "Dark, then gold trees bright as fire",
+     "from": "4.50.23-24"
+    },
+    {
+     "fact": "Gold fish in clear water, houses under nets of pearl",
+     "from": "4.50.31, 4.51.8"
+    },
+    {
+     "fact": "An ascetic woman in black deerskin guards it",
+     "from": "4.51.1"
+    }
+   ],
+   "look": "Black tunnel opening into a garden of light.",
+   "light": "Light from the trees themselves.",
+   "colours": [
+    "#ffd76a",
+    "#1a1420",
+    "#e8f4f0",
+    "#3a8a8a"
+   ],
+   "sound": "Drops of water.",
+   "scenes": [
+    "lost under the earth"
+   ],
+   "ours": "Tree shapes."
+  },
+  {
+   "id": "mahendra",
+   "name": "Mount Mahendra and the south shore",
+   "hindi": "महेन्द्र पर्वत",
+   "books": [
+    4,
+    5
+   ],
+   "kind": "shore mountain",
+   "what": "The last land. Hanuman grows and jumps from here.",
+   "text": [
+    {
+     "fact": "Hanuman grows and climbs Mahendra",
+     "from": "4.67"
+    },
+    {
+     "fact": "The mountain shakes under him, trees fly after him",
+     "from": "5.1.11-48"
+    }
+   ],
+   "look": "A green mountain standing in surf.",
+   "light": "Huge sky, late sun.",
+   "colours": [
+    "#2f6f8f",
+    "#4a7a4a",
+    "#e8b070",
+    "#f0f4f4"
+   ],
+   "sound": "Surf, then one crack of rock.",
+   "scenes": [
+    "who will jump?",
+    "the leap"
+   ],
+   "ours": "Shape."
+  },
+  {
+   "id": "ocean",
+   "name": "The southern ocean",
+   "hindi": "दक्षिण सागर",
+   "books": [
+    5,
+    6
+   ],
+   "kind": "sea",
+   "what": "A hundred yojanas of water between Rama and Sita.",
+   "text": [
+    {
+     "fact": "Golden Mainaka rises to offer rest",
+     "from": "5.1.91-101"
+    },
+    {
+     "fact": "Surasa, mother of snakes, opens her mouth",
+     "from": "5.1.145"
+    },
+    {
+     "fact": "The Ocean rises in person",
+     "from": "6.22.17"
+    }
+   ],
+   "look": "Deep water seen from high above, one small golden figure.",
+   "light": "Glare, cloud shadows.",
+   "colours": [
+    "#0f4a6a",
+    "#2f8a8a",
+    "#e8f0f0",
+    "#d9a441"
+   ],
+   "sound": "Only wind.",
+   "scenes": [
+    "flight",
+    "Rama and the Ocean"
+   ],
+   "ours": "None of the monsters' shapes are fixed."
+  },
+  {
+   "id": "setu",
+   "name": "The bridge",
+   "hindi": "नलसेतु",
+   "books": [
+    6
+   ],
+   "kind": "bridge",
+   "what": "Nala's bridge of trees and rocks, built in five days.",
+   "text": [
+    {
+     "fact": "Rocks like hills, whole trees, measuring lines",
+     "from": "6.22.53-65"
+    },
+    {
+     "fact": "14, 20, 21, 22 and 23 yojanas in five days",
+     "from": "6.22.66-70"
+    },
+    {
+     "fact": "Like the Milky Way in the sky",
+     "from": "6.22.72"
+    },
+    {
+     "fact": "Like a parting in the sea's hair",
+     "from": "6.22.78"
+    }
+   ],
+   "look": "A pale curved road over dark water to the horizon, full of small figures.",
+   "light": "Five days: dawn, noon, storm, sunset, stars.",
+   "colours": [
+    "#e0cfa8",
+    "#1f5a78",
+    "#6a7a4a",
+    "#f0a050"
+   ],
+   "sound": "Work song, falling stone.",
+   "scenes": [
+    "five days"
+   ],
+   "ours": "Floating stones with Rama's name are later tradition."
+  },
+  {
+   "id": "lanka",
+   "name": "Lanka",
+   "hindi": "लङ्का",
+   "books": [
+    5,
+    6
+   ],
+   "kind": "city",
+   "what": "Golden city on the mountain Trikuta, planned by the builder of the gods.",
+   "text": [
+    {
+     "fact": "On a mountain top, pale gold palaces, a city floating in the sky",
+     "from": "5.2.21"
+    },
+    {
+     "fact": "Peacocks, swans, horns and jewels heard everywhere",
+     "from": "5.3.11"
+    },
+    {
+     "fact": "A palace of a thousand pillars like Kailasa",
+     "from": "6.39.23"
+    }
+   ],
+   "look": "High walls, towers, gold on black rock above the sea.",
+   "light": "Moonlit in book 5, fire at the end of it, ash in book 6.",
+   "colours": [
+    "#d9a030",
+    "#1a1a26",
+    "#7a1a1a",
+    "#3a5a7a"
+   ],
+   "sound": "Conches, anklets, far veena.",
+   "scenes": [
+    "Hanuman enters",
+    "Lanka burns",
+    "siege"
+   ],
+   "ours": "Skyline."
+  },
+  {
+   "id": "ravana_hall",
+   "name": "Ravana's court",
+   "hindi": "रावण सभा",
+   "books": [
+    3,
+    5,
+    6
+   ],
+   "kind": "hall",
+   "what": "The hall where good advice dies.",
+   "text": [
+    {
+     "fact": "Ravana on a golden seat like fire on an altar, his ministers around him",
+     "from": "3.32.4-5"
+    },
+    {
+     "fact": "Hanuman stands bound before him",
+     "from": "5.49"
+    }
+   ],
+   "look": "Black stone, gold pillars, a high throne, a long red floor.",
+   "light": "Fire bowls from below.",
+   "colours": [
+    "#120e18",
+    "#c8922a",
+    "#8e1b1b",
+    "#4a4a6a"
+   ],
+   "sound": "Fire. Echo.",
+   "scenes": [
+    "Hanuman in court",
+    "Vibhishana leaves"
+   ],
+   "ours": "Everything except the gold."
+  },
+  {
+   "id": "ashoka_garden",
+   "name": "The Ashoka garden",
+   "hindi": "अशोक वाटिका",
+   "books": [
+    5
+   ],
+   "kind": "garden",
+   "what": "The most beautiful prison in the world.",
+   "text": [
+    {
+     "fact": "Pools with gem steps, pearl sand, golden trees",
+     "from": "5.14.21-26"
+    },
+    {
+     "fact": "A hill with a stream and a small cave house",
+     "from": "5.14.27-32"
+    },
+    {
+     "fact": "A white hall on a thousand pillars with coral steps",
+     "from": "5.15.16-18"
+    },
+    {
+     "fact": "Hanuman hides in a leafy shimshapa tree",
+     "from": "5.14.42"
+    },
+    {
+     "fact": "Guards sit around the tree",
+     "from": "5.17.18"
+    }
+   ],
+   "look": "One old leafy tree, bare ground below it, and wealth all around that nobody looks at.",
+   "light": "Moonlight through leaves.",
+   "colours": [
+    "#1f3a3a",
+    "#c8283a",
+    "#d8e0e8",
+    "#d9a441"
+   ],
+   "sound": "Night insects, a chain of water.",
+   "scenes": [
+    "blade of grass",
+    "the ring"
+   ],
+   "ours": "Positions."
+  },
+  {
+   "id": "suvela",
+   "name": "Mount Suvela and the camp",
+   "hindi": "सुवेल",
+   "books": [
+    6
+   ],
+   "kind": "camp",
+   "what": "Rama's camp, from where he first looks at Lanka.",
+   "text": [
+    {
+     "fact": "Rama climbs Suvela and spends the night there",
+     "from": "6.38.2-8"
+    },
+    {
+     "fact": "The army's dust and roar frighten the animals",
+     "from": "6.39.15-17"
+    }
+   ],
+   "look": "Thousands of small fires on dark hills, Lanka gold across the valley.",
+   "light": "Night before battle.",
+   "colours": [
+    "#1a2030",
+    "#e08a3a",
+    "#6a7a5a",
+    "#d9a030"
+   ],
+   "sound": "Fires, low voices.",
+   "scenes": [
+    "night before the war"
+   ],
+   "ours": "Fire count."
+  },
+  {
+   "id": "battlefield",
+   "name": "The field before Lanka",
+   "hindi": "लङ्का रणभूमि",
+   "books": [
+    6
+   ],
+   "kind": "battlefield",
+   "what": "The plain below the gates.",
+   "text": [
+    {
+     "fact": "Kettle-drums, conches and chariots",
+     "from": "6.65.34"
+    },
+    {
+     "fact": "Evening red and falling stars before Ravana's last fight",
+     "from": "6.108.20-23"
+    }
+   ],
+   "look": "Trampled plain, broken flags, gates behind smoke.",
+   "light": "Dust, red low sun.",
+   "colours": [
+    "#7a4a32",
+    "#2a2630",
+    "#d9702b",
+    "#b8b0a0"
+   ],
+   "sound": "Drums, then one arrow.",
+   "scenes": [
+    "Kumbhakarna wakes",
+    "snake arrows",
+    "last arrow"
+   ],
+   "ours": "No blood on screen."
+  },
+  {
+   "id": "nikumbhila",
+   "name": "Nikumbhila",
+   "hindi": "निकुम्भिला",
+   "books": [
+    6
+   ],
+   "kind": "grove",
+   "what": "The grove where Indrajit must finish his fire rite to become unbeatable.",
+   "text": [
+    {
+     "fact": "He must be stopped before his fire rite is finished",
+     "from": "6.85.8-14"
+    },
+    {
+     "fact": "Lakshmana and Indrajit fight, and Indrajit falls",
+     "from": "6.88-91"
+    }
+   ],
+   "look": "One dark banyan, a black altar, ring of guards.",
+   "light": "Green dusk and fire.",
+   "colours": [
+    "#142018",
+    "#d9501c",
+    "#3b2360",
+    "#8a8a7a"
+   ],
+   "sound": "Chant broken by arrows.",
+   "scenes": [
+    "the unfinished fire"
+   ],
+   "ours": "Altar design."
+  },
+  {
+   "id": "medicine_mountain",
+   "name": "The mountain of herbs",
+   "hindi": "ओषधि पर्वत",
+   "books": [
+    6
+   ],
+   "kind": "mountain",
+   "what": "Himalayan peak between Rishabha and Kailasa with four shining herbs.",
+   "text": [
+    {
+     "fact": "Four herbs that light up every direction",
+     "from": "6.74.30-33"
+    },
+    {
+     "fact": "The herbs hide, so he takes the whole peak",
+     "from": "6.74.64-69"
+    },
+    {
+     "fact": "He comes back like Vishnu with the burning disc",
+     "from": "6.74.70"
+    }
+   ],
+   "look": "Snow peak with one slope that glows.",
+   "light": "Deep night, herbs give the light.",
+   "colours": [
+    "#0f1a30",
+    "#e8f0f8",
+    "#7ff0c0",
+    "#ffd76a"
+   ],
+   "sound": "Thin wind.",
+   "scenes": [
+    "the flying mountain"
+   ],
+   "ours": "Glow colour."
+  },
+  {
+   "id": "nandigrama",
+   "name": "Nandigrama",
+   "hindi": "नन्दिग्राम",
+   "books": [
+    2,
+    6
+   ],
+   "kind": "village",
+   "what": "A hut outside the capital where Bharata waits for fourteen years.",
+   "text": [
+    {
+     "fact": "The sandals rest under the royal umbrella",
+     "from": "2.115.16-27"
+    },
+    {
+     "fact": "Bharata in deerskin, thin and dusty",
+     "from": "6.128.33"
+    }
+   ],
+   "look": "A bare hut, a throne with two sandals, a white umbrella.",
+   "light": "Even light, year after year.",
+   "colours": [
+    "#c8b890",
+    "#8a6a4a",
+    "#f4f0e4",
+    "#d9a441"
+   ],
+   "sound": "One crow.",
+   "scenes": [
+    "fourteen years",
+    "Hanuman brings the news"
+   ],
+   "ours": "Hut."
+  },
+  {
+   "id": "pushpaka",
+   "name": "The flying palace Pushpaka",
+   "hindi": "पुष्पक",
+   "books": [
+    5,
+    6,
+    7
+   ],
+   "kind": "vehicle",
+   "what": "The sky chariot that carries everyone home.",
+   "text": [
+    {
+     "fact": "Made for the god of wealth and taken by Ravana",
+     "from": "3.32.14, 6.130.61"
+    },
+    {
+     "fact": "Shining like the new sun, drawn by geese",
+     "from": "6.130.30-37"
+    }
+   ],
+   "look": "A flying house of light with terraces and flags.",
+   "light": "Sunrise.",
+   "colours": [
+    "#ffd76a",
+    "#f4f0e4",
+    "#c8583a",
+    "#8ab8d8"
+   ],
+   "sound": "Small bells.",
+   "scenes": [
+    "the way home"
+   ],
+   "ours": "Plan."
+  },
+  {
+   "id": "naimisha",
+   "name": "The sacrifice at Naimisha",
+   "hindi": "नैमिष",
+   "books": [
+    7
+   ],
+   "kind": "assembly",
+   "what": "The great gathering where the twins sing and the Earth opens.",
+   "text": [
+    {
+     "fact": "The twins sing before the kings",
+     "from": "7.94"
+    },
+    {
+     "fact": "A throne rises on the heads of serpents",
+     "from": "7.97.18-21"
+    }
+   ],
+   "look": "Open ground with tents, a fire altar, a silent crowd.",
+   "light": "White noon.",
+   "colours": [
+    "#e8dcc0",
+    "#8a5a30",
+    "#b3261e",
+    "#4a6a3a"
+   ],
+   "sound": "Two boys and a veena.",
+   "scenes": [
+    "the song",
+    "the Earth opens"
+   ],
+   "ours": "Tents."
+  }
+ ]
+}

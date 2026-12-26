@@ -1,0 +1,4318 @@
+{
+ "about": "Characters of the Ramayana for films. `text` is what the Valmiki Ramayana says, with book.chapter.verse. Everything in `ours`, and every colour, body number, voice and walk, is our own design unless `text` says it. Read respect.md before you use anyone here.",
+ "verses": "Numbers follow the common southern text; see sources.md.",
+ "kit": "`kit` holds the fields that a cinema figure needs. `body` numbers go from 0 to 1 (age 0.5 is 25 years, 1 is 90) and `tall` is metres.",
+ "shared_ids": "krishna, vishnu, brahma, shiva, narada, surya, yama, varuna, kubera, vayu and indra belong to the Gita study. Use those ids.",
+ "characters": [
+  {
+   "id": "rama",
+   "name": "Rama",
+   "hindi": "राम",
+   "group": "ayodhya",
+   "who": "Prince and later king of Ayodhya. The hero of the story.",
+   "nature": "Calm, kind and firm. He speaks first and gently, keeps every promise, and hides his own pain until he is alone.",
+   "relations": {
+    "father": "dasharatha",
+    "mother": "kausalya",
+    "wife": "sita",
+    "brothers": [
+     "bharata",
+     "lakshmana",
+     "shatrughna"
+    ],
+    "sons": [
+     "kusha",
+     "lava"
+    ],
+    "teacher": "vishvamitra",
+    "friends": [
+     "guha",
+     "sugriva",
+     "vibhishana"
+    ],
+    "devotee": "hanuman"
+   },
+   "text": [
+    {
+     "fact": "Broad shoulders, a neck like a conch, arms that reach his knees, wide eyes, a smooth and shining skin",
+     "from": "1.1.9-11"
+    },
+    {
+     "fact": "Dark blue like a blue lotus",
+     "from": "3.17.9"
+    },
+    {
+     "fact": "Eyes like lotus petals, a face like the full moon",
+     "from": "5.35.8"
+    },
+    {
+     "fact": "A deep voice, like a drum",
+     "from": "5.35.16"
+    },
+    {
+     "fact": "In the forest: bark cloth, a black deerskin and long arms",
+     "from": "3.34.5"
+    },
+    {
+     "fact": "In the forest: a circle of matted hair, sitting on the bare ground",
+     "from": "2.99.25-28"
+    },
+    {
+     "fact": "Twenty-five when he left for the forest, as Sita tells it",
+     "from": "3.47.10"
+    }
+   ],
+   "ours": "The gold crown and yellow silk of the palace are the custom of painters. The size of the bow and the mark on his forehead are ours.",
+   "colours": {
+    "skin": "#3f5f8a",
+    "cloth": "#e8b63a",
+    "second": "#c8641e",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.7,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.9
+    },
+    "skin": "deep blue-grey",
+    "marks": [
+     "urdhva",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "yellow",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "saffron"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "garland",
+      "thread"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Deep, warm and slow. He never shouts at a friend.",
+   "walk": "Straight and unhurried, eyes ahead.",
+   "forms": {
+    "forest": {
+     "wear": {
+      "low": {
+       "colour": "brown",
+       "kind": "bark"
+      },
+      "drapes": [
+       {
+        "kind": "across",
+        "colour": "deerskin"
+       }
+      ],
+      "jewels": [
+       "beadsArm",
+       "thread"
+      ]
+     },
+     "locks": {
+      "style": "jata",
+      "colour": "black"
+     }
+    },
+    "battle": "The forest look, with two quivers and mail in the last battle"
+   }
+  },
+  {
+   "id": "sita",
+   "name": "Sita",
+   "hindi": "सीता",
+   "group": "ayodhya",
+   "who": "Princess of Mithila, wife of Rama. Found in the earth by King Janaka.",
+   "nature": "Gentle in manner and very strong inside. She argues when she is right, fears no king, and never bows to Ravana.",
+   "relations": {
+    "father": "janaka",
+    "mother": "the Earth",
+    "husband": "rama",
+    "sister": "urmila",
+    "sons": [
+     "kusha",
+     "lava"
+    ],
+    "friend": "trijata"
+   },
+   "text": [
+    {
+     "fact": "Risen from the furrow when Janaka ploughed the ground",
+     "from": "1.66.13-14, 2.118.28"
+    },
+    {
+     "fact": "Skin like pure gold",
+     "from": "3.43.2, 3.52.23"
+    },
+    {
+     "fact": "Yellow silk when Ravana carries her off",
+     "from": "3.52.14"
+    },
+    {
+     "fact": "In Lanka: one worn yellow cloth, thin, no ornaments",
+     "from": "5.15.19-25"
+    },
+    {
+     "fact": "In Lanka: one long braid that moves like a snake",
+     "from": "5.25.9"
+    },
+    {
+     "fact": "She keeps her head jewel tied in her cloth",
+     "from": "5.38.69"
+    },
+    {
+     "fact": "A red cloth when the Fire gives her back",
+     "from": "6.121.4"
+    },
+    {
+     "fact": "A red cloth when she calls the Earth",
+     "from": "7.97.14"
+    }
+   ],
+   "ours": "The blouse and the red wedding sari are our choice. Show her as a grown woman in every film, also at the wedding.",
+   "colours": {
+    "skin": "#d9a066",
+    "cloth": "#e3a92f",
+    "second": "#b3261e",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.48,
+     "muscle": 0.4,
+     "weight": 0.38,
+     "ideal": 1,
+     "tall": 1.68
+    },
+    "skin": "warm gold wheat",
+    "marks": [
+     "bindi",
+     "kohl",
+     "lips"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "silk"
+     },
+     "blouse": "gold",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "red"
+      },
+      {
+       "kind": "veil",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Soft and clear. Low and hard as stone when she answers Ravana.",
+   "walk": "Light and quiet, back straight.",
+   "forms": {
+    "forest": {
+     "wear": {
+      "low": {
+       "colour": "yellow",
+       "kind": "silk"
+      },
+      "blouse": "yellow",
+      "drapes": [
+       {
+        "kind": "sari",
+        "colour": "yellow"
+       }
+      ],
+      "jewels": [
+       "bangles",
+       "earrings",
+       "anklets",
+       "garland"
+      ]
+     },
+     "locks": {
+      "style": "flow",
+      "colour": "black"
+     }
+    },
+    "ashoka": {
+     "wear": {
+      "low": {
+       "colour": "worn yellow",
+       "kind": "cotton"
+      },
+      "blouse": "worn yellow",
+      "drapes": [
+       {
+        "kind": "sari",
+        "colour": "worn yellow"
+       }
+      ],
+      "jewels": []
+     },
+     "marks": [],
+     "locks": {
+      "style": "part",
+      "colour": "black",
+      "note": "one long braid"
+     }
+    },
+    "mother": "Plain ochre bark cloth at Valmiki's hermitage, no jewels. Ours."
+   }
+  },
+  {
+   "id": "lakshmana",
+   "name": "Lakshmana",
+   "hindi": "लक्ष्मण",
+   "group": "ayodhya",
+   "who": "Rama's younger brother, son of Sumitra. He leaves everything to guard Rama and Sita.",
+   "nature": "Quick to anger, quicker to serve. Honest, watchful, and proud of only one thing: his brother.",
+   "relations": {
+    "father": "dasharatha",
+    "mother": "sumitra",
+    "twin": "shatrughna",
+    "brothers": [
+     "rama",
+     "bharata"
+    ],
+    "wife": "urmila"
+   },
+   "text": [
+    {
+     "fact": "Skin like pure gold, a wide chest, coppery eyes, dark curly hair",
+     "from": "6.28.22"
+    },
+    {
+     "fact": "Rama's right arm and his life outside his body",
+     "from": "6.28.24"
+    },
+    {
+     "fact": "He knows only Sita's anklets, because he looked only at her feet",
+     "from": "4.6.22"
+    },
+    {
+     "fact": "He stands guard awake while Rama and Sita sleep by the Ganga",
+     "from": "2.51.1"
+    }
+   ],
+   "ours": "Blue cloth to set him apart from Rama. The palace dress is ours.",
+   "colours": {
+    "skin": "#d8a768",
+    "cloth": "#2f6fae",
+    "second": "#e8d9b0",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.47,
+     "muscle": 0.72,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.86
+    },
+    "skin": "golden wheat",
+    "marks": [
+     "urdhva",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "blue",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "thread"
+     ],
+     "crown": "coronet"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Young, bright, fast. It shakes when he is angry.",
+   "walk": "Half a step behind Rama, always looking around.",
+   "forms": {
+    "forest": {
+     "wear": {
+      "low": {
+       "colour": "brown",
+       "kind": "bark"
+      },
+      "drapes": [
+       {
+        "kind": "across",
+        "colour": "deerskin"
+       }
+      ],
+      "jewels": [
+       "beadsArm",
+       "thread"
+      ]
+     },
+     "locks": {
+      "style": "jata",
+      "colour": "black"
+     }
+    }
+   }
+  },
+  {
+   "id": "bharata",
+   "name": "Bharata",
+   "hindi": "भरत",
+   "group": "ayodhya",
+   "who": "Son of Kaikeyi. He refuses the throne and rules for fourteen years in the name of Rama's sandals.",
+   "nature": "Pure, tender and stubborn in what is right. He carries a guilt that is not his.",
+   "relations": {
+    "father": "dasharatha",
+    "mother": "kaikeyi",
+    "brothers": [
+     "rama",
+     "lakshmana",
+     "shatrughna"
+    ]
+   },
+   "text": [
+    {
+     "fact": "He falls weeping at Rama's feet and cannot speak",
+     "from": "2.99.37-39"
+    },
+    {
+     "fact": "He puts Rama's sandals on his head",
+     "from": "2.115.12"
+    },
+    {
+     "fact": "At Nandigrama: deerskin, matted hair, thin, covered with dust",
+     "from": "6.128.33"
+    }
+   ],
+   "ours": "Many painters give him Rama's dark skin. Valmiki does not say it in the verses we read, so the skin is ours.",
+   "colours": {
+    "skin": "#4f6d92",
+    "cloth": "#d98a2b",
+    "second": "#f0e2c0",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.48,
+     "muscle": 0.6,
+     "weight": 0.4,
+     "ideal": 1,
+     "tall": 1.86
+    },
+    "skin": "blue-grey, a little lighter than Rama",
+    "marks": [
+     "urdhva",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "orange",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "thread"
+     ],
+     "crown": "coronet"
+    }
+   },
+   "voice": "Soft, close to breaking.",
+   "walk": "Slow, as if carrying something. In front of Rama he runs.",
+   "forms": {
+    "nandigrama": {
+     "wear": {
+      "low": {
+       "colour": "brown",
+       "kind": "bark"
+      },
+      "drapes": [
+       {
+        "kind": "across",
+        "colour": "deerskin"
+       }
+      ],
+      "jewels": [
+       "thread"
+      ]
+     },
+     "locks": {
+      "style": "jata",
+      "colour": "black"
+     }
+    }
+   }
+  },
+  {
+   "id": "shatrughna",
+   "name": "Shatrughna",
+   "hindi": "शत्रुघ्न",
+   "group": "ayodhya",
+   "who": "Lakshmana's twin. He stays beside Bharata, and later defeats Lavana.",
+   "nature": "Loyal and brave, with a hot temper for injustice.",
+   "relations": {
+    "father": "dasharatha",
+    "mother": "sumitra",
+    "twin": "lakshmana",
+    "closest": "bharata"
+   },
+   "text": [
+    {
+     "fact": "Dearer to Bharata than life",
+     "from": "1.18.31"
+    },
+    {
+     "fact": "He weeps at Rama's feet beside Bharata",
+     "from": "2.99.41"
+    },
+    {
+     "fact": "He holds the white umbrella at the crowning",
+     "from": "6.131.69"
+    }
+   ],
+   "ours": "Valmiki does not describe his body in the verses we read. Gold skin like his twin and green cloth are ours.",
+   "colours": {
+    "skin": "#d8a768",
+    "cloth": "#3c7a4a",
+    "second": "#efe0b8",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.47,
+     "muscle": 0.66,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.84
+    },
+    "skin": "golden wheat",
+    "marks": [
+     "urdhva",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "green",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "thread"
+     ],
+     "crown": "coronet"
+    },
+    "weapon": "sword"
+   },
+   "voice": "Young and direct.",
+   "walk": "Brisk, close to Bharata."
+  },
+  {
+   "id": "dasharatha",
+   "name": "Dasharatha",
+   "hindi": "दशरथ",
+   "group": "ayodhya",
+   "who": "King of Ayodhya and father of the four brothers. A promise breaks his heart.",
+   "nature": "Loving, generous and weak in front of Kaikeyi. He would rather die than break his word.",
+   "relations": {
+    "wives": [
+     "kausalya",
+     "kaikeyi",
+     "sumitra"
+    ],
+    "sons": [
+     "rama",
+     "bharata",
+     "lakshmana",
+     "shatrughna"
+    ],
+    "minister": "sumantra",
+    "priest": "vasishtha"
+   },
+   "text": [
+    {
+     "fact": "Very old when Rama is born; he says sixty thousand years",
+     "from": "1.20.10"
+    },
+    {
+     "fact": "He runs after the chariot on foot and falls",
+     "from": "2.40.28-38"
+    },
+    {
+     "fact": "He tells how, as a young prince, he killed an ascetic's son by mistake at the river",
+     "from": "2.63-64"
+    }
+   ],
+   "ours": "White beard, heavy gold and purple-red robes are ours.",
+   "colours": {
+    "skin": "#c08a5a",
+    "cloth": "#7a2036",
+    "second": "#e6c36a",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.86,
+     "muscle": 0.4,
+     "weight": 0.55,
+     "ideal": 0.7,
+     "tall": 1.78
+    },
+    "skin": "wheat, pale with age",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "white"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "maroon",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "pearls"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "sceptre"
+   },
+   "voice": "An old king's voice that cracks on the word Rama.",
+   "walk": "Proud at first. After the promise he needs the wall."
+  },
+  {
+   "id": "kausalya",
+   "name": "Kausalya",
+   "hindi": "कौसल्या",
+   "group": "ayodhya",
+   "who": "First queen and mother of Rama.",
+   "nature": "Devout, patient, often overlooked. Her grief is quiet until the chariot leaves.",
+   "relations": {
+    "husband": "dasharatha",
+    "son": "rama"
+   },
+   "text": [
+    {
+     "fact": "White silk, thin from fasting, at prayer when Rama brings the news",
+     "from": "2.20.14-19"
+    },
+    {
+     "fact": "She runs after the chariot like a cow after her calf",
+     "from": "2.40.43-44"
+    }
+   ],
+   "ours": "Grey in her hair and pearl jewels are ours.",
+   "colours": {
+    "skin": "#d0a070",
+    "cloth": "#f3eee2",
+    "second": "#c9a24a",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.72,
+     "muscle": 0.35,
+     "weight": 0.45,
+     "ideal": 0.8,
+     "tall": 1.62
+    },
+    "skin": "fair wheat",
+    "marks": [
+     "bindi",
+     "sandal"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "silk"
+     },
+     "blouse": "gold",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "white"
+      },
+      {
+       "kind": "veil",
+       "colour": "white"
+      }
+     ],
+     "jewels": [
+      "pearls",
+      "bangles",
+      "earrings"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Low and motherly.",
+   "walk": "Small careful steps."
+  },
+  {
+   "id": "kaikeyi",
+   "name": "Kaikeyi",
+   "hindi": "कैकेयी",
+   "group": "ayodhya",
+   "who": "The favourite queen and mother of Bharata. She asks for the two promises.",
+   "nature": "Proud, brave and easily frightened for her son. Not a monster: she listens to the wrong voice for one night.",
+   "relations": {
+    "husband": "dasharatha",
+    "son": "bharata",
+    "maid": "manthara"
+   },
+   "text": [
+    {
+     "fact": "Skin like gold",
+     "from": "2.9.57"
+    },
+    {
+     "fact": "In the anger room: soiled dress, jewels thrown on the floor like stars, one tight braid",
+     "from": "2.10.6-8"
+    }
+   ],
+   "ours": "The green and red silks and the sharp crown are ours.",
+   "colours": {
+    "skin": "#d9a066",
+    "cloth": "#8e1f3c",
+    "second": "#1f6b52",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.58,
+     "muscle": 0.45,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.7
+    },
+    "skin": "gold wheat",
+    "marks": [
+     "bindi",
+     "kohl",
+     "lips"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "crimson",
+      "kind": "silk"
+     },
+     "blouse": "green",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "crimson"
+      },
+      {
+       "kind": "sash",
+       "colour": "green"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets",
+      "armlets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Sweet, then cold without getting louder.",
+   "walk": "Fast, silk moving behind her.",
+   "forms": {
+    "anger_room": "Dark dull cloth, no jewels, hair in one tight braid. She lies on the floor."
+   }
+  },
+  {
+   "id": "sumitra",
+   "name": "Sumitra",
+   "hindi": "सुमित्रा",
+   "group": "ayodhya",
+   "who": "Third queen and mother of Lakshmana and Shatrughna.",
+   "nature": "The wise one. She lets her son go and tells him to see Rama as his father.",
+   "relations": {
+    "husband": "dasharatha",
+    "sons": [
+     "lakshmana",
+     "shatrughna"
+    ]
+   },
+   "text": [
+    {
+     "fact": "Mother of the twins",
+     "from": "1.18.13"
+    }
+   ],
+   "ours": "Her whole look is ours.",
+   "colours": {
+    "skin": "#c99a68",
+    "cloth": "#3f7d73",
+    "second": "#ead9a6",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.66,
+     "muscle": 0.38,
+     "weight": 0.44,
+     "ideal": 0.85,
+     "tall": 1.64
+    },
+    "skin": "wheat",
+    "marks": [
+     "bindi"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "dark grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "teal",
+      "kind": "silk"
+     },
+     "blouse": "cream",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "teal"
+      },
+      {
+       "kind": "veil",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "pearls",
+      "bangles",
+      "earrings"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Even and clear.",
+   "walk": "Calm."
+  },
+  {
+   "id": "urmila",
+   "name": "Urmila",
+   "hindi": "उर्मिला",
+   "group": "ayodhya",
+   "who": "Sita's sister and Lakshmana's wife.",
+   "nature": "Silent courage. She loses her husband for fourteen years and is hardly mentioned.",
+   "relations": {
+    "father": "janaka",
+    "husband": "lakshmana",
+    "sister": "sita"
+   },
+   "text": [
+    {
+     "fact": "Janaka gives her to Lakshmana",
+     "from": "2.118.53"
+    }
+   ],
+   "ours": "Her look is ours. The story that she sleeps for fourteen years is not in Valmiki.",
+   "colours": {
+    "skin": "#d9a874",
+    "cloth": "#c96a86",
+    "second": "#f0dcc0",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.46,
+     "muscle": 0.35,
+     "weight": 0.38,
+     "ideal": 1,
+     "tall": 1.64
+    },
+    "skin": "wheat",
+    "marks": [
+     "bindi",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "rose",
+      "kind": "silk"
+     },
+     "blouse": "cream",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "rose"
+      },
+      {
+       "kind": "veil",
+       "colour": "rose"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Quiet.",
+   "walk": "Light."
+  },
+  {
+   "id": "manthara",
+   "name": "Manthara",
+   "hindi": "मन्थरा",
+   "group": "ayodhya",
+   "who": "Kaikeyi's old maid, who plants the fear.",
+   "nature": "Clever, bitter, loyal to one person only.",
+   "relations": {
+    "mistress": "kaikeyi"
+   },
+   "text": [
+    {
+     "fact": "Kaikeyi's maid from her family's house. She sees the flags from the palace roof",
+     "from": "2.7.1-6"
+    },
+    {
+     "fact": "A bent back. She wears silk",
+     "from": "2.9.40-46"
+    }
+   ],
+   "ours": "Old age and grey cloth are ours. Never make her back a joke or a sign of evil: play her by her words.",
+   "colours": {
+    "skin": "#a87850",
+    "cloth": "#6b5a66",
+    "second": "#8d8378",
+    "gold": "#a8843c"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.88,
+     "muscle": 0.3,
+     "weight": 0.42,
+     "ideal": 0.4,
+     "tall": 1.45
+    },
+    "skin": "brown",
+    "marks": [],
+    "locks": {
+     "style": "bun",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "grey-violet",
+      "kind": "cotton"
+     },
+     "blouse": "grey",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "grey-violet"
+      },
+      {
+       "kind": "veil",
+       "colour": "grey"
+      }
+     ],
+     "jewels": [
+      "bangles"
+     ]
+    }
+   },
+   "voice": "Close to the ear, almost a whisper.",
+   "walk": "Slow with a stick, eyes quick."
+  },
+  {
+   "id": "sumantra",
+   "name": "Sumantra",
+   "hindi": "सुमन्त्र",
+   "group": "ayodhya",
+   "who": "The king's minister and charioteer. He drives Rama away and returns with an empty chariot.",
+   "nature": "Faithful, practical, tender.",
+   "relations": {
+    "king": "dasharatha"
+   },
+   "text": [
+    {
+     "fact": "He is torn between the king who says stop and Rama who says go",
+     "from": "2.40.46"
+    },
+    {
+     "fact": "He weeps when Rama crosses the Ganga",
+     "from": "2.52.100"
+    }
+   ],
+   "ours": "His whole look is ours.",
+   "colours": {
+    "skin": "#b07c50",
+    "cloth": "#e9dfc8",
+    "second": "#8a5a2c",
+    "gold": "#c39a48"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.76,
+     "muscle": 0.5,
+     "weight": 0.5,
+     "ideal": 0.7,
+     "tall": 1.74
+    },
+    "skin": "brown wheat",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "short",
+     "colour": "grey"
+    },
+    "beard": {
+     "style": "moustache",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "brown"
+      }
+     ],
+     "jewels": [
+      "wrists",
+      "earrings"
+     ],
+     "crown": "band"
+    },
+    "weapon": "reins"
+   },
+   "voice": "Worn and warm.",
+   "walk": "Steady."
+  },
+  {
+   "id": "vasishtha",
+   "name": "Vasishtha",
+   "hindi": "वसिष्ठ",
+   "group": "sages",
+   "who": "Family priest of Ayodhya.",
+   "nature": "Still water. He sees far and says little.",
+   "relations": {
+    "kings": [
+     "dasharatha",
+     "rama"
+    ]
+   },
+   "text": [
+    {
+     "fact": "He names the four princes",
+     "from": "1.18.20-21"
+    },
+    {
+     "fact": "Old, he leads the crowning",
+     "from": "6.131.59-61"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#c89262",
+    "cloth": "#f4efe0",
+    "second": "#e0a030",
+    "gold": "#b98a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.9,
+     "muscle": 0.3,
+     "weight": 0.42,
+     "ideal": 0.8,
+     "tall": 1.74
+    },
+    "skin": "wheat",
+    "marks": [
+     "tripundra"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "white"
+    },
+    "beard": {
+     "style": "long",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "saffron"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "staff"
+   },
+   "voice": "Deep and slow.",
+   "walk": "Very slow, sure."
+  },
+  {
+   "id": "vishvamitra",
+   "name": "Vishvamitra",
+   "hindi": "विश्वामित्र",
+   "group": "sages",
+   "who": "A king who became a sage. He takes the young Rama and Lakshmana to the forest and gives them the divine weapons.",
+   "nature": "Fire under control. He was once a warrior and it shows.",
+   "relations": {
+    "students": [
+     "rama",
+     "lakshmana"
+    ]
+   },
+   "text": [
+    {
+     "fact": "He asks the king for Rama to guard his sacrifice",
+     "from": "1.19"
+    },
+    {
+     "fact": "He gives Rama the divine weapons",
+     "from": "1.27"
+    },
+    {
+     "fact": "He asks Rama to look at the bow",
+     "from": "1.67.12"
+    }
+   ],
+   "ours": "Look ours: a strong old body, ash-brown hair.",
+   "colours": {
+    "skin": "#a9713f",
+    "cloth": "#c8621e",
+    "second": "#8a4a1c",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.8,
+     "muscle": 0.66,
+     "weight": 0.42,
+     "ideal": 0.9,
+     "tall": 1.86
+    },
+    "skin": "sun-brown",
+    "marks": [
+     "tripundra",
+     "ash"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "dark grey"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "dark grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "ochre",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "staff"
+   },
+   "voice": "Commanding, with embers in it.",
+   "walk": "Like a soldier."
+  },
+  {
+   "id": "janaka",
+   "name": "Janaka",
+   "hindi": "जनक",
+   "group": "mithila",
+   "who": "King of Mithila who found Sita in the earth.",
+   "nature": "A king who lives like a sage. Gentle and just.",
+   "relations": {
+    "daughters": [
+     "sita",
+     "urmila"
+    ]
+   },
+   "text": [
+    {
+     "fact": "He finds the child while ploughing for a sacrifice",
+     "from": "1.66.13, 2.118.28-33"
+    },
+    {
+     "fact": "Sita is dearer to him than life",
+     "from": "1.67.23"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#c08c5c",
+    "cloth": "#f0e6cc",
+    "second": "#7b9a4a",
+    "gold": "#d9a441"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.74,
+     "muscle": 0.45,
+     "weight": 0.48,
+     "ideal": 0.9,
+     "tall": 1.78
+    },
+    "skin": "wheat",
+    "marks": [
+     "tilak",
+     "sandal"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "grey"
+    },
+    "beard": {
+     "style": "short",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "leaf green"
+      }
+     ],
+     "jewels": [
+      "pearls",
+      "armlets",
+      "earrings"
+     ],
+     "crown": "mukut"
+    }
+   },
+   "voice": "Kind, thoughtful.",
+   "walk": "Calm."
+  },
+  {
+   "id": "guha",
+   "name": "Guha",
+   "hindi": "गुह",
+   "group": "forest",
+   "who": "King of the Nishadas on the Ganga and a dear friend of Rama.",
+   "nature": "Warm, open and proud to help.",
+   "relations": {
+    "friend": "rama"
+   },
+   "text": [
+    {
+     "fact": "King of the Nishadas at Shringaverapura",
+     "from": "1.1.29"
+    },
+    {
+     "fact": "He watches the night with Lakshmana and weeps",
+     "from": "2.51.27"
+    },
+    {
+     "fact": "He has the boat brought",
+     "from": "2.52.8"
+    }
+   ],
+   "ours": "Look ours: a river king with a bow, feathers and shells. Give him a king's dignity.",
+   "colours": {
+    "skin": "#7a4d2e",
+    "cloth": "#2f5a4a",
+    "second": "#c9a25a",
+    "gold": "#b88a3c"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.62,
+     "muscle": 0.72,
+     "weight": 0.5,
+     "ideal": 0.9,
+     "tall": 1.76
+    },
+    "skin": "dark brown",
+    "marks": [],
+    "locks": {
+     "style": "short",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "short",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "dark green",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "ochre"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "armlets"
+     ],
+     "crown": "band"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Big, generous, breaks easily into feeling.",
+   "walk": "Broad, barefoot, sure on wet ground."
+  },
+  {
+   "id": "valmiki",
+   "name": "Valmiki",
+   "hindi": "वाल्मीकि",
+   "group": "sages",
+   "who": "The first poet. He makes the poem and shelters Sita.",
+   "nature": "Compassion turned into verse.",
+   "relations": {
+    "students": [
+     "kusha",
+     "lava",
+     "bharadvaja"
+    ],
+    "shelters": "sita"
+   },
+   "text": [
+    {
+     "fact": "The first verse comes from grief for a killed bird",
+     "from": "1.2.10-18"
+    },
+    {
+     "fact": "Brahma asks him to write Rama's story",
+     "from": "1.2.23-37"
+    },
+    {
+     "fact": "He receives Sita as a daughter",
+     "from": "7.49"
+    }
+   ],
+   "ours": "Look ours. The story that he was once a robber is not told in Valmiki's own poem; do not use it.",
+   "colours": {
+    "skin": "#b07a4a",
+    "cloth": "#d9772b",
+    "second": "#f2e8d0",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.88,
+     "muscle": 0.3,
+     "weight": 0.4,
+     "ideal": 0.8,
+     "tall": 1.72
+    },
+    "skin": "brown wheat",
+    "marks": [
+     "tripundra"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "white"
+    },
+    "beard": {
+     "style": "long",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "saffron",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "white"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "palm leaves and a pen"
+   },
+   "voice": "A storyteller. Good as narrator.",
+   "walk": "Gentle."
+  },
+  {
+   "id": "agastya",
+   "name": "Agastya",
+   "hindi": "अगस्त्य",
+   "group": "sages",
+   "who": "The great sage of the south. He gives Rama the bow of Vishnu.",
+   "nature": "Small, radiant, a little amused by danger.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "He shines like the sun",
+     "from": "3.12.24"
+    },
+    {
+     "fact": "He gives bow, arrow, quivers and sword",
+     "from": "3.12.34-37"
+    },
+    {
+     "fact": "He teaches Rama the hymn to the sun before the last battle",
+     "from": "6.107.1-4"
+    }
+   ],
+   "ours": "Short height comes from later custom. Look ours.",
+   "colours": {
+    "skin": "#c08850",
+    "cloth": "#e07a20",
+    "second": "#fff2d0",
+    "gold": "#b98a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.84,
+     "muscle": 0.4,
+     "weight": 0.5,
+     "ideal": 0.7,
+     "tall": 1.5
+    },
+    "skin": "brown gold",
+    "marks": [
+     "tripundra"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "white"
+    },
+    "beard": {
+     "style": "long",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "orange",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "water pot"
+   },
+   "voice": "Small body, huge calm voice.",
+   "walk": "Quick short steps."
+  },
+  {
+   "id": "bharadvaja",
+   "name": "Bharadvaja",
+   "hindi": "भरद्वाज",
+   "group": "sages",
+   "who": "Sage at the meeting of Ganga and Yamuna. He hosts Bharata's whole army.",
+   "nature": "A generous host.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "He sends Rama to Chitrakuta",
+     "from": "2.54"
+    },
+    {
+     "fact": "He feeds the army by his power",
+     "from": "2.91"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#b98052",
+    "cloth": "#efe6d0",
+    "second": "#d98a2b",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.86,
+     "muscle": 0.3,
+     "weight": 0.46,
+     "ideal": 0.7,
+     "tall": 1.7
+    },
+    "skin": "wheat",
+    "marks": [
+     "sandal"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "white"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "ochre"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "staff"
+   },
+   "voice": "Friendly.",
+   "walk": "Slow."
+  },
+  {
+   "id": "anasuya",
+   "name": "Anasuya",
+   "hindi": "अनसूया",
+   "group": "sages",
+   "who": "Wife of the sage Atri. She gives Sita a dress and jewels that never fade.",
+   "nature": "A grandmother with the strength of a mountain.",
+   "relations": {
+    "husband": "Atri",
+    "loves": "sita"
+   },
+   "text": [
+    {
+     "fact": "Very old, white hair, folded skin, trembling like a plantain leaf in wind",
+     "from": "2.117.18"
+    },
+    {
+     "fact": "Her gifts never fade",
+     "from": "2.118.18-20"
+    }
+   ],
+   "ours": "White cloth is ours.",
+   "colours": {
+    "skin": "#c79a72",
+    "cloth": "#f5f0e4",
+    "second": "#d9c49a",
+    "gold": "#b98a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.98,
+     "muscle": 0.2,
+     "weight": 0.35,
+     "ideal": 0.7,
+     "tall": 1.5
+    },
+    "skin": "pale wheat",
+    "marks": [
+     "sandal"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "cotton"
+     },
+     "blouse": "white",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "white"
+      },
+      {
+       "kind": "veil",
+       "colour": "white"
+      }
+     ],
+     "jewels": [
+      "beadsWrist"
+     ]
+    }
+   },
+   "voice": "Thin and sweet.",
+   "walk": "Bent, trembling, still graceful."
+  },
+  {
+   "id": "ahalya",
+   "name": "Ahalya",
+   "hindi": "अहल्या",
+   "group": "sages",
+   "who": "Wife of the sage Gautama, hidden from the world until Rama comes.",
+   "nature": "Dignity after long silence.",
+   "relations": {
+    "husband": "Gautama"
+   },
+   "text": [
+    {
+     "fact": "She lives unseen, on air, lying in ashes, until Rama comes",
+     "from": "1.48.30-32"
+    },
+    {
+     "fact": "Like a flame behind smoke, like the moon behind mist",
+     "from": "1.49.14"
+    },
+    {
+     "fact": "Rama and Lakshmana touch her feet",
+     "from": "1.49.18"
+    }
+   ],
+   "ours": "White cloth ours. In Valmiki she is unseen, not a stone.",
+   "colours": {
+    "skin": "#d8b48c",
+    "cloth": "#f0ece6",
+    "second": "#c7c0d8",
+    "gold": "#cfa75a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.55,
+     "muscle": 0.35,
+     "weight": 0.38,
+     "ideal": 1,
+     "tall": 1.66
+    },
+    "skin": "moon-pale wheat",
+    "marks": [
+     "ash"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "cotton"
+     },
+     "blouse": "white",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "white"
+      }
+     ],
+     "jewels": []
+    }
+   },
+   "voice": "The first words after an age: almost only breath.",
+   "walk": "As if learning to walk."
+  },
+  {
+   "id": "shabari",
+   "name": "Shabari",
+   "hindi": "शबरी",
+   "group": "forest",
+   "who": "An old forest ascetic who waited for Rama at her teachers' empty hermitage.",
+   "nature": "Pure waiting. Joy without any show.",
+   "relations": {
+    "teachers": "Matanga's students"
+   },
+   "text": [
+    {
+     "fact": "Old, honoured by the perfect ones",
+     "from": "3.74.10"
+    },
+    {
+     "fact": "She has gathered wild fruit for him",
+     "from": "3.74.17"
+    },
+    {
+     "fact": "Matted hair, rags and a black deerskin",
+     "from": "3.74.32-34"
+    }
+   ],
+   "ours": "In Valmiki she offers the fruit; that she tastes each one first comes from later telling. Look ours beyond the verses.",
+   "colours": {
+    "skin": "#7d5234",
+    "cloth": "#9a7a52",
+    "second": "#c8a878",
+    "gold": "#8a6a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.95,
+     "muscle": 0.25,
+     "weight": 0.35,
+     "ideal": 0.6,
+     "tall": 1.48
+    },
+    "skin": "dark brown",
+    "marks": [
+     "ash"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "white"
+    },
+    "wear": {
+     "low": {
+      "colour": "brown",
+      "kind": "bark"
+     },
+     "blouse": "brown",
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "beadsWrist"
+     ]
+    }
+   },
+   "voice": "Cracked, laughing and crying together.",
+   "walk": "Hurries to him, then forgets what to do with her hands."
+  },
+  {
+   "id": "parashurama",
+   "name": "Parashurama",
+   "hindi": "परशुराम",
+   "group": "sages",
+   "who": "The warrior sage with the axe who stops the wedding party.",
+   "nature": "Storm. Then, when he knows who Rama is, peace.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "A circle of matted hair, blazing, terrible to look at",
+     "from": "1.74.18-19"
+    },
+    {
+     "fact": "Axe on his shoulder, bow like lightning, like Shiva",
+     "from": "1.74.20"
+    },
+    {
+     "fact": "Dust and ash cover the army when he comes",
+     "from": "1.74.16-17"
+    }
+   ],
+   "ours": "Skin and cloth ours.",
+   "colours": {
+    "skin": "#c08050",
+    "cloth": "#d9601c",
+    "second": "#5a3a24",
+    "gold": "#b98a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.7,
+     "muscle": 0.9,
+     "weight": 0.45,
+     "ideal": 1,
+     "tall": 1.98
+    },
+    "skin": "red-brown",
+    "marks": [
+     "tripundra",
+     "ash"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "ochre",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "beadsArm",
+      "beadsWrist",
+      "thread"
+     ]
+    },
+    "weapon": "axe"
+   },
+   "voice": "Thunder close by.",
+   "walk": "The ground feels it."
+  },
+  {
+   "id": "rishyashringa",
+   "name": "Rishyashringa",
+   "hindi": "ऋष्यशृङ्ग",
+   "group": "sages",
+   "who": "The young sage who leads the sacrifice for sons.",
+   "nature": "Innocent of the world.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "Dasharatha invites him to lead the sacrifice",
+     "from": "1.11"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#c08c60",
+    "cloth": "#efe0c0",
+    "second": "#8a5a30",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.4,
+     "weight": 0.4,
+     "ideal": 0.9,
+     "tall": 1.74
+    },
+    "skin": "wheat",
+    "marks": [
+     "tripundra"
+    ],
+    "locks": {
+     "style": "jata",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "short",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "thread"
+     ]
+    },
+    "weapon": "ladle for the fire"
+   },
+   "voice": "Clear, a little shy.",
+   "walk": "Like a deer."
+  },
+  {
+   "id": "kusha",
+   "name": "Kusha",
+   "hindi": "कुश",
+   "group": "ayodhya",
+   "who": "The elder twin son of Rama and Sita, singer of the Ramayana.",
+   "nature": "Serious, leads the song.",
+   "relations": {
+    "father": "rama",
+    "mother": "sita",
+    "twin": "lava",
+    "teacher": "valmiki"
+   },
+   "text": [
+    {
+     "fact": "Born at Valmiki's hermitage and named from the kusha grass",
+     "from": "7.66.1-9"
+    },
+    {
+     "fact": "Like his father, as a reflection is like the moon",
+     "from": "1.4.11"
+    },
+    {
+     "fact": "The twins sing the poem before Rama",
+     "from": "7.94"
+    }
+   ],
+   "ours": "Age about 12 is ours. Dress ours.",
+   "colours": {
+    "skin": "#4f6d92",
+    "cloth": "#d98a2b",
+    "second": "#8a5a30",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.3,
+     "muscle": 0.35,
+     "weight": 0.38,
+     "ideal": 0.9,
+     "tall": 1.45
+    },
+    "skin": "blue-grey",
+    "marks": [
+     "urdhva"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "ochre",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "beadsArm",
+      "thread"
+     ]
+    },
+    "weapon": "veena"
+   },
+   "voice": "A clear boy's voice.",
+   "walk": "Light, in step with his twin.",
+   "child": true
+  },
+  {
+   "id": "lava",
+   "name": "Lava",
+   "hindi": "लव",
+   "group": "ayodhya",
+   "who": "The younger twin.",
+   "nature": "Bright, asks the questions.",
+   "relations": {
+    "father": "rama",
+    "mother": "sita",
+    "twin": "kusha",
+    "teacher": "valmiki"
+   },
+   "text": [
+    {
+     "fact": "Named from the lower part of the grass",
+     "from": "7.66.6-9"
+    },
+    {
+     "fact": "The twins refuse gold and ask what forest people would do with it",
+     "from": "7.94.18-20"
+    }
+   ],
+   "ours": "Age about 12 is ours. Gold skin like his mother is ours, to tell the twins apart.",
+   "colours": {
+    "skin": "#d3a06a",
+    "cloth": "#c8641e",
+    "second": "#8a5a30",
+    "gold": "#a87c30"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.3,
+     "muscle": 0.33,
+     "weight": 0.38,
+     "ideal": 0.9,
+     "tall": 1.43
+    },
+    "skin": "wheat",
+    "marks": [
+     "urdhva"
+    ],
+    "locks": {
+     "style": "bun",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "ochre",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "beadsArm",
+      "thread"
+     ]
+    },
+    "weapon": "small drum"
+   },
+   "voice": "A little higher than Kusha.",
+   "walk": "Skips.",
+   "child": true
+  },
+  {
+   "id": "hanuman",
+   "name": "Hanuman",
+   "hindi": "हनुमान्",
+   "group": "kishkindha",
+   "who": "Son of the Wind, minister of Sugriva, the greatest helper of Rama.",
+   "nature": "Strongest and most humble. Clever with words, funny when alone, still as a lamp before Rama.",
+   "relations": {
+    "father": "Kesari and the Wind",
+    "mother": "Anjana",
+    "king": "sugriva",
+    "lord": "rama"
+   },
+   "text": [
+    {
+     "fact": "Tawny as lightning, in white cloth, eyes like burning gold",
+     "from": "5.32.1-2"
+    },
+    {
+     "fact": "White teeth, coppery nose and face, the tail curled round him like a ring round the sun",
+     "from": "5.1.60-62"
+    },
+    {
+     "fact": "As small as a cat to enter Lanka",
+     "from": "5.2.49"
+    },
+    {
+     "fact": "As big as Mount Mandara when he shows Sita his strength",
+     "from": "5.37.35"
+    },
+    {
+     "fact": "He comes to Rama first dressed as a wandering monk",
+     "from": "4.3.2"
+    },
+    {
+     "fact": "As a baby he jumps at the sun, thinking it is a fruit",
+     "from": "4.66.21, 7.35.23"
+    },
+    {
+     "fact": "Indra's thunderbolt breaks his jaw; from it comes his name",
+     "from": "4.66.24"
+    }
+   ],
+   "ours": "The mace, the crown and the orange paste are temple custom. In Valmiki he fights with trees, rocks, a pillar and his hands.",
+   "colours": {
+    "skin": "#c9853f",
+    "fur": "#d9a24e",
+    "face": "#b5503a",
+    "cloth": "#f3ead6",
+    "second": "#c8391e",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.95,
+     "weight": 0.5,
+     "ideal": 1,
+     "tall": 1.9
+    },
+    "skin": "tawny gold fur, coppery face",
+    "marks": [
+     "urdhva"
+    ],
+    "locks": {
+     "style": "short",
+     "colour": "tawny"
+    },
+    "beard": {
+     "style": "short",
+     "colour": "tawny"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "red"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "thread"
+     ],
+     "crown": "coronet"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Warm and round. Perfect speech; Rama himself praises it (4.3.28-33).",
+   "walk": "Springs. In front of Rama he makes himself small.",
+   "animal": "vanara",
+   "tail": true,
+   "forms": {
+    "small": "The size of a cat",
+    "giant": "As big as a hill",
+    "monk": "A plain monk with staff and bowl, no tail to be seen"
+   }
+  },
+  {
+   "id": "sugriva",
+   "name": "Sugriva",
+   "hindi": "सुग्रीव",
+   "group": "kishkindha",
+   "who": "The monkey king in hiding, who becomes Rama's friend.",
+   "nature": "Nervous, warm, easily distracted by comfort, true in the end.",
+   "relations": {
+    "father": "the Sun",
+    "brother": "vali",
+    "wife": "Ruma",
+    "friend": "rama",
+    "minister": "hanuman"
+   },
+   "text": [
+    {
+     "fact": "Golden yellow, like burning gold",
+     "from": "4.14.19, 4.16.15"
+    },
+    {
+     "fact": "A thick strong neck",
+     "from": "4.14.2"
+    },
+    {
+     "fact": "He wears Vali's golden garland after him",
+     "from": "4.22.16-18, 6.28.31"
+    }
+   ],
+   "ours": "Red silk ours.",
+   "colours": {
+    "skin": "#dba23a",
+    "fur": "#e2b04a",
+    "face": "#c07a4a",
+    "cloth": "#a8322a",
+    "second": "#e6c36a",
+    "gold": "#f0c04a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.55,
+     "muscle": 0.8,
+     "weight": 0.5,
+     "ideal": 0.9,
+     "tall": 1.85
+    },
+    "skin": "golden yellow fur",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "short",
+     "colour": "gold"
+    },
+    "beard": {
+     "style": "short",
+     "colour": "gold"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "garland"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Quick, then hearty.",
+   "walk": "Looks over his shoulder.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "vali",
+   "name": "Vali",
+   "hindi": "वाली",
+   "group": "kishkindha",
+   "who": "The mighty king of Kishkindha who drove out his brother.",
+   "nature": "Proud and fearless. At the end wise and generous.",
+   "relations": {
+    "father": "Indra",
+    "brother": "sugriva",
+    "wife": "tara",
+    "son": "angada"
+   },
+   "text": [
+    {
+     "fact": "Broad chest, long arms, tawny eyes, a shining face, a golden garland",
+     "from": "4.17.11"
+    },
+    {
+     "fact": "The garland from Indra keeps his life and beauty",
+     "from": "4.17.5"
+    },
+    {
+     "fact": "He looks like an evening cloud with a golden edge",
+     "from": "4.17.6"
+    }
+   ],
+   "ours": "Purple cloth ours.",
+   "colours": {
+    "skin": "#b8732e",
+    "fur": "#c07a34",
+    "face": "#8a4a34",
+    "cloth": "#4a2f5c",
+    "second": "#d9a441",
+    "gold": "#ffc94a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.62,
+     "muscle": 1,
+     "weight": 0.55,
+     "ideal": 1,
+     "tall": 2.05
+    },
+    "skin": "deep gold fur",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "dark gold"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "dark gold"
+    },
+    "wear": {
+     "low": {
+      "colour": "violet",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "dark violet"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "garland"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "fists"
+   },
+   "voice": "A roar held in.",
+   "walk": "Owns every stone.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "tara",
+   "name": "Tara",
+   "hindi": "तारा",
+   "group": "kishkindha",
+   "who": "Queen of Kishkindha, the wisest voice there.",
+   "nature": "Sees the trap first. Speaks to angry men and calms them.",
+   "relations": {
+    "husband": "vali",
+    "son": "angada",
+    "later": "sugriva"
+   },
+   "text": [
+    {
+     "fact": "She calms Lakshmana at the door",
+     "from": "4.33.38-62"
+    },
+    {
+     "fact": "A face like the moon",
+     "from": "4.35.1"
+    }
+   ],
+   "ours": "Look ours, more human than the men, as in temple art.",
+   "colours": {
+    "skin": "#d9a45c",
+    "fur": "#e0b26a",
+    "face": "#c98a5c",
+    "cloth": "#1f6b6b",
+    "second": "#e0b04c",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.55,
+     "muscle": 0.42,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.7
+    },
+    "skin": "light gold, fine fur",
+    "marks": [
+     "bindi",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "dark brown"
+    },
+    "wear": {
+     "low": {
+      "colour": "teal",
+      "kind": "silk"
+     },
+     "blouse": "gold",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "teal"
+      },
+      {
+       "kind": "veil",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Smooth and exact.",
+   "walk": "A queen's glide.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "angada",
+   "name": "Angada",
+   "hindi": "अङ्गद",
+   "group": "kishkindha",
+   "who": "Vali's son, the young prince and Rama's envoy.",
+   "nature": "Brave, hurt, wants to prove himself.",
+   "relations": {
+    "father": "vali",
+    "mother": "tara",
+    "uncle": "sugriva"
+   },
+   "text": [
+    {
+     "fact": "Yellow like lotus pollen, big as a hilltop, slaps his tail on the ground",
+     "from": "6.26.14-16"
+    },
+    {
+     "fact": "Golden arm rings",
+     "from": "4.18.51"
+    }
+   ],
+   "ours": "Blue cloth ours. The scene of the foot nobody can lift is from Tulsidas and folk telling, not Valmiki.",
+   "colours": {
+    "skin": "#e6c24e",
+    "fur": "#ecc95a",
+    "face": "#c9804a",
+    "cloth": "#2c5f9e",
+    "second": "#f2e2b0",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.42,
+     "muscle": 0.78,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.82
+    },
+    "skin": "lotus-yellow fur",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "short",
+     "colour": "yellow"
+    },
+    "wear": {
+     "low": {
+      "colour": "blue",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "armlets",
+      "wrists"
+     ],
+     "crown": "coronet"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Young, bold, cracks once.",
+   "walk": "Forward on his toes.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "jambavan",
+   "name": "Jambavan",
+   "hindi": "जाम्बवान्",
+   "group": "kishkindha",
+   "who": "The old king of the bears, who reminds Hanuman of his power.",
+   "nature": "Dry, kind, has seen everything.",
+   "relations": {
+    "friends": [
+     "hanuman",
+     "angada"
+    ]
+   },
+   "text": [
+    {
+     "fact": "He leads the bears and has won boons from the gods' wars",
+     "from": "6.27.11-12"
+    },
+    {
+     "fact": "Old by nature, like a fire going out, he asks first if Hanuman lives",
+     "from": "6.74.14-18"
+    },
+    {
+     "fact": "He tells Hanuman who he is",
+     "from": "4.66"
+    }
+   ],
+   "ours": "Dark brown fur with grey, and the staff, are ours.",
+   "colours": {
+    "skin": "#3b2a20",
+    "fur": "#4a352a",
+    "face": "#6b4a38",
+    "cloth": "#7a5a34",
+    "second": "#c8b48a",
+    "gold": "#b98a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.92,
+     "muscle": 0.75,
+     "weight": 0.75,
+     "ideal": 0.6,
+     "tall": 1.95
+    },
+    "skin": "dark brown fur, grey at the face",
+    "marks": [],
+    "locks": {
+     "style": "short",
+     "colour": "grey-brown"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "brown",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "cream"
+      }
+     ],
+     "jewels": [
+      "rudraksha",
+      "armlets"
+     ],
+     "crown": "band"
+    },
+    "weapon": "staff"
+   },
+   "voice": "The lowest voice in the story.",
+   "walk": "Heavy, rolling.",
+   "animal": "bear"
+  },
+  {
+   "id": "nala",
+   "name": "Nala",
+   "hindi": "नल",
+   "group": "kishkindha",
+   "who": "Son of the divine builder, engineer of the bridge.",
+   "nature": "A craftsman. Happiest with a plan.",
+   "relations": {
+    "father": "Vishvakarma",
+    "brother_in_later_tellings": "nila"
+   },
+   "text": [
+    {
+     "fact": "Son of Vishvakarma, with his father's skill",
+     "from": "6.22.45-51"
+    },
+    {
+     "fact": "He builds the bridge in five days",
+     "from": "6.22.66-71"
+    }
+   ],
+   "ours": "Measuring cord and look ours.",
+   "colours": {
+    "skin": "#c08a4a",
+    "fur": "#c99550",
+    "face": "#a8623c",
+    "cloth": "#dccaa0",
+    "second": "#5a7a3a",
+    "gold": "#c39a48"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.7,
+     "weight": 0.45,
+     "ideal": 0.9,
+     "tall": 1.75
+    },
+    "skin": "brown gold fur",
+    "marks": [],
+    "locks": {
+     "style": "short",
+     "colour": "brown"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "green"
+      }
+     ],
+     "jewels": [
+      "wrists"
+     ],
+     "crown": "band"
+    },
+    "weapon": "measuring cord"
+   },
+   "voice": "Fast, full of numbers.",
+   "walk": "Always pacing out a length.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "nila",
+   "name": "Nila",
+   "hindi": "नील",
+   "group": "kishkindha",
+   "who": "General of the monkey army.",
+   "nature": "Hot and disciplined.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "Sugriva gives him the order to gather the whole army",
+     "from": "4.29.30"
+    }
+   ],
+   "ours": "Dark blue-black fur is ours, from his name.",
+   "colours": {
+    "skin": "#33405c",
+    "fur": "#3a4868",
+    "face": "#6a4a4a",
+    "cloth": "#c8641e",
+    "second": "#e6c36a",
+    "gold": "#c39a48"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.52,
+     "muscle": 0.85,
+     "weight": 0.45,
+     "ideal": 1,
+     "tall": 1.86
+    },
+    "skin": "blue-black fur",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "short",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "orange",
+      "kind": "cotton"
+     },
+     "drapes": [],
+     "jewels": [
+      "armlets",
+      "wrists"
+     ],
+     "crown": "helm"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Orders, short.",
+   "walk": "March.",
+   "animal": "vanara",
+   "tail": true
+  },
+  {
+   "id": "jatayu",
+   "name": "Jatayu",
+   "hindi": "जटायु",
+   "group": "forest",
+   "who": "The old king of vultures who fights Ravana for Sita.",
+   "nature": "A tired soldier who gets up once more.",
+   "relations": {
+    "brother": "sampati",
+    "friend": "dasharatha"
+   },
+   "text": [
+    {
+     "fact": "Son of Aruna",
+     "from": "3.14.32-33"
+    },
+    {
+     "fact": "Huge, a sharp beak like a mountain top",
+     "from": "3.50.2"
+    },
+    {
+     "fact": "Like a dark cloud with a pale yellow breast",
+     "from": "3.51.45"
+    },
+    {
+     "fact": "Old, he breaks Ravana's chariot",
+     "from": "3.51.15-22"
+    },
+    {
+     "fact": "Rama performs his last rites like a son",
+     "from": "3.68"
+    }
+   ],
+   "ours": "Grey neck feathers and scars are ours.",
+   "colours": {
+    "body": "#3c4150",
+    "breast": "#d8c48a",
+    "beak": "#c89a3a",
+    "eyes": "#f0b030"
+   },
+   "kit": null,
+   "voice": "Hoarse, noble.",
+   "walk": "In the air a king, on the ground an old man.",
+   "animal": "vulture",
+   "size": "Wings about 9 metres. Ours."
+  },
+  {
+   "id": "sampati",
+   "name": "Sampati",
+   "hindi": "सम्पाति",
+   "group": "forest",
+   "who": "Jatayu's elder brother without wings, who sees Lanka from far away.",
+   "nature": "Hungry, then ashamed, then reborn.",
+   "relations": {
+    "brother": "jatayu"
+   },
+   "text": [
+    {
+     "fact": "He burned his wings to shade his brother from the sun",
+     "from": "4.58.4-7"
+    },
+    {
+     "fact": "He sees Sita in Lanka across the sea",
+     "from": "4.58"
+    },
+    {
+     "fact": "Red-brown wings grow again before the monkeys",
+     "from": "4.63.8-9"
+    }
+   ],
+   "ours": "Look ours, paler than Jatayu.",
+   "colours": {
+    "body": "#7a6a58",
+    "breast": "#cbb894",
+    "beak": "#b88a3a",
+    "eyes": "#e8c060"
+   },
+   "kit": null,
+   "voice": "Dust and wind.",
+   "walk": "Drags himself, then flies.",
+   "animal": "vulture"
+  },
+  {
+   "id": "garuda",
+   "name": "Garuda",
+   "hindi": "गरुड",
+   "group": "gods",
+   "who": "King of birds, who frees the brothers from the snake arrows.",
+   "nature": "Light itself. A friend who will not explain.",
+   "relations": {
+    "friend": "rama"
+   },
+   "text": [
+    {
+     "fact": "Blazing like fire; the snakes flee",
+     "from": "6.50.36-37"
+    },
+    {
+     "fact": "He strokes their faces with his hands and the wounds close",
+     "from": "6.50.38-39"
+    },
+    {
+     "fact": "Divine garlands, clean cloth, jewels",
+     "from": "6.50.44"
+    },
+    {
+     "fact": "I am your friend, your breath outside your body",
+     "from": "6.50.46"
+    }
+   ],
+   "ours": "Gold wings and a half-bird face are temple custom.",
+   "colours": {
+    "skin": "#e0a83a",
+    "wings": "#c8391e",
+    "cloth": "#f0e2b8",
+    "second": "#2f7a4a",
+    "gold": "#ffd05a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.85,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 2.3
+    },
+    "skin": "gold",
+    "marks": [
+     "urdhva"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "dark"
+    },
+    "wear": {
+     "low": {
+      "colour": "cream",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "green"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "garland"
+     ],
+     "crown": "mukut"
+    }
+   },
+   "voice": "Wide, wind under it.",
+   "walk": "Lands without a sound.",
+   "animal": "eagle, half human",
+   "wings": true
+  },
+  {
+   "id": "ravana",
+   "name": "Ravana",
+   "hindi": "रावण",
+   "group": "lanka",
+   "who": "King of Lanka, scholar, musician, conqueror. He steals Sita and loses all.",
+   "nature": "Brilliant, charming, wounded in his pride. He hears every warning and laughs.",
+   "relations": {
+    "father": "Vishrava",
+    "mother": "Kaikasi",
+    "brothers": [
+     "kumbhakarna",
+     "vibhishana"
+    ],
+    "half_brother": "kubera",
+    "sister": "surpanakha",
+    "wife": "mandodari",
+    "sons": [
+     "indrajit",
+     "akshayakumara",
+     "atikaya"
+    ]
+   },
+   "text": [
+    {
+     "fact": "Ten heads, twenty arms, broad chest, dark like lapis, white teeth, earrings of burnished gold",
+     "from": "3.32.8-9"
+    },
+    {
+     "fact": "Dark as a rain cloud, tall shaking crown, red garland and red cloth, a great dark belt",
+     "from": "5.22.24-26"
+    },
+    {
+     "fact": "Scars of Indra's thunderbolt and Airavata's tusks",
+     "from": "3.32.7, 5.10.16"
+    },
+    {
+     "fact": "Two arms and one face when he sleeps",
+     "from": "5.10.15-24"
+    },
+    {
+     "fact": "As a monk: fine saffron cloth, topknot, umbrella, sandals, staff and pot on the left shoulder",
+     "from": "3.46.3"
+    },
+    {
+     "fact": "He cannot be killed by gods or demons; he does not ask about humans, who are only straw to him",
+     "from": "7.10.19-20"
+    }
+   ],
+   "ours": "Use one head in talk and ten in anger or battle. The curled moustache is stage custom.",
+   "colours": {
+    "skin": "#2c3350",
+    "cloth": "#a31621",
+    "second": "#1c1a26",
+    "gold": "#f0b030"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.62,
+     "muscle": 0.95,
+     "weight": 0.5,
+     "ideal": 1,
+     "tall": 2.3
+    },
+    "skin": "dark blue-black",
+    "marks": [
+     "tripundra",
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "moustache",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "crimson",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "black"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings",
+      "pearls"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "sword"
+   },
+   "voice": "Rich, slow, enjoys each word. Ten voices only when he loses control.",
+   "walk": "A lion with time.",
+   "heads": 10,
+   "arms": 20,
+   "forms": {
+    "monk": {
+     "wear": {
+      "low": {
+       "colour": "saffron",
+       "kind": "silk"
+      },
+      "drapes": [
+       {
+        "kind": "shawl",
+        "colour": "saffron"
+       }
+      ],
+      "jewels": [
+       "rudraksha"
+      ]
+     },
+     "marks": [
+      "tripundra"
+     ],
+     "locks": {
+      "style": "bun",
+      "colour": "black"
+     },
+     "weapon": "staff and water pot"
+    },
+    "ten_heads": "Ten heads, twenty arms"
+   }
+  },
+  {
+   "id": "kumbhakarna",
+   "name": "Kumbhakarna",
+   "hindi": "कुम्भकर्ण",
+   "group": "lanka",
+   "who": "Ravana's giant brother who sleeps for six months at a time.",
+   "nature": "Honest. He tells Ravana he is wrong, then goes to die for him.",
+   "relations": {
+    "brothers": [
+     "ravana",
+     "vibhishana"
+    ]
+   },
+   "text": [
+    {
+     "fact": "Nobody on earth is as large",
+     "from": "7.9.33"
+    },
+    {
+     "fact": "A crown, tawny eyes, like a cloud with lightning",
+     "from": "6.61.1-5"
+    },
+    {
+     "fact": "He sleeps six months and wakes for one day",
+     "from": "6.61.28"
+    },
+    {
+     "fact": "Red garlands, a dark belt, golden armour, a spear",
+     "from": "6.65.25-31"
+    }
+   ],
+   "ours": "Size on screen: 30 metres. Ours.",
+   "colours": {
+    "skin": "#4a4038",
+    "cloth": "#8e1b1b",
+    "second": "#2a2420",
+    "gold": "#d9a030"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.6,
+     "muscle": 0.85,
+     "weight": 0.85,
+     "ideal": 0.6,
+     "tall": 30
+    },
+    "skin": "dark earth brown",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "black"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "armlets",
+      "earrings",
+      "garland"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "spear"
+   },
+   "voice": "A cave speaking. Sleepy, then sad.",
+   "walk": "Each step a drum."
+  },
+  {
+   "id": "vibhishana",
+   "name": "Vibhishana",
+   "hindi": "विभीषण",
+   "group": "lanka",
+   "who": "Ravana's youngest brother, who chooses right over family.",
+   "nature": "Careful, truthful, lonely for doing right.",
+   "relations": {
+    "brothers": [
+     "ravana",
+     "kumbhakarna"
+    ],
+    "friend": "rama"
+   },
+   "text": [
+    {
+     "fact": "Like a dark cloud, in fine jewels, with a mace, and four companions",
+     "from": "6.17.3-4"
+    },
+    {
+     "fact": "He asks Brahma only that his mind stay on what is right",
+     "from": "7.10.31-32"
+    },
+    {
+     "fact": "He falls at Rama's feet",
+     "from": "6.19.2-3"
+    },
+    {
+     "fact": "Crowned king of Lanka",
+     "from": "6.115.15"
+    }
+   ],
+   "ours": "White and blue cloth ours, to separate him from Lanka's red.",
+   "colours": {
+    "skin": "#56607c",
+    "cloth": "#eef0f2",
+    "second": "#3a5a8c",
+    "gold": "#d9b45c"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.58,
+     "muscle": 0.68,
+     "weight": 0.46,
+     "ideal": 0.95,
+     "tall": 1.95
+    },
+    "skin": "grey-blue",
+    "marks": [
+     "urdhva"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "moustache",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "white",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "blue"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Measured.",
+   "walk": "Head slightly bowed."
+  },
+  {
+   "id": "indrajit",
+   "name": "Indrajit",
+   "hindi": "इन्द्रजित्",
+   "group": "lanka",
+   "who": "Ravana's eldest son Meghanada, who once beat Indra. He fights unseen.",
+   "nature": "Cold, brilliant, devoted to his father.",
+   "relations": {
+    "father": "ravana",
+    "mother": "mandodari",
+    "brothers": [
+     "akshayakumara",
+     "atikaya"
+    ]
+   },
+   "text": [
+    {
+     "fact": "Black like crushed kohl, red at the corners of his eyes",
+     "from": "6.45.10"
+    },
+    {
+     "fact": "He fights invisible and binds with snake arrows",
+     "from": "6.45.8-11"
+    },
+    {
+     "fact": "Golden armour that falls like stars",
+     "from": "6.89.19"
+    },
+    {
+     "fact": "Killed by Lakshmana",
+     "from": "6.91"
+    }
+   ],
+   "ours": "Violet cloth ours.",
+   "colours": {
+    "skin": "#22222e",
+    "cloth": "#3b2360",
+    "second": "#7fd0e0",
+    "gold": "#e0a83a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.46,
+     "muscle": 0.82,
+     "weight": 0.4,
+     "ideal": 1,
+     "tall": 2.0
+    },
+    "skin": "kohl black",
+    "marks": [
+     "kohl",
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "violet",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "black"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings"
+     ],
+     "crown": "helm"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Cool, no wasted word.",
+   "walk": "Not seen arriving."
+  },
+  {
+   "id": "mandodari",
+   "name": "Mandodari",
+   "hindi": "मन्दोदरी",
+   "group": "lanka",
+   "who": "Queen of Lanka, daughter of Maya.",
+   "nature": "Noble and clear. She loved him and told him the truth.",
+   "relations": {
+    "husband": "ravana",
+    "son": "indrajit",
+    "father": "Maya"
+   },
+   "text": [
+    {
+     "fact": "Fair and golden, so lovely that Hanuman takes her for Sita for a moment",
+     "from": "5.10.51-53"
+    },
+    {
+     "fact": "Over his body she says: once you conquered your senses, and now they have conquered you",
+     "from": "6.114.18"
+    }
+   ],
+   "ours": "Dark red and gold ours.",
+   "colours": {
+    "skin": "#e0b070",
+    "cloth": "#5c1230",
+    "second": "#e0b04c",
+    "gold": "#f0c060"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.56,
+     "muscle": 0.4,
+     "weight": 0.42,
+     "ideal": 1,
+     "tall": 1.74
+    },
+    "skin": "golden fair",
+    "marks": [
+     "bindi",
+     "kohl",
+     "lips"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "wine",
+      "kind": "silk"
+     },
+     "blouse": "gold",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "wine"
+      },
+      {
+       "kind": "veil",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets",
+      "pearls",
+      "armlets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Velvet, tired.",
+   "walk": "A queen who knows the end."
+  },
+  {
+   "id": "surpanakha",
+   "name": "Shurpanakha",
+   "hindi": "शूर्पणखा",
+   "group": "lanka",
+   "who": "Ravana's sister. Her insult starts the war.",
+   "nature": "Lonely, bold, dangerous when laughed at.",
+   "relations": {
+    "brothers": [
+     "ravana",
+     "kumbhakarna",
+     "vibhishana",
+     "khara",
+     "dushana"
+    ]
+   },
+   "text": [
+    {
+     "fact": "Big belly, strange eyes, copper hair, a harsh voice",
+     "from": "3.17.10-11"
+    },
+    {
+     "fact": "She can take any shape",
+     "from": "3.17.22"
+    }
+   ],
+   "ours": "The beautiful disguise is from later telling; in Valmiki she comes as she is. Do not show the wound; show the brothers' faces and the sound.",
+   "colours": {
+    "skin": "#6a4a44",
+    "cloth": "#7a2a1a",
+    "second": "#2a2030",
+    "gold": "#c08a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.6,
+     "muscle": 0.55,
+     "weight": 0.68,
+     "ideal": 0.3,
+     "tall": 1.9
+    },
+    "skin": "red-brown",
+    "marks": [
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "copper"
+    },
+    "wear": {
+     "low": {
+      "colour": "rust",
+      "kind": "cotton"
+     },
+     "blouse": "black",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "rust"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "bangles",
+      "earrings"
+     ]
+    }
+   },
+   "voice": "Rough, wants to be sweet.",
+   "walk": "Too close, too fast."
+  },
+  {
+   "id": "maricha",
+   "name": "Maricha",
+   "hindi": "मारीच",
+   "group": "lanka",
+   "who": "The demon who becomes the golden deer.",
+   "nature": "Afraid of Rama and wise too late.",
+   "relations": {
+    "mother": "tataka",
+    "master": "ravana"
+   },
+   "text": [
+    {
+     "fact": "As a deer: jewels on the tips of the horns, a rainbow tail, a gold back, silver spots",
+     "from": "3.42.15-23"
+    },
+    {
+     "fact": "He begs Ravana not to do it",
+     "from": "3.37-39"
+    },
+    {
+     "fact": "He dies calling Sita and Lakshmana in Rama's voice",
+     "from": "3.44.18-24"
+    }
+   ],
+   "ours": "As a man: thin, in hermit's bark. Bark, deerskin and matted hair are in 3.35.38.",
+   "colours": {
+    "skin": "#5a4a48",
+    "cloth": "#8a6a44",
+    "second": "#e6c04a",
+    "gold": "#ffd76a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.76,
+     "muscle": 0.5,
+     "weight": 0.38,
+     "ideal": 0.6,
+     "tall": 1.85
+    },
+    "skin": "grey-brown",
+    "marks": [],
+    "locks": {
+     "style": "jata",
+     "colour": "grey"
+    },
+    "beard": {
+     "style": "long",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "brown",
+      "kind": "bark"
+     },
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "deerskin"
+      }
+     ],
+     "jewels": [
+      "rudraksha"
+     ]
+    }
+   },
+   "voice": "Hollow with fear.",
+   "walk": "As a deer: runs, stops, looks back.",
+   "forms": {
+    "deer": "Golden deer, silver spots, gem-tipped horns"
+   }
+  },
+  {
+   "id": "tataka",
+   "name": "Tataka",
+   "hindi": "ताटका",
+   "group": "lanka",
+   "who": "A yakshini who became a terror of the forest.",
+   "nature": "Rage and dust.",
+   "relations": {
+    "son": "maricha"
+   },
+   "text": [
+    {
+     "fact": "Born a yakshini with the strength of a thousand elephants",
+     "from": "1.24.25-26"
+    },
+    {
+     "fact": "Huge and hideous, she throws clouds of dust and rocks",
+     "from": "1.26.9-16"
+    }
+   ],
+   "ours": "Look ours. Rama does not want to kill a woman; keep that doubt (1.26.12).",
+   "colours": {
+    "skin": "#5c4638",
+    "cloth": "#3a2a22",
+    "second": "#8a2a1a",
+    "gold": "#9a6a2a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.72,
+     "muscle": 0.85,
+     "weight": 0.7,
+     "ideal": 0.2,
+     "tall": 8
+    },
+    "skin": "ash brown",
+    "marks": [
+     "ash"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "rust"
+    },
+    "wear": {
+     "low": {
+      "colour": "black",
+      "kind": "bark"
+     },
+     "blouse": "black",
+     "drapes": [
+      {
+       "kind": "across",
+       "colour": "hide"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "earrings"
+     ]
+    }
+   },
+   "voice": "Wind and stones.",
+   "walk": "Breaks trees."
+  },
+  {
+   "id": "khara",
+   "name": "Khara",
+   "hindi": "खर",
+   "group": "lanka",
+   "who": "Ruler of Janasthana, killed with his army of fourteen thousand.",
+   "nature": "Pride of a border general.",
+   "relations": {
+    "sister": "surpanakha",
+    "brother": "dushana"
+   },
+   "text": [
+    {
+     "fact": "Rama alone defeats fourteen thousand",
+     "from": "6.129.17-20"
+    },
+    {
+     "fact": "He falls to Rama",
+     "from": "3.30"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#6a5a3a",
+    "cloth": "#7a1a1a",
+    "second": "#2a2a2a",
+    "gold": "#c08a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.58,
+     "muscle": 0.9,
+     "weight": 0.55,
+     "ideal": 0.6,
+     "tall": 2.1
+    },
+    "skin": "dull olive brown",
+    "marks": [
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "moustache",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "dark red",
+      "kind": "cotton"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "black"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "armlets"
+     ],
+     "crown": "helm"
+    },
+    "weapon": "mace"
+   },
+   "voice": "Barks.",
+   "walk": "Charges."
+  },
+  {
+   "id": "dushana",
+   "name": "Dushana",
+   "hindi": "दूषण",
+   "group": "lanka",
+   "who": "Khara's general.",
+   "nature": "Blunt force.",
+   "relations": {
+    "brother": "khara"
+   },
+   "text": [
+    {
+     "fact": "Killed before Khara",
+     "from": "6.129.20"
+    }
+   ],
+   "ours": "Look ours.",
+   "colours": {
+    "skin": "#5a5040",
+    "cloth": "#3a2a1a",
+    "second": "#8a3a1a",
+    "gold": "#a87830"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.55,
+     "muscle": 0.95,
+     "weight": 0.65,
+     "ideal": 0.5,
+     "tall": 2.1
+    },
+    "skin": "dark olive brown",
+    "marks": [],
+    "locks": {
+     "style": "short",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "brown",
+      "kind": "cotton"
+     },
+     "drapes": [],
+     "jewels": [
+      "armlets"
+     ],
+     "crown": "helm"
+    },
+    "weapon": "club"
+   },
+   "voice": "Grunts.",
+   "walk": "Heavy."
+  },
+  {
+   "id": "viradha",
+   "name": "Viradha",
+   "hindi": "विराध",
+   "group": "forest",
+   "who": "The forest giant who grabs Sita on their first days in Dandaka.",
+   "nature": "Hungry; a cursed being who thanks Rama.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "Tall as a peak, deep eyes, a huge mouth, a wet tiger skin",
+     "from": "3.2.4-6"
+    },
+    {
+     "fact": "He carries his kill on a spear",
+     "from": "3.2.7"
+    },
+    {
+     "fact": "He seizes Sita",
+     "from": "3.2.10"
+    },
+    {
+     "fact": "No weapon can kill him",
+     "from": "3.3.7"
+    },
+    {
+     "fact": "Buried in a pit, he is freed",
+     "from": "3.4"
+    }
+   ],
+   "ours": "Hair and size are ours. Leave out the blood and the dead animals.",
+   "colours": {
+    "skin": "#6a3a2a",
+    "cloth": "#c08a3a",
+    "second": "#2a1a14",
+    "gold": "#8a6a3a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.6,
+     "muscle": 0.95,
+     "weight": 0.6,
+     "ideal": 0.3,
+     "tall": 7
+    },
+    "skin": "red-brown",
+    "marks": [
+     "ash"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "rust"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "rust"
+    },
+    "wear": {
+     "low": {
+      "colour": "tiger skin",
+      "kind": "hide"
+     },
+     "drapes": [],
+     "jewels": []
+    },
+    "weapon": "spear"
+   },
+   "voice": "Howls.",
+   "walk": "Shakes the ground."
+  },
+  {
+   "id": "kabandha",
+   "name": "Kabandha",
+   "hindi": "कबन्ध",
+   "group": "forest",
+   "who": "A being with no head, its face in its belly, and arms a league long. Freed, he shows the way to Sugriva.",
+   "nature": "Frightening, then beautiful and helpful.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "No head or neck, mouth in the belly, one burning eye in the chest",
+     "from": "3.69.27-30"
+    },
+    {
+     "fact": "Arms a yojana long",
+     "from": "3.69.31"
+    },
+    {
+     "fact": "Burned, he rises as a shining being and tells of Sugriva",
+     "from": "3.72"
+    }
+   ],
+   "ours": "Colour ours.",
+   "colours": {
+    "skin": "#3a3f4a",
+    "eye": "#ffb020",
+    "second": "#6a4a3a",
+    "gold": "#ffe08a"
+   },
+   "kit": null,
+   "voice": "Rumbles like a cloud.",
+   "walk": "Does not walk; the arms move.",
+   "size": "A hill. On screen 12 metres. Ours."
+  },
+  {
+   "id": "trijata",
+   "name": "Trijata",
+   "hindi": "त्रिजटा",
+   "group": "lanka",
+   "who": "The old rakshasi who dreams of Lanka's fall and protects Sita.",
+   "nature": "Brave kindness in a cruel place.",
+   "relations": {
+    "friend": "sita"
+   },
+   "text": [
+    {
+     "fact": "Old and wise, she stops the others",
+     "from": "5.27.4-5"
+    },
+    {
+     "fact": "She dreams of Rama in white on a chariot of ivory, and Ravana falling",
+     "from": "5.27.10-39"
+    }
+   ],
+   "ours": "Look ours: three grey braids from her name.",
+   "colours": {
+    "skin": "#7a6a78",
+    "cloth": "#4a3a5a",
+    "second": "#c8b8a0",
+    "gold": "#b08a4a"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.9,
+     "muscle": 0.35,
+     "weight": 0.5,
+     "ideal": 0.6,
+     "tall": 1.62
+    },
+    "skin": "grey-brown",
+    "marks": [
+     "ash"
+    ],
+    "locks": {
+     "style": "part",
+     "colour": "grey"
+    },
+    "wear": {
+     "low": {
+      "colour": "dusk violet",
+      "kind": "cotton"
+     },
+     "blouse": "grey",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "dusk violet"
+      },
+      {
+       "kind": "veil",
+       "colour": "grey"
+      }
+     ],
+     "jewels": [
+      "bangles"
+     ]
+    }
+   },
+   "voice": "Dream-slow.",
+   "walk": "Between Sita and the others."
+  },
+  {
+   "id": "lankini",
+   "name": "Lanka, the guardian",
+   "hindi": "लङ्का",
+   "group": "lanka",
+   "who": "The city itself in the shape of a woman at the gate.",
+   "nature": "A guard who has waited for one blow.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "The city of Lanka in her own form",
+     "from": "5.3.21-30"
+    },
+    {
+     "fact": "Hanuman hits her lightly because she is a woman",
+     "from": "5.3.40-42"
+    },
+    {
+     "fact": "She tells the prophecy: when a monkey beats you, Lanka will end",
+     "from": "5.3.47-51"
+    }
+   ],
+   "ours": "Valmiki calls her Lanka; Lankini is the popular name. Bronze body ours.",
+   "colours": {
+    "skin": "#8a5a2a",
+    "cloth": "#5a1a1a",
+    "second": "#d9a030",
+    "gold": "#f0b840"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.6,
+     "muscle": 0.8,
+     "weight": 0.55,
+     "ideal": 0.5,
+     "tall": 4
+    },
+    "skin": "bronze",
+    "marks": [
+     "kohl"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "dark red",
+      "kind": "cotton"
+     },
+     "blouse": "bronze",
+     "drapes": [
+      {
+       "kind": "sash",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "collar",
+      "armlets",
+      "earrings"
+     ],
+     "crown": "helm"
+    }
+   },
+   "voice": "A gate closing.",
+   "walk": "Rises from the wall."
+  },
+  {
+   "id": "akshayakumara",
+   "name": "Aksha",
+   "hindi": "अक्ष",
+   "group": "lanka",
+   "who": "Ravana's youngest warrior son, killed by Hanuman in the garden.",
+   "nature": "A boy who wants glory. Hanuman admires him.",
+   "relations": {
+    "father": "ravana",
+    "brother": "indrajit"
+   },
+   "text": [
+    {
+     "fact": "Hanuman praises his skill, then has to stop him",
+     "from": "5.47"
+    }
+   ],
+   "ours": "Look ours. Show him as a young man of about 18, not a child.",
+   "colours": {
+    "skin": "#3a3a52",
+    "cloth": "#b03020",
+    "second": "#e0b04c",
+    "gold": "#f0b840"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.42,
+     "muscle": 0.6,
+     "weight": 0.4,
+     "ideal": 1,
+     "tall": 1.85
+    },
+    "skin": "dark blue-grey",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "gold"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings"
+     ],
+     "crown": "coronet"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Young, proud.",
+   "walk": "Too eager."
+  },
+  {
+   "id": "atikaya",
+   "name": "Atikaya",
+   "hindi": "अतिकाय",
+   "group": "lanka",
+   "who": "A giant archer son of Ravana.",
+   "nature": "A noble fighter who asks for a worthy enemy.",
+   "relations": {
+    "father": "ravana"
+   },
+   "text": [
+    {
+     "fact": "Like a mountain, tawny eyes, a chariot with a thousand horses, Rahu on his flag",
+     "from": "6.71.12-17"
+    },
+    {
+     "fact": "Killed by Lakshmana",
+     "from": "6.71"
+    }
+   ],
+   "ours": "Colours ours.",
+   "colours": {
+    "skin": "#3f4a50",
+    "cloth": "#2a5a5a",
+    "second": "#1a1a22",
+    "gold": "#e0a83a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.95,
+     "weight": 0.6,
+     "ideal": 0.9,
+     "tall": 4
+    },
+    "skin": "slate",
+    "marks": [
+     "tilak"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "beard": {
+     "style": "moustache",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "teal",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "black"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings"
+     ],
+     "crown": "mukut"
+    },
+    "weapon": "bow"
+   },
+   "voice": "Courtly.",
+   "walk": "Stands like a tower."
+  },
+  {
+   "id": "samudra",
+   "name": "The Ocean",
+   "hindi": "समुद्र",
+   "group": "gods",
+   "who": "Lord of the sea, who rises before Rama's arrow.",
+   "nature": "Ancient, not used to being asked.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "He rises from the middle of the sea like the sun from its mountain",
+     "from": "6.22.17"
+    },
+    {
+     "fact": "A body like cat's-eye stone, gold jewels, red garland and red cloth, lotus eyes, a wreath of every flower, rivers around him",
+     "from": "6.22.18-23"
+    },
+    {
+     "fact": "He names Nala as the builder",
+     "from": "6.22.44-45"
+    }
+   ],
+   "ours": "His size and the white foam cape are ours.",
+   "colours": {
+    "skin": "#2f7f86",
+    "cloth": "#b3261e",
+    "second": "#e8f4f0",
+    "gold": "#d9b45c"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.75,
+     "muscle": 0.6,
+     "weight": 0.5,
+     "ideal": 1,
+     "tall": 6
+    },
+    "skin": "sea green",
+    "marks": [],
+    "locks": {
+     "style": "flow",
+     "colour": "blue-black"
+    },
+    "beard": {
+     "style": "long",
+     "colour": "foam white"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "cape",
+       "colour": "foam white"
+      }
+     ],
+     "jewels": [
+      "pearls",
+      "armlets",
+      "garland"
+     ],
+     "crown": "mukut"
+    }
+   },
+   "voice": "Tide under every word.",
+   "walk": "Does not walk. The water carries him."
+  },
+  {
+   "id": "agni",
+   "name": "Agni",
+   "hindi": "अग्नि",
+   "group": "gods",
+   "who": "The Fire. Witness of all vows, he gives Sita back.",
+   "nature": "Cannot lie.",
+   "relations": {},
+   "text": [
+    {
+     "fact": "He rises from the pyre with Sita in his arms",
+     "from": "6.121.1-4"
+    },
+    {
+     "fact": "There is no sin in her",
+     "from": "6.121.5-10"
+    }
+   ],
+   "ours": "Flame hair and two faces are temple custom; use one face.",
+   "colours": {
+    "skin": "#d9501c",
+    "cloth": "#a31621",
+    "second": "#ffcf4a",
+    "gold": "#ffd76a"
+   },
+   "kit": {
+    "body": {
+     "male": 1,
+     "age": 0.5,
+     "muscle": 0.65,
+     "weight": 0.4,
+     "ideal": 1,
+     "tall": 2.2
+    },
+    "skin": "red gold",
+    "marks": [
+     "tripundra"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "flame"
+    },
+    "beard": {
+     "style": "full",
+     "colour": "flame"
+    },
+    "wear": {
+     "low": {
+      "colour": "red",
+      "kind": "silk"
+     },
+     "drapes": [
+      {
+       "kind": "shawl",
+       "colour": "flame orange"
+      }
+     ],
+     "jewels": [
+      "haar",
+      "collar",
+      "armlets",
+      "wrists",
+      "earrings"
+     ],
+     "crown": "mukut"
+    }
+   },
+   "voice": "Crackle under a clear voice.",
+   "walk": "Rises."
+  },
+  {
+   "id": "earth",
+   "name": "Bhumi, the Earth",
+   "hindi": "भूमि",
+   "group": "gods",
+   "who": "Mother of Sita.",
+   "nature": "Silence with open arms.",
+   "relations": {
+    "daughter": "sita"
+   },
+   "text": [
+    {
+     "fact": "Her throne rises on the heads of serpents; she takes Sita in her arms",
+     "from": "7.97.18-21"
+    }
+   ],
+   "ours": "Green and brown sari ours.",
+   "colours": {
+    "skin": "#7a5232",
+    "cloth": "#2f6b3a",
+    "second": "#8a5a30",
+    "gold": "#e0b04c"
+   },
+   "kit": {
+    "body": {
+     "male": 0,
+     "age": 0.6,
+     "muscle": 0.45,
+     "weight": 0.5,
+     "ideal": 1,
+     "tall": 2.4
+    },
+    "skin": "earth brown",
+    "marks": [
+     "bindi"
+    ],
+    "locks": {
+     "style": "flow",
+     "colour": "black"
+    },
+    "wear": {
+     "low": {
+      "colour": "green",
+      "kind": "silk"
+     },
+     "blouse": "brown",
+     "drapes": [
+      {
+       "kind": "sari",
+       "colour": "green"
+      },
+      {
+       "kind": "veil",
+       "colour": "brown"
+      }
+     ],
+     "jewels": [
+      "choker",
+      "haar",
+      "bangles",
+      "earrings",
+      "tikka",
+      "nose",
+      "anklets"
+     ],
+     "crown": "tiara"
+    }
+   },
+   "voice": "Few words or none.",
+   "walk": "Rises and sinks."
+  }
+ ]
+}
