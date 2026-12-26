@@ -32,6 +32,11 @@ test("the Sheru family is solid in Real 3D, and an older film keeps its bodies",
   const recipe = { made: { release: "2.36.0" }, look: "real3d", hook: "none", open: { event: "none" }, shots: [["sheru", "tall-hirani"], ["sheru-wild", "tall-dadi"], ["tall-golu", "chinki"]].map((who) => ({ seconds: 2, world: "park", cast: who.map((w, i) => ({ who: w, x: 30 + i * 40, action: i ? "talk" : "walk" })) })) }, list = [0.6, 1.4, 2.7, 4.8], a = await solid(recipe, list), b = await solid(recipe, [...list].reverse()), old = await solid({ ...recipe, made: { release: "2.35.0" } }, list);
   assert.deepEqual(b.reverse(), a); old.forEach((v, i) => assert.notEqual(v, a[i], `${list[i]} is another body`));
 });
+test("people, horses and chariots of the epics are solid in Real 3D", async () => {
+  const shot = (world, cast, props = []) => ({ seconds: 2, world, cast, props }), recipe = { made: { release: "2.36.0" }, look: "real3d", hook: "none", open: { event: "none" }, shots: [shot("kurukshetra", [{ who: "krishna", x: 30, action: "talk" }, { who: "arjuna", x: 70, action: "walk" }], [{ what: "white-horse", x: 50 }]), shot("hastinapura-court", [{ who: "draupadi", x: 30 }, { who: "bhishma", x: 70, action: "talk" }]), shot("gita-chariot-deck", [{ who: "sanjaya", x: 50 }])] };
+  const list = [0.6, 1.4, 2.7, 4.8], flat = await solid(recipe, list, { flat: true }), a = await solid(recipe, list), b = await solid(recipe, [...list].reverse());
+  assert.deepEqual(b.reverse(), a); a.forEach((v, i) => assert.notEqual(v, flat[i], `${list[i]} is solid`));
+});
 // After the test above, which needs a page where the 3D stage is not loaded yet
 test("the looks are clearly different from each other", async () => { const seen = new Set(); for (const look of LOOKS) seen.add((await prints({ look, hook: "none", open: { event: "none" }, shots: [{ cast: [{ who: "cat" }] }] }, [1], "loaded")).out[0]); assert.equal(seen.size, LOOKS.length); });
 test("a 3D material has a quick picture and a printed one, and both depend on the time alone", async () => {
