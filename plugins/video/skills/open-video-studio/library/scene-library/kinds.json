@@ -392,6 +392,14 @@
   "your-own-tide": {"kind": "motivation", "also": [], "title": {"hi": "एक छोटा सा द्वीप"}},
   "chaand-kisne-churaya": {"kind": "story", "also": ["kids"], "title": {"en": "Who Stole the Moon?"}},
   "chat-the-neighbour-below": {"kind": "story", "title": {"hi": "नीचे वाला पड़ोसी"}},
-  "chat-the-neighbour-below-hi": {"kind": "story", "title": {"en": "The Neighbour Below"}}
+  "chat-the-neighbour-below-hi": {"kind": "story", "title": {"en": "The Neighbour Below"}},
+  "cake-on-grandpas-head": {"kind": "comedy", "also": ["story"], "title": {"hi": "दादाजी के सिर पर केक"}},
+  "cake-on-grandpas-head-hi": {"kind": "comedy", "also": ["story"], "title": {"en": "The Cake on Grandpa's Head"}},
+  "parcel-at-seven": {"kind": "story", "title": {"hi": "सात बजे का पार्सल"}},
+  "parcel-at-seven-hi": {"kind": "story", "title": {"en": "The Parcel at Seven"}},
+  "office-worker-in-the-wild": {"kind": "comedy", "title": {"hi": "ऑफ़िस के जंगल में"}},
+  "office-worker-in-the-wild-hi": {"kind": "comedy", "title": {"en": "The Office Worker in the Wild"}},
+  "king-who-sold-the-night": {"kind": "story", "also": ["kids"], "title": {"hi": "जिस राजा ने रात बेच दी"}},
+  "king-who-sold-the-night-hi": {"kind": "story", "also": ["kids"], "title": {"en": "The King Who Sold the Night"}}
  }
 }
