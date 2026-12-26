@@ -55,7 +55,7 @@ const WHOLE = ["title", "opening", "pace", "character", "music", "style", "capti
 /** The question that turns a note into changes. */
 export const reviseQuestion = (recipe, note, { shots } = {}) => {
   const { film } = normalise(recipe), l = lists(), lines = linesIn(film);
-  return { system: `You carry out the wish of somebody who watched a short animated film. You name the changes, and a program makes them.
+  return { task: "change", system: `You carry out the wish of somebody who watched a short animated film. You name the changes, and a program makes them.
 
 - Do what the note asks, all of it, and nothing else. Do not improve other things.
 - Use the smallest change that does it. "Angrier" is feeling and face. "Slower" about a voice is pace. Write a line again only if the note is about the words, or if a change makes a line wrong.

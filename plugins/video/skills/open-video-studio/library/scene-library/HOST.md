@@ -27,6 +27,16 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 
 `ask` is the host's own model access: `async ({ system, prompt, schema, effort }) => text or object`. `effort` is `"low"` when the question is only a choice: pass it on as `output_config.effort`. Current Claude models think before they answer, and that thinking counts towards `max_tokens`, so allow at least 48,000 for a whole film and stream the answer. A film in Hindi needs more than one in English. Without it, a finished script is staged by simple rules that always give the same result. `node host/example.mjs --draw` runs the whole path with a made-up script, and the repo's checks run it too.
 
+**Spend fewer tokens.** Each question also has three fields that `ask` may use. A host that ignores them loses nothing.
+
+| Field | What to do with it |
+| --- | --- |
+| `task` | Write it in your log, next to the `usage` of the answer. Then you see what each kind of question costs: `choose`, `words`, `film`, `shot`, `script`, `story`, `viewers`, `openings`, `mend`, `change`, `look`, `series`, `hooks`, `character`, `templates` |
+| `shared` | `system` begins with exactly this text in every question of the task. Send `system` as two blocks, `shared` and the rest, each with `cache_control: { type: "ephemeral" }`. The long manual of a film is then remembered for all types of film together. It helps only when questions follow each other within minutes |
+| `size` | `"small"` marks a simple choice. A small model may answer it. Compare its answers with those of your usual model first, in every language that you offer |
+
+`meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
+
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 
 - `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
