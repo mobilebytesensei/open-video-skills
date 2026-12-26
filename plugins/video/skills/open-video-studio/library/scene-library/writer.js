@@ -105,6 +105,8 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   }
   const { kind, language } = choice, format = input.format || choice.format || "", mode = choice.template ? writesOf(choice.template) : "whole", template = mode === "words" ? openTemplate(choice.template) : choice.template, skill = skills?.[kind] || "", done = { kind, template: template?.id || "", mode, language, why: choice.why };
   const sameTitle = (v) => choice.template && [choice.template.title, films.find((t) => t.id !== choice.template.id && familyOf(t.id) === familyOf(choice.template.id))?.title].some((q) => q && q.trim().toLowerCase() === String(v || "").trim().toLowerCase());
+  /** What is still wrong with the story after its last try. A true story with something made up in it must never pass in silence. */
+  const untold = (story?.problems || []).filter((v) => v.key !== "hooks" && v.key !== "best").map((v) => ({ key: "story", text: v.text }));
   const told = story && storyText(story.plan), written = story ? [...(story.plan.hooks || [])].map((h) => ({ say: h.line, words: h.big, event: h.event })) : [];
   /** The first line of a film, what is clearly wrong with it, and other ways to open. */
   const opening = (film, others = []) => { const line = createFilm(film).lines[0]?.text || plain(film.shots[0].caption) || "", words = plain(film.open?.words || ""); return { line, words, event: film.open?.event || "none", faults: line ? hookFaults(line, { words, language, kind }) : [], others: others.map((v) => (typeof v === "string" ? { say: v, words: "", event: "" } : { say: v.say, words: v.words || "", event: v.event || "" })).filter((v) => v.say && plain(v.say) !== plain(line)).slice(0, 6) }; };
@@ -117,7 +119,7 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
       const seen = new Set(); for (const v of lint(made.film)) if (v.level !== "note" && !seen.has(v.text)) { seen.add(v.text); problems.push({ key: "film", text: `Shot ${v.shot}: ${v.text}`, small: true }); }
       if (!best || problems.length <= best.problems.length) best = { ...made, problems }; if (!problems.some((v) => !v.small)) break;
     }
-    return { ...done, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, problems: best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text })), notes: best.notes, wanted: best.wanted, story: story?.plan || null, hook: opening(best.film, written.length ? written : best.film.openings), calls };
+    return { ...done, title: best.film.title, words: {}, source: null, film: best.film, lines: castVoices(best.film), facts: best.facts, problems: [...untold, ...best.problems.filter((v) => v.key !== "hook").map(({ key, text }) => ({ key, text }))], notes: best.notes, wanted: best.wanted, story: story?.plan || null, hook: opening(best.film, written.length ? written : best.film.openings), calls };
   }
   const limits = limitsOf ? limitsOf(template) : Object.fromEntries((catalogue?.templates.find((t) => t.id === template.id)?.inputs || []).filter((i) => i.max).map((i) => [i.key, i.max])), other = language.slice(0, 2) !== template.language.slice(0, 2), question = writeQuestion({ ...input, language, ...(told && { story: told }) }, template, { skill, limits }); let best;
   for (let n = 0; n <= tries; n++) {
@@ -127,7 +129,7 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   // A film of the sample's words must never look like an answer to the request.
   const needed = template.inputs.filter((i) => !i.optional && String(i.value).trim() && input.words?.[i.key] === undefined), missing = needed.filter((i) => !best.words[i.key]); if (needed.length && missing.length > needed.length / 2) throw Object.assign(new Error(`The answer had no words for ${missing.length} of ${needed.length} fields, after ${calls} calls.`), { code: "no-words", template: template.id, missing: missing.map((i) => i.key), answer: JSON.stringify(best.answer ?? null).slice(0, 400) });
   const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes } = normalise(recipe);
-  return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: best.problems, notes, wanted: [], story: story?.plan || null, hook: opening(film, written.length ? written : (best.answer.hooks || []).map(String)), calls };
+  return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: [...untold, ...best.problems], notes, wanted: [], story: story?.plan || null, hook: opening(film, written.length ? written : (best.answer.hooks || []).map(String)), calls };
 };
 
 // ---- A look at the pictures ----

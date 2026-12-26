@@ -111,7 +111,7 @@ The library understands the story, completes and repairs it, writes six openings
 
 - **By itself:** without `story`, a request of 40 words or more gets this when its type tells stories. That is one more question than before. `story: false` switches it off.
 - **What the person picked wins:** `kind`, `template`, `language`, `change` and `format` work as before. With a `template`, the story is told in its shape.
-- **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
+- **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
 - **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
 - **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
 
