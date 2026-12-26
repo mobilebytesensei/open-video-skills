@@ -395,6 +395,18 @@
         "styles/INDEX.md"
       ],
       "commit": "2bb84a407dbe7786ad60a839d05f4fae7e08519c"
+    },
+    {
+      "skill": "cpp-3d-films",
+      "repo": "petergpt/cpp-3d-styles",
+      "branch": "main",
+      "paths": [
+        "LICENSE",
+        "styles.py",
+        "skills/code-to-video-cpp/SKILL.md",
+        "skills/code-to-video-cpp/library/recipes"
+      ],
+      "commit": "21d98c164488e72c8a36d21b4824247d39ea9118"
     }
   ]
 }
