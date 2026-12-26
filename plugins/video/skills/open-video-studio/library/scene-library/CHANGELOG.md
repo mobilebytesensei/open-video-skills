@@ -2,6 +2,16 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## 2.38.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **One film can be drawn on several computers at once.** `render.mjs --prepare film/` makes the voices and the sound once, `film/ --part 3/8` draws an even share, and `film/ --join film/frames` puts the film together. The picture is the same as from one computer.
+- **Films in a 3D material are printed the careful way again.** In 2.37.0 new films got the fast way by themselves, and faces that are close to the camera got rough edges. `printing.quality = "auto"` now means `good`. `--print fast` is still there for a quick version.
+- **Ten more kinds of story,** each in English and Hindi. `the-long-goodbye-live` is live sports commentary on a small moment at home, `the-coin-that-came-back` follows one thing from hand to hand, `you-will-miss-one` is a game with two pictures, `auction-of-five-minutes` sells what money cannot buy, `museum-of-the-year-2126` explains today's things in a hundred years, `storm-in-the-kitchen` is a weather report about one family, `a-call-from-yourself` is a call from many years later, `recipe-for-a-friend` is a cooking recipe for a feeling, `meeting-at-two-am` is an office meeting inside a body that cannot sleep, and `one-too-many-in-the-dark` is a power cut.
+- **Only eyes in the dark.** The new scene `dark` shows pairs of eyes on a black picture, and the light can go on at the end.
+- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
+
 ## 2.37.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
@@ -41,7 +51,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A film is asked for with a schema about eight times smaller** (#205). The schema of a full film had 179 fields and 70 lists of names, and Claude refused it as too complex, so a story that somebody pasted could fail. It now has 63 fields and 10 lists, and 3,600 letters instead of 29,900. Small details come back as short lines, which the library reads. The questions for one shot and for a finished script are smaller in the same way. An `ask` that gives the answer back unchanged needs no change, and an answer in the old form is still read.
 - New in `scene-host.js` for a host whose model refuses a schema: `plainly(question)` puts the schema in the text, `sizeOf(schema)` measures one, and `FITS` is the largest that the library sends. `HOST.md` says what to do.
 - **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` writes a list of names that is used in several places only once, for a host whose model knows `$ref`.
-- **One film can be drawn on several computers at once.** `render.mjs --prepare film/` makes the voices and the sound once, `film/ --part 3/8` draws an even share, and `film/ --join film/frames` puts the film together. The picture is the same as from one computer.
 
 ## 2.36.0
 
