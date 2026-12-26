@@ -3,10 +3,11 @@
 import { ANIMALS, castOf } from "../cast.js"; import { placeOf } from "../places.js"; import { DECK } from "../things.js"; import { direct, read } from "/studio/kit/director.js";
 const ROOMS = { "hastinapura-court": "hall", "royal-chamber": "hall", "dice-hall": "hall", indraprastha: "hall", "indra-heaven": "hall", "mathura-prison": "cave", "sage-cave": "cave", "war-camp": "night", "gita-cosmos": "cave" };
 /** A drawn card (a verse, a family tree, the two sides) has no picture here. Its words stay: the one who says them on the card says them in the scene, or the narrator does. */
+const ABSENT = ["ganesha"]; // he has no 3D figure yet: his scene plays without him
 export const plain = (text) => {
   let here = new Set(); return text.split("\n").map((l) => {
     const s = l.trim(); if (s.startsWith("==")) here = new Set(); if (s.startsWith("@")) for (const q of s.slice(1).split(",")) { const id = q.trim().split(/\s+/)[0]; if (id.startsWith("-")) here.delete(id.slice(1)); else here.add(id); }
-    if (!s.startsWith("*")) return l; const card = JSON.parse(s.slice(s.indexOf("{"))), words = card.caption; if (!words) return ""; return card.by && here.has(card.by) ? `${card.by} (tender): ${words}` : `~ ${words}`;
+    if (s.startsWith("@") && ABSENT.some((id) => s.includes(id))) return `@ ${s.slice(1).split(",").filter((q) => !ABSENT.includes(q.trim().split(/\s+/)[0])).join(",")}`; if (!s.startsWith("*")) return l; const card = JSON.parse(s.slice(s.indexOf("{"))), words = card.caption; if (!words) return ""; return card.by && here.has(card.by) ? `${card.by} (tender): ${words}` : `~ ${words}`;
   }).join("\n");
 };
 /** Lamps, fires and thrones belong to the room. */
@@ -16,8 +17,8 @@ const ride = (scene) => {
   const near = (p) => [Math.max(-0.62, Math.min(0.62, p[0] * 0.72 + 0.02)), Math.max(-0.2, Math.min(0.2, p[1]))]; for (const a of Object.values(scene.actors)) { for (const m of a.moves) { if (m.place) m.place = near(m.place); if (m.go) m.go = near(m.go); } a.moves[0].lift = DECK; }
   scene.things.push({ is: "gita-chariot", place: [0.05, 0, 0], turn: [0, -Math.PI / 2, 0], at: 0 }); for (const s of scene.shots) for (const k of ["from", "to", "look"]) if (s[k]) s[k] = [s[k][0], s[k][1] + DECK, s[k][2]];
 };
-/** The chariot is seen whole in turn from low beside the horses, from the side, and from high above the field with both armies. */
-const VIEWS = (tall) => [{ from: [-7.4, 1.0, 5.4], to: [-6.9, 1.25, 5.1], look: [-1.6, tall ? 2.5 : 2.2, 0], lens: tall ? 60 : 40 }, null, { from: [2.6, 6.6, 15], to: [2, 5.4, 12.6], look: [-0.9, 1.7, 0], lens: tall ? 50 : 38 }];
+/** The chariot is seen whole in turn from low beside the horses, from high above the field, and from the side. */
+const VIEWS = (tall) => [{ from: [-7.4, 1.0, 5.4], to: [-6.9, 1.25, 5.1], look: [-1.6, tall ? 2.5 : 2.2, 0], lens: tall ? 60 : 40 }, { from: [11.6, 4.7, 7.2], to: [10.2, 4.1, 6.4], look: [-3.2, 1.4, -1.8], lens: tall ? 40 : 34 }, null];
 let seen = 0; const whole = (scene, tall) => { scene.shots = scene.shots.map((s) => { if (!["wide", "full"].includes(s.size)) return s; const v = VIEWS(tall)[seen++ % 3]; return v ? { at: s.at, ...v } : s; }); };
 /** Whoever sinks down lets go of the bow. On the chariot the camera sees it fall. */
 const LOW = ["knees", "fall", "lie", "ground"], drop = (scene, deck) => {
