@@ -6,6 +6,9 @@ const V = (...a) => new THREE.Vector3(...a), HEAD = BONE_NAMES.indexOf("head"), 
 export const headOf = (person) => { const at = (n) => V(...person.bones[BONE_NAMES.indexOf(n)].at), l = at("eyeL"), r = at("eyeR"), eye = l.clone().add(r).multiplyScalar(0.5), crown = person.height, H = crown - eye.y; return { eye, crown, H, gap: l.distanceTo(r), middle: V(0, eye.y + H * 0.22, eye.z - H * 0.82), chin: eye.y - H * 0.98, neck: at("neck1"), chest: at("chest") }; };
 /** The height of the hairline at an angle: 0 is the front and 1 the back. */
 const LINE = [[0, 0.55], [0.1, 0.545], [0.19, 0.49], [0.27, 0.36], [0.34, 0.12], [0.42, -0.1], [0.46, -0.02], [0.5, 0.06], [0.56, 0.08], [0.62, -0.2], [0.75, -0.75], [1, -0.9]];
+/** Hair drawn to the sides from a parting shows a round forehead: high in the middle, low at the temples. */
+const ARCH = [[0, 0.075], [0.05, 0.06], [0.11, 0.015], [0.17, -0.055], [0.23, -0.1], [0.3, -0.07], [0.36, 0], [1, 0]];
+const between = (T, a) => { for (let i = 1; i < T.length; i++) if (a <= T[i][0]) return mix(T[i - 1][1], T[i][1], (a - T[i - 1][0]) / (T[i][0] - T[i - 1][0])); return T.at(-1)[1]; };
 const line = (a, high = 0) => { for (let i = 1; i < LINE.length; i++) if (a <= LINE[i][0]) { const [x, y] = LINE[i - 1], [u, v] = LINE[i]; return mix(y, v, (a - x) / (u - x)) + high * (1 - a); } return -0.86; };
 
 /** Points on the skin where hair grows. where(x, y, z, normal) gives how thick it grows, from 0 to 1. */
@@ -79,17 +82,20 @@ const grow = (field, root, { long, steps, lift, pull, gap = 0.004, stiff = 0.55,
  *   braid    drawn back, in one long plait
  *   short    short and thick
  */
-export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.38, wave = 0.5, count = 2600, high = 0, wide = 0.0075, seed = 3, shine = 1, knot = 1, free = 0.1, tone } = {}) => {
-  const body = person.parts.body, h = headOf(person), { eye, H, middle } = h, field = new Field(body.position, body.normal), rnd = dice(seed), out = [];
-  const where = (x, y, z) => { if (y < h.chin - H * 0.1 || y > h.crown + 0.01) return 0; const a = Math.abs(Math.atan2(x, z - middle.z)) / Math.PI, up = (y - eye.y) / H; return up > line(a, high) + 0.024 * noise(x * 700 + z * 610, 4) && !(a > 0.42 && a < 0.6 && up < 0.12 && Math.abs(x) > H * 0.66) ? 1 : 0; };
+export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.38, wave = 0.5, count = 2600, high = 0, wide = 0.0075, seed = 3, shine = 1, knot = 1, free = 0.1, tone, arch } = {}) => {
+  const body = person.parts.body, h = headOf(person), { eye, H, middle } = h, field = new Field(body.position, body.normal), rnd = dice(seed), out = [], round = arch ?? (["braid", "bun", "part"].includes(style) ? 1 : 0.25);
+  const where = (x, y, z) => { if (y < h.chin - H * 0.1 || y > h.crown + 0.01) return 0; const a = Math.abs(Math.atan2(x, z - middle.z)) / Math.PI, up = (y - eye.y) / H; return up > line(a, high) + round * between(ARCH, a) + 0.03 * noise(x * 700 + z * 610, 4) && !(a > 0.42 && a < 0.6 && up < 0.12 && Math.abs(x) > H * 0.66) ? 1 : 0; };
   const list = roots(body, count * (style === "flow" || style === "short" || style === "part" ? 1 : 1.5), where, seed), up = style === "jata" ? V(0, h.crown + H * 0.02, middle.z - H * 0.16) : V(0, eye.y - H * 0.1, middle.z - H * 1.02);
-  const near = (p) => { const a = Math.abs(Math.atan2(p.x, p.z - middle.z)) / Math.PI; return a < 0.42 && (p.y - eye.y) / H - line(a, high) < 0.13; }; // close to the hairline the hair is fine
+  const near = (p) => { const a = Math.abs(Math.atan2(p.x, p.z - middle.z)) / Math.PI; return a < 0.42 && (p.y - eye.y) / H - line(a, high) - round * between(ARCH, a) < 0.13; }; // close to the hairline the hair is fine
+  const depth = (p) => { const a = Math.abs(Math.atan2(p.x, p.z - middle.z)) / Math.PI; return a < 0.42 ? (p.y - eye.y) / H - line(a, high) - round * between(ARCH, a) : 1; }, tied = ["jata", "bun", "braid"].includes(style);
+  // Tied hair: many fine hairs at the edge, thick ribbons only behind them, so the forehead has no cut line
+  if (tied) { const edge = roots(body, Math.round(count * 1.5), (x, y, z) => { const d = depth({ x, y, z }); return d < 0.2 && where(x, y, z) ? (0.12 + 0.88 * smooth(0, 0.07, d)) * (1 - 0.7 * clamp(d / 0.2)) : 0; }, seed + 1); for (const e of edge) e.fine = 1; list.splice(0, list.length, ...list.filter((q) => depth(q.p) > 0.045 + 0.05 * q.s), ...edge); }
   const add = (r, s, more) => out.push({ ...s, root: r, wide: wide * (0.7 + r.r * 0.6), dark: 0.55 + 0.45 * r.s, u: r.r * 0.5, span: 0.5, seed: r.s * 100, ...more });
   for (const r of list) {
     const side = Math.sign(r.p.x || 1), a = Math.abs(Math.atan2(r.p.x, r.p.z - middle.z)) / Math.PI, front = smooth(0.55, 0.1, a), bend = noise(r.p.x * 30 + r.p.y * 40, 1) * 0.5 + (r.s - 0.5) * 0.4, phase = r.r * 1.5 + Math.round(r.p.x * 45) * 2.1;
     if (style === "short") { add(r, grow(field, r, { long: long * (0.8 + r.r * 0.4), steps: 5, hug: 0.012, above: 0, lift: 0.7, stiff: 0.5, gap: 0.003 + 0.012 * r.s, pull: () => V(r.p.x * 3 + bend * 0.5, 0.05 - (1 - front) * 0.8, front * 0.25 - 0.55) })); continue; }
-    if ((style === "jata" || style === "bun" || style === "braid") && r.r > (style === "braid" ? 0.012 : style === "jata" && r.p.z < middle.z - H * 0.2 ? free * 2.2 : 0)) { // along the skull to the knot
-      const far = r.p.distanceTo(up), steps = 9; add(r, grow(field, r, { long: far * 1.12, steps, lift: 0.1, stiff: 0.15, ...(style === "braid" && { hug: 0.003, above: up.y + 0.01 }), gap: 0.002 + 0.006 * r.s, pull: (p) => up.clone().sub(p).normalize().add(V(noise(p.x * 60 + r.s * 9, 2) * 0.12 + (style === "braid" ? side * 0.62 * smooth(middle.z - H * 0.35, middle.z + H * 0.7, p.z) : 0), 0, 0)) }), { fade: 0.75, wide: wide * (0.7 + r.r * 0.6) * (near(r.p) ? 0.38 : 1) }); continue; }
+    if ((style === "jata" || style === "bun" || style === "braid") && r.r > (r.fine ? -1 : style === "braid" ? 0.012 : style === "jata" && r.p.z < middle.z - H * 0.2 ? free * 2.2 : 0)) { // along the skull to the knot
+      const far = r.p.distanceTo(up), steps = 9; add(r, grow(field, r, { long: far * 1.12, steps, lift: 0.1, stiff: 0.15, ...(style === "braid" && { hug: 0.003, above: up.y + 0.01 }), gap: 0.002 + 0.006 * r.s, pull: (p) => up.clone().sub(p).normalize().add(V(noise(p.x * 60 + r.s * 9, 2) * 0.12 + (style === "braid" ? side * 0.62 * smooth(middle.z - H * 0.35, middle.z + H * 0.7, p.z) : 0), 0, 0)) }), { fade: 0.75, wide: wide * (0.7 + r.r * 0.6) * (r.fine ? 0.17 + 0.12 * r.s : near(r.p) ? 0.38 : 1) }); continue; }
     if (style === "braid") { add(r, grow(field, r, { long: H * (1.2 + r.s), steps: 9, lift: 0.1, stiff: 0.5, hug: 0.004, above: eye.y - H * 0.5, gap: 0.004, pull: (p) => (p.y > eye.y ? V(side * 0.8, -0.7, -0.35) : V(side * 0.1, -1, -0.1)) }), { wide: wide * 0.22, loose: 0.5, hold: (u) => 1 - 0.4 * u }); continue; } // a few fine hairs that came loose
     const L = long * (0.75 + 0.35 * r.r), steps = Math.max(9, Math.round(L / 0.028)), parted = style === "part", amp = 0.55 * wave;
     add(r, grow(field, r, { long: L + (r.p.y - h.chin) * 0.6, steps, lift: parted ? 0.25 : 0.5, stiff: 0.45, hug: parted ? 0.006 : 0.014, above: eye.y - H * 0.35, gap: 0.004 + (parted ? 0.012 : 0.02) * r.s, pull: (p, i, u) => {
@@ -107,7 +113,7 @@ export const growHair = (person, { style = "flow", colour = "#120c0a", long = 0.
     for (let i = 0; i < 540; i++) { const rope = i % 3, a = rnd() * 6.283, b = Math.sqrt(rnd()) * R * 0.62, points = [], normals = []; for (let j = 0; j <= n; j++) { const u = j / n, t = u * L * 42 + rope * 2.094, thin = (1 - 0.55 * u) * (u > 0.93 ? 0.6 + (u - 0.93) * 9 * rnd() : 1), x = Math.sin(t) * R * 0.75 + Math.cos(a) * b, z = Math.sin(t * 2) * R * 0.32 + Math.sin(a) * b; points.push(path[j].clone().add(V(x * thin, 0, z * thin))); normals.push(V(Math.cos(a) + Math.sin(t) * 0.7, 0.1, Math.sin(a) - 0.25).normalize()); } out.push({ points, normals, wide: wide * 0.9, dark: 0.5 + 0.5 * rnd(), u: rnd() * 0.5, span: 0.5, seed: 7, loose: 0.35, hold: (u) => 1 - smooth(0.02, 0.22, u) }); } }
   // No strand hangs over the face
   const clear = out.filter((q) => !q.points.some((v) => (v.z > middle.z + H * 0.42 && v.y < eye.y + H * 0.3 && v.y > h.chin - H * 0.3) || v.z > eye.z - 0.035 && v.y < eye.y + H * 0.5 && v.y > h.chin - H * 0.5 && Math.abs(v.x) < H * 0.6));
-  const s = new Strands(clear, strandMaterial(colour, { shine, ...(tone && { tone }) })); s.head = h; s.knot = up; s.scalp = list; return s;
+  const s = new Strands(clear, strandMaterial(colour, { shine, ...(tone && { tone }) })); s.head = h; s.knot = up; const kept = new Set(clear.map((q) => q.root)); s.scalp = list.filter((r) => kept.has(r) && (!r.fine || r.s < 0.22 * smooth(0.0, 0.16, depth(r.p)))); return s;
 };
 
 /** A beard: full, long (a sage), short, or only a moustache. */
