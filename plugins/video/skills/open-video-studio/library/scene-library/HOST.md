@@ -114,6 +114,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
   `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`. The opening of a story is safe: the first line that the six viewers chose stays, unless your rule or ours names `line 1` itself. A new opening has to pass the hook rules too.
 - A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
+- **What the keys mean:** `story` is something made up in a true story, or words that the teller never said. `plan` is a smaller fault of the story plan, such as a beat that leaves no question open: the film is fine to show. `missing` is a part that the library does not have, with what is shown in its place: "The library has no character "camel", so "dog" is shown instead (shot 1)." Tell the person before the film is saved. Asking again does not help, because the part is still missing. The same facts are in `made.wanted`, so that you can write the sentence in your own language: `[{ kind, name, usedInstead, shot }]`.
 
 ## Change a film after a note
 
@@ -458,7 +459,8 @@ import { create, episodeInput, planSeries } from "./scene-host.js";
 const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
 plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
 plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
-plan.problems;   // empty when every episode was found
+plan.problems;   // empty when every episode was found, and every person and place is in the library
+plan.wanted;     // [{ kind, name, usedInstead, shot: 0 }]: a camel in the premise that is played by a dog
 
 const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
 const more = await planSeries({ plan, count: 25 }, { ask, films, kinds });   // numbers 26 to 50, with the same people
@@ -471,7 +473,7 @@ plan.episodes.push(...more.episodes);
 - **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
 - `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
 - **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
-- Every person keeps one look and one voice, chosen when the series is planned.
+- Every person keeps one look and one voice, chosen when the series is planned. The voice suits the character: a grandfather sounds like one. In a plan from before 2.36.0, a man can have a woman's voice in `series.voices`. Remove that entry, and the right one is chosen, or keep it, and the channel keeps its voice.
 
 ## Pickers, labels and results
 
