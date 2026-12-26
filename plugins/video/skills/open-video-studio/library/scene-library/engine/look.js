@@ -52,6 +52,8 @@ let now = LOOKS.cartoon, near = false;
 export const inSolid = (c) => (c.solid === undefined ? now.solid?.() : c.solid) || null;
 /** Choose the look before a picture is drawn. t is the time of the film. */
 export const useLook = (id, t = 0) => { now = LOOKS[id] || LOOKS.cartoon; step = Math.floor(t * (now.fps || 8) + 1e-6); count = 0; near = false; return now; };
+/** The look that is drawn now. */
+export const lookNow = () => now;
 export const nearLayer = (v) => { near = v; };
 /** Time in the steps of the look: paper and pixels do not move on every frame. */
 export const stepped = (look, t) => (look.fps ? Math.floor(t * look.fps + 1e-6) / look.fps : t);
