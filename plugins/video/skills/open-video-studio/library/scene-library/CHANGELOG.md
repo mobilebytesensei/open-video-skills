@@ -4,9 +4,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-- **Two new kinds of films**, each in English and Hindi, with no change to the engine:
-  - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
-  - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
+Nothing yet.
 
 ## 2.32.0
 
@@ -19,6 +17,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - The build stops when two parts of a list have the same label, when a Hindi label is missing, or when a list has no name.
 - The gallery uses these names, sorts by kind first, and lets you change every character of a template.
 - Fixed: `change.place` did nothing in some templates that also have drawn scenes.
+- **Two new kinds of films**, each in English and Hindi, with no change to the engine:
+  - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
+  - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
 
 ## 2.31.0
 
