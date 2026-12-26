@@ -2,4 +2,4 @@
 export { plan, produce, redo } from "./host.mjs";
 export { chooseTemplates, openings, spokenWords, takes, vary } from "../director.js";
 export * from "../engine/draw.js";
-export { checkWords, chooseQuestion, create, openTemplate, writeQuestion, writesOf } from "../writer.js";
+export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, openTemplate, writeQuestion, writesOf } from "../writer.js";

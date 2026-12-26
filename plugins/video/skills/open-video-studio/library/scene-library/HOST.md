@@ -64,6 +64,19 @@ made.facts;      // [{ claim, sure: "given" | "sure" | "check" }]: check these b
 
 It asks the model twice: once to choose the type, the template and the language, and once for the words. A mistake costs one more call, up to `tries` (2). With `template` there is no first question, and with `kind` only templates of that type are offered.
 
+**Then let Claude look at it.** When `made.mode` is `"whole"`, nobody has seen these pictures yet. Draw the two moments that `lookTimes()` gives for each shot side by side, about 270 by 480 each for a vertical film, and send them:
+
+```js
+import { improve, lookTimes } from "./scene-host.js";
+const images = lookTimes(made.film).map(({ times }) => drawSideBySide(made.film, times)); // your own canvas: [{ type: "image/jpeg", data: base64 }]
+const better = await improve(made.film, images, { ask, prompt });
+better.film;     // the same words, with the weak shots made again
+better.faults;   // [{ shot, seen }]: what a viewer would notice
+better.changed;  // the shots that changed. 0 stands for a person who looks different in the whole film
+```
+
+Here `ask` also gets `images`: put them before the text, as image blocks. This is one more question, and one for each shot that is made again (`most`, 3). It looks at the first 16 shots. For `"words"` it is not needed, because the pictures of a template were looked at before.
+
 | Send | What it does |
 | --- | --- |
 | `prompt` | The user's own sentence, in any language |
