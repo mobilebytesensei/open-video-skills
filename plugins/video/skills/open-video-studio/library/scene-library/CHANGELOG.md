@@ -2,24 +2,30 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## 2.38.0
+## 2.39.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
 - **One film can be drawn on several computers at once.** `render.mjs --prepare film/` makes the voices and the sound once, `film/ --part 3/8` draws an even share, and `film/ --join film/frames` puts the film together. The picture is the same as from one computer.
-- **Films in a 3D material are printed the careful way again.** In 2.37.0 new films got the fast way by themselves, and faces that are close to the camera got rough edges. `printing.quality = "auto"` now means `good`. `--print fast` is still there for a quick version.
-- **Ten more kinds of story,** each in English and Hindi. `the-long-goodbye-live` is live sports commentary on a small moment at home, `the-coin-that-came-back` follows one thing from hand to hand, `you-will-miss-one` is a game with two pictures, `auction-of-five-minutes` sells what money cannot buy, `museum-of-the-year-2126` explains today's things in a hundred years, `storm-in-the-kitchen` is a weather report about one family, `a-call-from-yourself` is a call from many years later, `recipe-for-a-friend` is a cooking recipe for a feeling, `meeting-at-two-am` is an office meeting inside a body that cannot sleep, and `one-too-many-in-the-dark` is a power cut.
-- **Only eyes in the dark.** The new scene `dark` shows pairs of eyes on a black picture, and the light can go on at the end.
-- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
-## Next
-
-Old recipes draw exactly the same pictures, and every older name still works.
-
-- Fixed: in the 3D styles, somebody who speaks angrily in a close shot no longer jerks from picture to picture. The camera shakes less, and nobody stamps when the feet are not in the picture. This starts with films made with 2.38.0. A film that was saved before keeps its pictures.
+- Fixed: in the 3D styles, somebody who speaks angrily in a close shot no longer jerks from picture to picture. The camera shakes less, and nobody stamps when the feet are not in the picture. This starts with films made with 2.39.0. A film that was saved before keeps its pictures.
 - **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
 - **Ask once, and pay less for what can wait** (#188). `keepAnswers(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
 - Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
 - **The Ramayana as a series of twelve films.** Ten new parts, each in English and Hindi, join `ramayana-sandals` (part 3) and `ramayana-who-will-jump` (part 7): `ramayana-two-promises`, `ramayana-forest-is-home`, `ramayana-golden-deer`, `ramayana-jatayu`, `ramayana-friendship`, `ramayana-burning-tail`, `ramayana-shelter`, `ramayana-mountain`, `ramayana-last-arrow` and `ramayana-homecoming`. They follow Valmiki, tell one feeling each, and show nobody hurt. The first words of `idea` say which part a film is.
+- **Actions that the library does not have** are drawn new too: juggling, fishing, climbing. A recipe has them in `actions`, as a few poses, and every figure can do them, also in 3D. A thing can move beside the figure on a way of its own, such as a juggled ball.
+- **A channel keeps what was drawn for it.** `planSeries()` also draws up to four things that a story needs again and again, such as a rope or a water tanker. `remember()` keeps every new animal, place, thing and action of a film, and a later film that asks for "old rope" gets the same rope, without a question to the model.
+- **A new thing gets its place.** When nothing stood for it, or only an emoji, the model says who holds it or where it stands, and the emoji goes away. An action or a place can bring a thing of its own, such as the rope to climb.
+- **Night is dark in a place of the film's own.** A place with a pale sky by day looked like fog at night. A film that was made with 2.37.0 keeps its picture.
+- **A tall animal keeps its head.** In a close shot of somebody beside a camel or a giraffe, the picture gets wider until both faces are in it.
+
+## 2.38.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Films in a 3D material are printed the careful way again.** In 2.37.0 new films got the fast way by themselves, and faces that are close to the camera got rough edges. `printing.quality = "auto"` now means `good`. `--print fast` is still there for a quick version.
+- **Ten more kinds of story,** each in English and Hindi. `the-long-goodbye-live` is live sports commentary on a small moment at home, `the-coin-that-came-back` follows one thing from hand to hand, `you-will-miss-one` is a game with two pictures, `auction-of-five-minutes` sells what money cannot buy, `museum-of-the-year-2126` explains today's things in a hundred years, `storm-in-the-kitchen` is a weather report about one family, `a-call-from-yourself` is a call from many years later, `recipe-for-a-friend` is a cooking recipe for a feeling, `meeting-at-two-am` is an office meeting inside a body that cannot sleep, and `one-too-many-in-the-dark` is a power cut.
+- **Only eyes in the dark.** The new scene `dark` shows pairs of eyes on a black picture, and the light can go on at the end.
+- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
 
 ## 2.37.0
 

@@ -101,14 +101,14 @@ export interface Player {
   /** What this one rides or sits in: 1 to 6 for an animal of the cast, prop1 to prop8 for a thing. They move together. */
   on?: string;
   /** What a character does after the shot has begun. */
-  beats?: Array<{ at?: number; line?: number; action?: Action | ""; face?: Face | ""; holds?: Prop | "" | "none" | (string & {}); to?: number | null; seconds?: number; facing?: "" | "left" | "right" | "viewer"; look?: string }>;
+  beats?: Array<{ at?: number; line?: number; action?: Action | "" | (string & {}); face?: Face | ""; holds?: Prop | "" | "none" | (string & {}); to?: number | null; seconds?: number; facing?: "" | "left" | "right" | "viewer"; look?: string }>;
   /** A character from the library, or one from characters. */
   who?: Character | "auto" | (string & {});
   /** 0 is the left edge, 100 the right edge. */
   x?: number;
   to?: number;
-  action?: Action;
-  then?: Action | "";
+  action?: Action | (string & {});
+  then?: Action | "" | (string & {});
   face?: Face;
   size?: "tiny" | "small" | "normal" | "big" | "huge";
   enter?: "none" | "walk-left" | "walk-right" | "drop" | "pop" | "rise";
@@ -163,7 +163,7 @@ export interface Shot {
   elements?: Element[];
   drawn?: { scene?: "" | "board" | "route" | "globe" | "dayarc" | "timeline" | "flow" | "growth" | "loan" | "prices" | "journey" | "versus" | "ranking" | "signs" | "cutaway" | "spots" | "trend" | "crowd" | "layout" | "phone" | "screens" | "diary" | "product" | "lineup" | "layers" | "app" | "bento" | "unbox" | "wordmark" | "countdown" | "pricing" | "wipe" | "orbit" | "kinetic" | "pileup" | "release" | "keynote" | "action" | "dark" | "sheru-card" | "sheru-3d"; style?: string; items?: Array<{ kind?: "" | "photo" | "portrait" | "frame" | "paper" | "number" | "date" | "note" | "map"; text?: string; note?: string; value?: number; lat?: number; lon?: number; world?: string; light?: string; who?: string; action?: string; old?: boolean }> };
   cast?: Player[];
-  talk?: Array<{ by?: number; say?: string; feel?: Feeling; power?: number; action?: Action | ""; react?: Action | ""; thought?: boolean; wait?: number }>;
+  talk?: Array<{ by?: number; say?: string; feel?: Feeling; power?: number; action?: Action | "" | (string & {}); react?: Action | "" | (string & {}); thought?: boolean; wait?: number }>;
   sounds?: Array<Sound>;
   props?: Array<{ what?: Prop | (string & {}); x?: number; place?: "ground" | "front" | "back" | "air" | "hand"; size?: "tiny" | "small" | "normal" | "big" | "huge"; level?: number; depth?: number }>;
   speed?: number;
@@ -200,6 +200,8 @@ export interface Recipe {
   places?: Record<string, { label?: string; sky?: Array<string>; ground?: string; indoor?: boolean; wall?: string; water?: boolean; layers?: Array<{ what?: "hills" | "mountains" | "dunes" | "sea" | "trees" | "pines" | "palms" | "houses" | "towers" | "ruins" | "rocks" | "poles" | "arches" | "windows" | "shelves" | "clouds" | "fog" | "thing" | "grass" | "flowers" | "cracks" | "river" | "path" | "puddles"; colour?: string; far?: number; size?: number; many?: number; x?: number; thing?: string }> }>;
   /** Things that this film draws itself, by name. Use the name in props.what, holds and wears. */
   things?: Record<string, { label?: string; parts?: Array<{ shape?: "box" | "round" | "tri" | "line" | "ring" | "wheel" | "half" | "arch" | "drop" | "star" | "leaf" | "wave"; x?: number; y?: number; w?: number; h?: number; turn?: number; colour?: string; moves?: "" | "spin" | "swing" | "bob" | "blink" | "glow" }>; seat?: Array<number>; inside?: boolean }>;
+  /** Actions that this film describes itself, by name. Use the name in action, then and react. */
+  actions?: Record<string, { label?: string; seconds?: number; once?: boolean; step?: number; holds?: string; both?: boolean; poses?: Array<{ at?: number; left?: Array<number>; right?: Array<number>; look?: Array<number>; lean?: number; up?: number; squash?: number; sit?: number; roll?: number; turn?: number; open?: number; lid?: number; smile?: number; brow?: number }>; beside?: Array<{ what?: string; size?: number; path?: Array<Array<number>>; turn?: number; behind?: boolean }> }>;
   /** The recipe format. Written by the library. */
   version?: number;
   /** The voice of a character through the whole film. */
@@ -255,10 +257,10 @@ export function captionFile(film: Film, kind?: "srt" | "vtt"): string; export fu
 export const printing: { on: boolean; quality: "auto" | "fast" | "draft" | "good" | "best" | (string & {}) | number; unit: number };
 export function settle(film: Film, options?: { wait?: number; moments?: number; pause?: number }): Promise<{ ready: boolean; rounds: number; changed: string[] }>;
 /** The handoff of HOST.md. The top of this file says which of these are only in scene-host.js. */
-export interface Package { script?: { scenes: { narration?: string; seconds?: number; shows?: string; screen?: string; lines?: { by?: string; say: string; seconds?: number; feel?: Feeling }[] }[] }; prompt?: string; template?: string; words?: Record<string, string>; change?: Change; series?: { characters?: Record<string, Design>; cast?: Record<string, string>; voices?: Record<string, string>; homes?: string[]; /** Places and things that the series draws itself. */ places?: Recipe["places"]; things?: Recipe["things"]; style?: string; /** @deprecated The older name of style. It still works. */ look?: string; /** The open questions of the series, from buildHooks() or from the film before. */ hooks?: Hooks; [more: string]: unknown }; /** Which film of the series this is. Left out: the one after series.hooks.episode. */ episode?: number; format?: Shape; language?: string; seconds?: number; take?: number; speech?: (number | SpeechLine)[]; empty?: boolean; meta?: unknown; /** "long" allows more and longer shots. */ mode?: "short" | "long"; title?: string; /** false: do not draw missing animals, places and things new. */ parts?: boolean }
+export interface Package { script?: { scenes: { narration?: string; seconds?: number; shows?: string; screen?: string; lines?: { by?: string; say: string; seconds?: number; feel?: Feeling }[] }[] }; prompt?: string; template?: string; words?: Record<string, string>; change?: Change; series?: { characters?: Record<string, Design>; cast?: Record<string, string>; voices?: Record<string, string>; homes?: string[]; /** Places and things that the series draws itself. */ places?: Recipe["places"]; things?: Recipe["things"]; actions?: Recipe["actions"]; style?: string; /** @deprecated The older name of style. It still works. */ look?: string; /** The open questions of the series, from buildHooks() or from the film before. */ hooks?: Hooks; [more: string]: unknown }; /** Which film of the series this is. Left out: the one after series.hooks.episode. */ episode?: number; format?: Shape; language?: string; seconds?: number; take?: number; speech?: (number | SpeechLine)[]; empty?: boolean; meta?: unknown; /** "long" allows more and longer shots. */ mode?: "short" | "long"; title?: string; /** false: do not draw missing animals, places and things new. */ parts?: boolean }
 export interface Plan { recipe: Recipe; code: string; notes: string[]; lint: Problem[]; lines: { line: number; shot: number; speaker: string; name: string; text: string; voice: string; language: string; feel: Feeling; power: number }[]; timing: Timing; wanted: { kind: "character" | "world" | "prop" | "action" | "look"; name: string; usedInstead: string; shot: number }[]; meta?: unknown; check?: unknown; /** What was drawn new for this film. */ parts?: OwnParts }
-/** Animals, places and things that were made for one story. Merge them into the series to use them in every episode. */
-export interface OwnParts { characters?: Record<string, Design>; places?: Recipe["places"]; things?: Recipe["things"] }
+/** Animals, places, things and actions that were made for one story. Merge them into the series to use them in every episode. */
+export interface OwnParts { characters?: Record<string, Design>; places?: Recipe["places"]; things?: Recipe["things"]; actions?: Recipe["actions"] }
 export type Ask = (question: { system: string; prompt: string; schema: unknown; /** "low" when the question is only a choice. */ effort?: string; /** Pictures that go with the question, from improve(). */ images?: Still[]; /** What the question does, for a log: "choose", "words", "film", "shot", "story", "parts" and so on. */ task?: string; /** "small" when a small, cheap model may answer, after you tested it. */ size?: string; /** How system begins, the same in every question of this task. Let the model remember this part. */ shared?: string }) => Promise<string | object>;
 /** One request in, one film out: create() chooses the type and the template, writes the words with the skill of that type, and checks them. */
 export interface CreateInput { prompt?: string; /** An id from kinds: quiz, news, story ... */ kind?: string; template?: string; language?: string; format?: Shape; change?: Change; tone?: string; /** Facts that you have checked. No others are added. */ facts?: unknown; /** Wanted length, for a film that is written whole. */ seconds?: number; /** Fields to use exactly as written. */ words?: Record<string, string>; /** Subjects that the channel has already used. */ avoid?: string[]; series?: Package["series"]; /** Which film of the series this is. Left out: the one after series.hooks.episode. */ episode?: number; /** true: the prompt is somebody's own story, so understand, complete and plan it first. Left out, a long request of a type that tells stories gets this by itself. false: never. */ story?: boolean; /** Replies to the questions of an earlier plan. */ answers?: { ask: string; answer: string }[]; /** false: do not test the openings of a story on six imagined viewers. That saves one small question. "repair": when too few would stay, write and test new openings first, with two more questions. */ panel?: boolean | "repair"; /** false: do not draw missing animals, places and things new. That saves one small question, which is asked only when something is missing. */ parts?: boolean }
@@ -289,13 +291,13 @@ export function revise(recipe: Recipe, note: string, options: { ask: Ask; /** Ch
 export function reviseQuestion(recipe: Recipe, note: string, options?: { shots?: number[] }): Question;
 export function applyChanges(recipe: Recipe, changes: { do: string; shot: number; line: number; who: string; to: string }[], options?: { shots?: number[] }): { film: Recipe; changed: FilmChange[]; refused: { do: string; shot: number; who: string; to: string; why: string }[]; redo: { shot: number; note: string }[]; gone: number[] };
 /** Write the lines that break a rule again, and touch nothing else. For a film that did not come from create(), such as one from a script. */
-/** The missing parts that can be drawn new: animals, places and things. */
+/** The missing parts that can be drawn new: animals, places, things and actions. */
 export function canMake(wanted: Plan["wanted"]): Plan["wanted"];
 /** Ask for what a film misses, and put it in. wanted is what is still missing. */
 export function makeParts(film: Recipe, wanted: Plan["wanted"], options: { ask: Ask; about?: string }): Promise<{ film: Recipe; wanted: Plan["wanted"]; parts: OwnParts }>;
 /** The same for the people and the home places of a series. */
 export function makeSeriesParts(series: NonNullable<Package["series"]>, wanted: Plan["wanted"], options: { ask: Ask; about?: string }): Promise<{ series: NonNullable<Package["series"]>; wanted: Plan["wanted"] }>;
-export interface NewPart { wish: Plan["wanted"][number]; kind: "character" | "world" | "prop"; id: string; replaces: string; shots: number[]; design: unknown }
+export interface NewPart { wish: Plan["wanted"][number]; kind: "character" | "world" | "prop" | "action"; id: string; replaces: string; shots: number[]; design: unknown }
 export function partsQuestion(wanted: Plan["wanted"], options?: { used?: Record<string, string[]>; about?: string }): { task: string; effort: string; system: string; prompt: string; schema: unknown };
 export function partsFrom(answer: unknown, wanted: Plan["wanted"], options?: { used?: Record<string, string[]>; taken?: string[] }): NewPart[];
 export function placeParts(film: Recipe, made: NewPart[]): { film: Recipe; left: Plan["wanted"] };
