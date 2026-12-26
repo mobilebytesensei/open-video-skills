@@ -2,10 +2,14 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## Next
+## 2.38.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Films in a 3D material are printed the careful way again.** In 2.37.0 new films got the fast way by themselves, and faces that are close to the camera got rough edges. `printing.quality = "auto"` now means `good`. `--print fast` is still there for a quick version.
+- **Ten more kinds of story,** each in English and Hindi. `the-long-goodbye-live` is live sports commentary on a small moment at home, `the-coin-that-came-back` follows one thing from hand to hand, `you-will-miss-one` is a game with two pictures, `auction-of-five-minutes` sells what money cannot buy, `museum-of-the-year-2126` explains today's things in a hundred years, `storm-in-the-kitchen` is a weather report about one family, `a-call-from-yourself` is a call from many years later, `recipe-for-a-friend` is a cooking recipe for a feeling, `meeting-at-two-am` is an office meeting inside a body that cannot sleep, and `one-too-many-in-the-dark` is a power cut.
+- **Only eyes in the dark.** The new scene `dark` shows pairs of eyes on a black picture, and the light can go on at the end.
+- **A series in a template** (#215). `series` now also works for a template that is filled with words, in `create()` and `produce()`. The people of the series play its roles, the main one first, and its places and style are those of the series. A host needs no code for this. What a person chose in `change` still wins. If you already put the series onto the roles with `change.characters`, those roles stay as you set them.
 - **The Ramayana as a series of twelve films.** Ten new parts, each in English and Hindi, join `ramayana-sandals` (part 3) and `ramayana-who-will-jump` (part 7): `ramayana-two-promises`, `ramayana-forest-is-home`, `ramayana-golden-deer`, `ramayana-jatayu`, `ramayana-friendship`, `ramayana-burning-tail`, `ramayana-shelter`, `ramayana-mountain`, `ramayana-last-arrow` and `ramayana-homecoming`. They follow Valmiki, tell one feeling each, and show nobody hurt. The first words of `idea` say which part a film is.
 
 ## 2.37.0

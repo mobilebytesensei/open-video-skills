@@ -569,6 +569,26 @@
   "ramayana-last-arrow": {"kind": "devotional", "also": ["story"], "title": {"hi": "जीत के बाद"}},
   "ramayana-last-arrow-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "After the Victory"}},
   "ramayana-homecoming": {"kind": "devotional", "also": ["story"], "title": {"hi": "चौदह साल की आख़िरी शाम"}},
-  "ramayana-homecoming-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Last Evening of Fourteen Years"}}
+  "ramayana-homecoming-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Last Evening of Fourteen Years"}},
+  "the-long-goodbye-live": {"kind": "comedy", "title": {"hi": "लंबी विदाई, लाइव"}},
+  "the-long-goodbye-live-hi": {"kind": "comedy", "title": {"en": "The Long Goodbye, Live"}},
+  "the-coin-that-came-back": {"kind": "story", "also": ["kids"], "title": {"hi": "वो सिक्का जो लौट आया"}},
+  "the-coin-that-came-back-hi": {"kind": "story", "also": ["kids"], "title": {"en": "The Coin That Came Back"}},
+  "you-will-miss-one": {"kind": "quiz", "also": ["kids"], "title": {"hi": "एक तो छूट ही जाएगा"}},
+  "you-will-miss-one-hi": {"kind": "quiz", "also": ["kids"], "title": {"en": "You Will Miss One"}},
+  "auction-of-five-minutes": {"kind": "story", "title": {"hi": "पाँच मिनट की नीलामी"}},
+  "auction-of-five-minutes-hi": {"kind": "story", "title": {"en": "The Auction of Five Minutes"}},
+  "museum-of-the-year-2126": {"kind": "story", "title": {"hi": "साल 2126 का म्यूज़ियम"}},
+  "museum-of-the-year-2126-hi": {"kind": "story", "title": {"en": "Museum of the Year 2126"}},
+  "storm-in-the-kitchen": {"kind": "comedy", "title": {"hi": "रसोई में तूफ़ान"}},
+  "storm-in-the-kitchen-hi": {"kind": "comedy", "title": {"en": "Storm in the Kitchen"}},
+  "a-call-from-yourself": {"kind": "story", "title": {"hi": "ख़ुद का फ़ोन आया"}},
+  "a-call-from-yourself-hi": {"kind": "story", "title": {"en": "A Call from Yourself"}},
+  "recipe-for-a-friend": {"kind": "story", "also": ["kids"], "title": {"hi": "दोस्ती की रेसिपी"}},
+  "recipe-for-a-friend-hi": {"kind": "story", "also": ["kids"], "title": {"en": "Recipe for a Friend"}},
+  "one-too-many-in-the-dark": {"kind": "comedy", "title": {"hi": "अँधेरे में एक ज़्यादा"}},
+  "one-too-many-in-the-dark-hi": {"kind": "comedy", "title": {"en": "One Too Many in the Dark"}},
+  "meeting-at-two-am": {"kind": "comedy", "title": {"hi": "रात दो बजे की मीटिंग"}},
+  "meeting-at-two-am-hi": {"kind": "comedy", "title": {"en": "Meeting at Two a.m."}}
  }
 }

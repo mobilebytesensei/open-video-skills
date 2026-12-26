@@ -19,7 +19,7 @@
 //   --workers 4                   four browsers on this computer
 //   --fast                        the browser compresses the film itself, without a picture for each frame
 //   --frames dir --from 0 --to 299     only draw these frames into a folder, on any number of computers; then: --join dir
-//   --print fast|draft|good|best|off   how the 3D finishes (clay-3d, felt-3d, candy-glass ...) are drawn. A saved film gets fast, or good if it was made before 2.37.0. good is more careful and takes more than twice the time. A sheet and a preview get the quick picture
+//   --print fast|draft|good|best|off   how the 3D finishes (clay-3d, felt-3d, candy-glass ...) are drawn. A saved film gets good. fast takes less than half the time, but faces that are close can get rough edges. A sheet and a preview get the quick picture
 // Other options: --out name.mp4   --silent   --music-only (no voices in the sound)   --tracks folder (voice, music and effects as separate files)
 //   --pack folder (parts from outside, see GUIDE.md)   --font file.ttf (use it again for a second file)   --fonts folder (keep the fonts there, for work without a network)
 //   The words are also saved as captions, in an .srt and a .vtt file beside the video. The .vtt also says which release and template made the film.
