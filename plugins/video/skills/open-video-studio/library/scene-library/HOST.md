@@ -527,6 +527,14 @@ plan = remember(plan, 1, made);                               // when the person
 - `remember()` keeps up to 12 people, with look and voice. It also keeps the storyteller's voice, the font and the frame of the words. It also keeps how each film turned and ended, so that a new episode does it in another way.
 - `create()` completes and checks a part as it does with any story, so it also asks the model to plan it.
 
+**A series in a template.** Send `series` with a `template` and `words`, to `produce()` or `create()`, and you need no code of your own for the roles:
+
+- The first person of `series.cast` takes the main role. The others take the roles that speak, and then whoever is in two shots or more. A man, a woman or a child of the series comes first for a role of that kind, and an animal comes last for the role of a person. A thing that never speaks, such as a seed or a clock, stays.
+- The first of `series.homes` takes the main place, and the others take the other places. Without `homes` the template keeps its places. Style, captions, font, music and voices follow the series too.
+- What a person chose wins: `change.hero`, `change.characters`, `change.place`, and a character in `words` that is not the one of the sample.
+- `create()` tells the model who plays which role, so the words fit them. `made.source` already has the people in it: `fill(made.source, made.words, made.change)` makes the same film again.
+- A template that only shows drawings and text has no roles. Without `series` nothing changes.
+
 ## Pickers, labels and results
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. Let `steps()` choose what to show: see "Choose, in one order". Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
