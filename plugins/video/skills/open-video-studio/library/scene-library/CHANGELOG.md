@@ -7,6 +7,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 - **Two new kinds of films**, each in English and Hindi, with no change to the engine:
   - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
   - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
+- **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 80 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
 
 ## 2.31.0
 
