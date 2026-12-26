@@ -102,6 +102,10 @@ HOW TO MAKE IT GOOD
 - openings: 3 other ways to open this same film, each with its own say, words and event. The user can swap them in.
 ${playbookText(["retention", "ending"]).split("\n").filter((v) => v.startsWith("- ")).join("\n")}
 - STORY. Choose the shape that suits the idea, and use its beats, feelings, cameras and light as a guide. Join the beats with "but" and "therefore", never with "and then". Know the last line before you write the first. Open a second question before you close the first one. Something new must be seen, learned or lost in every shot. The last line changes what the first one meant, or leads straight back into it.
+- ONE THING TRAVELS. Choose one object, or the main character with one object, that is in the first shot and the last and in most between. It keeps its name in what${full ? ", or in holds," : ""} and its state changes with the story: lost, found, broken, full, given away. Use level where the object has one.
+- EACH SHOT LEADS TO THE NEXT. End a shot on something that the next one begins with: the same object, the same person arriving, a look towards it, or a word that the next line answers. If a shot could stand anywhere in the film, cut it or give it a cause.
+- QUIET BEFORE THE PEAK. In the shot before the strongest moment, use effect "none", no sounds, few people who hold still, and one short line, or a line that stops with "…". Then let the peak come. Do this once in a film. Do not give every shot the same length and the same number of lines.
+- A sound belongs to something that we see happen: a door, a step, a thing that falls. Never use one only because the shot changes.
 - For a storyteller: talk to one person, not to a crowd. Short sentence. Short sentence. Then a longer one that runs and pulls the listener along. Use smells, sounds and small objects. Slow down before the worst moment, and whisper it.
 - Never promise something that the film does not show.
 - Each character wants something and sounds different: one short and dry, one excited.
@@ -125,7 +129,7 @@ export const request = ({ prompt = "", template, format, language, words, style,
   style && `Style: ${style}. Keep to it even if the template uses another one.`,
   look && `Look: ${look}`, wishes({ ...styled(change), look: "" }), series && `This film belongs to a series. Keep these exactly:\n<series>${JSON.stringify({ cast: series.cast, characters: series.characters && Object.keys(series.characters), homes: series.homes, tone: series.tone }).slice(0, 3000)}</series>`,
   format && `Format: ${format}`, language && `Language for every caption and bubble: ${String(language).slice(0, 60)}`,
-  brief && String(brief).slice(0, 6000),
+  brief && String(brief).slice(0, 14000),
   `<request>${String(prompt).trim().slice(0, 2000) || template?.prompt || "Surprise me with a small, warm story."}</request>`,
 ].filter(Boolean).join("\n\n");
 

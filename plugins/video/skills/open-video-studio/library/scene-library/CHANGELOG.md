@@ -4,9 +4,28 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
+- **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
+- **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
+- `code` on every template in `catalogue.json` changes when its film changes.
+- A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
+- `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 - **Words for public pages, in English and Hindi.** Each style and each template in `catalogue.json` has `text`, with `about` (one sentence) and `long` (two or three sentences: what it looks like and what it is good for). A style also has `text.good_for` where some of its topics are tags of templates. The source is `texts.json`.
 - `about` of a style is now the same English sentence as `text.about.en`, written for a viewer.
 - The release stops when a style or a template has no text, or when a text speaks about files, previews or templates.
+
+## 2.33.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **Tell your own story.** `create({ prompt, story: true })` understands a rough story, completes and repairs it, and designs the film from it, with no template. The plan comes back as `story`, with what was added and what only the teller knows. A true story gets no made-up facts. A request of 40 words or more that tells a story gets this by itself, with one more question to the model; `story: false` switches it off. A finished script, also one from another AI, is read and repaired in the same way: good lines stay word for word, and `story.changed` lists the others. See "Somebody's own story" in `HOST.md`.
+- **A blueprint to copy.** `blueprint.json` in the release holds one short prompt, in English and Hindi, that a visitor gives to any AI. The answer comes back in a form that `create()` reads by itself. `readBlueprint()` checks a paste without a model, and gives the channel and its episodes. A story without the blueprint works as before.
+- **Every film says how it opens.** `create()` gives `hook`: the first line, what is plainly wrong with it, and other openings. A broken first line is sent back to the model once.
+- The rules for writing have a clearer method for the first line: enough for a guess, and one part held back.
+- New in `scene-host.js`: `understand`, `storyQuestion`, `checkStory`, `storyText`, `isStory` and `hookFaults`.
 
 ## 2.32.0
 

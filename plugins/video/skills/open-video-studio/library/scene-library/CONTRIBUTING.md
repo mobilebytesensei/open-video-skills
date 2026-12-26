@@ -10,9 +10,12 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/cast.js`, `world.js`, `more-props.js` | Characters and actions, places and effects, props as short drawings |
 | `engine/staging.js`, `info.js`, `look.js` | Acting and camera inside a shot, information on the screen, art styles |
 | `engine/new-looks.js`, `engine/sheru-*.js` | Eight more art styles; the family of Sheru Bhai with its places and its 3D scene (`engine/three.js` is a cut-down copy of three.js 0.188.0, MIT, loaded only when a film needs it) |
+| `engine/adopt.js`, `needs.js`, `adopt.mjs` | What a template asks of a website, and whether a website may take a release by itself |
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `blueprint.js` | The prompt that a visitor copies into any AI, and the reader of the answer |
+| `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `names.json` | The name of each thing and the order in which a person chooses, in English and Hindi. The catalogue, `NAMES.md` and the gallery read it. Change a word here and nowhere else |
@@ -40,6 +43,8 @@ Paste the last line of `check.mjs` into the pull request. If old films changed, 
 ## What may only grow
 
 These are a contract. Add to them, but never rename or remove without a new first number in the version: recipe fields, part ids, the fields of `host/host.schema.json`, the shape of `registry.json`, and the names that `engine/draw.js` exports. A part that needs a better name keeps the old one in `ALIASES` in `engine/version.js`.
+
+Websites take each release by themselves, so nobody there reads the change first. `check.mjs` compares `catalogue.json` with `dev`, and the release workflow compares the whole release with the last one. Both stop when something is gone. When a template or a choice asks something new of a website, such as a new type of input or a new way to choose, name it in `NEEDS` in `engine/adopt.js`. A scene says it in its own `needs`. Websites that cannot do it yet then leave it out.
 
 ## Rules for drawings
 
