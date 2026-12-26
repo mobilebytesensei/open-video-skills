@@ -3,6 +3,7 @@
 import { castVoices, lint, normalise, parts, plain, repair } from "./engine/draw.js";
 import { read, redoShot } from "./director.js";
 import { linesIn, mend } from "./mend.js";
+import { partsFor } from "./story-world.js";
 
 const text = { type: "string" }, object = (properties) => ({ type: "object", properties, required: Object.keys(properties), additionalProperties: false }), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -49,12 +50,12 @@ const DO = {
   music: "to is a MUSIC", style: "the art style of the whole film. to is a STYLE", captions: "how the spoken words look. to is a CAPTION STYLE or none", colour: "the accent colour, as #rrggbb",
   remove: "take a shot out", redo: "make the picture of one shot again, for a wish that nothing above can do. to says what should be different. It costs more, so use it last",
 };
-const lists = () => { const p = parts(), ids = (v) => v.map((q) => q.id ?? q); return { feeling: ids(p.feelings), action: p.actions, face: p.faces, character: ids(p.characters), place: ids(p.worlds), light: p.lights, effect: p.effects, camera: p.cameras, framing: p.framings, music: p.music, style: ids(p.looks), captions: [...ids(p.closed), "none"] }; };
+const lists = (p = parts()) => { const ids = (v) => v.map((q) => q.id ?? q); return { feeling: ids(p.feelings), action: p.actions, face: p.faces, character: ids(p.characters), place: ids(p.worlds), light: p.lights, effect: p.effects, camera: p.cameras, framing: p.framings, music: p.music, style: ids(p.looks), captions: [...ids(p.closed), "none"] }; };
 const WHOLE = ["title", "opening", "pace", "character", "music", "style", "captions", "colour"];
 
 /** The question that turns a note into changes. */
 export const reviseQuestion = (recipe, note, { shots } = {}) => {
-  const { film } = normalise(recipe), l = lists(), lines = linesIn(film);
+  const { film } = normalise(recipe), l = lists(partsFor({ text: [note, film.title], uses: [film] })), lines = linesIn(film);
   return { system: `You carry out the wish of somebody who watched a short animated film. You name the changes, and a program makes them.
 
 - Do what the note asks, all of it, and nothing else. Do not improve other things.
