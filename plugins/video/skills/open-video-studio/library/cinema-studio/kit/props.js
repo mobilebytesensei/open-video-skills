@@ -1,8 +1,10 @@
 // Things that people hold, give and wear in a story: weapons, a ring, a jewel, a blade of grass. Each is made here, in metres, with its grip at 0, 0, 0 and its length along y.
-import * as THREE from "three"; import { makeCrowd } from "./beasts/crowd.js"; import { merge, shape, surface, turned } from "./world.js"; import { paint } from "./surface.js";
+import * as THREE from "three"; import { makeCrowd } from "./beasts/crowd.js"; import { makeChariot } from "./chariot.js"; import { merge, shape, surface, turned } from "./world.js"; import { paint } from "./surface.js";
 const V = (...a) => new THREE.Vector3(...a), gold = () => surface("gold"), gem = (c, e = 0.5) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.05, clearcoat: 1, emissive: c, emissiveIntensity: e, specularIntensity: 1 }), steel = new THREE.MeshStandardMaterial({ color: "#c4ccd4", metalness: 1, roughness: 0.2 }), leather = new THREE.MeshStandardMaterial({ color: "#4a2414", roughness: 0.7 });
 const all = (...l) => { const g = new THREE.Group(); for (const [geo, mat] of l) { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m); } return g; }, tube = (pts, r, n = 60, k = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), n, r, k);
 export const PROPS = {
+  /** A chariot with its horses. place: where it is; drive: [0, metres a second], and it drives on the way it is turned. Riders: see FLOOR in chariot.js. */
+  chariot: (q) => { const c = makeChariot(q), g = new THREE.Group(); g.add(c); g.move = (t) => { const go = q.drive ? Math.hypot(...q.drive) : 0, s = Math.max(0, t - (q.at || 0)); c.position.set(0, 0, go * s); c.move(t, { go, far: go * s, pose: q.pose }); }; return g; },
   /** An army. What it takes: see makeCrowd in beasts/crowd.js. do: what it does. */
   crowd: (q) => { const o = makeCrowd({ detail: "far", ...q }), g = new THREE.Group(); g.add(o.group); g.move = (t) => o.set(t, { pose: q.pose || "stand", go: q.go, look: q.look, gather: q.gather }); return g; },
   /** A blade of grass. */

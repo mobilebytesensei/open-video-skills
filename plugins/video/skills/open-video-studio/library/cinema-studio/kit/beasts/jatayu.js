@@ -133,3 +133,4 @@ export const makeJatayu = ({ scale = 1, colours = {}, seed = 5, age = 1, feather
   out.spot = (name) => { const q = SPOTS[name]; if (!q) throw new Error(`Jatayu has no spot ${name}`); return s.carry(q[0], V(q[1], q[2], q[3])).multiplyScalar(scale); };
   return out.set(0);
 };
+export { between, JOINTS, PLUMES, PRIMARY, SHUT };
