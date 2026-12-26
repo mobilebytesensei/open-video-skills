@@ -6,6 +6,7 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Episode 4 of the Sheru Bhai series**, `sheru-episode-4`: Kaalu lost everything and still laughs. Sheru breaks one promise, and finds out why.
 - **The universe of the Gita and the Mahabharata.** 157 characters in natural proportions, 20 places, 41 things, 25 movements, 6 pieces of music, 7 sounds and 8 drawn scenes, such as the Universal Form, the wheel of soldiers and a verse on a palm leaf. All have the tag `epic`. The skill `gita-universe` says how to use them.
 - **A film directs itself.** `coverage: "cinema"`, `"reel"` or `"action"` in a film cuts each talk like an editor: the place, the speaker, closer on a strong line, over the shoulder, and the face that listens. Shots with their own framing or cuts keep them. Without `coverage` nothing changes.
 - **Thoughts, silence and voices over the picture.** A line of `talk` can have `thought: true` (heard, with a closed mouth) and `wait` (seconds of silence before it). A shot can have `teller`: the character who says the caption without being in the picture. A cut can have `after`: seconds after a line has begun.
