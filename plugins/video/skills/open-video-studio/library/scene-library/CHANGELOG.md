@@ -4,7 +4,9 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-Nothing yet.
+- **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
+- **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
+- New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
 
 ## 2.33.0
 

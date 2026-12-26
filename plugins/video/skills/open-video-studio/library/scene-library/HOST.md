@@ -93,7 +93,19 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 - **Two ways to write.** `mode: "words"`: the pictures stay, and every word is new. `made.words` and `made.source` fill your form: after a person changes a word, `fill(made.source, made.words)` makes the film again. `mode: "whole"`: the template's lines were its story, so the film is written new, in the way of `direct()`. `catalogue.json` says which one a template is, in `writes`.
 - **The skills** are plain text in `type-skills/<kind>.md`, and together in `type-skills.json`. Put one in your own system prompt when you write scripts yourself. `chooseQuestion()`, `writeQuestion()` and `checkWords()` are the steps of `create()`, for a host that wants its own order.
 - The system prompt is the same for all requests of one type, so prompt caching works.
-- A film with `problems` still plays. Show it with the list, or call `create()` again.
+- **Lines that break a rule are repaired before the film comes back.** The library finds a character who is told about instead of speaking ("Golu said…"), a line that is too long or was cut, a wrong script, and too many big words at the start. Only those lines are written again, with one small question, or two when the first did not help. A film with nothing wrong costs none.
+- **Your own rules go into `check`,** and are repaired in the same way:
+
+  ```js
+  const check = ({ title, lines }) => [
+    ...(title.split(" ").length > 10 ? [{ key: "title", text: "The title has more than 10 words" }] : []),
+    ...lines.flatMap((l, i) => (l.who < 0 ? [{ key: `line ${i + 1}`, text: "This is a dialogue. Let a character say it" }] : [])),
+  ];
+  const made = await create(input, { ask, films, kinds, skills, catalogue, check });
+  ```
+
+  `line 7` is `made.lines[6]`, and `title` and `open` are the title and the big words. A rule about something that the library does not have, such as a teaser text of your own, belongs in your own code. For a film that did not come from `create()`, call `mend(film, { ask, check, language })`.
+- A film with `problems` still plays. What is left there could not be repaired. Show it with the list, or call `create()` again. Do not throw the film away for it, except for the key `story`.
 
 ## Choose, in one order
 
