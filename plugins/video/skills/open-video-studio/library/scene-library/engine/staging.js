@@ -1,6 +1,6 @@
 // Acting and camera inside one shot: beats, pairs, framings and cuts. Everything is worked out from the time alone.
 import { clamp, ease, lerp, noise, seg } from "./stage.js";
-import { bodyOf } from "./cast.js";
+import { bodyOf, poseOf } from "./cast.js";
 
 export const FRAMINGS = ["auto", "wide", "full", "medium", "close", "extreme", "two", "over"];
 export const PAIRS = ["handshake", "hug", "highfive", "give", "chase", "argue", "comfort"];
@@ -8,7 +8,7 @@ export const PAIRS = ["handshake", "hug", "highfive", "give", "chase", "argue", 
 const SITTING = new Set(["idle", "talk", "tell", "think", "nod", "wave", "point", "laugh", "sad", "cry", "tired", "sleep", "surprised", "scared", "angry", "eat", "drink", "type", "call", "photo", "read", "give", "take", "clap", "facepalm", "namaste", "shiver", "yawn", "whisper", "shrug", "plead", "love", "hold", "proud", "cook"]);
 const GAP = { handshake: 250, highfive: 240, give: 250, hug: 118, comfort: 165, argue: 250 };
 /** When a beat, cut, pair or element starts: at a second, or when a spoken line starts. */
-export const startOf = (v, s, lines) => (v.line ? lines?.[v.line - 1]?.at ?? s.seconds * clamp((v.line - 1) / Math.max(1, s.talk.length || 1)) : v.at);
+export const startOf = (v, s, lines) => (v.line ? (lines?.[v.line - 1]?.at ?? s.seconds * clamp((v.line - 1) / Math.max(1, s.talk.length || 1))) + (v.after || 0) : v.at);
 
 /** Where everyone is and what they do at second t. `people` comes from place() and is changed. */
 export const act = (people, s, t, film, e, lines) => {
@@ -41,9 +41,9 @@ export const lookAt = (want, q, people, s, e) => { if (!want) return undefined; 
 const framed = (f, people, s, film, e, speaker) => {
   if (f.framing === "auto") return null; const floor = e.G + 52, prop = /^prop(\d)$/.exec(f.focus || "")?.[1], chosen = prop ? null : people[(+f.focus || (speaker >= 0 ? speaker + 1 : 1)) - 1] || people[0]; if (f.framing === "wide") return { x: e.W / 2, y: e.H / 2, zoom: 0.94 };
   const thing = prop && s.props[prop - 1]; if (!chosen && !thing) return { x: e.W / 2, y: e.H / 2, zoom: 1.1 }; const body = chosen && bodyOf(film, chosen.a.who), h = body ? body.height * chosen.p.scale : 170 * (thing.size === "big" ? 1.35 : thing.size === "small" ? 0.7 : 1), x = chosen ? chosen.p.x : thing.x / 100 * e.W, foot = floor + (chosen ? chosen.p.y + (chosen.p.near || 0) - (body.floats ? 70 * chosen.p.scale : 0) : thing.place === "air" ? -e.G * 0.42 : 0), wide = 190 * (chosen?.p.scale || 1);
-  const shape = { full: [0.62, 1, 0.5], medium: [0.62, 0.66, 0.7], close: [0.5, 0.42, 0.74], extreme: [0.62, 0.26, 0.72], over: [0.6, 0.62, 0.7], two: [0.5, 1, 0.5] }[f.framing]; let zoom = Math.min((e.H * shape[0]) / (h * shape[1]), (e.W * (f.framing === "extreme" ? 1.25 : f.framing === "close" ? 0.92 : 0.74)) / wide, 5), cx = x;
-  if (f.framing === "two" && people.length > 1) { const other = people.find((q) => q !== chosen && Math.abs(q.p.x - x) > 1) || people[1], left = Math.min(x, other.p.x) - 130, right = Math.max(x, other.p.x) + 130; cx = (left + right) / 2; zoom = clamp(e.W * 0.95 / (right - left), 0.9, 1.9); } if (f.framing === "full") zoom = clamp(zoom, 0.9, 1.9);
-  if (f.framing === "over") cx += e.W * 0.1 / zoom * -(chosen.p.dir || 1); return { x: cx, y: Math.min(foot - h * shape[2] + (f.framing === "two" ? -20 : 0), e.H - e.H / 2 / zoom + 90), zoom };
+  const shape = { full: [0.62, 1, 0.5], medium: [0.62, 0.66, 0.7], close: [0.5, 0.42, 0.74], extreme: [0.62, 0.26, 0.72], over: [0.6, 0.62, 0.7], two: [0.5, 1, 0.5] }[f.framing], sunk = body?.sinks ? body.sinks(poseOf(body, { action: chosen.p.action, t: chosen.p.local ?? 0, seed: chosen.i + 1 }).p) * chosen.p.scale : 0, own = body?.frame?.[f.framing] || (body?.epic && f.framing === "over" && [0.66, 0.5, 0.78]) || shape; let zoom = Math.min((e.H * own[0]) / (h * own[1]), (e.W * (f.framing === "extreme" ? 1.25 : f.framing === "close" ? 0.92 : 0.74)) / wide, 5), cx = x;
+  if (f.framing === "two" && people.length > 1) { const other = people.find((q) => q !== chosen && Math.abs(q.p.x - x) > 1) || people[1], left = Math.min(x, other.p.x) - 130, right = Math.max(x, other.p.x) + 130; cx = (left + right) / 2; zoom = clamp(e.W * 0.95 / (right - left), 0.9, 1.9); if (body?.epic) { const all = [chosen, other].map((q) => { const b = bodyOf(film, q.a.who); return b.height * q.p.scale - (b.sinks ? b.sinks(poseOf(b, { action: q.p.action, t: q.p.local ?? 0, seed: q.i + 1 }).p) * q.p.scale : 0); }), top = Math.max(...all); zoom = Math.max(0.9, Math.min(zoom, e.H * 0.84 / top)); return { x: cx, y: Math.min(foot - top / 2 - 20, e.H - e.H / 2 / zoom + 90), zoom }; } } if (f.framing === "full") zoom = clamp(zoom, 0.9, 1.9);
+  if (f.framing === "over") cx += e.W * 0.1 / zoom * -(chosen.p.dir || 1); return { x: cx, y: Math.min(foot - h * own[2] + sunk * (["full", "two"].includes(f.framing) ? 0.5 : 1) + (f.framing === "two" ? -20 : 0), e.H - e.H / 2 / zoom + 90), zoom };
 };
 /** The framing that is on at second t: the shot's own, a cut, or the automatic cuts of the camera "scene". */
 export const cutAt = (s, t, lines) => {
