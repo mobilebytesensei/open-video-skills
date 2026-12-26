@@ -7,13 +7,16 @@ export default ({ stage }, body) => {
   /** Points along a soft curve, in the form that `tube` reads: [x, y, angle, part of the way]. */
   const along = (a, b, d, e, n = 24) => { const v = Array.from({ length: n + 1 }, (_, i) => { const u = i / n, w = 1 - u; return [0, 1].map((j) => w * w * w * a[j] + 3 * w * w * u * b[j] + 3 * w * u * u * d[j] + u * u * u * e[j]).concat(u); }); return v.map(([x, y, u], i) => { const p = v[Math.max(0, i - 1)], q = v[Math.min(n, i + 1)]; return [x, y, Math.atan2(q[1] - p[1], q[0] - p[0]), u]; }); };
 
+  /** Says what a hook is, so that the 3D styles can build a true model for it. */
+  const solid = (what, hook) => Object.assign(hook, { solid: what });
+
   // ---- Vanaras ----
   /** The tail of a Vanara. up: how high its end stands. It follows the steps and the wind. burn: a flame at its end. */
-  const tail = ({ colour, up = 1, burn, side = -1 } = {}) => ({ c, k, p, q, hip, HW, T, L, wind, walk, stride }) => {
+  const tail = ({ colour, up = 1, burn, side = -1 } = {}) => solid({ tail: { colour, up, burn, side } }, ({ c, k, p, q, hip, HW, T, L, wind, walk, stride }) => {
     const s = side, w = wind * 14 + walk * Math.sin(stride) * 18, y = hip + 26, floor = (v) => Math.min(v, -L * 0.5), end = [s * (HW + T * 0.25) + w * 1.6, y - T * 0.2 * up], v = along([s * HW * 0.3, floor(y)], [s * (HW + T * 0.2), floor(y + T * 0.2)], [s * (HW + T * 0.42) + w, y - T * 0.02], end), fur = colour || q.skin;
     tube(c, k, v, [L * 0.42, L * 0.38, L * 0.34, L * 0.32, L * 0.4], fur, { size: 50 }); shape(c, k, [[-26, 10], [-18, -22], [0, -46], [18, -22], [26, 10], [0, 26]].map(([a, b]) => [end[0] + a * L / 34, end[1] + b * L / 34]), mix(fur, "#fff0d0", 0.3), { size: 40 });
     if (burn) { const f = Math.sin(p.time * 11) * 7; glow(c, end[0], end[1] - 40, 190, "#ff8a2c", 0.6); shape(c, k, [[-34, 18], [-30, -36], [-8 + f, -112], [14, -66], [34 - f, -90], [38, -20], [26, 22]].map(([a, b]) => [end[0] + a, end[1] + b]), "#f0702c", { size: 80 }); fillOf(c, k, [[-16, 12], [-14, -24], [2 + f, -70], [18, -24], [14, 12]].map(([a, b]) => [end[0] + a, end[1] + b]), "#ffd84a"); }
-  };
+  });
   /** Longer fur on the cheeks, for an older or a wilder Vanara. */
   const cheeks = (colour) => ({ c, k }) => { for (const s of [-1, 1]) shape(c, k, [[s * 52, -30], [s * 92, -20], [s * 82, 4], [s * 100, 22], [s * 82, 36], [s * 88, 60], [s * 60, 62], [s * 38, 78], [s * 34, 40]], colour, { size: 60 }); };
 
@@ -56,8 +59,9 @@ export default ({ stage }, body) => {
       at(c, end[0], end[1], s * (0.22 + (a + 1.2) * 0.5), 0.72, 0.72, () => art[HELD[i]](c, k, p.time));
       tube(c, k, v, [A * 0.9, A * 0.84, A * 0.62, A * 0.6, A * 0.42], skin, { size: 40 }); tube(c, k, v, [A * 0.9, A * 0.84, A * 0.62, A * 0.6, A * 0.42], GOLD, { from: 0.84, to: 0.93, grow: 2.4, flat: true }); shape(c, k, [[-15, -13], [6, -18], [19, -6], [18, 10], [4, 17], [-14, 12]].map(([x, y]) => [end[0] + x, end[1] + y]), skin, { size: 20 }); }
   };
+  solid({ heads: { left: 4, right: 5 } }, tenHeads); solid({ arms: { pairs: 9, held: HELD.map((n) => (c) => art[n](c, (v) => v, 0)) } }, manyArms);
   /** Two curved horns, for some of the Rakshasas. */
-  const horns = (colour = "#e8d8b8") => ({ c, k }) => { for (const s of [-1, 1]) shape(c, k, [[s * 38, -66], [s * 58, -58], [s * 86, -84], [s * 88, -128], [s * 78, -112], [s * 62, -96], [s * 42, -88]], colour, { size: 36, detail: () => { for (let i = 0; i < 3; i++) line(c, k, mix(colour, NIGHT, 0.34), 2.6, () => { c.moveTo(s * (50 + i * 12), -92 - i * 6); c.lineTo(s * (62 + i * 11), -70 - i * 9); }); } }); };
+  const horns = (colour = "#e8d8b8") => solid({ horns: { colour } }, ({ c, k }) => { for (const s of [-1, 1]) shape(c, k, [[s * 38, -66], [s * 58, -58], [s * 86, -84], [s * 88, -128], [s * 78, -112], [s * 62, -96], [s * 42, -88]], colour, { size: 36, detail: () => { for (let i = 0; i < 3; i++) line(c, k, mix(colour, NIGHT, 0.34), 2.6, () => { c.moveTo(s * (50 + i * 12), -92 - i * 6); c.lineTo(s * (62 + i * 11), -70 - i * 9); }); } }); });
 
   // ---- The great birds ----
   /** One wing from the shoulder. spread: 0 folded, 1 wide open. Feathers in three rows. */
@@ -68,7 +72,7 @@ export default ({ stage }, body) => {
     shape(c, k, [[-0.05, 0.1], [0.02, -0.1], [0.2 * spread + 0.06, -0.24 * spread - 0.05], [0.42 * spread + 0.07, -0.29 * spread], [0.44 * spread + 0.08, -0.16 * spread + 0.08], [0.2 * spread + 0.08, 0.06 + 0.2 * (1 - spread)], [0.05, 0.3 - 0.1 * spread]].map(([x, y]) => [s * x * size, y * size]), cover, { size: 80, detail: () => { for (let i = 0; i < 12; i++) { const x = s * size * (0.02 + hash(i * 3) * 0.36 * spread + 0.04), y = size * (-0.2 * spread * hash(i * 3) + hash(i * 7) * 0.12); line(c, k, mix(cover, i % 2 ? "#ffffff" : NIGHT, 0.24), 3, () => c.arc(x, y, size * 0.03, 0.3, PI - 0.3)); } } }); };
   const mixOf = (a, b, u) => a + (b - a) * u, spreadOf = (p) => clamp(Math.max((Math.abs(p.right[0]) - 0.74) / 0.36, (0.1 - p.right[1]) / 0.5, (0.1 - p.left[1]) / 0.6));
   /** Wings behind a person, such as Garuda. They open when the arms go up, and beat in flight. */
-  const wings = (tones, always = 0.62) => ({ c, k, p, shoulder, body: b, SW, T }) => { const open = Math.max(always, spreadOf(p)), beat = p.y < -90 ? Math.sin(p.time * 5) * 0.42 : Math.sin(p.time * 0.9) * 0.05; for (const s of [-1, 1]) at(c, s * SW * 0.42, shoulder + b * 0.3, s * beat, 1, 1, () => wing(c, k, s, open, T * 0.62, tones, beat)); };
+  const wings = (tones, always = 0.62) => solid({ wings: { tones, always } }, ({ c, k, p, shoulder, body: b, SW, T }) => { const open = Math.max(always, spreadOf(p)), beat = p.y < -90 ? Math.sin(p.time * 5) * 0.42 : Math.sin(p.time * 0.9) * 0.05; for (const s of [-1, 1]) at(c, s * SW * 0.42, shoulder + b * 0.3, s * beat, 1, 1, () => wing(c, k, s, open, T * 0.62, tones, beat)); });
   /** A vulture as large as a man, old and wise. It speaks with its beak. */
   const vulture = ({ label, tall, coat, collar, skin, old, tags = [], short }) => {
     const T = tall * 4, tones = [coat, mix(coat, "#e8d8b8", 0.18), mix(coat, NIGHT, 0.34)];
