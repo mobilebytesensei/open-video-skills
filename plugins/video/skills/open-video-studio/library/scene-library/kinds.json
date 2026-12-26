@@ -569,6 +569,26 @@
   "one-too-many-in-the-dark": {"kind": "comedy", "title": {"hi": "अँधेरे में एक ज़्यादा"}},
   "one-too-many-in-the-dark-hi": {"kind": "comedy", "title": {"en": "One Too Many in the Dark"}},
   "meeting-at-two-am": {"kind": "comedy", "title": {"hi": "रात दो बजे की मीटिंग"}},
-  "meeting-at-two-am-hi": {"kind": "comedy", "title": {"en": "Meeting at Two a.m."}}
+  "meeting-at-two-am-hi": {"kind": "comedy", "title": {"en": "Meeting at Two a.m."}},
+  "ramayana-two-promises": {"kind": "devotional", "also": ["story"], "title": {"hi": "दो वरदान"}},
+  "ramayana-two-promises-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "Two Promises"}},
+  "ramayana-forest-is-home": {"kind": "devotional", "also": ["story"], "title": {"hi": "जहाँ आप, वहीं अयोध्या"}},
+  "ramayana-forest-is-home-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "Where You Are Is Home"}},
+  "ramayana-golden-deer": {"kind": "devotional", "also": ["story"], "title": {"hi": "सोने का हिरन"}},
+  "ramayana-golden-deer-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Golden Deer"}},
+  "ramayana-jatayu": {"kind": "devotional", "also": ["story"], "title": {"hi": "जटायु की आख़िरी उड़ान"}},
+  "ramayana-jatayu-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Last Flight of Jatayu"}},
+  "ramayana-friendship": {"kind": "devotional", "also": ["story"], "title": {"hi": "अग्नि की मित्रता"}},
+  "ramayana-friendship-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "Friends by the Fire"}},
+  "ramayana-burning-tail": {"kind": "devotional", "also": ["story"], "title": {"hi": "ठंडी आग"}},
+  "ramayana-burning-tail-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Cool Fire"}},
+  "ramayana-shelter": {"kind": "devotional", "also": ["story"], "title": {"hi": "शत्रु का भाई"}},
+  "ramayana-shelter-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Enemy's Brother"}},
+  "ramayana-mountain": {"kind": "devotional", "also": ["story", "motivation"], "title": {"hi": "पहाड़ उठा लाए"}},
+  "ramayana-mountain-hi": {"kind": "devotional", "also": ["story", "motivation"], "title": {"en": "He Brought the Mountain"}},
+  "ramayana-last-arrow": {"kind": "devotional", "also": ["story"], "title": {"hi": "जीत के बाद"}},
+  "ramayana-last-arrow-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "After the Victory"}},
+  "ramayana-homecoming": {"kind": "devotional", "also": ["story"], "title": {"hi": "चौदह साल की आख़िरी शाम"}},
+  "ramayana-homecoming-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Last Evening of Fourteen Years"}}
  }
 }

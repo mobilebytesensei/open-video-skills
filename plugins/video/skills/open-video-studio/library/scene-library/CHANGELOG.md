@@ -19,6 +19,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
 - **Ask once, and pay less for what can wait** (#188). `keepAnswers(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
 - Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
+- **The Ramayana as a series of twelve films.** Ten new parts, each in English and Hindi, join `ramayana-sandals` (part 3) and `ramayana-who-will-jump` (part 7): `ramayana-two-promises`, `ramayana-forest-is-home`, `ramayana-golden-deer`, `ramayana-jatayu`, `ramayana-friendship`, `ramayana-burning-tail`, `ramayana-shelter`, `ramayana-mountain`, `ramayana-last-arrow` and `ramayana-homecoming`. They follow Valmiki, tell one feeling each, and show nobody hurt. The first words of `idea` say which part a film is.
 
 ## 2.37.0
 
