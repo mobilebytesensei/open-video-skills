@@ -6,6 +6,10 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Hooks for launch films, sacred stories and long films** (#193). A launch film and an advert open with the viewer's day, not with "Introducing ...", and a price or a claim that the request does not have is found and written again. In a story that is holy to people, bait and a reward for sharing are found. All of these checks are code. A model is asked only when a line has to change.
+- **A plan of chapters for any length:** `chapterPlan(900)` says how many chapters a film of 15 minutes has, what each one is for, and how often something new has to come. `create()` uses it for films over 150 seconds.
+- **`watchCheck(film)`** reads any film and finds chapters without a question, and stretches where nothing new happens. `made.watch` has the result for each new film.
+- New in `scene-host.js`: `KIND_HOOKS`, `kindRules`, `kindLineFaults`, `kindFaults`, `chapterPlan`, `chapterText` and `watchCheck`. `LEVELS` has one more level, `chapter`.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` are now a little smaller and stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
