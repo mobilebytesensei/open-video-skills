@@ -4,6 +4,8 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
+- **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
+- A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 80 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
 
 ## 2.32.0
