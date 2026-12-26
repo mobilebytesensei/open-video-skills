@@ -2,7 +2,7 @@
 import { createServer } from "node:http"; import { existsSync, readFileSync, statSync } from "node:fs"; import { dirname, extname, join, resolve, sep } from "node:path"; import { fileURLToPath } from "node:url";
 import { chromiumOf } from "../scene-library/browser.mjs"; import { HOME, install } from "./setup.mjs";
 export const root = dirname(fileURLToPath(import.meta.url));
-const TYPES = { ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".html": "text/html" };
+const TYPES = { ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".html": "text/html", ".txt": "text/plain; charset=utf-8" };
 const PAGE = `<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><script type="importmap">{"imports":{"three":"/home/three/build/three.module.js"}}</script><canvas id=c></canvas>`;
 /** folders: { name: path } are served beside the kit, for example the folder of a film. */
 export const open = async (folders = {}) => {

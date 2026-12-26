@@ -38,9 +38,13 @@ export const POSES = {
   archer: { hips: 0.93, feet: { L: [0.04, 0.34, 0, 0.1, 0], R: [0.12, -0.28, 0, 1.0, 0] }, lean: [0.0, 0.0, -0.03, 0], twist: -0.75 }, lunge: { hips: 0.82, feet: { L: [0.12, 0.42, 0, 0.1, 0], R: [0.14, -0.45, 0, 0.6, 0.35] }, lean: [0.15, 0.05, 0, -0.1] }, leap: { hips: 1.02, feet: { L: [0.1, -0.1, 0.25, 0, 0.9], R: [0.12, -0.4, 0.4, 0, 1.2] }, lean: [0.25, 0, -0.1, -0.25] }, soar: { hips: 1, tilt: 1.38, feet: { L: [0.07, -0.05, 0.0, 0, 1.3], R: [0.09, 0.05, 0.14, 0, 1.3] }, lean: [0, -0.1, -0.18, -0.5] }, lie: { hips: 0.13, tilt: -1.5, feet: { L: [0.1, 0.03, 0, 0.2, 0.5], R: [0.12, 0, 0, 0.3, 0.5] }, lean: [0, 0, 0.05, 0.12] }, float: { hips: 1, feet: { L: [0.06, 0, 0.04, 0.1, 0.6], R: [0.07, -0.06, 0.08, 0.15, 0.7] }, lean: [0, 0, -0.03, 0] },
 };
 
-const keys = (list, t, soft) => { // [[time, value], ...] -> the two values around t and how far between them
+export const keys = (list, t, soft) => { // [[time, value], ...] -> the two values around t and how far between them
   let i = -1; while (i + 1 < list.length && list[i + 1].at <= t) i++; if (i < 0) return [list[0], list[0], 1]; const k = list[i], p = list[i - 1] || k; return [p, k, p === k ? 1 : ease((t - k.at) / (k.for ?? soft))]; };
 
+/** The way of somebody on the ground, from the moves with place, glide and go. k: how long the legs are; 1 is a person of 1.75 m. */
+export const wayOf = (all, k = 1) => {
+  const path = []; let here = V(0, 0, 0); for (const m of all) { if (m.place) { here = V(m.place[0], 0, m.place[1]); path.push({ at: m.at, kind: "place", p: here.clone() }); } if (m.glide) { const to = V(m.glide[0], 0, m.glide[1]); path.push({ at: m.at, kind: "glide", a: here.clone(), b: to, seconds: m.for || 2, even: m.even }); here = to.clone(); } if (m.go) { const pts = (Array.isArray(m.go[0]) ? m.go : [m.go]).map((q) => V(q[0], 0, q[1])), curve = new THREE.CatmullRomCurve3([here.clone(), ...pts], false, "centripetal"), long = curve.getLength(), speed = m.run ? 3.4 : 1.15; path.push({ at: m.at, kind: "go", curve, long, seconds: m.for || long / (speed * k) + 0.4, run: m.run, back: m.back, steps: Math.max(1, Math.round(long / ((m.run ? 1.15 : 0.62) * k))) }); here = pts.at(-1).clone(); } } return path;
+};
 export class Actor {
   /**
    * moves: the part of this person, in seconds: [{ at, ... }] with any of
@@ -59,8 +63,8 @@ export class Actor {
     const pick = (key, first) => { const l = all.filter((m) => m[key] !== undefined); return l.length && l[0].at <= 0 ? l : [{ at: -9, ...first }, ...l]; }; this.poses = pick("stand", { stand: "stand" }); this.looks = pick("look", { look: "ahead" }); this.feels = pick("feel", { feel: "plain", power: 1 }); this.lifts = pick("lift", { lift: 0 }); this.sizes = pick("grow", { grow: 1 });
     this.hand = {}; for (const s of "LR") this.hand[s] = [{ at: -9, hands: "rest" }, ...all.filter((m) => m.hands && (HANDS[m.hands] || (() => { throw new Error(`There is no hand gesture ${m.hands}`); })()) && ((m.hand || HANDS[m.hands].one || "both") === "both" || (m.hand || HANDS[m.hands].one) === s))];
     // The way on the ground
-    this.path = []; let here = V(0, 0, 0), face = 0; for (const m of all) { if (m.place) { here = V(m.place[0], 0, m.place[1]); this.path.push({ at: m.at, kind: "place", p: here.clone() }); } if (typeof m.turn === "number") face = m.turn; if (m.glide) { const to = V(m.glide[0], 0, m.glide[1]); this.path.push({ at: m.at, kind: "glide", a: here.clone(), b: to, seconds: m.for || 2, even: m.even }); here = to.clone(); } if (m.go) { const pts = (Array.isArray(m.go[0]) ? m.go : [m.go]).map((q) => V(q[0], 0, q[1])), curve = new THREE.CatmullRomCurve3([here.clone(), ...pts], false, "centripetal"), long = curve.getLength(), speed = m.run ? 3.4 : 1.15; this.path.push({ at: m.at, kind: "go", curve, long, seconds: m.for || long / (speed * this.k) + 0.4, run: m.run, back: m.back, steps: Math.max(1, Math.round(long / ((m.run ? 1.15 : 0.62) * this.k))) }); here = pts.at(-1).clone(); } }
-    this.turns = pick("turn", { turn: 0 }); void face;
+    this.path = wayOf(all, this.k);
+    this.turns = pick("turn", { turn: 0 });
     // Measures at rest
     this.limbs = {}; for (const s of "LR") { const dir = (a, b) => r(b).clone().sub(r(a)).normalize(), side = r(`f21${s}`).clone().sub(r(`f51${s}`)), arm = dir(`arm${s}`, `fore${s}`), fore = dir(`fore${s}`, `hand${s}`), fingers = r(`f31${s}`).clone().sub(r(`hand${s}`)).normalize(), tip = f.bone(`f33${s}`).end.clone().sub(r(`f31${s}`)); let palm = fingers.clone().cross(side).normalize(); if (palm.dot(tip.addScaledVector(fingers, -tip.dot(fingers))) < 0) palm.negate(); const thigh = dir(`thigh${s}`, `shin${s}`), shin = dir(`shin${s}`, `foot${s}`);
       this.limbs[s] = { arm, fore, fingers, palm, side: side.normalize(), a: r(`arm${s}`).distanceTo(r(`fore${s}`)), b: r(`fore${s}`).distanceTo(r(`hand${s}`)), bend: V(0, 0, 1).addScaledVector(arm, -arm.z).normalize(), thigh, shin, c: r(`thigh${s}`).distanceTo(r(`shin${s}`)), d: r(`shin${s}`).distanceTo(r(`foot${s}`)), back: V(0, 0, -1).addScaledVector(thigh, thigh.z).normalize(), ankle: r(`foot${s}`).y }; }
