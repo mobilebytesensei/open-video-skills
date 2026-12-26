@@ -75636,6 +75636,13 @@
     "tags": [],
     "since": "2.0.0",
     "preview": "previews/parts/faces/smug.webp"
+   },
+   {
+    "id": "asleep",
+    "label": "Asleep",
+    "tags": [],
+    "since": "2.37.0",
+    "preview": "previews/parts/faces/asleep.webp"
    }
   ],
   "lights": [
@@ -75839,6 +75846,12 @@
     "about": "Over the listener's shoulder",
     "tags": [],
     "since": "2.0.0"
+   },
+   {
+    "id": "lying",
+    "label": "Lying",
+    "tags": [],
+    "since": "2.37.0"
    }
   ],
   "pairs": [
@@ -86823,7 +86836,8 @@
    "confused",
    "love",
    "laughing",
-   "smug"
+   "smug",
+   "asleep"
   ],
   "props": [
    "tree",
@@ -90250,7 +90264,8 @@
    "close",
    "extreme",
    "two",
-   "over"
+   "over",
+   "lying"
   ],
   "pairs": [
    "handshake",
