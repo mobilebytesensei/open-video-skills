@@ -138,7 +138,7 @@ If your application records a page frame by frame, use `open()`. It works the sa
 - `speech` sets the timing: an entry is a length in seconds, or `{ seconds, words, levels }` as in `recipe.schema.json`. Give one for each entry of `linesOf()`, in that order. Without `speech` the lengths are guessed, and a film with only written captions has no `lines`.
 - `film.lines` has `start` and `end` in seconds of the film. `film.cues` has `at`, `sound`, `volume` and `sample`, a path in the release. A cue with `loop` is a quiet background for the whole film: repeat it.
 - Fonts come from `assets`, and nothing is loaded from any other address. There is no font file for Korean, Japanese or Chinese letters, so `ready` rejects there. Emoji come from the computer that draws.
-- A template with a `picture` input needs a real address for it.
+- A template with a `picture` input needs a real address for it: `https://…`, with CORS allowed for your page, or the picture itself as `data:image/…`.
 - To put everything into one page, pass the template itself as above, and put the engine inside a `<script>`.
 
 ## A script, laid out scene by scene
