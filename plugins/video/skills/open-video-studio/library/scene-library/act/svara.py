@@ -135,7 +135,7 @@ class Voice:
         pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); sf.write(base + ".wav", x, 24000)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".wav", "-af", f"rubberband=tempo={pace:.3f}:pitch={pitch:.3f}", "-ar", "24000", "-ac", "1", "-b:a", "96k", base + ".mp3"], check=True); os.remove(base + ".wav")
         seconds = len(x) / 24000 / pace; when = times(shown, [(q, a / pace, b / pace) for q, a, b in words], seconds)
-        return {"made": MADE, "voice": voice, "tag": tag or "", "text": l["text"], "heard": heard, "wrong": round(w, 3), "seconds": round(seconds, 3), "words": when, "mouth": mouth(shown, when, seconds) if code in ("hi", "mr", "ne", "bho", "mag", "hne", "mai", "sa") else None}
+        return {"made": MADE, "cut": True, "voice": voice, "tag": tag or "", "text": l["text"], "heard": heard, "wrong": round(w, 3), "seconds": round(seconds, 3), "words": when, "mouth": mouth(shown, when, seconds) if code in ("hi", "mr", "ne", "bho", "mag", "hne", "mai", "sa") else None}
 def serve(takes):
     """Reads one line of JSON at a time: { id, text, language, feel, power, pitch, pace, sex, name }. Answers { id, audio (mp3 as base64), words, mouth, wrong } or { id, error }."""
     import base64, tempfile, zlib
@@ -153,7 +153,7 @@ if __name__ == "__main__":
     part, parts = map(int, o.part.split("/")); os.makedirs(o.out, exist_ok=True); lines = json.load(open(o.lines)); todo = []
     for l in lines:
         old = o.have and os.path.join(o.have, l["key"] + ".json")
-        if old and os.path.exists(old) and (done := json.load(open(old))).get("made") == MADE and done["wrong"] <= 0.25:
+        if old and os.path.exists(old) and (done := json.load(open(old))).get("made") == MADE and (done.get("cut") or done["wrong"] <= 0.1):  # the first recordings could not cut a repeated sentence
             if part == 1 and not o.count: [shutil.copy(os.path.join(o.have, f"{l['key']}.{e}"), o.out) for e in ("json", "mp3")]
         else: todo.append(l)
     todo.sort(key=lambda l: (-len(l["text"]), l["key"])); todo = todo[part - 1::parts]; print(f"{len(todo)} lines to record in part {part} of {parts}")
