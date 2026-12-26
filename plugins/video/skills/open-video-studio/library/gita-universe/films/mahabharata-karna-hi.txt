@@ -1,0 +1,24 @@
+title: जिसे माँ ने छोड़ दिया
+language: hi
+music: raga-grief
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// महाभारत, उद्योग पर्व: नदी के तट पर कुन्ती और कर्ण
+== ganga-ghat | sunset
+@ karna 34 sad, kunti 70 plead
+[close karna push-in]
+~ माँ आई तो सही… पर युद्ध से *ठीक* पहले।
+KUNTI (crying): कर्ण… तुम सारथी के पुत्र नहीं हो। तुम *मेरे* पुत्र हो।
+KARNA (thinks, sad): यही सुनने के लिए मैंने पूरा *जीवन* प्रतीक्षा की।
+KARNA (sad, idle): नदी में बहती एक टोकरी, और उसमें एक बच्चा। क्या आपने मुझे *ढूँढा* था, माँ?
+KUNTI (desperate): मैं बहुत छोटी थी। *डर* गई थी। घर चलो, अपने पाँच भाइयों के पास!
+KARNA (thinks, tender): जब मेरा कोई नाम नहीं था, तब राधा ने मुझे खिलाया। *वही* मेरी माँ हैं।
+KARNA (proud, idle): युद्ध की घड़ी में मैं अपने मित्र को *नहीं* छोड़ूँगा।
+KARNA (tender, bless): पर एक वचन देता हूँ। आपके *पाँच* पुत्र सदा रहेंगे।
+KUNTI (sad): पाँच? अर्जुन के साथ… या *तुम्हारे* साथ?
+KARNA (sad, wait 1): हम दोनों में से एक के साथ, माँ।
+[wide pull-back]
+> karna look-far sad, kunti cry | 3.4
+~ उसने सब कुछ *दान* कर दिया। यह भी।

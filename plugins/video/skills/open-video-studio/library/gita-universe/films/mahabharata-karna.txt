@@ -1,0 +1,24 @@
+title: The son she gave away
+language: en
+music: raga-grief
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// Mahabharata, Udyoga Parva: Kunti speaks to Karna by the river
+== ganga-ghat | sunset
+@ karna 34 sad, kunti 70 plead
+[close karna push-in]
+~ His mother came to him at last. Just *before* the war.
+KUNTI (crying): Karna… you are not the driver's son. You are *mine*.
+KARNA (thinks, sad): I have waited for these words all my *life*.
+KARNA (sad, idle): A child in a basket, on a river. Did you *look* for me, mother?
+KUNTI (desperate): I was a girl. I was *afraid*. Come home, to your five brothers!
+KARNA (thinks, tender): Radha fed me when I had no name. *She* is my mother.
+KARNA (proud, idle): I will not leave my friend on the eve of war.
+KARNA (tender, bless): But hear my gift. You will *always* have five sons.
+KUNTI (sad): Five? With Arjuna… or with *you*?
+KARNA (sad, wait 1): With one of us, mother.
+[wide pull-back]
+> karna look-far sad, kunti cry | 3.4
+~ He gave *everything* away. Even this.

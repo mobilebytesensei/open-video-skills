@@ -1,0 +1,28 @@
+title: विश्वरूप
+language: hi
+music: raga-wonder
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// 11.3, 11.4, 11.8, 11.12, 11.28, 11.32, 11.33, 11.45, 11.50
+== gita-chariot-deck | sunset
+@ arjuna 68 plead, krishna 32 listen
+[close arjuna push-in]
+ARJUNA (curious): कृष्ण… मुझे दिखाइए, आप *सच* में कौन हैं।
+KRISHNA (calm): इन आँखों से नहीं देख पाओगे। मैं तुम्हें *दिव्य* दृष्टि देता हूँ।
+! riser
+* universal-form | 9 | {"stage": "rise", "caption": "यदि आकाश में *हज़ार* सूर्य एक साथ उग आएँ… तो शायद वह प्रकाश वैसा हो।"}
+* universal-form | 6 | {"stage": "full", "caption": "अनगिनत मुख। अनगिनत भुजाएँ। एक ही देह में *सारे* देवता।"}
+! war-drum
+== gita-cosmos | night
+@ arjuna 50 surprised
+ARJUNA (thinks, scared): न इनका अंत दिखता है, न मध्य… न *आरम्भ*।
+ARJUNA (scared, plead): बताइए… आप *कौन* हैं?
+! thunder
+* universal-form | 8 | {"stage": "time", "by": "krishna", "caption": "मैं *काल* हूँ। लोकों का अंत करने वाला। उठो, और केवल निमित्त बनो।"}
+== gita-cosmos | night
+@ arjuna 50 namaste
+ARJUNA (desperate): मुझे *भय* लग रहा है। अपना वही सौम्य रूप दिखाइए!
+! shimmer
+* universal-form | 8 | {"stage": "gentle", "caption": "और जो सारे लोकों को धारण करते हैं… वे फिर से *सखा* बन गए।"}

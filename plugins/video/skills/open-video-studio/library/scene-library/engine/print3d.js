@@ -2,8 +2,8 @@
 // The scene comes from solid-stage.js or sheru-solid.js. What things are made of and how they are lit is a finish, from finishes.js.
 import code from "./print3d-code.js";
 const KINDS = ["plain", "clay", "felt", "porcelain", "brass", "wood", "chrome", "glass", "paper", "stone", "velvet", "knit", "wet", "snow", "icing", "plastic"], MODES = ["", "cel", "engraving", "points", "twotone"];
-/** rays: how many for each pixel. points: how many pixels at most; a larger picture is drawn smaller and stretched, because every pixel costs time. */
-export const QUALITY = { quick: { rays: 2, points: 5e4 }, draft: { rays: 4, points: 2.3e5 }, good: { rays: 10, points: 5.2e5 }, best: { rays: 32, points: 2.2e6 } };
+/** fast: most rays only look, and few of them find the light, which hardly changes from pixel to pixel. It takes less than half the time of good. rays: how many for each pixel. points: how many pixels at most; a larger picture is drawn smaller and stretched, because every pixel costs time. */
+export const QUALITY = { quick: { rays: 2, points: 5e4 }, draft: { rays: 4, points: 2.3e5 }, fast: { rays: 10, points: 5.2e5, fast: true }, good: { rays: 10, points: 5.2e5 }, best: { rays: 32, points: 2.2e6 } };
 let wasm = null; const shapes = new Map(), pictures = new Map(), LIMIT = 1.4e9;
 /** The program of the printer, started on the first use. */
 const printer = () => { if (!wasm) { const bytes = Uint8Array.from(atob(code), (c) => c.charCodeAt(0)); wasm = new WebAssembly.Instance(new WebAssembly.Module(bytes), {}).exports; } return wasm; };
@@ -37,7 +37,7 @@ export const ruleFor = (finish, part) => ({ ...(KEEP[part] || finish.all), ...fi
 export const vivid = (c, k) => c.map((v) => Math.max(0.01, v + (v - luma(c)) * k));
 
 /**
- * Draw one frame and get its pixels, four bytes for each. o: finish (from finishes.js), t (seconds), quality (draft, good, best, or a number of rays),
+ * Draw one frame and get its pixels, four bytes for each. o: finish (from finishes.js), t (seconds), quality (fast, draft, good, best, or a number of rays),
  * unit (how many metres one step of the scene is; a grown character is about 2 metres), focus (how far away it is sharp).
  */
 export const printScene = (scene, camera, W, H, { finish = {}, t = 0, quality = "good", unit = 1, focus = 0, clear = false } = {}) => {
@@ -77,7 +77,7 @@ export const printScene = (scene, camera, W, H, { finish = {}, t = 0, quality = 
   const deep = (p) => -[0, 1, 2].reduce((s, i) => s + (p[i] - eye[i]) * back[i], 0), off = (p) => { const z = deep(p), d = p.map((q, i) => (q - eye[i]) / z - ahead[i]); return z > 0 ? Math.hypot(...d) + z * 0.02 : 1e9; }; if (!focus && faces) focus = deep(faces.reduce((x, y) => (off(y) < off(x) ? y : x))); // sharp where the eyes are
   if (!focus && scene.fog) focus = (scene.fog.near + scene.fog.far) * unit / 4; if (!focus) focus = 11.7;
   const fog = finish.fog ? { ...finish.fog, near: finish.fog.near * focus, far: finish.fog.far * focus } : (scene.fog ? { colour: scene.fog.color, near: scene.fog.near * unit, far: scene.fog.far * unit } : { colour: scene.background?.isColor ? scene.background : "#808080", near: 0, far: 0 }), plain = scene.background?.isColor ? colour(scene.background) : colour(fog.colour), rays = Math.round((QUALITY[quality]?.rays || +quality || QUALITY.good.rays) * (finish.rays || 1));
-  const set = [...eye, 0, ...right, 1, ...high, clear ? 0 : finish.blur ?? 0.006, ...ahead, focus > 0 ? focus : 0, ...sky, list.length / 8, ...middle, boxes.length / 8, ...low, finish.bounces ?? 2, ...(finish.fog ? colour(fog.colour) : scene.fog ? colour(fog.colour) : plain), fog.near ?? 0, fog.far ?? 0, finish.exposure ?? 1, finish.bloom ?? 0.35, finish.vignette ?? 0.25, finish.contrast ?? 1.03, finish.vivid ?? 1.05, finish.warm ?? 0, Math.max(0, MODES.indexOf(finish.mode || "")), ...(finish.ink ? linear(finish.ink).map((q) => (q <= 0.0031308 ? q * 12.92 : 1.055 * q ** (1 / 2.4) - 0.055)) : [0.06, 0.04, 0.09]), finish.grain ?? 0.15, t, finish.rain ?? 0, finish.lines ?? 0, rays, finish.step ?? 0, 0, finish.openSky ? 1 : 0, clear ? 1 : 0];
+  const set = [...eye, 0, ...right, 1, ...high, clear ? 0 : finish.blur ?? 0.006, ...ahead, focus > 0 ? focus : 0, ...sky, list.length / 8, ...middle, boxes.length / 8, ...low, finish.bounces ?? 2, ...(finish.fog ? colour(fog.colour) : scene.fog ? colour(fog.colour) : plain), fog.near ?? 0, fog.far ?? 0, finish.exposure ?? 1, finish.bloom ?? 0.35, finish.vignette ?? 0.25, finish.contrast ?? 1.03, finish.vivid ?? 1.05, finish.warm ?? 0, Math.max(0, MODES.indexOf(finish.mode || "")), ...(finish.ink ? linear(finish.ink).map((q) => (q <= 0.0031308 ? q * 12.92 : 1.055 * q ** (1 / 2.4) - 0.055)) : [0.06, 0.04, 0.09]), finish.grain ?? 0.15, t, finish.rain ?? 0, finish.lines ?? 0, rays, finish.step ?? 0, QUALITY[quality]?.fast ? 1 : 0, finish.openSky ? 1 : 0, clear ? 1 : 0];
   const at = w.mark(), out = w.draw(put(set), put(things), things.length / 22, put(matters), put(list.length ? list : [0]), put(boxes.length ? boxes : [0]), W, H) >>> 0, px = new Uint8ClampedArray(w.memory.buffer, out, W * H * 4).slice(); w.back(at); return px; };
 
 let kept = [];

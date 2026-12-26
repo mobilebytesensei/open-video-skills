@@ -1,0 +1,29 @@
+title: Open your mouth, Krishna
+language: en
+music: raga-dawn
+format: vertical
+coverage: reel
+accent: #f2b63c
+closed: clean
+// Bhagavata Purana 10.8: Yashoda sees all worlds in his mouth
+== gokul-home | morning
+@ yashoda 68 idle, bal-krishna 34 idle
+[close bal-krishna push-in]
+YASHODA (worried): What is that in your *mouth*, Krishna?
+BAL KRISHNA (shy, shrug): Nothing, mother. *Nothing* at all.
+YASHODA (thinks, laughing): That face. I know that face.
+YASHODA (tender): You ate *mud* again! The boys told me.
+BAL KRISHNA (worried, plead): They are all telling stories, mother. Look for *yourself*!
+YASHODA (curious): Then open it. *Wide*.
+! shimmer
+[extreme bal-krishna push-in]
+> bal-krishna surprised | 2.4
+== gita-cosmos | night
+@ yashoda 50 surprised
+YASHODA (thinks, shocked): Stars… rivers… mountains. The *whole* sky!
+YASHODA (thinks, secret): And there, in one small village… is that *me*?
+== gokul-home | morning
+@ yashoda 62 love, bal-krishna 38 idle
+BAL KRISHNA (happy, wave): Mother? Can I have some *butter* now?
+[two yashoda push-in]
+~ She forgot the stars, and saw only her *child*.

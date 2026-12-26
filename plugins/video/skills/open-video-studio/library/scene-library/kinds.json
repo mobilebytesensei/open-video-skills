@@ -532,6 +532,24 @@
   "launch-two-colleagues": {"kind": "launch", "also": ["product"], "title": {"hi": "उसने कहा था, नहीं चलेगा"}},
   "launch-two-colleagues-hi": {"kind": "launch", "also": ["product"], "title": {"en": "He Said It Would Never Work"}},
   "launch-grandma-tests": {"kind": "launch", "also": ["product"], "title": {"hi": "दादी हमारी टेस्टर हैं"}},
-  "launch-grandma-tests-hi": {"kind": "launch", "also": ["product"], "title": {"en": "Grandma Is Our Tester"}}
+  "launch-grandma-tests-hi": {"kind": "launch", "also": ["product"], "title": {"en": "Grandma Is Our Tester"}},
+  "gita-first-question": {"kind":"devotional","also":["story"],"title":{"hi":"अर्जुन का प्रश्न"}},
+  "gita-first-question-hi": {"kind":"devotional","also":["story"],"title":{"en":"Arjuna's question"}},
+  "gita-restless-mind": {"kind":"devotional","also":["motivation"],"title":{"hi":"मन हवा जैसा है"}},
+  "gita-restless-mind-hi": {"kind":"devotional","also":["motivation"],"title":{"en":"The mind is like the wind"}},
+  "gita-universal-form": {"kind":"devotional","also":["story"],"title":{"hi":"विश्वरूप"}},
+  "gita-universal-form-hi": {"kind":"devotional","also":["story"],"title":{"en":"The Universal Form"}},
+  "gita-two-armies": {"kind":"devotional","also":["explainer","story"],"title":{"hi":"एक परिवार, दो सेनाएँ"}},
+  "gita-two-armies-hi": {"kind":"devotional","also":["explainer","story"],"title":{"en":"One family, two armies"}},
+  "mahabharata-karna": {"kind":"devotional","also":["story"],"title":{"hi":"जिसे माँ ने छोड़ दिया"}},
+  "mahabharata-karna-hi": {"kind":"devotional","also":["story"],"title":{"en":"The son she gave away"}},
+  "mahabharata-abhimanyu": {"kind":"devotional","also":["story"],"title":{"hi":"उसे केवल भीतर का रास्ता पता था"}},
+  "mahabharata-abhimanyu-hi": {"kind":"devotional","also":["story"],"title":{"en":"He knew only the way in"}},
+  "krishna-butter": {"kind":"devotional","also":["kids","story"],"title":{"hi":"मुँह खोलो, कान्हा"}},
+  "krishna-butter-hi": {"kind":"devotional","also":["kids","story"],"title":{"en":"Open your mouth, Krishna"}},
+  "ramayana-sandals": {"kind": "devotional", "also": ["story"], "title": {"hi": "राज नहीं, पादुकाएँ"}},
+  "ramayana-sandals-hi": {"kind": "devotional", "also": ["story"], "title": {"en": "The Sandals on the Throne"}},
+  "ramayana-who-will-jump": {"kind": "devotional", "also": ["story", "motivation"], "title": {"hi": "कौन कूदेगा?"}},
+  "ramayana-who-will-jump-hi": {"kind": "devotional", "also": ["story", "motivation"], "title": {"en": "Who Will Jump?"}}
  }
 }
