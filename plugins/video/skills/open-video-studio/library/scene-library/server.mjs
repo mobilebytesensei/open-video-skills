@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write } from "./writer.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -25,9 +25,9 @@ const readStream = async (response) => {
   if (rest) line(rest); if (!out.stop_reason) throw problem(502, "The answer from Claude stopped half way. Try again."); return out;
 };
 /** One call to the Messages API. With a schema, the answer is JSON that fits it. `effort` is how long the model may think: "low" is enough for a choice. Thinking counts as part of the answer, so the limit is high. */
-const claude = async ({ system, prompt, schema, effort }) => {
+const claude = async ({ system, prompt, schema, effort, images }) => {
   if (!key) throw problem(503, "Set ANTHROPIC_API_KEY on the server first."); let form = Boolean(schema), think = effort, response, wrong;
-  const send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: Number(maxTokens) || 48000, stream: true, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}` }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
+  const words = () => (form || !schema ? prompt : `${prompt}\n\nAnswer with only JSON that fits this schema:\n${JSON.stringify(schema)}`), send = () => { const settings = { ...(form && { format: { type: "json_schema", schema } }), ...(think && { effort: think }) }; return fetch(`${base}/v1/messages`, { method: "POST", signal: AbortSignal.timeout(420000), headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2026-10-21" }, body: JSON.stringify({ model, max_tokens: Number(maxTokens) || 48000, stream: true, system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }], messages: [{ role: "user", content: images?.length ? [...images.map((v) => ({ type: "image", source: { type: "base64", media_type: v.type, data: v.data } })), { type: "text", text: words() }] : words() }], ...(Object.keys(settings).length && { output_config: settings }) }) }); };
   for (let n = 0; n < 3; n++) {
     response = await send(); if (response.ok) break; wrong = (await response.json().catch(() => ({}))).error?.message || "";
     if (response.status === 400 && think && /effort/i.test(wrong)) think = ""; // an older model
@@ -37,7 +37,7 @@ const claude = async ({ system, prompt, schema, effort }) => {
   if (!response.ok) { console.error("Claude API:", response.status, wrong); const busy = [429, 503, 529].includes(response.status); throw problem(busy ? 503 : 502, busy ? "Claude is busy. Try again in a minute." : "The Claude API did not accept the request. See the server log."); }
   let answer; if (/event-stream/.test(response.headers.get("content-type") || "")) answer = await readStream(response); else { const all = await response.json(); answer = { stop_reason: all.stop_reason, text: all.content.filter((part) => part.type === "text").map((part) => part.text).join("") }; }
   if (answer.stop_reason === "refusal") throw problem(422, "Claude could not make this one. Try a different idea.");
-  if (answer.stop_reason === "max_tokens") { if (effort !== "low") return claude({ system, prompt, schema, effort: "low" }); throw problem(422, "The answer was too long. Ask for a shorter film."); }
+  if (answer.stop_reason === "max_tokens") { if (effort !== "low") return claude({ system, prompt, schema, effort: "low", images }); throw problem(422, "The answer was too long. Ask for a shorter film."); }
   return answer.text;
 };
 
@@ -47,9 +47,15 @@ const makeFilm = async ({ prompt, template: id, type, format, language, words, s
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
   if (type && !kinds.kinds.some((k) => k.id === type)) throw problem(400, `There is no type called ${String(type).slice(0, 40)}.`); const shape = ["vertical", "wide", "square"].includes(format) ? format : undefined;
-  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
+  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
   const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
+};
+
+/** Claude looks at a picture of each shot, and the weak shots are made again. The page draws the pictures. */
+const lookAt = async ({ film, prompt, images }) => {
+  if (!film || !Array.isArray(film.shots) || !film.shots.length) throw problem(400, "Send a film."); if (!Array.isArray(images) || images.length !== Math.min(16, film.shots.length) || !images.every((v) => ["image/jpeg", "image/png", "image/webp"].includes(v?.type) && typeof v.data === "string" && /^[A-Za-z0-9+/]+=*$/.test(v.data))) throw problem(400, "Send one picture for each shot.");
+  return improve(film, images, { ask: claude, prompt });
 };
 
 /** A script, hook, shot list or review, written with one of the text skills. */
@@ -69,15 +75,15 @@ const create = async (input) => {
 };
 
 const seen = new Map(), allowed = (who) => { const now = Date.now(), recent = (seen.get(who) || []).filter((t) => now - t < 60000); if (seen.size > 5000) seen.clear(); seen.set(who, [...recent, now]); return recent.length < Number(perMinute); };
-const body = (request) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > 40000) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
+const body = (request, most = 40000) => new Promise((done, fail) => { let size = 0; const bits = []; request.on("data", (b) => { size += b.length; if (size > most) { fail(problem(413, "The request is too long.")); request.destroy(); } else bits.push(b); }); request.on("end", () => { try { const v = JSON.parse(Buffer.concat(bits).toString("utf8")); if (!v || typeof v !== "object" || (v.prompt !== undefined && typeof v.prompt !== "string")) throw 0; done(v); } catch { fail(problem(400, "Send JSON with a `prompt`.")); } }); request.on("error", fail); });
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".mp3": "audio/mpeg", ".wasm": "application/wasm", ".bin": "application/octet-stream" }, open = /^\/(index\.html|director\.js|reading\.js|(registry|schema|templates|skills|kinds)\.json|engine\/[\w-]+\.js|previews\/[\w-]+\.jpg|samples\/[\w-]+\.mp3)$/;
 
 createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
   if (origin) { response.setHeader("access-control-allow-origin", origin); response.setHeader("vary", "Origin"); if (request.method === "OPTIONS") return response.writeHead(204, { "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" }).end(); }
   try {
-    const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm }[path];
-    if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request))); }
+    const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm, "/api/look": lookAt }[path];
+    if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request, path === "/api/look" ? 4000000 : 40000))); }
     const voice = /^\/voice\/[\w-]+\.(bin|wasm|js|json|txt)$/.test(path), from = voice ? resolve(HOME) : root, file = resolve(from, `.${voice ? path.slice(6) : path}`); if (!(voice || open.test(path)) || !file.startsWith(from + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
     const page = path === "/index.html" && readFileSync(file, "utf8").replace('name="scene-api" content=""', 'name="scene-api" content="."'); // tell the page that prompts work here
     response.writeHead(200, { "content-type": types[extname(file)] }).end(page || readFileSync(file));

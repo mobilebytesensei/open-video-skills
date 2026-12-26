@@ -1,7 +1,7 @@
 // One sentence in, a finished film out. The model chooses the type of video and a template, writes the words with the skill of that type, and every answer is checked before it is used.
 // Works in a browser and on a server: you give it `ask`, async ({ system, prompt, schema }) => text or object, which sends the text to Claude. Your API key stays with you.
-import { castVoices, fill, lint, normalise, parts, plain, repair } from "./engine/draw.js";
-import { FACTS, direct, factsOf, read } from "./director.js";
+import { castVoices, createFilm, fill, lint, normalise, parts, plain, repair } from "./engine/draw.js";
+import { FACTS, direct, factsOf, read, redoShot } from "./director.js";
 
 /** Types that tell a story, and need room for it. */
 const LONGER = ["story", "kids", "true-story", "devotional"];
@@ -97,4 +97,43 @@ export const create = async (input, { ask, films, kinds, skills, catalogue, limi
   }
   const change = { ...(format && { format }), ...(other && { language, font: "auto" }), ...input.change }, recipe = fill(template, best.words, change), title = String(best.answer.title || "").trim().slice(0, 90); if (title) recipe.title = title; const { film, notes } = normalise(recipe);
   return { ...done, title: film.title, words: best.words, source: template, change, film, lines: castVoices(film), facts: factsOf(best.answer.facts), problems: best.problems, notes, wanted: [], calls };
+};
+
+// ---- A look at the pictures ----
+/** The seconds to draw for a look: two for each shot, early and late. [{ shot, times: [t, t] }] */
+export const lookTimes = (recipe, options = {}) => { const made = createFilm(recipe, options); return made.film.shots.map((s, i) => ({ shot: i + 1, times: [0.35, 0.85].map((k) => made.starts[i] + (made.shots[i].seconds) * k) })).slice(0, 16); };
+/** The question that goes with the pictures. One picture for each shot in order, with its early and its late moment side by side. */
+export const lookQuestion = (recipe, { prompt = "" } = {}) => {
+  const { film } = normalise(recipe), p = parts(), people = [...new Set(film.shots.flatMap((s) => s.cast.map((a) => a.who)))], looks = (who) => { const own = film.characters[who]; return own?.builder === "copy" ? `drawn as ${own.of}` : own ? "drawn for this film" : `the library's ${who}`; };
+  return { system: `You are the art director of short cartoon films. The words are finished. You look at the pictures as a viewer does, and find what is wrong with them. The drawings are simple on purpose: style, line and colour are not faults. Captions may cover a body, and may show only a part of a sentence.
+
+FAULTS, the worst first
+- A person looks wrong for who they are: a woman drawn as an uncle, a child as a grandfather, two people who look the same.
+- The wrong time or place: a road, cars, flats or modern clothes in an old story; a kitchen when the words say forest.
+- The picture says something else than the words: somebody smiles at a death, or stands still while the voice says that they run.
+- Something important is hidden or cut off: a face behind a card, the thing that the shot is about.
+- A thing that should be there is missing, or is something else.
+- Several shots in a row look the same.
+
+Report only what a viewer would notice, at most five. An empty list is a good answer. For each shot write one note to the person who draws it: what to change, with names from the lists. Never ask for other words. Use recast when a person looks wrong in the whole film.
+
+PLACES: ${p.worlds.map((w) => w.id).join(", ")}
+CHARACTERS: ${p.characters.map((c) => c.id).join(", ")}
+PROPS: ${p.props.join(", ")}`,
+    prompt: `${prompt ? `<request>${String(prompt).slice(0, 2000)}</request>\n\n` : ""}People: ${people.map((w) => `${w} (${film.characters[w]?.label || w}, ${looks(w)})`).join("; ") || "none"}\n\n${film.shots.slice(0, 16).map((s, i) => `Picture ${i + 1}, shot ${i + 1}: ${s.scene?.draw ? "a designed card" : `${s.world}, ${s.light}; ${s.cast.map((a) => `${a.who} ${a.action} ${a.face}`).join(", ") || "nobody"}`}. Voice: ${[s.caption, ...s.talk.map((l) => `${s.cast[l.by - 1]?.who}: ${l.say}`)].filter(Boolean).join(" / ") || "none"}`).join("\n")}`,
+    schema: object({ faults: { type: "array", items: object({ shot: { type: "integer", description: "The number of the shot" }, seen: { type: "string", description: "What a viewer sees that is wrong, in one short sentence" }, note: { type: "string", description: "What to change in this shot" } }) }, recast: { type: "array", items: object({ who: { type: "string", description: "The id of the person in the film" }, as: { type: "string", enum: p.characters.map((c) => c.id) }, seen: text }) } }) };
+};
+/**
+ * Look at a finished film and make its weak shots again. `images` are the pictures of lookTimes(), one for each shot: [{ type: "image/jpeg", data: base64 }].
+ * `ask` gets them as `images`, next to system, prompt and schema. No word of the film changes. Gives { film, faults, changed, calls }. A new shot is kept only when the check finds no more wrong with it than before.
+ */
+export const improve = async (recipe, images, { ask, prompt = "", most = 3 }) => {
+  if (!ask) throw new Error("improve() needs `ask`, your own access to the model."); let { film } = normalise(recipe), calls = 0; if (!Array.isArray(images) || images.length !== Math.min(16, film.shots.length)) throw new Error("Send one picture for each shot, made at the times of lookTimes().");
+  const p = parts(), send = async (q) => { calls++; return ask(q); }, answer = read(await send({ ...lookQuestion(film, { prompt }), images })), wrong = (f) => lint(f).filter((v) => v.level !== "note").length, faults = [], changed = [];
+  for (const r of (answer.recast || []).slice(0, 3)) { const own = film.characters[r.who], used = film.shots.some((s) => s.cast.some((a) => a.who === r.who)); if (!used || !p.characters.some((c) => c.id === r.as) || r.as === r.who || (own && own.builder !== "copy")) continue; const next = structuredClone(film); if (own) next.characters[r.who] = { ...own, of: r.as, voice: "auto" }; else { if (film.shots.some((s) => s.cast.some((a) => a.who === r.as))) continue; next.shots.forEach((s) => s.cast.forEach((a) => { if (a.who === r.who) a.who = r.as; })); } if (next.voices) delete next.voices[r.who]; film = normalise(next).film; faults.push({ shot: 0, seen: String(r.seen || "").slice(0, 300) }); changed.push(0); }
+  for (const f of (answer.faults || []).filter((v, i, all) => Number.isInteger(v.shot) && film.shots[v.shot - 1] && all.findIndex((q) => q.shot === v.shot) === i).slice(0, 5)) {
+    faults.push({ shot: f.shot, seen: String(f.seen || "").slice(0, 300) }); if (film.shots[f.shot - 1].scene?.draw || changed.filter(Boolean).length >= most) continue;
+    try { const next = normalise(repair((await redoShot(film, f.shot, f.note, send)).film).recipe).film; if (wrong(next) <= wrong(film)) { film = next; changed.push(f.shot); } } catch { /* the old shot stays */ }
+  }
+  return { film, faults, changed, calls };
 };

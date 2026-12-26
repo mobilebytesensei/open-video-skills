@@ -6,6 +6,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.21.0
+
+Old recipes draw exactly the same pictures.
+
+- **Claude looks at the pictures.** Until now a film that was written from nothing was only checked in code. `improve(film, images, { ask })` sends one picture for each shot and gets back what a viewer would notice: a woman drawn as an uncle, flats in an old village, a smile at a death. It makes up to three weak shots again and gives a person another look. No word changes, and a new shot is kept only when the check finds no more wrong with it than before.
+- `lookTimes(film)` says which moments to draw. `ask` gets the pictures as `images`.
+- The example page does this by itself for every film that is written whole, through `POST /api/look`. It costs one more question with pictures, and one for each shot that is made again.
+
 ## 2.20.0
 
 Old recipes draw exactly the same pictures.
