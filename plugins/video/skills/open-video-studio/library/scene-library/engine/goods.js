@@ -22,7 +22,7 @@ const plastic = "#262433";
 export const GOODS = {
   bottle: { label: "Bottle", w: 150, h: 430, draw: (c, d) => {
     path(c, [[-72, -8], [-72, -262], [-72, -318, -30, -322, -27, -352], [-27, -384], [27, -384], [27, -352], [30, -322, 72, -318, 72, -262], [72, -8], [72, 0, 60, 0], [-60, 0], [-72, 0, -72, -8]]); c.fillStyle = round(c, -72, 72, d.v, d.turn); c.fill();
-    box(c, -33, -430, 66, 58, 10); c.fillStyle = round(c, -33, 33, d.two, d.turn); c.fill(); c.save(); c.beginPath(); c.rect(-72, -236, 144, 150); c.clip(); c.fillStyle = round(c, -72, 72, "#fbf6ea", d.turn); c.fillRect(-72, -236, 144, 150); print(c, { ...d, slide: 12 }, d.name, 0, -196, 124, 44, "#1f1a2b"); c.fillStyle = d.two; c.fillRect(-72, -100, 144, 14); c.restore(); } },
+    box(c, -33, -430, 66, 58, 10); c.fillStyle = round(c, -33, 33, d.two, d.turn); c.fill(); c.save(); c.beginPath(); c.rect(-72, -236, 144, 150); c.clip(); c.fillStyle = round(c, -72, 72, "#fbf6ea", d.turn); c.fillRect(-72, -236, 144, 150); print(c, { ...d, slide: 8 }, d.name, 0, -196, 112, 44, "#1f1a2b"); c.fillStyle = d.two; c.fillRect(-72, -100, 144, 14); c.restore(); } },
   jar: { label: "Jar", w: 250, h: 270, draw: (c, d) => {
     box(c, -122, -206, 244, 206, [22, 22, 40, 40]); c.fillStyle = round(c, -122, 122, d.v, d.turn); c.fill(); box(c, -128, -270, 256, 74, 16); c.fillStyle = round(c, -128, 128, d.two, d.turn); c.fill(); c.strokeStyle = "rgba(0,0,0,0.14)"; c.lineWidth = 3; for (let i = -5; i < 6; i++) { c.beginPath(); c.moveTo(i * 22, -262); c.lineTo(i * 22, -206); c.stroke(); }
     print(c, { ...d, slide: 16 }, d.name, 0, -140, 206, 58, ink(d.v)); } },
