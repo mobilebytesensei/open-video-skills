@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.20.0
+
+Old recipes draw exactly the same pictures.
+
+- **Four more devotional shapes, each in English and Hindi:** the origin of something holy (`origin-of-a-river`), what a name means (`meaning-of-a-name`), a teaching story (`teaching-three-doors`) and an old story lived by children (`retold-for-children`). Each names its source, and no god is drawn.
+- **Four more first episodes for a series, each in English and Hindi:** a family kitchen (`series-midnight-cook`), an office (`series-bottom-drawer`), two flatmates (`series-third-flatmate`) and a first day at school or college (`series-first-day`). All lines are fields, so episode 2 starts from the same template.
+- **`lint` has a new error, `unheard`:** in the style `narrator` nobody hears what people say in `talk`. `repair` changes the style to `story`, where the narrator and the people both speak.
+- The description of `nachiketa-aur-yam-en` is in English.
+
 ## 2.19.0
 
 Old recipes draw exactly the same pictures. This release comes from four more films made with the real Claude API.

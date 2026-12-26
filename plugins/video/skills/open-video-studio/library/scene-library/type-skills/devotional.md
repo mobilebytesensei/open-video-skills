@@ -2,7 +2,7 @@
 **For:** people of faith, and their children, who know the story and want to feel it again.
 
 ## Choose the shape
-A question to a god or a teacher: a dialogue. One verse and one day of ordinary life: verse and life. Why we do something at a festival: the meaning. Holy places: the map. For children: a storyteller, one brave act.
+A question to a god or a teacher: a dialogue. One verse and one day of ordinary life: verse and life. Why we do something at a festival: the meaning. Holy places: the map. Where something holy comes from: those who tried, the one who went on, and the name that remembers it. What a name means: its parts, and two traditions side by side. A teaching story: a strange task, and the people at the doors speak for themselves. For children: two children live the story at home, and an elder says whose story it is.
 
 ## Write it
 1. Say where it comes from: the name of the text or "it is told". Traditions differ, so never write "the only true version".
@@ -21,4 +21,4 @@ The source, such as "Bhagavad Gita 2.47". One line of the verse in its own scrip
 - In Hindi: natural spoken Hindi, "श्री" and plural forms of respect.
 
 ## Never
-One faith against another. Miracles as medicine. A god as a cartoon, a seller or a threat. Rules on who may pray.
+One faith against another. Miracles as medicine. A god as a cartoon, a seller or a threat: follow a human being, and show the sky, the river or the light. Flats, roads and modern clothes in an old story: use courtyard, farm, forest, riverbank, snow or temple. Rules on who may pray.
