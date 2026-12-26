@@ -7,7 +7,7 @@
 import { TAU, form, hash, mix, radial } from "./stage.js";
 import { moreLooks } from "./more-looks.js";
 import { newLooks } from "./new-looks.js";
-import { solidLooks } from "./solid.js";
+import { solidLooks } from "./solid.js"; import { finishLooks } from "./finishes.js";
 
 const INK = "#2a1a35", bright = (hex) => { const n = (i) => parseInt(hex.slice(i, i + 2), 16); return (n(1) * 0.3 + n(3) * 0.59 + n(5) * 0.11) / 255; };
 const vivid = (hex, by) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), g = (v[0] + v[1] + v[2]) / 3; return `#${v.map((q) => Math.round(Math.min(255, Math.max(0, g + (q - g) * by))).toString(16).padStart(2, "0")).join("")}`; };
@@ -46,7 +46,7 @@ export const LOOKS = {
 };
 Object.assign(LOOKS, moreLooks({ INK, bright, vivid, pattern, dots, fibres, over, drawing: () => ({ count: ++count, step }) }));
 Object.assign(LOOKS, newLooks({ INK, bright, vivid, pattern, fibres, over, drawing: () => ({ count: ++count, step }) }));
-Object.assign(LOOKS, solidLooks({ INK }));
+Object.assign(LOOKS, solidLooks({ INK })); Object.assign(LOOKS, finishLooks(LOOKS.real3d));
 let now = LOOKS.cartoon, near = false;
 /** The 3D stage that takes over a drawing, or nothing. A canvas can have its own (c.solid), and false there keeps everything flat. */
 export const inSolid = (c) => (c.solid === undefined ? now.solid?.() : c.solid) || null;
