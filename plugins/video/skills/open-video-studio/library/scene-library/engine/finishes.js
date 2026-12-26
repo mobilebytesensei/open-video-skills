@@ -39,7 +39,7 @@ let print = null, live = null, stage = null, loading;
 /**
  * A page that plays a film cannot wait for the printer, which takes seconds for each picture. So a finish first shows a quick picture (print3d-live.js, WebGL).
  * Whoever saves a film frame by frame sets printing.on = true before the first frame, and gets the real one. render.mjs does.
- * quality: "draft" to look at, "good" for a film, "best" for a poster. unit: how many metres one step of the scene is.
+ * quality: "draft" to look at, "good" for a film, "fast" for the same film in less than half the time, "best" for a poster. unit: how many metres one step of the scene is.
  */
 export const printing = { on: false, quality: "good", unit: 0.0065 };
 /** The finishes as styles, for LOOKS. The 3D stage of real3d builds the scene. Everything is loaded only when a film needs it, and the printer needs no graphics card. */

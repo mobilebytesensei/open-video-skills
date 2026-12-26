@@ -34,6 +34,7 @@ Old recipes draw exactly the same pictures.
 - **The same people in every film.** When the model draws a person of the series again, they get their own look and voice back. `remember(plan, number, made)` keeps the people who are new in a film, and how it turned and ended.
 - Two people of a planned series are never copies of the same character.
 - `sameness()` no longer takes two episodes of one series for the same story because they share people and places. A copy is still found.
+- **The 3D styles in a material are saved much faster** (#155). `--print fast`, or `printing.quality = "fast"`, looks like `good` and takes less than half the time: a film of 25 seconds in six styles took 15 minutes in place of 32, on four processor cores. One ray of every second pixel finds the light, and the others only look at colours and edges. What is out of focus is also smoother. Without `fast`, films are drawn as before.
 
 ## 2.36.0
 
