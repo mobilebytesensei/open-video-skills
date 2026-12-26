@@ -98,4 +98,4 @@ export const SCENERY = {
   timeline: { label: "Timeline", about: "Years on a line, each with a few words and a picture", fields: ["items", "style"], tags: ["documentary", "history", "learn"], sample: { items: [{ when: "1969", text: "The first step on the moon", photo: { world: "space", cast: [{ who: "astronaut", x: 50 }] } }] }, draw: timeline },
 };
 /** The pictures that a shot with a drawn scene needs, so that they can be opened before the film starts. */
-export const sceneryPictures = (options) => [...arr(options?.cards, 9), ...arr(options?.items, 9)].map((v) => srcOf(v.src)).filter((v) => /^(https?:|data:image\/|blob:|\.{0,2}\/)/.test(v));
+export const sceneryPictures = (options) => [...arr(options?.cards, 9), ...arr(options?.items, 9), options].map((v) => srcOf(v?.src)).filter((v) => /^(https?:|data:image\/|blob:|\.{0,2}\/)/.test(v));
