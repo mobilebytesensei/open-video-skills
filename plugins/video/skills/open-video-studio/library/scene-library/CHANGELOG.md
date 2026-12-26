@@ -6,6 +6,15 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Nothing yet.
 
+## 2.22.0
+
+Old recipes draw exactly the same pictures.
+
+- **Six long films in chapters,** 4 to 5 and a half minutes each, 16:9: a tale (`long-lantern-keeper`), a money explainer (`long-money-grows`), a countdown with two neighbours (`long-seven-habits-countdown`), an episode of a detective series (`long-series-episode`), a documentary about Voyager 1 (`long-documentary-voyager`) and a story for children (`long-kids-little-cloud`). The facts about Voyager 1 come from NASA and were checked in December 2026.
+- `create()` offers long templates only when `seconds` is over 150, and then only these.
+- **Four more shapes for your own characters:** `pot`, `cup`, `bottle` and `leaf`. A talking pot no longer has to be a drop.
+- `lint` does not warn any more when somebody runs, walks, hops or flies out of the picture on purpose.
+
 ## 2.21.0
 
 Old recipes draw exactly the same pictures.
