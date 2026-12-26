@@ -4,8 +4,14 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
+Nothing yet.
+
+## 2.34.0
+
 Old recipes draw exactly the same pictures, and every older name still works.
 
+- **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
+- A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
 - **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
 - **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
