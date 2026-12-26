@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -46,6 +46,7 @@ const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undef
 const makeFilm = async ({ prompt, template: id, type, format, language, words, style, look, facts, avoid, tone, seconds, story, answers }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
+  if (story === true && [...prompt || ""].length > STORY_LETTERS) throw problem(413, `The story is too long. ${STORY_LETTERS} letters can be read.`);
   if (type && !kinds.kinds.some((k) => k.id === type)) throw problem(400, `There is no type called ${String(type).slice(0, 40)}.`); const shape = ["vertical", "wide", "square"].includes(format) ? format : undefined;
   if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, story: typeof story === "boolean" ? story : undefined, answers, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, story: made.story, hook: made.hook, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
   const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);

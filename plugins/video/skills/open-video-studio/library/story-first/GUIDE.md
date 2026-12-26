@@ -25,6 +25,8 @@ Then find out:
 - **What must stay:** names, places, numbers, and the lines or pictures that only this person would say.
 - **What they chose already:** a template, style, characters, place, language or length. Keep to it. Everything that they did not choose, you design in step 5.
 
+**A finished script,** also one from another AI, gets the same reading. That it looks complete proves nothing. Lines that work stay word for word. Show each line that you change, old and new, with the reason. Leave out headings, emojis and "Here is your script". Do not trust names, dates and numbers only because they are written down.
+
 Say the story back in two or three sentences, with its heart: "So this is about a father who hides what he gave up." If you got it wrong, they can correct you now, when it costs nothing.
 
 ## 2. Find what is missing

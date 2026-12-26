@@ -4,10 +4,13 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 ## Next
 
-- **Tell your own story.** `create({ prompt, story: true })` understands a rough story, completes and repairs it, and designs the film from it, with no template. The plan comes back as `story`, with what was added and what only the teller knows. A true story gets no made-up facts. A request of 40 words or more that tells a story gets this by itself, with one more question to the model; `story: false` switches it off. See "Somebody's own story" in `HOST.md`.
+- **Tell your own story.** `create({ prompt, story: true })` understands a rough story, completes and repairs it, and designs the film from it, with no template. The plan comes back as `story`, with what was added and what only the teller knows. A true story gets no made-up facts. A request of 40 words or more that tells a story gets this by itself, with one more question to the model; `story: false` switches it off. A finished script, also one from another AI, is read and repaired in the same way: good lines stay word for word, and `story.changed` lists the others. See "Somebody's own story" in `HOST.md`.
 - **Every film says how it opens.** `create()` gives `hook`: the first line, what is plainly wrong with it, and other openings. A broken first line is sent back to the model once.
 - The rules for writing have a clearer method for the first line: enough for a guess, and one part held back.
 - New in `scene-host.js`: `understand`, `storyQuestion`, `checkStory`, `storyText`, `isStory` and `hookFaults`.
+- **Two new kinds of films**, each in English and Hindi, with no change to the engine:
+  - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
+  - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
 
 ## 2.31.0
 

@@ -108,3 +108,8 @@ test("something made up in a true story is never passed on in silence", async ()
   for (const made of [await run([lie, lie, whole]), await run([lie, lie, words], picked)]) { assert.ok(made.problems.length >= 2 && made.problems.every((v) => v.key === "story")); assert.ok(made.problems.some((v) => v.text.includes("Ravi won a race")) && made.problems.some((v) => v.text.includes("neeli car"))); }
   for (const made of [await run([lie, honest, whole]), await run([lie, honest, words], picked)]) assert.deepEqual(made.problems, []);
 });
+test("a finished script is read and repaired too, and a story that is too long is refused", async () => {
+  const script = "HOOK: Hello friends! SCENE 1: papa ki laal cycle thi. Ravi college gaya.", plan = { ...PLAN, state: "finished", changed: [{ was: "Hello friends!", now: PLAN.hooks[0].line, why: "A greeting" }], keep: ["papa ki laal cycle"] }, m = model([plan, bikeFilm(PLAN.hooks[0].line)]), made = await create({ prompt: script, story: true }, { ask: m.ask, films, kinds, skills });
+  assert.equal(made.calls, 2); assert.equal(made.story.changed[0].was, "Hello friends!"); assert.match(m.asked[0].system, /A FINISHED SCRIPT/); assert.match(m.asked[0].prompt, /SCENE 1/); assert.deepEqual(made.problems, []); assert.match(checkStory({ ...plan, changed: [{ was: "never written", now: "x", why: "y" }] }, { prompt: script }).map((v) => v.text).join(), /never written/);
+  await assert.rejects(create({ prompt: "a ".repeat(7000), story: true }, { ask: m.ask, films, kinds, skills }), (e) => e.code === "too-long");
+});

@@ -97,7 +97,7 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 
 ## Somebody's own story
 
-A person may tell a story instead of choosing a template. Send it whole, as it is, up to 12,000 letters:
+A person may tell a story instead of choosing a template. Send it whole, as it is, up to 12,000 letters. A longer one is refused with `code: "too-long"`, so that its end is never lost:
 
 ```js
 const made = await create({ prompt: "ek ladka tha Ravi. uske papa ki purani laal cycle thi…", story: true }, { ask, films, kinds, skills, catalogue });
@@ -109,6 +109,7 @@ made.hook;             // { line, words, event, faults, others }: the opening, a
 
 The library understands the story, completes and repairs it, writes six openings, and designs the style, characters, places and music from it. Then it writes the film. That is two questions to the model, and one more for each correction.
 
+- **A website that lets people paste a story always sends `story: true`.** Then every story is read and repaired, short or long, rough or finished. A script from another AI is no exception: lines that work stay word for word, and `made.story.changed` lists each line that was written again, with the reason.
 - **By itself:** without `story`, a request of 40 words or more gets this when its type tells stories. That is one more question than before. `story: false` switches it off.
 - **What the person picked wins:** `kind`, `template`, `language`, `change` and `format` work as before. With a `template`, the story is told in its shape.
 - **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. If the model still made something up after its second try, `made.problems` says so with the key `story`: do not publish that film. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
