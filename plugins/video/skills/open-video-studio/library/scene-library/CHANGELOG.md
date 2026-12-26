@@ -2,7 +2,7 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
-## Next
+## 2.34.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
@@ -12,11 +12,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **22 more 3D styles**, for any recipe and any template: `real-light`, `clay-3d`, `felt-3d`, `porcelain`, `brass-toys`, `wooden-toys`, `liquid-chrome`, `candy-glass`, `paper-3d`, `low-poly`, `marble`, `plush-velvet`, `knitted`, `neon-rain`, `film-noir`, `moon-mist`, `ink-cel`, `engraving`, `laser-scan`, `two-inks`, `sugar-icing` and `first-frost`. A player shows a quick picture. A saved film is drawn by our own small program with real reflections, soft shadows and fibres. It needs no graphics card and nothing to install.
 - `render.mjs --print draft|good|best|off` says how carefully these styles are drawn. In your own renderer, set `printing.on = true` before you save. See "3D scenes" in `HOST.md`.
 - The new skill C++ 3D Films searches the 630 looks of the open project C++ 3D Styles.
-
-## 2.34.0
-
-Old recipes draw exactly the same pictures, and every older name still works.
-
 - **Episode 2 of the Sheru Bhai series**, `sheru-episode-2`: Sheru sneaks out to bring the bell home, walks into a trap, and rings it anyway.
 - A new prop, `woodenpaw`: a carved lion paw that leaves false tracks.
 - **Sheru Bhai, episode 3** (`sheru-episode-3`): Sheru gives up his pride for Hirani, and she makes Kaalu confess with a trick. About 85 seconds, in Hindi. Two new props are the halves of a friendship band: `bandleft` and `bandright`.
@@ -27,6 +22,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
 - `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
 - **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
+- **Lines that break a rule are repaired, and the film does not fail** (#126). `create()` finds a character who speaks as a narrator would, a line that is too long or was cut, a wrong script and too many big words at the start, and writes only those lines again. `problems` holds what could not be repaired.
+- **`check` for a host's own rules:** `create(input, { check, … })` repairs the lines that break them in the same way.
+- New in `scene-host.js`: `mend` and `faultsOf`, for films that did not come from `create()`.
 
 ## 2.33.0
 

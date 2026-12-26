@@ -75,13 +75,13 @@ This works best in Claude Code. In Claude, turn on code execution and keep films
 
 ## Templates and samples
 
-Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 360 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
+Pick a template when you want a video now. Change the words or type a new idea, and get a film with an acted voice, captions, music and sound. There are 362 templates in five visual types, and ten series to start a channel with, each with ten episodes written in English and Hindi:
 
 ![Five templates side by side: a cartoon, two documentary boards and two 3D films](media/visual-types.jpg)
 
 | Visual type | Looks like | Templates | Made by | How long it takes |
 | --- | --- | --- | --- | --- |
-| **2D cartoon** | Drawn characters who talk, in 80 places and 30 art styles | 228 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
+| **2D cartoon** | Drawn characters who talk, in 80 places and 30 art styles | 230 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **Documentary board** | A camera gliding over photos, maps, a globe, papers and years | 31 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (24) and [Documentary Studio](plugins/video/skills/open-video-studio/library/documentary-studio) (7) | At once in the browser, or a few minutes |
 | **Explainer** | Steps, savings, loans, prices, comparisons, maps, charts, dates, countdowns, and the inside of machines and the body, from your own words and numbers | 34 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) | Plays at once in the browser |
 | **3D film** | Solid characters with real light and shadow in the browser, or puppets, clay, products and names made in Blender | 21 | [Scene Library](plugins/video/skills/open-video-studio/library/scene-library) (12) and [3D Studio](plugins/video/skills/open-video-studio/library/3d-studio) (9) | At once in the browser. In Blender, about 5 to 25 minutes for a short film without a graphics card |
