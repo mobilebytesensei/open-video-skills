@@ -167,6 +167,16 @@ export function improve(recipe: Recipe, images: Still[], options: { ask: Ask; pr
 export interface Question { system: string; prompt: string; schema: unknown; task?: string; size?: string; shared?: string; effort?: string }
 /** Your ask with a list of what each question sent and got back, in letters. */
 export interface Metered extends Ask { rows: { task: string; size: string; sent: number; shared: number; answered: number; seconds: number; failed: boolean }[]; total(): { calls: number; sent: number; shared: number; answered: number } }
+/** A name for a question, the same whenever the question is the same. more is what only you know, such as the name of the model. */
+export function keyOf(question: Question & { images?: Still[] }, more?: string): Promise<string>;
+export interface AnswerStore { get(key: string): unknown; set(key: string, answer: string | object): unknown }
+/** Your ask, which keeps the answers of these tasks. Only the simple choices when tasks is left out. */
+export function remember(ask: Ask, store: AnswerStore, options?: { tasks?: string[]; more?: string }): Ask;
+/** Many films at once, with their questions in batches. */
+export function together<T>(jobs: ((ask: Ask) => Promise<T>)[], sendAll: (questions: Question[]) => Promise<(string | object | Error | null | undefined)[]>, options?: { most?: number; onRound?: (now: { round: number; questions: number }) => void }): Promise<({ value: T; error?: undefined } | { value?: undefined; error: unknown })[]>;
+/** The same film in another language: the shots stay, and only the words are new. */
+export function inLanguage(recipe: Recipe, language: string, options: { ask: Ask; check?: HostCheck; kind?: string; names?: Record<string, string>; tries?: number }): Promise<{ film: Recipe; language: string; words: Record<string, string>; problems: { key: string; text: string }[]; calls: number }>;
+export function languageQuestion(recipe: Recipe, language: string, options?: { names?: Record<string, string> }): Question;
 export function meter(ask: Ask): Metered; export function lettersOf(question: Question): { system: number; prompt: number; schema: number; shared: number; sent: number };
 export function chooseQuestion(input: CreateInput, library: Pick<WriterFiles, "films" | "kinds" | "skills">): Question & { list: { key: string; kind: string; also: string[]; ids: Record<string, string>; idea: string; title: string }[] };
 export function writeQuestion(input: CreateInput, template: Template, options?: { skill?: string; limits?: Record<string, number> }): Question;

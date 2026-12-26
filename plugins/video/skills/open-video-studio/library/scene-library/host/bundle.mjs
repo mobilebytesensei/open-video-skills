@@ -11,6 +11,8 @@ export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
 export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
 export { lettersOf, meter } from "../questions.js";
+export { keyOf, remember, together } from "../answers.js";
+export { inLanguage, languageQuestion } from "../language.js";
 export { VIEWERS, countPanel, panelQuestion } from "../panel.js";
 export { LEVELS, SHOTS, hookFaults, nextFaults } from "../hook-rules.js";
 export { addFilm, buildHooks, carried, checkHooks, hooksQuestion, levelRules, openHooks } from "../hook-engine.js";

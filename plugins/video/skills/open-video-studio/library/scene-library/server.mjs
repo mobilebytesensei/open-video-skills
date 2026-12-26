@@ -8,7 +8,7 @@ import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
+import { parts } from "./engine/index.js"; import { direct, read, suggest } from "./director.js"; import { create as write, improve } from "./writer.js"; import { inLanguage } from "./language.js"; import { remember } from "./answers.js"; import { STORY_LETTERS } from "./story.js"; import { roomFor, typeSkills } from "./onefile.mjs"; import { HOME } from "./voicepack.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)), library = dirname(root);
 const { ANTHROPIC_API_KEY: key, ANTHROPIC_MODEL: model = "claude-sonnet-5-6", ANTHROPIC_SMALL_MODEL: small = "", ANTHROPIC_BASE_URL: base = "https://api.anthropic.com", PORT: port = 8787, HOST: host = "127.0.0.1", PER_MINUTE: perMinute = 6, MAX_TOKENS: maxTokens = 48000, ALLOW_ORIGIN: origin = "" } = process.env;
@@ -47,6 +47,9 @@ const claude = async ({ system, prompt, schema, effort, images, shared, size, ta
   return answer.text;
 };
 
+/** The simple choices are kept in memory, so that the same request does not pay for the same choice twice. The newest 500 stay. */
+const kept = new Map(), asked = remember(claude, { get: (k) => kept.get(k), set: (k, v) => { kept.set(k, v); if (kept.size > 500) kept.delete(kept.keys().next().value); } }, { more: `${model} ${small}` });
+
 const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undefined);
 /** A film from a request, on top of a template if one is given. */
 const makeFilm = async ({ prompt, template: id, type, format, language, words, style, look, facts, avoid, tone, seconds, story, answers, panel }) => {
@@ -54,7 +57,7 @@ const makeFilm = async ({ prompt, template: id, type, format, language, words, s
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
   if (story === true && [...prompt || ""].length > STORY_LETTERS) throw problem(413, `The story is too long. ${STORY_LETTERS} letters can be read.`);
   if (type && !kinds.kinds.some((k) => k.id === type)) throw problem(400, `There is no type called ${String(type).slice(0, 40)}.`); const shape = ["vertical", "wide", "square"].includes(format) ? format : undefined;
-  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, story: typeof story === "boolean" ? story : undefined, answers, panel, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, story: made.story, hook: made.hook, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
+  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, story: typeof story === "boolean" ? story : undefined, answers, panel, change: known("looks", look) ? { look } : undefined }, { ask: asked, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, story: made.story, hook: made.hook, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
   const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };
@@ -63,6 +66,12 @@ const makeFilm = async ({ prompt, template: id, type, format, language, words, s
 const lookAt = async ({ film, prompt, images }) => {
   if (!film || !Array.isArray(film.shots) || !film.shots.length) throw problem(400, "Send a film."); if (!Array.isArray(images) || images.length !== Math.min(16, film.shots.length) || !images.every((v) => ["image/jpeg", "image/png", "image/webp"].includes(v?.type) && typeof v.data === "string" && /^[A-Za-z0-9+/]+=*$/.test(v.data))) throw problem(400, "Send one picture for each shot.");
   return improve(film, images, { ask: claude, prompt });
+};
+
+/** The same film in another language: the pictures stay, and only the words are new. */
+const translate = async ({ film, language, names }) => {
+  if (!film || !Array.isArray(film.shots) || !film.shots.length) throw problem(400, "Send a film."); if (typeof language !== "string" || !language.trim()) throw problem(400, "Send a language.");
+  return { kind: "film", ...(await inLanguage(film, language, { ask: claude, names: names && typeof names === "object" ? Object.fromEntries(Object.entries(names).slice(0, 40).map(([a, b]) => [a.slice(0, 40), String(b).slice(0, 40)])) : {} })) };
 };
 
 /** A script, hook, shot list or review, written with one of the text skills. */
@@ -77,7 +86,7 @@ const create = async (input) => {
   if (input.template || input.type) return makeFilm(input); if (!input.prompt?.trim()) throw problem(400, "Send a prompt.");
   const texts = skills.filter((s) => s.website === "text"), names = ["film", ...texts.map((s) => s.name)];
   const system = `Choose who does a job for a video website. Answer "film" when the user wants something to watch: a video, animation, visual, reel, scene, greeting, explainer or advert, or when they only give an idea. Choose another name only when they clearly ask for words, such as a script, a hook, ideas or a shot list.\n\nfilm: makes an animated film\n${texts.map((s) => `${s.name}: ${s.summary}. Best for: ${s.best_for}`).join("\n")}`;
-  const { job } = read(await claude({ task: "job", size: "small", effort: "low", system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
+  const { job } = read(await asked({ task: "job", size: "small", effort: "low", system, prompt: `<request>${input.prompt.slice(0, 2000)}</request>`, schema: { type: "object", properties: { job: { type: "string", enum: names } }, required: ["job"], additionalProperties: false } }));
   return texts.some((s) => s.name === job) ? makeText(input, job) : makeFilm(input);
 };
 
@@ -89,8 +98,8 @@ createServer(async (request, response) => {
   const send = (status, value) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(value));
   if (origin) { response.setHeader("access-control-allow-origin", origin); response.setHeader("vary", "Origin"); if (request.method === "OPTIONS") return response.writeHead(204, { "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" }).end(); }
   try {
-    const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm, "/api/look": lookAt }[path];
-    if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request, path === "/api/look" ? 4000000 : 40000))); }
+    const path = new URL(request.url, "http://x").pathname.replace(/^\/$/, "/index.html"), job = { "/api/create": create, "/api/film": makeFilm, "/api/look": lookAt, "/api/language": translate }[path];
+    if (job) { if (request.method !== "POST") throw problem(405, "Use POST."); if (!/^application\/json/i.test(request.headers["content-type"] || "")) throw problem(415, "Send application/json."); if (!allowed(request.socket.remoteAddress)) throw problem(429, "Too many requests. Wait a minute."); return send(200, await job(await body(request, path === "/api/look" ? 4000000 : path === "/api/language" ? 400000 : 40000))); }
     const voice = /^\/voice\/[\w-]+\.(bin|wasm|js|json|txt)$/.test(path), from = voice ? resolve(HOME) : root, file = resolve(from, `.${voice ? path.slice(6) : path}`); if (!(voice || open.test(path)) || !file.startsWith(from + sep) || !existsSync(file) || !statSync(file).isFile()) throw problem(404, "Not found.");
     const page = path === "/index.html" && readFileSync(file, "utf8").replace('name="scene-api" content=""', 'name="scene-api" content="."'); // tell the page that prompts work here
     response.writeHead(200, { "content-type": types[extname(file)] }).end(page || readFileSync(file));

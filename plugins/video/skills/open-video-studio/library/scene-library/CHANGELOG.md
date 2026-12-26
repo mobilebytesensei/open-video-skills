@@ -9,6 +9,9 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
 - **Smaller questions to the model** (#185). Making one shot again sends about a fifth of what it did, and a whole film about a tenth less, because each list of names is sent once. No rule for a film changed.
 - **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
+- **A film in another language keeps its shots** (#188). `inLanguage(film, "hi", { ask })` sends only the words, about 3,000 letters for a short film, and checks numbers, length and script. `POST /api/language` of `server.mjs` does the same.
+- **Ask once, and pay less for what can wait** (#188). `remember(ask, store)` keeps the answers of simple choices, and `together(jobs, sendAll)` sends the questions of many films in batches.
+- Fixed: a short word such as "चाँद" or "माँ" on the screen of a template was not a field, so it stayed from the sample when `create()` wrote new words.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 
 ## 2.35.0

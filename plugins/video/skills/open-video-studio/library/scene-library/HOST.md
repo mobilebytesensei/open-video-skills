@@ -37,6 +37,34 @@ const next = await redo(ready.recipe, 3, "closer, and make her angry", ask, { sp
 
 `meter(ask)` gives back an `ask` that counts: `const ask = meter(mine)`, make a film with it, then read `ask.rows` and `ask.total()`. It counts letters, and the model's own `usage` has the tokens.
 
+**Keep answers.** `remember(ask, store)` gives back an `ask` that looks in your store first. `store` has `get(key)` and `set(key, answer)`: a `Map`, or a table in your database.
+
+```js
+const ask = remember(mine, store, { more: "claude-sonnet-5-6" });                          // the model's name is part of each key
+const own = remember(mine, store, { more: `${model} ${user}`, tasks: ["story", "language"] }); // answers for one person
+```
+
+It keeps only the simple choices (`choose`, `templates`, `job`) unless you name other `tasks`. Do not keep `film` or `words` for everybody: two people with the same wish would get the same film. The key is a hash of the whole question, so a new release or a changed prompt never finds an old answer. `keyOf(question, more)` gives the key alone.
+
+**Many films at once, for less.** For work that can wait, `together(jobs, sendAll)` runs many films side by side and gathers their questions, so that each round is one batch. Anthropic sells message batches at half the price, and most are ready within an hour. A film needs two to five rounds.
+
+```js
+const made = await together(episodes.map((e) => (ask) => create(e, { ask, films, kinds, skills, catalogue })), sendAll);
+made[0].value;   // what create() gives, or made[0].error for that film alone
+
+const sendAll = async (questions) => {                       // with @anthropic-ai/sdk
+  let batch = await client.messages.batches.create({ requests: questions.map((q, i) => ({ custom_id: `q${i}`, params: { model, max_tokens: 48000,
+    system: q.system, messages: [{ role: "user", content: q.prompt }], output_config: { format: { type: "json_schema", schema: q.schema }, ...(q.effort && { effort: q.effort }) } } })) });
+  while (batch.processing_status !== "ended") { await new Promise((r) => setTimeout(r, 60000)); batch = await client.messages.batches.retrieve(batch.id); }
+  const answers = questions.map(() => new Error("no answer"));
+  for await (const { custom_id, result } of await client.messages.batches.results(batch.id))
+    if (result.type === "succeeded" && result.message.stop_reason === "end_turn") answers[custom_id.slice(1)] = result.message.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  return answers;
+};
+```
+
+The rounds live in the memory of your program. If it stops, the films that were not ready start again.
+
 **A scene** has `narration` or `lines`. Two more fields help the picture:
 
 - `shows`: what the viewer should see, such as "a lion asleep under a banyan tree". It guides the staging. Nobody says it, and it is never written on the screen.
@@ -151,6 +179,19 @@ manner(film, { lion: { pace: "slow", energy: "low", feeling: "tired", gestures: 
 ```
 
 `MANNERS_OF` has the choices with their names in English and Hindi. `feeling` is an id of `feelings` in `catalogue.json`. `pace` also takes a number from 0.6 to 1.6, and is kept in the film as `paces`. `plan().lines` gives the `pace` of each line, already multiplied, for a host with its own voices.
+
+## The same film in another language
+
+```js
+import { inLanguage } from "./scene-host.js";
+const hindi = await inLanguage(made.film, "hi", { ask, names: { Pip: "पिप" } });
+hindi.film;       // the same shots, acting, camera and sounds, with new words
+hindi.problems;   // empty when every check passed
+```
+
+This is one small question, about 3,000 letters for a short film, and one more when something is wrong. Only the words are sent. It takes everything that is spoken or read: lines, titles, lists, signs, chapters and the names of characters. It checks that no field is empty, that the numbers on the screen are the same, that the words fit and that the script is right. `check` and `kind` work as for `create()`. `names` keeps the names of a series the same in every episode.
+
+Voices are chosen again for the language. A voice that you picked stays only when it speaks that language. Make the voices again, because the lines have a new length. A brand name stays as it is. Before you publish both versions, let somebody who speaks the language watch the film.
 
 ## Choose, in one order
 
