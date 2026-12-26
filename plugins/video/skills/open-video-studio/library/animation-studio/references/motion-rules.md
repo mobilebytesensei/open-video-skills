@@ -1,6 +1,6 @@
 # Motion rules
 
-How to make separate shots feel like one film. For any animated or edited video: a story, an explainer, moving type or a product film. Hooks and story come first and have their own skills.
+How to make separate shots feel like one film. For any animated or edited video: a story, an explainer, moving type or a product film. The story and the opening come first: see `story-first`, and its `references/first-three-seconds.md`.
 
 These rules are our own. They come from studying what people ask for in the most detailed prompts for films made in code, and from testing on `kit/films/one-drop`. They are craft, not laws. Break one when the story gives you a reason, and know which.
 
