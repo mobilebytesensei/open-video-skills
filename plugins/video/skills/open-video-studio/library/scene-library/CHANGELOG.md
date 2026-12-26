@@ -2,6 +2,12 @@
 
 Versions follow three rules. A number at the end (2.0.1) fixes something. A number in the middle (2.1.0) adds parts or fields, and old recipes still look the same. The first number (3.0.0) means that a recipe may look or act differently, and this page says how. Parts are never removed: an old name stays as an alias in `engine/version.js`.
 
+## Next
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- Fixed: in the 3D styles, somebody who speaks angrily in a close shot no longer jerks from picture to picture. The camera shakes less, and nobody stamps when the feet are not in the picture. This starts with films made with 2.38.0. A film that was saved before keeps its pictures.
+
 ## 2.37.0
 
 Old recipes draw exactly the same pictures, and every older name still works.
