@@ -19,7 +19,7 @@ export const block = (w, h, d, r, m, x = 0, y = 0, z = 0) => {
   g.computeVertexNormals(); return mesh(g, m, x, y, z);
 };
 /** A round shape from a side line of [radius, height] points. `deep` makes it flatter from front to back. */
-export const turned = (points, m, deep = 1, sides = 40, from = 0, long = TAU) => { const line = new T.CatmullRomCurve3(points.map(([r, y]) => new T.Vector3(Math.max(0.01, r), y, 0)), false, "catmullrom", 0.35).getPoints(points.length * 6).map((v) => new T.Vector2(Math.max(0.01, v.x), v.y)); const g = new T.LatheGeometry(line, sides, from, long); const v = mesh(g, m); v.scale.z = deep; return v; };
+export const turned = (points, m, deep = 1, sides = 40, from = 0, long = TAU) => { const line = new T.CatmullRomCurve3((points[0][1] > points.at(-1)[1] ? [...points].reverse() : points).map(([r, y]) => new T.Vector3(Math.max(0.01, r), y, 0)), false, "catmullrom", 0.35).getPoints(points.length * 6).map((v) => new T.Vector2(Math.max(0.01, v.x), v.y)); const g = new T.LatheGeometry(line, sides, from, long); const v = mesh(g, m); v.scale.z = deep; return v; };
 /** Part of a ball, cut by a flat plane: hair, eyelids, caps. `keep` is the part from the top, 0 to 1. */
 export const dome = (m, keep, sides = 36) => { const g = new T.SphereGeometry(1, sides, 20, 0, TAU, 0, PI * keep), v = mesh(g, m); return v; };
 export const cone = (r, h, m, x, y, z, sides = 24) => mesh(new T.ConeGeometry(r, h, sides, 3), m, x, y, z);
@@ -33,10 +33,10 @@ export const sheet = (w, h, res, x0, y0) => {
 // ---- Swell: any flat drawing becomes a rounded solid ----
 // Its outline is blown up like a cushion: the height solves a smooth equation inside the outline, so a disc becomes half a ball and a thin arm stays thin.
 const small = new Map();
-export const swell = (pic, { fine = 72, fat = 0.8, most = 0.2 } = {}) => {
+export const swell = (pic, { fine = 72, fat = 0.8, most = 0.2, from = 46 } = {}) => {
   const { canvas: src, w, h } = pic, step = Math.max(w, h) / fine, nx = Math.max(4, Math.ceil(w / step)), ny = Math.max(4, Math.ceil(h / step)), key = `${nx}x${ny}`; if (!small.has(key)) small.set(key, canvas(nx, ny).getContext("2d", { willReadFrequently: true }));
   const s = small.get(key); s.globalCompositeOperation = "copy"; s.imageSmoothingQuality = "high"; s.drawImage(src, 0, 0, nx, ny); const a = s.getImageData(0, 0, nx, ny).data, X = nx + 2, Y = ny + 2, inside = new Uint8Array(X * Y), H = new Float32Array(X * Y); let any = 0;
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (a[(j * nx + i) * 4 + 3] > 118) { inside[(j + 1) * X + i + 1] = 1; any++; } if (!any) return null;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (a[(j * nx + i) * 4 + 3] > from) { inside[(j + 1) * X + i + 1] = 1; any++; } if (!any) return null;
   for (let n = 0; n < 90; n++) for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) { const q = j * X + i; if (inside[q]) H[q] += 1.86 * ((H[q - 1] + H[q + 1] + H[q - X] + H[q + X]) / 4 + 0.5 - H[q]); }
   const top = most * Math.max(nx, ny), place = new Int32Array(X * Y).fill(-1), pos = [], uv = []; let count = 0;
   for (let j = 0; j < Y; j++) for (let i = 0; i < X; i++) { const q = j * X + i; let near = inside[q]; if (!near) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) { const x = i + dx, y = j + dy; if (x >= 0 && y >= 0 && x < X && y < Y && inside[y * X + x]) near = 1; } if (!near) continue; const z = inside[q] ? Math.sqrt(Math.max(0, H[q] * 2)) * fat : 0, u = (i - 0.5) / nx, v = (j - 0.5) / ny; place[q] = count++; pos.push(pic.x0 + u * w, -(pic.y0 + v * h), top * Math.tanh(z / top) * step); uv.push(u, 1 - v); }

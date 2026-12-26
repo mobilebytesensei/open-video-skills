@@ -203,7 +203,7 @@ for (const { id, label, tags, art } of MORE) { PROP[id] = drawing(art, { solid, 
 /** Add a prop: draw(c, k, { t, level }) with its base at y 0. */
 export const addProp = (id, draw, info = {}) => { PROP[id] = draw; PROP_INFO[id] = info; if (!PROPS.includes(id)) PROPS.push(id); };
 export const PROPS = Object.keys(PROP);
-export const prop = (c, what, { x = 0, y = 0, s = 1, k, t = 0, shade = false, ...o }) => { if (!PROP[what] || c.solid?.prop?.(c, what, { x, y, s, t, ...o })) return; if (shade) shadow(c, x, y + 4, 110 * s, 18 * s, 0.32); at(c, x, y, o.turn || 0, s, s, () => PROP[what](c, k, { t, ...o })); };
+export const prop = (c, what, { x = 0, y = 0, s = 1, k, t = 0, shade = false, ...o }) => { if (!PROP[what] || c.solid?.prop?.(c, what, { x, y, s, t, shade, ...o })) return; if (shade) shadow(c, x, y + 4, 110 * s, 18 * s, 0.32); at(c, x, y, o.turn || 0, s, s, () => PROP[what](c, k, { t, ...o })); };
 
 // ---- Effects over the whole picture ----
 const fall = (e, n, speed, draw) => (c) => each(n, (i, h) => { const life = e.H + 160, y = ((h(2) * life + e.t * speed * (0.7 + h(3) * 0.6)) % life) - 80; draw(c, ((h(1) * 1.3 - 0.15) * e.W) + Math.sin(e.t * (0.6 + h(4)) + i) * 30, y, h, i); });
