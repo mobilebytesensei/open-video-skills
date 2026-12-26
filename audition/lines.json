@@ -1,0 +1,119 @@
+{
+ "film": {
+  "takes": 3,
+  "lines": [
+   {
+    "voice": "Hindi (Female)",
+    "text": "माँ जी, नमक के डिब्बे में चीनी किसने रखी? <surprise>"
+   },
+   {
+    "voice": "Bhojpuri (Female)",
+    "text": "मैंने। यह एक जाल है। <happy>"
+   },
+   {
+    "voice": "Hindi (Female)",
+    "text": "जाल? किसके लिए? <fear>"
+   },
+   {
+    "voice": "Bhojpuri (Female)",
+    "text": "पाँच रातों से कोई यहाँ खाना बना रहा है। ठीक आधी रात को! <fear>"
+   },
+   {
+    "voice": "Hindi (Female)",
+    "text": "मुझे लगा, वह आप हैं! <surprise>"
+   },
+   {
+    "voice": "Bhojpuri (Female)",
+    "text": "और मुझे लगा, तुम। तो आज रात हम साथ छिपेंगे। <happy>"
+   },
+   {
+    "voice": "Hindi (Male)",
+    "text": "ठीक बारह बजे चूल्हा जला। और एक जानी-पहचानी आवाज़ गाने लगी। <fear>"
+   }
+  ]
+ },
+ "feelings": {
+  "takes": 2,
+  "gap": 0.7,
+  "lines": [
+   {
+    "voice": "Hindi (Female)",
+    "text": "मैंने कहा था ना, दरवाज़ा मत खोलना! <anger>"
+   },
+   {
+    "voice": "Hindi (Female)",
+    "text": "वह चला गया। और मैं उसे रोक भी नहीं पाई। <sad>"
+   },
+   {
+    "voice": "Hindi (Female)",
+    "text": "सच में? हम जीत गए! मुझे यक़ीन नहीं हो रहा! <happy>"
+   },
+   {
+    "voice": "Hindi (Female)",
+    "text": "सुनो… बाहर कोई है। <fear>"
+   },
+   {
+    "voice": "Hindi (Male)",
+    "text": "मैंने कहा था ना, दरवाज़ा मत खोलना! <anger>"
+   },
+   {
+    "voice": "Hindi (Male)",
+    "text": "वह चला गया। और मैं उसे रोक भी नहीं पाया। <sad>"
+   },
+   {
+    "voice": "Hindi (Male)",
+    "text": "सच में? हम जीत गए! मुझे यक़ीन नहीं हो रहा! <happy>"
+   },
+   {
+    "voice": "Hindi (Male)",
+    "text": "सुनो… बाहर कोई है। <fear>"
+   }
+  ]
+ },
+ "cast": {
+  "takes": 2,
+  "gap": 0.9,
+  "lines": [
+   {
+    "voice": "Marathi (Female)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Bhojpuri (Female)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Maithili (Female)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Chhattisgarhi (Female)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Punjabi (Female)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Marathi (Male)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Bhojpuri (Male)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Maithili (Male)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Chhattisgarhi (Male)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   },
+   {
+    "voice": "Punjabi (Male)",
+    "text": "हमारे गाँव में एक पुराना कुआँ है। रात को वह नाम लेकर बुलाता है। <fear>"
+   }
+  ]
+ }
+}

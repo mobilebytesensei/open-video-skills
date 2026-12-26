@@ -1,0 +1,22 @@
+name: Audition a voice
+on:
+  push:
+    branches: ["audition/**"]
+permissions:
+  contents: write
+jobs:
+  listen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { set: [film, feelings, cast] } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y -qq ffmpeg && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "optimum[openvino]" transformers snac soundfile faster-whisper sentencepiece
+      - run: python audition/svara.py ${{ matrix.set }}
+      - run: |
+          gh release view audition > /dev/null 2>&1 || gh release create audition --prerelease --latest=false --target dev --title "Voice auditions" --notes "Short samples to choose a voice. Made with Svara-TTS v1 by Kenpath, Apache-2.0." || true
+          gh release upload audition ${{ matrix.set }}.mp3 ${{ matrix.set }}.json --clobber
