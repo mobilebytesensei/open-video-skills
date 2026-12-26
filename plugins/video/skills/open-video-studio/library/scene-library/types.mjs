@@ -60,7 +60,7 @@ export function create(input: CreateInput, library: WriterFiles): Promise<Create
 /** A look at the pictures: draw the times of lookTimes(), two for each shot side by side, and improve() makes the weak shots again. No word changes. */
 export interface Still { type: "image/jpeg" | "image/png" | "image/webp"; /** base64, without the data: part */ data: string }
 export function lookTimes(recipe: Recipe, options?: Options): { shot: number; times: number[] }[]; export function lookQuestion(recipe: Recipe, options?: { prompt?: string }): Question;
-export function improve(recipe: Recipe, images: Still[], options: { ask: Ask; prompt?: string; /** Shots to make again, at most. 3 when left out. */ most?: number }): Promise<{ film: Recipe; faults: { shot: number; seen: string }[]; /** 0 stands for a person who was drawn again in the whole film. */ changed: number[]; calls: number }>;
+export function improve(recipe: Recipe, images: Still[], options: { ask: Ask; prompt?: string; /** Shots to make again, at most. 5 when left out. */ most?: number }): Promise<{ film: Recipe; faults: { shot: number; seen: string }[]; /** 0 stands for a person who was drawn again in the whole film. */ changed: number[]; calls: number }>;
 export interface Question { system: string; prompt: string; schema: unknown }
 export function chooseQuestion(input: CreateInput, library: Pick<WriterFiles, "films" | "kinds" | "skills">): Question & { list: { key: string; kind: string; also: string[]; ids: Record<string, string>; idea: string; title: string }[] };
 export function writeQuestion(input: CreateInput, template: Template, options?: { skill?: string; limits?: Record<string, number> }): Question;
