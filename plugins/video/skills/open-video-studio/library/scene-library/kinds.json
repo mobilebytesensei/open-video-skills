@@ -374,6 +374,8 @@
   "sheru-dadi-ki-paheli": {"kind": "quiz", "also": ["kids"], "title": {"en": "Dadi's Riddle"}},
   "sheru-baba-ki-seekh": {"kind": "motivation", "title": {"en": "Baba Barasingha's Lesson"}},
   "sheru-episode-1": {"kind": "story", "title": {"en": "Episode 1: The Day the Bell Did Not Ring"}},
+  "sheru-episode-2": {"kind": "story", "title": {"en": "Episode 2: Sheru the Thief"}},
+  "sheru-episode-3": {"kind": "story", "title": {"en": "Episode 3: The Wooden Paw"}},
   "you-choose-the-call": {"kind": "story", "also": ["comedy"], "title": {"hi": "आपका ही नंबर आपको फ़ोन कर रहा है"}},
   "you-choose-the-call-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "Your Own Number Is Calling"}},
   "sing-the-rain-song": {"kind": "kids", "title": {"hi": "छत पर कौन?"}},
