@@ -6,9 +6,9 @@ Each stage hands its approved result to the next one.
 
 - **Takes:** the idea, language, audience, length and mood.
 - **Makes:** an approved script in the video's language, with a name for every speaker. True stories also need a fact list with sources.
-- **Choosing:** real events or explainers need research first. Quick social stories suit Story Reel Writer. Mystery, emotion, horror, twists, series and longer films suit Storycraft.
+- **Choosing:** a story that the user tells in their own words goes to Your Story First. Real events or explainers need research first. Quick social stories suit Story Reel Writer. Mystery, emotion, horror, twists, series and longer films suit Storycraft.
 - **Length:** plan about 2.5 spoken words per second for English, then adjust for the language. Shorten for pauses and scenes without speech.
-- **Check:** something changes by the end, the opening makes a stranger want to stay, and it fits the length.
+- **Check:** something changes by the end, the opening passes the check in `library/story-first/references/first-three-seconds.md`, the end answers it, and the script fits the length.
 
 ## 2. Voice
 
