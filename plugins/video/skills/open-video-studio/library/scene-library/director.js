@@ -129,7 +129,7 @@ export const request = ({ prompt = "", template, format, language, words, style,
   style && `Style: ${style}. Keep to it even if the template uses another one.`,
   look && `Look: ${look}`, wishes({ ...styled(change), look: "" }), series && `This film belongs to a series. Keep these exactly:\n<series>${JSON.stringify({ cast: series.cast, characters: series.characters && Object.keys(series.characters), homes: series.homes, tone: series.tone }).slice(0, 3000)}</series>`,
   format && `Format: ${format}`, language && `Language for every caption and bubble: ${String(language).slice(0, 60)}`,
-  brief && String(brief).slice(0, 6000),
+  brief && String(brief).slice(0, 14000),
   `<request>${String(prompt).trim().slice(0, 2000) || template?.prompt || "Surprise me with a small, warm story."}</request>`,
 ].filter(Boolean).join("\n\n");
 
