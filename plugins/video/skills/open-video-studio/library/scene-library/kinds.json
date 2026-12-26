@@ -155,6 +155,8 @@
   "robot-learns-a-hug": {"kind": "kids", "also": ["story"], "title": {"hi": "जिस रोबोट ने पूछा, गले लगना क्या है"}},
   "tiny-chef-giant-order": {"kind": "kids", "also": ["comedy"], "title": {"hi": "दानव के लिए एक पैनकेक"}},
   "race-around-the-sun": {"kind": "kids", "also": ["explainer"], "title": {"hi": "अंतरिक्ष का सबसे धीमा जन्मदिन"}},
+  "shadow-taller-than-trees": {"kind": "kids", "also": ["story", "comedy"], "title": {"hi": "पेड़ों से ऊँची परछाईं"}},
+  "shadow-taller-than-trees-hi": {"kind": "kids", "also": ["story", "comedy"], "title": {"en": "The Shadow Taller Than the Trees"}},
   "khilaunon-ki-raat": {"kind": "kids", "also": ["story"], "title": {"en": "The Night of the Toys"}},
   "party-in-a-box": {"kind": "greeting", "title": {"hi": "डिब्बे में पार्टी"}},
   "talk-to-camera": {"kind": "motivation", "title": {"hi": "मैंने अपने पुराने संदेश पढ़े"}},
@@ -372,9 +374,22 @@
   "sheru-dadi-ki-paheli": {"kind": "quiz", "also": ["kids"], "title": {"en": "Dadi's Riddle"}},
   "sheru-baba-ki-seekh": {"kind": "motivation", "title": {"en": "Baba Barasingha's Lesson"}},
   "sheru-episode-1": {"kind": "story", "title": {"en": "Episode 1: The Day the Bell Did Not Ring"}},
+  "sheru-episode-2": {"kind": "story", "title": {"en": "Episode 2: Sheru the Thief"}},
+  "sheru-episode-3": {"kind": "story", "title": {"en": "Episode 3: The Wooden Paw"}},
   "you-choose-the-call": {"kind": "story", "also": ["comedy"], "title": {"hi": "आपका ही नंबर आपको फ़ोन कर रहा है"}},
   "you-choose-the-call-hi": {"kind": "story", "also": ["comedy"], "title": {"en": "Your Own Number Is Calling"}},
   "sing-the-rain-song": {"kind": "kids", "title": {"hi": "छत पर कौन?"}},
-  "sing-the-rain-song-hi": {"kind": "kids", "title": {"en": "Who Is Knocking on the Roof?"}}
+  "sing-the-rain-song-hi": {"kind": "kids", "title": {"en": "Who Is Knocking on the Roof?"}},
+  "launch-on-a-board": {"kind": "product", "also": [], "title": {"hi": "तीस सेकंड में लॉन्च"}},
+  "the-box-he-left": {"kind": "true-story", "also": ["documentary"], "title": {"hi": "घर से आई एक चिट्ठी"}},
+  "floor-thirteen": {"kind": "story", "also": [], "title": {"hi": "तेरहवीं मंज़िल"}},
+  "the-last-cookie": {"kind": "comedy", "also": ["story"], "title": {"hi": "आख़िरी बिस्किट"}},
+  "one-turn-one-line": {"kind": "product", "also": [], "title": {"hi": "एक चीज़, एक सच्ची बात"}},
+  "name-in-lights": {"kind": "product", "also": ["greeting"], "title": {"hi": "आपका नाम, रोशनी में"}},
+  "four-thousand-days": {"kind": "story", "also": [], "title": {"hi": "चार हज़ार दिन"}},
+  "two-sets-of-footprints": {"kind": "story", "also": [], "title": {"hi": "दरवाज़े पर कौन था?"}},
+  "case-of-the-quiet-city": {"kind": "story", "also": ["comedy"], "title": {"hi": "चुप शहर का केस"}},
+  "your-own-tide": {"kind": "motivation", "also": [], "title": {"hi": "एक छोटा सा द्वीप"}},
+  "chaand-kisne-churaya": {"kind": "story", "also": ["kids"], "title": {"en": "Who Stole the Moon?"}}
  }
 }

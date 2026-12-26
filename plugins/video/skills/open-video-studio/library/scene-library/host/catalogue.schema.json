@@ -268,6 +268,10 @@
      "length",
      "engine",
      "plays",
+     "format",
+     "mode",
+     "lengths",
+     "speaks",
      "styles",
      "voices",
      "inputs",
@@ -326,6 +330,75 @@
        ]
       }
      },
+     "format": {
+      "type": "string",
+       "examples": [
+       "vertical",
+       "wide",
+       "square"
+      ],
+      "description": "The shape it is made for. formats has every shape that it can be made in. More may be added."
+     },
+     "mode": {
+      "type": "string",
+       "examples": [
+       "short",
+       "long"
+      ],
+      "description": "The mode of the film as it is. More may be added."
+     },
+     "lengths": {
+      "type": "object",
+      "description": "The seconds that it can last, for each mode that fits. Ask shapeFor() instead of comparing them yourself.",
+      "properties": {
+       "short": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       },
+       "long": {
+        "type": "object",
+        "required": [
+         "least",
+         "usual",
+         "most"
+        ],
+        "properties": {
+         "least": {
+          "type": "integer"
+         },
+         "usual": {
+          "type": "integer"
+         },
+         "most": {
+          "type": "integer"
+         }
+        }
+       }
+      }
+     },
+     "speaks": {
+      "type": "boolean",
+      "description": "false: nobody says a word, so skip the voices and use the music and the sounds."
+     },
+     "browser": {
+      "type": "string",
+      "description": "Only for a studio template: the template that tells the same film in the browser."
+     },
      "seconds": {
       "type": "number"
      },
@@ -342,7 +415,7 @@
       "type": "string"
      },
      "plays": {
-      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it. More may be added.",
+      "description": "Offer only browser. A studio template is made with another skill, and open() cannot play it: its field browser names the template that can. More may be added.",
       "type": "string",
       "examples": [
        "browser",
@@ -537,6 +610,14 @@
        "place": {
         "type": "string",
         "description": "The main place, which change.place replaces."
+       },
+       "host": {
+        "type": "string",
+        "description": "Who presents it. Only there when somebody does. Then change.host takes any character."
+       },
+       "pictures": {
+        "type": "integer",
+        "description": "How many pictures of a person's own find a place in it."
        }
       }
      },
@@ -1621,7 +1702,9 @@
        "roles",
        "fields",
        "text",
-       "colour"
+       "colour",
+       "picture",
+       "pictures"
       ],
       "description": "How to show the choice. More may be added."
      }

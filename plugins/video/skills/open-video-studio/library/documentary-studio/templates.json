@@ -1,5 +1,6 @@
 [
 { "id": "eiffel-conman",
+  "browser": "tower-for-sale",
   "title": "The Man Who Sold the Eiffel Tower",
   "idea": "A true swindle told on an evidence wall, with the lie revealed one paper at a time.",
   "prompt": "Tell a true crime or fraud story as an evidence board: the impossible claim first, then the trick, step by step.",
@@ -21,6 +22,7 @@
       {"say": "So the man came back to Paris. And tried to sell it *again*.", "feel": "sly", "power": 95, "show": [{"title": "AGAIN", "bar": true, "on": "again"}]}
     ] } },
 { "id": "one-man-said-no",
+  "browser": "one-vote-under-water",
   "title": "The Man Who Said No",
   "idea": "The most dangerous minutes of the Cold War, under water, with one vote missing.",
   "prompt": "Tell a true story where one person's decision changed everything. Open on the decision, then go back.",
@@ -42,6 +44,7 @@
       {"say": "You are here to watch this. He is one of the reasons.", "feel": "hopeful", "power": 85, "show": [{"title": "ONE VOTE"}]}
     ] } },
 { "id": "phone-needs-einstein",
+  "browser": "blue-dot-needs-einstein",
   "title": "Your Phone Needs Einstein",
   "idea": "Why the blue dot on your map would drift by kilometres every day.",
   "prompt": "Explain a surprising piece of science that is hidden inside something people use every day.",
@@ -62,6 +65,7 @@
       {"say": "Every time you find your way home… you are using *relativity*.", "feel": "tender", "power": 80, "show": [{"title": "RELATIVITY TAKES YOU HOME", "on": "relativity"}]}
     ] } },
 { "id": "earth-in-one-day",
+  "browser": "earth-in-24-hours",
   "title": "If Earth Were One Day Old",
   "idea": "All of history squeezed into 24 hours, with people arriving at the last moment.",
   "prompt": "Make a huge number easy to feel by squeezing it into one day, one room or one step.",
@@ -83,6 +87,7 @@
       {"say": "Every king, every war, every love story. Six *seconds*. What will you do with yours?", "feel": "tender", "power": 85, "show": [{"title": "SIX SECONDS", "on": "Six"}]}
     ] } },
 { "id": "ramanujan-chitthi",
+  "browser": "letter-from-madras-hi",
   "title": "वो चिट्ठी",
   "idea": "एक क्लर्क की चिट्ठी, जिसे पढ़कर एक बड़ा गणितज्ञ रात भर सो नहीं पाया।",
   "prompt": "किसी सच्चे भारतीय इंसान की कहानी सुनाओ, जो एक छोटी चीज़ से शुरू होती है, जैसे एक चिट्ठी।",
@@ -104,6 +109,7 @@
       {"say": "उसकी कॉपियाँ? गणित के लोग उन्हें *आज* भी पढ़ रहे हैं।", "feel": "tender", "power": 90, "show": [{"ledger": "NOTEBOOK"}]}
     ] } },
 { "id": "product-launch-board",
+  "browser": "launch-on-a-board",
   "title": "Launch in 30 Seconds",
   "idea": "A clean studio launch film: the pain, the thing, three proofs, one action.",
   "prompt": "Launch a product with one clear problem, the product, three true benefits and one thing to do.",
@@ -125,6 +131,7 @@
       {"say": "{{action}}.", "feel": "happy", "power": 90, "show": [{"title": "{{action}}", "bar": true}]}
     ] } },
 { "id": "family-letter-board",
+  "browser": "the-box-he-left",
   "title": "A Letter From Home",
   "idea": "Your own photos on a table, and one voice telling who these people were.",
   "prompt": "Tell the story of a parent or grandparent with three photos and one ordinary habit of theirs.",
