@@ -9,6 +9,7 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **The whole Sheru family is solid.** All 32 characters, small, tall and wild, are full 3D models in `real3d` and in the 22 new 3D styles: round heads that turn, manes of many locks, legs that walk, hands that hold. Faces, sizes and clothes are those of the drawings. A film whose `made.release` is older than 2.36.0 keeps the bodies it was made with. A film without `made.release` gets the new ones; write `made: { release: "2.35.0" }` in it to keep the old ones.
+- **Four new kinds of story,** each in English and Hindi. `cake-on-grandpas-head` is told backwards, `parcel-at-seven` is a time loop, `office-worker-in-the-wild` is a wildlife film about people, and `king-who-sold-the-night` is a tale in shadow puppets.
 
 ## 2.35.0
 
