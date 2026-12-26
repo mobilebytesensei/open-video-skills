@@ -24,6 +24,11 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - A first line that starts with "His" or "Hidden" is no longer taken for a greeting, and the check knows more Hindi words for danger and loss.
 - **A style can say what it needs.** `real3d` has `needs: ["webgl"]` in `catalogue.json`, and so has the scene `sheru-3d`. `offered()` leaves such a part out when your application does not list it. A template that was made in `real3d` stays: without WebGL it is drawn flat.
 - Fixed: `adopt.mjs` could not read `--can` with a full path.
+- **The tall family of Sheru Bhai.** Fourteen characters on one scale, with grown-up bodies and real heights: `tall-sheru` (205 cm), `tall-hirani` (184), `tall-shamsher`, `tall-golu`, `tall-shera`, `tall-kaalu`, `tall-bunty`, `tall-kesari`, `tall-rani`, `tall-chinki`, `tall-dadi`, `tall-barasingha`, and two new ones: `tall-mishti` (a bear who makes sweets) and `tall-bijli` (a leopard who mends engines). They stand beside the first family, which is unchanged. Use one family in a film, not both.
+- `tall-sheru` wears a red gamcha and a brass bell. `tall-sheru-classic` is the same body with the sunglasses and chain of the first Sheru. Change one for the other with `--role tall-sheru=tall-sheru-classic`.
+- **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
+- **Four Hindi love stories:** `sheru-bina-naam-ki-chitthi`, `sheru-maa-ko-sab-pata-hai`, `golu-chalis-dibbe-laddoo` and `shamsher-sau-rupaye`.
+- `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
 - **Starter episodes are samples now.** Everybody who picks a series gets the same ten, so preview them and do not publish them. `starterRequest()` gives `create()` what it needs to write a channel's own episodes from the first one on. It needs the `angle` of the person. The ten samples are still in `starters.json`, unchanged.
 - **Is this film too close to another one?** `filmPrint()` makes a small print of a film, with numbers in place of its words. `sameness()` compares it with the films of the channel, of other channels and of the library (`samplePrints()`), and says what to change. See "Before you publish" in `HOST.md`.
 
