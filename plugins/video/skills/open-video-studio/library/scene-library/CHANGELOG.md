@@ -6,10 +6,6 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
 
 Old recipes draw exactly the same pictures, and every older name still works.
 
-## Next
-
-Old recipes draw exactly the same pictures, and every older name still works.
-
 - **The universe of the Gita and the Mahabharata.** 157 characters in natural proportions, 20 places, 41 things, 25 movements, 6 pieces of music, 7 sounds and 8 drawn scenes, such as the Universal Form, the wheel of soldiers and a verse on a palm leaf. All have the tag `epic`. The skill `gita-universe` says how to use them.
 - **A film directs itself.** `coverage: "cinema"`, `"reel"` or `"action"` in a film cuts each talk like an editor: the place, the speaker, closer on a strong line, over the shoulder, and the face that listens. Shots with their own framing or cuts keep them. Without `coverage` nothing changes.
 - **Thoughts, silence and voices over the picture.** A line of `talk` can have `thought: true` (heard, with a closed mouth) and `wait` (seconds of silence before it). A shot can have `teller`: the character who says the caption without being in the picture. A cut can have `after`: seconds after a line has begun.
@@ -18,10 +14,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Every speaker has a nature and a weight.** `node record.mjs --list lines.json` now also writes `by`, `weight`, `how`, `direction` and `after` for each line, for an actor or a voice model that can act. It works for every template.
 - A long template with `coverage` can be up to half an hour long. `lengths` in `catalogue.json` says so.
 - **Verses of the Bhagavad Gita are quoted correctly** (#209). The library has all 701 verses in Sanskrit. A wrong word, a number that belongs to another verse, and a number that does not exist are found and put right in code, without a question to the model. When a request names a verse, the model gets its true words. `node verses.mjs show 2.47` prints a verse, and `node verses.mjs check film.json` checks any film. New in `scene-host.js`: `verse`, `findVerse`, `versesNamed`, `verseFaults`, `mendVerses` and `verseText`.
-## Next
-
-Old recipes draw exactly the same pictures.
-
 - **A template that was made in a 3D style is left out without `webgl`** (#219). `offered()` hid the style, but still offered the template and drew it flat. Films that people already have still play.
 - Fixed: `adopt.mjs` took an application's own files beside the older release, such as `package.json`, for files that the new release dropped (#219).
 - **Animals, places and things that the library does not have are drawn new for the story.** A camel, an octopus, a salt desert, a sunken train or a pocket watch: the model describes it in a few short lines, and the engine draws it, in every style and in 3D. `create()`, `produce()` and `planSeries()` do this by themselves. It is one small question (`effort: "low"`, `task: "parts"`), and only when something is missing. `parts: false` switches it off. `made.parts` has what is new. Put it into the series, and every episode uses it again.
@@ -35,6 +27,9 @@ Old recipes draw exactly the same pictures.
 - Two people of a planned series are never copies of the same character.
 - `sameness()` no longer takes two episodes of one series for the same story because they share people and places. A copy is still found.
 - **The 3D styles in a material are saved much faster** (#155). `--print fast`, or `printing.quality = "fast"`, looks like `good` and takes less than half the time: a film of 25 seconds in six styles took 15 minutes in place of 32, on four processor cores. One ray of every second pixel finds the light, and the others only look at colours and edges. What is out of focus is also smoother. Without `fast`, films are drawn as before.
+- **Old and holy stories keep their own people** (#202). Characters, places, things and scenes with the tag `epic` are offered to the model, and matched to a name in a script, only when the film is about such a story: the kind `devotional`, words such as Mahabharata or "Lord Shiva", or a series, template or change that names one. So a Lakshmi who lost her phone is an ordinary woman and not the goddess, and an ordinary film sends no letter more. A person can still choose every part.
+- **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` makes a whole film about a tenth smaller too, for a host whose model knows `$ref`.
+- **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
 
 ## 2.36.0
 
@@ -45,9 +40,6 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **`watchCheck(film)`** reads any film and finds chapters without a question, and stretches where nothing new happens. `made.watch` has the result for each new film.
 - New in `scene-host.js`: `KIND_HOOKS`, `kindRules`, `kindLineFaults`, `kindFaults`, `chapterPlan`, `chapterText` and `watchCheck`. `LEVELS` has one more level, `chapter`.
 - **An application can offer its own voices** (#140). `steps(catalogue, picked, { voices })` puts your list in the voice step: `rows` has your voices for the language of the film, and each speaker has `best`, the ones that suit their sex and age. `requestFrom()` with the same list gives `hostVoices`, one of your voices for each speaker. Without a list nothing changes.
-- **Old and holy stories keep their own people** (#202). Characters, places, things and scenes with the tag `epic` are offered to the model, and matched to a name in a script, only when the film is about such a story: the kind `devotional`, words such as Mahabharata or "Lord Shiva", or a series, template or change that names one. So a Lakshmi who lost her phone is an ordinary woman and not the goddess, and an ordinary film sends no letter more. A person can still choose every part.
-- **Smaller questions to the model** (#185). Making one shot again sends less than a quarter of what it did, because it leaves out the rules for hooks, stories and voices. Its answer has the same form. `once(schema)` makes a whole film about a tenth smaller too, for a host whose model knows `$ref`.
-- **See what each question costs.** Every question has `task`, and `meter(ask)` counts them. `shared` marks the part that the model can remember, and `size: "small"` the simple choices that a small model may answer. A host may ignore all three. `server.mjs` uses them, and writes the real tokens of each question in its log.
 - Fixed: `STORY_LETTERS`, the longest story that is read, can now be imported from `scene-library.js` too, as its types say (#168).
 - **A person's own logo stays free.** Big opening words that would reach the logo of `change.logo` are now a little smaller and stay below it. In a recipe this is the new `brand.clear`, so a saved film with a logo does not change by itself.
 - **Own pictures stay off faces** in shots that two people fill. The picture goes between them or beside them, and when there is no good place in front, it goes behind them. A film that was saved before keeps its pictures as they are.
