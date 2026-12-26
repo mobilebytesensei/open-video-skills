@@ -16,6 +16,8 @@ The script or `film.json`, the new language, the country or region, and whether 
 
 ## Workflow
 
+For a film of the Scene Library, such as a `film.json`, the shots, the acting and the camera stay in the file, and only the words are new. An app does this with one small question: `inLanguage()` in `../scene-library/HOST.md`. The steps below say what good words are, for you and for the check afterwards.
+
 1. **Understand before you translate.** For each line note in a few words what it does: a joke, a threat, a clue, a fact, love. Mark what cannot be carried over: wordplay, rhymes, idioms, food, festivals, school systems, money, units, gestures.
 2. **Make a small list of names and terms** that stay the same in every line: names, places, titles, the word for the main thing. Write each name as people of that language write it, and add how it is said if a voice could get it wrong.
 3. **Write each line again** in the new language, from what it does and not from its words.
