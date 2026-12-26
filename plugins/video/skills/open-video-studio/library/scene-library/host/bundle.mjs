@@ -6,7 +6,7 @@ export { checkWords, chooseQuestion, create, improve, lookQuestion, lookTimes, o
 export { characterFrom, designCharacter } from "../character.js";
 export { faultsOf, mend } from "../mend.js";
 export { MANNERS_OF, applyChanges, manner, revise, reviseQuestion } from "../revise.js";
-export { episodeInput, planSeries, seriesQuestion } from "../series.js";
+export { episodeInput, planSeries, remember, seriesQuestion } from "../series.js";
 export { blueprint, blueprintFile, readBlueprint } from "../blueprint.js";
 export { filmPrint, sameness, samplePrints, starterRequest } from "../sameness.js";
 export { STORY_LETTERS, checkStory, isStory, storyQuestion, storyText, testOpenings, understand } from "../story.js";
