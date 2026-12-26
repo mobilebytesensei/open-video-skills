@@ -41,10 +41,10 @@ let print = null, live = null, stage = null, loading;
  * A page that plays a film cannot wait for the printer, which takes seconds for each picture. So a finish first shows a quick picture (print3d-live.js, WebGL).
  * Whoever saves a film frame by frame sets printing.on = true before the first frame, and gets the real one. render.mjs does.
  * quality: "fast" for a film, "good" for the same film drawn more carefully in more than twice the time, "draft" to look at, "best" for a poster.
- * "auto" is "fast" for new films, and "good" for films from before 2.37.0, so that they draw the same pictures as ever. unit: how many metres one step of the scene is.
+ * "auto" is "good" now. See FAST_PRINT in version.js. unit: how many metres one step of the scene is.
  */
 export const printing = { on: false, quality: "auto", unit: 0.0065 };
-const chosen = (release) => printing.quality !== "auto" ? printing.quality : release && newer(FAST_PRINT, release) ? "good" : "fast";
+const chosen = (release) => printing.quality !== "auto" ? printing.quality : !FAST_PRINT || (release && newer(FAST_PRINT, release)) ? "good" : "fast";
 /** The finishes as styles, for LOOKS. The 3D stage of real3d builds the scene. Everything is loaded only when a film needs it, and the printer needs no graphics card. madeWith gives the release that the film was made with. */
 export const finishLooks = (real3d, madeWith) => Object.fromEntries(Object.entries(FINISHES).map(([id, f]) => [id, { ...real3d, label: f.label, about: f.about, tags: ["3d", ...f.tags], fps: f.fps || 15, finish: id,
   load: () => (loading ||= Promise.all([import("./solid-stage.js"), import("./print3d.js"), import("./print3d-live.js")]).then(async ([s, p, l]) => { await p.readyPrinter(); if (s.start({ print: true })) { print = p; live = l; stage = s; } }).catch((e) => { console.warn(`The 3D printer could not start, so the film is drawn flat: ${e.message}`); })), solid: () => stage,
