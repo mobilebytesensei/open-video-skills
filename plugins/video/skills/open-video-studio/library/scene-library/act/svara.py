@@ -120,6 +120,7 @@ class Voice:
         if code not in LANGUAGES: raise ValueError(f"Svara does not speak {l['language']}")
         name, ear = LANGUAGES[code]; shown = l["text"].split(); text = aloud(l.get("spell") or l["text"], code); tag = TAGS.get(l["feel"]) if l["power"] > 0.35 else None; best = None; seed = int(l["key"], 36) % 100000
         voice = l.get("name") or (VOICES.get(l["voice"]) if code == "hi" else None) or f"{name} ({'Male' if l.get('sex') == 'man' or str(l.get('voice', ''))[1:2] == 'm' else 'Female'})"
+<<<<<<< HEAD
         for k in range(self.takes + 2):
             if k >= self.takes and best[0] < 0.2: break
             t = time.time(); x = self.tidy(self.take(voice, f"{text} <{tag}>" if tag else text, seed + k)); words = self.hear(x, ear); a, b, w = once(text, words)
@@ -130,6 +131,21 @@ class Voice:
             if best is None or w < best[0]: best = (w, x, words, heard)
             if w <= (0.04 if k == 0 else 0.12): break
         w, x, words, heard = best; pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); sf.write(base + ".wav", x, 24000)
+=======
+        for k in range(self.takes + 4):  # a line that nobody understands gets more tries, with another tag
+            if k >= self.takes and best[0] < 0.25: break
+            how = tag if k < 2 or best[0] < 0.35 else ["clear", "happy", tag or "surprise", "clear"][k % 4]
+            t = time.time(); x = self.tidy(self.take(voice, f"{text} <{how}>" if how else text, seed + k)); words = self.hear(x, ear); a, b, w = once(text, words)
+            if (a, b) != (0, len(words)):
+                start, end = max(0, words[a][1] - 0.06) if a else 0, min(len(x) / 24000, words[b - 1][2] + 0.14, words[b][1] if b < len(words) else 1e9); x = x[int(start * 24000): int(end * 24000)].copy(); n = min(480, len(x) // 2); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); words = [(q, max(0, s - start), e - start) for q, s, e in words[a:b]]
+            heard = " ".join(q[0] for q in words); rate = len(plain(text)) / (len(x) / 24000); w += 0.3 if not 4 < rate < 28 else 0
+            log(l["key"], k, voice, how or "-", f"{len(x) / 24000:.1f}s in {time.time() - t:.0f}s, wrong {w:.0%}: {heard}")
+            if best is None or w < best[0]: best = (w, x, words, heard)
+            if w <= (0.04 if k == 0 else 0.12): break
+        w, x, words, heard = best
+        if w > 0.45: raise ValueError(f"No take of this line can be understood: {text}")
+        pitch, pace = min(1.2, max(0.9, l["pitch"] ** 0.6)), min(1.12, max(0.92, l["pace"] ** 0.5)); sf.write(base + ".wav", x, 24000)
+>>>>>>> origin/dev
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", base + ".wav", "-af", f"rubberband=tempo={pace:.3f}:pitch={pitch:.3f}", "-ar", "24000", "-ac", "1", "-b:a", "96k", base + ".mp3"], check=True); os.remove(base + ".wav")
         seconds = len(x) / 24000 / pace; when = times(shown, [(q, a / pace, b / pace) for q, a, b in words], seconds)
         return {"made": MADE, "voice": voice, "tag": tag or "", "text": l["text"], "heard": heard, "wrong": round(w, 3), "seconds": round(seconds, 3), "words": when, "mouth": mouth(shown, when, seconds) if code in ("hi", "mr", "ne", "bho", "mag", "hne", "mai", "sa") else None}
@@ -150,7 +166,7 @@ if __name__ == "__main__":
     part, parts = map(int, o.part.split("/")); os.makedirs(o.out, exist_ok=True); lines = json.load(open(o.lines)); todo = []
     for l in lines:
         old = o.have and os.path.join(o.have, l["key"] + ".json")
-        if old and os.path.exists(old) and json.load(open(old)).get("made") == MADE:
+        if old and os.path.exists(old) and (done := json.load(open(old))).get("made") == MADE and done["wrong"] <= 0.25:
             if part == 1 and not o.count: [shutil.copy(os.path.join(o.have, f"{l['key']}.{e}"), o.out) for e in ("json", "mp3")]
         else: todo.append(l)
     todo.sort(key=lambda l: (-len(l["text"]), l["key"])); todo = todo[part - 1::parts]; print(f"{len(todo)} lines to record in part {part} of {parts}")
@@ -158,4 +174,11 @@ if __name__ == "__main__":
     if o.count or not todo: sys.exit()
     voice = Voice(o.takes)
     for l in todo:
+<<<<<<< HEAD
         base = os.path.join(o.out, l["key"]); made = voice.say(l, base, lambda *v: print(*v, flush=True)); json.dump(made, open(base + ".json", "w"), ensure_ascii=False)
+=======
+        base = os.path.join(o.out, l["key"])
+        try: made = voice.say(l, base, lambda *v: print(*v, flush=True))
+        except ValueError as e: print("FAILED", l["key"], e, flush=True); continue  # the free voice says it
+        json.dump(made, open(base + ".json", "w"), ensure_ascii=False)
+>>>>>>> origin/dev
