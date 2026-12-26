@@ -413,7 +413,7 @@ Open: `library/localise-a-film/GUIDE.md`. The same film in another language, wit
 
 ### Before You Post
 
-Open: `library/platform-rules-check/GUIDE.md`. Checks the AI label, made-for-kids, music rights, claims and settings before the upload.
+Open: `library/platform-rules-check/GUIDE.md`. Checks AI label, made-for-kids, music rights, claims and repeated content before the upload.
 
 - **Best for:** Videos with AI voices or pictures, films for children, facts and adverts.
 - **Limits:** A careful reading and no legal advice. Rules change, so it looks again when it can search.
@@ -421,9 +421,10 @@ Open: `library/platform-rules-check/GUIDE.md`. Checks the AI label, made-for-kid
 
 | Action | What to do |
 | --- | --- |
-| Check my video before I post it | Ask for the film, title, platforms and country, then go through all nine points |
+| Check my video before I post it | Ask for the film, title, platforms and country, then go through all eleven points |
 | Do I need the AI label? | Do point 1 only, for each platform |
 | Is my video made for kids? | Do point 2 only |
+| Is it safe to run several channels? | Do points 10 and 11 only |
 
 ### Publish Kit
 

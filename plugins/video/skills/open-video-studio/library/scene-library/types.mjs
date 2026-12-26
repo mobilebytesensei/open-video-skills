@@ -116,6 +116,16 @@ export function hooksQuestion(input: HooksInput): Question & { first: number; to
 /** What a film has to do with each open question. */
 export function openHooks(hooks: Hooks, episode?: number): { episode: number; answer: OpenQuestion[]; start: OpenQuestion[]; keep: OpenQuestion[]; every: OpenQuestion[] }; export function carried(hooks: Hooks | null | undefined, episode?: number): string; export function addFilm(hooks: Hooks | null | undefined, plan: StoryPlan, options?: { episode?: number }): Hooks;
 export function create(input: CreateInput, library: WriterFiles): Promise<Created>;
+/** The print of a film: numbers in place of its words. Save it beside the film. */
+export interface FilmPrint { version: number; id: string; channel: string; template: string; place: string; music: string; pictures: number; first: number; last: number; words: number[] }
+export function filmPrint(recipe: Recipe, options?: { id?: string; channel?: string }): FilmPrint;
+/** Is a film too close to others? "same": do not publish it. "close": change it first. Give the prints of its own channel with the newest first. */
+export interface Sameness { level: "fine" | "close" | "same"; nearest: { id: string; channel: string; level: "close" | "same"; /** 0 to 1 */ words: number; why: ("words" | "first line" | "last line" | "pictures")[] }[]; /** What more than half of the last films of the channel share. */ habits: { what: "template" | "place" | "music"; name: string; films: number; of: number }[]; tips: string[] }
+export function sameness(film: Recipe | FilmPrint, others?: FilmPrint[], options?: { channel?: string; /** Films of the channel to look at for habits. 10 when left out. */ latest?: number }): Sameness;
+/** Prints of everything that the library gives to everybody. */
+export function samplePrints(library: { films?: Template[]; starters?: unknown[] }): FilmPrint[];
+/** The input of create() for a channel's own episode of a starter. Throws without an angle. */
+export function starterRequest(starter: unknown, options: { angle: string; language?: string; subject?: string; number?: number; used?: string[] } & CreateInput): CreateInput;
 /** What a person has chosen until now. The words are the names of names.json. */
 export interface Picked { way?: "template" | "story"; kind?: string; language?: string; template?: string; /** The person's own idea, story or script. */ story?: string; words?: Record<string, string>; /** { role: character }. Before a story is written, the only role is main. */ characters?: Record<string, string>; place?: string; style?: string; /** { speaker: voice } */ voices?: Record<string, string>; music?: string; captions?: string; colour?: string; shape?: Shape; /** The person's own characters. Their ids then fit in characters and presenter. */ own?: Record<string, Design>; presenter?: string; pictures?: (string | OwnPicture)[]; logo?: Change["logo"]; /** The answer of create(). */ made?: Pick<Created, "film" | "source" | "words"> & Partial<Created> }
 export type Label = { en: string; [language: string]: string };
