@@ -40,7 +40,7 @@ Write 3 hooks, each from a different angle, and recommend one. Go ahead with the
 9. Doing the reverse of the usual advice
 10. Then versus now
 
-A good hook creates a gap, a promise or a surprise, and hints at the conflict. Test: would a stranger who has never seen this creator stop for it?
+A good hook creates a gap, a promise or a surprise, and hints at the conflict. Test: would a stranger who has never seen this creator stop for it? Choose the recommended one with the check in `../story-first/references/first-three-seconds.md`.
 
 ## Step 3: Write the five beats
 

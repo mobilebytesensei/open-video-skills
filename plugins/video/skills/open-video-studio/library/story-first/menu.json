@@ -1,0 +1,24 @@
+{
+  "category": "story",
+  "website": "text",
+  "label": "Your Story First",
+  "summary": "Understands your rough story, completes and repairs it, and gives it a strong opening",
+  "best_for": "A story in your own words, short or messy, that should become a film with a look, a cast and a hook of its own",
+  "limits": "It cannot promise views. For a true story it asks for missing facts and never makes them up",
+  "needs": "Your story, in any language and any order",
+  "cost": "Free",
+  "actions": [
+    {
+      "label": "Make a film from my story",
+      "do": "Ask for the story in any words, then follow every step of the guide"
+    },
+    {
+      "label": "Complete and fix my story",
+      "do": "Ask for the story, then do steps 1 to 4 and stop with the finished story"
+    },
+    {
+      "label": "Give my video a strong first three seconds",
+      "do": "Ask for the script or the idea, then follow references/first-three-seconds.md and give the best opening with two others"
+    }
+  ]
+}
