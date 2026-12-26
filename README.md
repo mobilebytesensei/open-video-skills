@@ -16,6 +16,8 @@ After [installing](#use-it-in-claude), type this with your idea, in any language
 
 Or just say: **"Open video studio. My idea is..."**
 
+**Have a story of your own?** Tell it in any words, however rough. The studio understands it, completes and repairs it, gives it an opening that makes people stay, and designs the film around it. You see everything that it added. See [Your Story First](plugins/video/skills/open-video-studio/library/story-first).
+
 ## How it works
 
 ```
@@ -252,6 +254,7 @@ Find the idea, research it, and write the story or script.
 | [Deep Research (HV Analysis)](plugins/video/skills/open-video-studio/library/hv-analysis) | Sourced report on a product, company, idea or person, by Khazix | Explainers, documentaries and true stories that need solid facts first | Web search; Python for PDF or HTML |
 | [Khazix Writer (Chinese)](plugins/video/skills/open-video-studio/library/khazix-writer) | Long Chinese articles for WeChat in a warm, conversational style, by Khazix | Chinese long-form articles, and Chinese narration based on them | Nothing |
 | [Keep Them Watching](plugins/video/skills/open-video-studio/library/retention-story-scripting) | Beat sheets, open loops, rehooks, twists and endings that loop, second by second | Scripts of 15 to 90 seconds that lose people in the middle | Nothing |
+| [Your Story First](plugins/video/skills/open-video-studio/library/story-first) | Understands your rough story, completes and repairs it, and gives it a strong opening | A story in your own words, short or messy, that should become a film with a look, a cast and a hook of its own | Your story, in any language and any order |
 | [Story Reel Writer](plugins/video/skills/open-video-studio/library/story-reel-writer) | Fast story hooks and scripts for Reels, Shorts and TikTok | Personal stories, business stories and quick social videos of 15 to 90 seconds | Nothing |
 | [Storycraft](plugins/video/skills/open-video-studio/library/storycraft) | Full story design for fiction and true stories, in any language and length | Emotional stories, mystery, horror, twists, short films, documentaries and series | Nothing |
 | [Story That Holds](plugins/video/skills/open-video-studio/library/storytelling) | Turns events into a story with tension, a strong angle and a last line people share | Talking to the camera, founder stories, opinions and narrated stories | Nothing |

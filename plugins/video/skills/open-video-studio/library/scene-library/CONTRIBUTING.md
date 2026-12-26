@@ -13,6 +13,7 @@ One page for people and assistants who start here. The library's guide is `GUIDE
 | `engine/check.js`, `speech-data.js`, `version.js`, `packs.js` | Checks, speech as data, releases and old names, parts from outside |
 | `engine/sound.js`, `speak*.js`, `voices.js` | Music and mix, the voice engine, who speaks how |
 | `director.js`, `reading.js`, `host/` | Turns ideas and scripts into recipes, and the handoff to applications |
+| `writer.js`, `story.js` | One request in, a film out; somebody's own story, understood and completed first |
 | `templates.json`, `taxonomy.json`, `labels/` | Written by hand |
 | `reference/`, `tests/` | Films that must not change by accident, and tests |
 | `starters.json` | The ten series for new channels, with ten written episodes in English and Hindi |

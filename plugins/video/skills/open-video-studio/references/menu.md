@@ -60,6 +60,20 @@ Open: `library/retention-story-scripting/GUIDE.md`. Beat sheets, open loops, reh
 | Find where people leave | Ask for the script, then check it against references/rehooks.md and references/structures.md |
 | Make the ending loop | Follow references/loop-endings.md |
 
+### Your Story First
+
+Open: `library/story-first/GUIDE.md`. Understands your rough story, completes and repairs it, and gives it a strong opening.
+
+- **Best for:** A story in your own words, short or messy, that should become a film with a look, a cast and a hook of its own.
+- **Limits:** It cannot promise views. For a true story it asks for missing facts and never makes them up.
+- **Needs:** Your story, in any language and any order. **Cost:** Free.
+
+| Action | What to do |
+| --- | --- |
+| Make a film from my story | Ask for the story in any words, then follow every step of the guide |
+| Complete and fix my story | Ask for the story, then do steps 1 to 4 and stop with the finished story |
+| Give my video a strong first three seconds | Ask for the script or the idea, then follow references/first-three-seconds.md and give the best opening with two others |
+
 ### Story Reel Writer
 
 Open: `library/story-reel-writer/GUIDE.md`. Fast story hooks and scripts for Reels, Shorts and TikTok.

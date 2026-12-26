@@ -1,6 +1,6 @@
 ---
 name: open-video-studio
-description: One studio for videos and stories, with 46 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
+description: One studio for videos and stories, with 47 built-in skills. Takes an idea to a finished video step by step, or does one job. Use when the user wants to make, plan, write, voice, animate, edit or check a video, Reel, Short or story; wants a script, hook, voiceover, captions, sound effects, shot list, camera direction, video prompt, 2D or 3D animation, cartoon, claymation, Blender, explainer, documentary, true story or horror (bhoot, darawni kahani) reel; wants a video template or a website that makes videos; mentions WanGP, Muse Video, CharAI or another skill in its menu; asks what it can do; wants a title, caption, hashtags, thumbnail or cover, a series plan, a check before posting, help with weak views, or a film in another language; or wants to create or share a video skill.
 argument-hint: your idea, a job such as "voiceover", or "menu"
 license: MIT
 metadata:
@@ -18,6 +18,7 @@ Talk to the user in their language. Keep every message short and use plain words
 ## Choose the way in
 
 - **An idea, or "make a video":** run the full studio below.
+- **Their own story,** in any words, short or messy: open `story-first` in `library/`. It understands the story, completes and repairs it, and designs the look, characters and places from it. The user can still choose a template or any part, and does not have to.
 - **One job only,** such as "write me a script" or "make a voiceover": go straight to that stage or skill.
 - **"Menu", or "what can I do here":** show the types of work from `references/menu.md`, then the skills, then the actions, one level at a time. Accept "back" and "menu" at any time.
 - **A skill or style by name,** such as "tech-horror-reels", "animation studio" or "wangp": open it directly.
@@ -30,7 +31,7 @@ Talk to the user in their language. Keep every message short and use plain words
 - **Unfinished work:** if the folder has a `project.md`, read it, say which stage is next, and offer to continue.
 - **Their own skill:** follow `references/create-your-own.md`.
 
-If there is no idea yet, ask for one in any words and any language.
+If there is no idea yet, ask for one in any words and any language. Then offer the two ways to begin: **choose a template** and change it, or **tell your story** and get a film designed for it.
 
 ## Start: understand the idea
 
@@ -98,6 +99,7 @@ For each stage:
 
 Rules that never change:
 
+- **Every video earns its first three seconds.** Whichever skill writes the script, check the opening against `library/story-first/references/first-three-seconds.md` before the story is approved. Rewrite it until each answer is yes. When the first shot is planned, and again on the finished video, check that the picture, the line and the big words of the opening are still there.
 - **Approval first.** The story is approved before the voice, the voice before the shots, and the shots before anything is generated.
 - **Ask before spending.** Before any paid step, give the number of items and the cost or credits, and wait for a yes. "Use all recommendations" does not cover spending.
 - **Test small.** Make one or two clips and check them before making the rest.

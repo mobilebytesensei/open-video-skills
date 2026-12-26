@@ -43,11 +43,11 @@ const claude = async ({ system, prompt, schema, effort, images }) => {
 
 const known = (kind, id) => (parts()[kind].some((v) => v.id === id) ? id : undefined);
 /** A film from a request, on top of a template if one is given. */
-const makeFilm = async ({ prompt, template: id, type, format, language, words, style, look, facts, avoid, tone, seconds }) => {
+const makeFilm = async ({ prompt, template: id, type, format, language, words, style, look, facts, avoid, tone, seconds, story, answers }) => {
   const template = id ? templates.find((t) => t.id === id) : undefined; if (id && !template) throw problem(404, `There is no template called ${id}.`);
   if (!template && !prompt?.trim()) throw problem(400, "Send a prompt, a template, or both.");
   if (type && !kinds.kinds.some((k) => k.id === type)) throw problem(400, `There is no type called ${String(type).slice(0, 40)}.`); const shape = ["vertical", "wide", "square"].includes(format) ? format : undefined;
-  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
+  if (!known("styles", style)) { const made = await write({ prompt, template: id, kind: type, format: shape, language, words, facts, avoid, tone, seconds, story: typeof story === "boolean" ? story : undefined, answers, change: known("looks", look) ? { look } : undefined }, { ask: claude, films: templates, kinds, skills: typed, limitsOf }); return { kind: "film", mode: made.mode, type: made.kind, film: made.film, words: made.words, source: made.source, facts: made.facts, problems: made.problems, notes: made.notes, story: made.story, hook: made.hook, template: made.template || null, similar: suggest(templates, prompt || "").map((t) => t.id) }; }
   const { film, notes } = await direct({ prompt, template, format: ["vertical", "wide", "square"].includes(format) ? format : undefined, language, words, style: known("styles", style), look: known("looks", look) }, claude);
   return { kind: "film", film, notes, template: template?.id || null, similar: suggest(templates, prompt || "").map((t) => t.id) };
 };

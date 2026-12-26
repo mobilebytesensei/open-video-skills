@@ -94,6 +94,26 @@ Here `ask` also gets `images`: put them before the text, as image blocks. This i
 - The system prompt is the same for all requests of one type, so prompt caching works.
 - A film with `problems` still plays. Show it with the list, or call `create()` again.
 
+## Somebody's own story
+
+A person may tell a story instead of choosing a template. Send it whole, as it is, up to 12,000 letters:
+
+```js
+const made = await create({ prompt: "ek ladka tha Ravi. uske papa ki purani laal cycle thi…", story: true }, { ask, films, kinds, skills, catalogue });
+made.story.heard;      // what was understood, to show to the person
+made.story.added;      // [{ what, type }]: everything that the person did not say
+made.story.questions;  // [{ ask, until_then }]: what only the person knows
+made.hook;             // { line, words, event, faults, others }: the opening, and five other ways to open
+```
+
+The library understands the story, completes and repairs it, writes six openings, and designs the style, characters, places and music from it. Then it writes the film. That is two questions to the model, and one more for each correction.
+
+- **By itself:** without `story`, a request of 40 words or more gets this when its type tells stories. That is one more question than before. `story: false` switches it off.
+- **What the person picked wins:** `kind`, `template`, `language`, `change` and `format` work as before. With a `template`, the story is told in its shape.
+- **True stories:** nothing may be added to them but staging. `made.story.truth` says `true`, `invented` or `unclear`, and unclear counts as true. Show `questions`, and send the replies with the same prompt as `answers: [{ ask, answer }]`.
+- **To show the story before the film is made,** call `understand({ prompt }, { ask, kinds })`. It gives `{ plan, hook, problems, calls }`.
+- **Every film has `made.hook`,** also without a story. A first line that is plainly broken is sent back once. If `faults` is still not empty, the film plays, and you can offer `others`.
+
 ## Your own voices
 
 Send one entry for each of `plan.lines`, in the same order. Only `seconds` is needed:
