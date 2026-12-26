@@ -175,7 +175,9 @@ static V follow(V o, V d, Dice& r, First* first) {
     if (thinSheet && b == 0) { V side = dot(n, d) > 0 ? -n : n; Skin k = {c, m.rough, 0, 0, 0, 0, {0, 0, 0}}; V light = lamplight(p + flat * 0.0012f, side, flat, -d, k, V{0.02f, 0.02f, 0.02f}, r, true) + c * around(side); sum = sum + pass * (light * (1 - hazy) + S.fog * hazy) * a; pass = pass * (1 - a); o = p + d * 0.0006f; thin++; if (bright(pass) < 0.01f) break; continue; }
     if (thinSheet && r.next() > a) { o = p + d * 0.0006f; thin++; continue; }
     if (m.bright > 0) { V v = blend(c * m.bright, S.fog, hazy); sum = sum + pass * v; if (first && b == 0) { first->colour = {1, 1, 1}; first->far = gone; first->id = s.id; first->normal = flat; } break; }
-    V local = (q.a + q.e * h.u + q.f * h.v) * s.scale; Skin k = surface(m, c, local, p, n, b == 0, s); V to = -d; if (dot(n, to) < 0.02f) n = unit(n + to * (0.03f - dot(n, to)));
+    V local = (q.a + q.e * h.u + q.f * h.v) * s.scale; Skin k = surface(m, c, local, p, n, b == 0, s); V to = -d;
+    // Many characters are painted onto one shape. In metal, wood or stone, their dark lines and white parts stay as enamel, or the face would be gone
+    if (b == 0 && m.picture >= 0 && ((int)m.kind == BRASS || (int)m.kind == CHROME || (int)m.kind == STONE || (int)m.kind == WOOD)) { float l = bright(c), keep = most(smooth(0.2f, 0.07f, l), smooth(0.5f, 0.72f, l)); k.colour = blend(k.colour, c * 0.72f, keep); if (keep > 0.5f) { k.metal = 0; k.rough = 0.5f; k.coat = 0.15f; } } if (dot(n, to) < 0.02f) n = unit(n + to * (0.03f - dot(n, to)));
     if (first && b == 0) { V demod = k.metal > 0.5f ? V{1, 1, 1} : k.colour; first->colour = {most(demod.x, 0.02f), most(demod.y, 0.02f), most(demod.z, 0.02f)}; first->normal = n; first->far = gone; first->id = s.id; first->slant = (int)m.kind == GLASS ? 0.2f : clamp(size(dot(flat, d)), 0.04f, 1); }
     if (hazy > 0) { sum = sum + pass * S.fog * hazy; pass = pass * (1 - hazy); } sum = sum + pass * (m.painted > 0 ? k.glow * c : k.glow); o = p + flat * 0.0012f; eye = false;
     V f0 = blend(V{0.04f, 0.04f, 0.04f}, k.colour, k.metal); float nv = most(dot(n, to), 0), edge = power(1 - nv, 5);
