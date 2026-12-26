@@ -11,6 +11,13 @@ Old recipes draw exactly the same pictures, and every older name still works.
 - **Four places at their height:** `sheru-ghar`, `hirani-ghar`, `jhoola-bagh` and `mishti-bhandar`.
 - **Four Hindi love stories:** `sheru-bina-naam-ki-chitthi`, `sheru-maa-ko-sab-pata-hai`, `golu-chalis-dibbe-laddoo` and `shamsher-sau-rupaye`.
 - `node heights.mjs` draws a height chart of the tall characters, or of any of them with `--who`.
+- **An application can take new releases by itself.** `adopt.mjs` in a release compares it with the one that you have, and says switch or stay. See "Take new releases by itself" in `HOST.md`.
+- **What a template needs:** `needs` on every template in `catalogue.json`, such as `input:picture`, `webgl` or `silent`. `offered(catalogue, can)` leaves out what your application cannot do, also things that it has never heard of. `needsOf(template)` says it for a template of your own.
+- **A screen can show a choice that it does not know.** Each step of `steps()` has `control` (how to show it) and `key` (where the answer goes).
+- `code` on every template in `catalogue.json` changes when its film changes.
+- A release stops when it does not keep a promise of the release before: a part, a field, an input or a function that is gone.
+- `catalogue.schema.json` lists the known values of a field as examples and not as the only ones, because more may be added.
+- **Shots that belong together.** The instructions for writing a film now ask for one object that travels through it, shots that lead to each other, one quiet moment before the peak, and sounds with a visible cause. No drawing code changed.
 
 ## 2.33.0
 
