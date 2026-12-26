@@ -8,6 +8,16 @@ Versions follow three rules. A number at the end (2.0.1) fixes something. A numb
   - `you-choose-the-call`: the viewer chooses A or B before the count ends, and then sees both endings.
   - `sing-the-rain-song`: a rhyme with a chorus that comes back, where the words light up as they are said. It is spoken, not sung.
 
+## 2.31.0
+
+Old recipes draw exactly the same pictures, and every older name still works.
+
+- **One word, style, for the art style** (#120). `change.style` and `series.style` work everywhere that `change.look` and `series.look` do: in `fill()`, `open()`, `create()` and the package of a host. `render.mjs` has `--style`. The older `look` stays as another name for it.
+- The pictures of the styles are in `previews/parts/styles/`. A release also has them at the older path, `previews/parts/looks/`.
+- `changes` in `registry.json` has a row `style`. The row `look` is marked `deprecated`, so leave it out of a screen.
+- A finished recipe still has the field `look`, because `style` in a recipe says how the story is told. Entries below this one say "look" for the same thing.
+- Fixed: a design such as `old-atlas` in the `change` of a package with a template was replaced by an art style. It is used now.
+
 ## 2.30.0
 
 - **All nine upright members of the Sheru family are in real 3D now**: Hirani, Bunty, Rani Maa, Shera and Kaalu join `sheru-3d`.
