@@ -235,6 +235,13 @@ export type HostCheck = (made: { film: Recipe; title: string; lines: Created["li
 export type HostFault = string | { key?: string; line?: number; text: string };
 /** The lines of a film that break a rule of the library. */
 export function faultsOf(film: Recipe, options?: { language?: string; names?: Record<string, string[]>; notes?: string[] }): { key: string; text: string }[];
+export interface Episode { number: number; title: string; idea: string; kind: string; /** "" when the film is written free. */ template: string }
+export interface SeriesPlan { premise: string; title: string; about: string; /** What a viewer finds in every film. */ same: string; new: string; /** Each episode follows from the one before. */ goesOn: boolean; people: { name: string; who: string; is: string }[]; /** For create(), produce() and directScript(). */ series: NonNullable<Package["series"]>; fixed: { kind: string; template: string }; episodes: Episode[]; problems: { key: string; text: string }[]; calls: number }
+export interface SeriesInput { premise?: string; language?: string; kind?: string; template?: string; /** 10 when it is left out. */ count?: number; style?: string; tone?: string; facts?: unknown; /** An earlier answer: the series stays, and the numbers go on. */ plan?: SeriesPlan; /** Your own series, in place of plan. */ series?: Package["series"]; /** Number of the first episode. */ from?: number; /** Titles or episodes that are used already. */ avoid?: (string | { title: string; idea?: string; number?: number })[]; /** What the channel has already promised to its viewers. */ hooks?: unknown }
+/** Plan a series: what stays the same in every film, and a list of episodes. */
+export function planSeries(input: SeriesInput, library: { ask: Ask; films?: Template[]; kinds?: WriterFiles["kinds"]; tries?: number }): Promise<SeriesPlan>;
+/** The input of create() for one episode. more adds or replaces fields. */
+export function episodeInput(plan: SeriesPlan, number: number, more?: Partial<CreateInput>): CreateInput;
 /** How a character talks and moves, for simple controls. */
 export interface Manner { /** A number is from 0.6 to 1.6. */ pace?: "slow" | "normal" | "fast" | number; energy?: "low" | "normal" | "high"; feeling?: Feeling | "auto"; gestures?: "few" | "normal" | "many" }
 export interface FilmChange { /** 0 is the whole film. */ shot: number; what: string; who: string; from: string; to: string }

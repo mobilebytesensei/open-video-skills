@@ -373,6 +373,30 @@ const film = await SceneLibrary.open(template, { words, assets, speech });
 
 For episode 11 and later, ask your model with the `prompt` of the template, its `inputs` and the titles that you have used. `series.fixed` says what stays the same. Keep the `rules` of the niche in the question, and check the facts.
 
+## Plan a series from a premise
+
+One sentence about a channel goes in. What stays the same in every film, and a list of episodes, come out:
+
+```js
+import { create, episodeInput, planSeries } from "./scene-host.js";
+const plan = await planSeries({ premise: "हाईवे का एक ढाबा, जहाँ हर ग्राहक एक राज़ छोड़ जाता है", language: "hi", count: 25 }, { ask, films, kinds });
+plan.series;     // for create(), produce() and directScript(): cast, characters, voices, homes, style, music, accent
+plan.episodes;   // [{ number, title, idea, kind, template }]. template is "" when the film is written free
+plan.problems;   // empty when every episode was found
+
+const made = await create(episodeInput(plan, 1), { ask, films, kinds, skills, catalogue });
+const more = await planSeries({ plan, count: 25 }, { ask, films, kinds });   // numbers 26 to 50, with the same people
+plan.episodes.push(...more.episodes);
+```
+
+- **Everything is plain data.** Store the plan with the channel, and let the person change a title or an idea before the film is made.
+- It asks the model once for each 25 episodes, one after the other, because each batch has to know the earlier ones. For a channel with hundreds of episodes, plan 25 or 50 at a time, when they are needed. If the model fails later on, the episodes that are ready come back, with a problem.
+- `kind` or `template` fixes that for every episode. `style`, `tone` and `facts` are as for `create()`.
+- **A series that you already have:** send `series` in place of `plan`, `from` for the first number, and the used titles in `avoid`. An episode with nearly the same title or idea as an earlier one is left out by code, however long the list is. The model sees the newest titles only, up to 16,000 letters.
+- `avoid` also takes episodes with `title` and `idea`, so that a story that goes on knows what happened.
+- **For a story that goes on, find the hooks first:** `const { hooks } = await buildHooks({ premise, language }, { ask })`, then `planSeries({ premise, language, hooks }, …)`. The episodes keep the promises, `plan.series.hooks` goes to every film, and `episodeInput()` sends the number of the episode with it. After each film, put `made.hooks` into `plan.series.hooks`.
+- Every person keeps one look and one voice, chosen when the series is planned.
+
 ## Pickers, labels and results
 
 - **Start from `catalogue.json`.** It has everything that a screen shows, and `catalogue.schema.json` describes it. Let `steps()` choose what to show: see "Choose, in one order". Labels are `{ en, hi }`. The ideas and the names of the inputs are in English for now.
